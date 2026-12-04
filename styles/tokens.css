@@ -1,11 +1,13 @@
 /* ============================================================
    DESIGN TOKENS — "Signal & Ledger"
    Market-terminal × editorial system.
-   Dark ink canvas, warm ivory type, market-green + gold accents.
+   Ink and paper palettes with market-green and gold accents.
    Single source of truth: every module reads from here.
    ============================================================ */
 
 :root {
+  color-scheme: dark;
+
   /* ---- Ink scale (backgrounds, darkest → lightest) ---- */
   --ink-0: #060809;            /* page canvas */
   --ink-1: #0b0f12;            /* alternate section band */
@@ -15,7 +17,7 @@
   /* ---- Paper scale (type, warm ivory) ---- */
   --paper: #ede6d8;            /* primary text */
   --paper-dim: #a9a498;        /* secondary text */
-  --paper-faint: #737065;      /* meta / faint labels */
+  --paper-faint: #8e897c;      /* meta / faint labels */
 
   /* ---- Hairlines ---- */
   --hairline: rgba(237, 230, 216, 0.10);
@@ -31,6 +33,22 @@
   --gold-soft: rgba(217, 164, 65, 0.12);
 
   --red: #f87171;              /* used sparingly (down-ticks, humor) */
+
+  /* ---- Component colors ---- */
+  --canvas-grid: rgba(237, 230, 216, 0.025);
+  --nav-glass: rgba(6, 8, 9, 0.82);
+  --green-wash: rgba(52, 211, 153, 0.07);
+  --green-spark: rgba(52, 211, 153, 0.35);
+  --green-indicator: rgba(52, 211, 153, 0.7);
+  --gold-wash: rgba(217, 164, 65, 0.06);
+  --gold-border: rgba(217, 164, 65, 0.4);
+  --button-primary-hover: #fff8e9;
+  --shadow-button: 0 6px 30px rgba(237, 230, 216, 0.18);
+
+  /* Photo captions sit over images in both modes. */
+  --photo-caption-bg: rgba(6, 8, 9, 0.82);
+  --photo-caption-text: #ede6d8;
+  --photo-caption-border: rgba(237, 230, 216, 0.24);
 
   /* ---- Typography ---- */
   --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
@@ -85,4 +103,38 @@
   --dur-fast: 160ms;
   --dur-med: 320ms;
   --dur-slow: 700ms;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --ink-0: #f7f3e9;
+    --ink-1: #eee9dd;
+    --ink-2: #fffbf2;
+    --ink-3: #f0eadc;
+    --paper: #182423;
+    --paper-dim: #46534c;
+    --paper-faint: #62665b;
+    --hairline: rgba(24, 36, 35, 0.16);
+    --hairline-strong: rgba(24, 36, 35, 0.33);
+    --green: #006148;
+    --green-bright: #004834;
+    --green-soft: rgba(0, 97, 72, 0.09);
+    --green-border: rgba(0, 97, 72, 0.4);
+    --gold: #81580f;
+    --gold-soft: rgba(129, 88, 15, 0.1);
+    --red: #a73232;
+    --canvas-grid: rgba(24, 36, 35, 0.055);
+    --nav-glass: rgba(247, 243, 233, 0.89);
+    --green-wash: rgba(0, 97, 72, 0.075);
+    --green-spark: rgba(0, 97, 72, 0.2);
+    --green-indicator: rgba(0, 97, 72, 0.35);
+    --gold-wash: rgba(129, 88, 15, 0.08);
+    --gold-border: rgba(129, 88, 15, 0.38);
+    --button-primary-hover: #104d3b;
+    --shadow-button: 0 6px 20px rgba(24, 36, 35, 0.16);
+    --shadow-card: 0 1px 0 rgba(255, 251, 242, 0.55) inset, 0 12px 32px rgba(24, 36, 35, 0.12);
+    --shadow-lift: 0 18px 42px rgba(24, 36, 35, 0.18);
+    --glow-green: 0 0 24px rgba(0, 97, 72, 0.14);
+  }
 }

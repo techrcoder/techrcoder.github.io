@@ -18,8 +18,8 @@ body {
   background-color: var(--ink-0);
   /* faint chart-paper grid on the canvas */
   background-image:
-    linear-gradient(rgba(237, 230, 216, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(237, 230, 216, 0.025) 1px, transparent 1px);
+    linear-gradient(var(--canvas-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px);
   background-size: 56px 56px;
   color: var(--paper);
   font-family: var(--font-sans);
@@ -55,6 +55,10 @@ p {
 strong, b {
   color: var(--paper);
   font-weight: 600;
+}
+
+main [id] {
+  scroll-margin-top: 7rem;
 }
 
 a {

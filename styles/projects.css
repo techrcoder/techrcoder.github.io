@@ -33,7 +33,7 @@
 
 .proj-status--gold {
   color: var(--gold);
-  border: 1px solid rgba(217, 164, 65, 0.4);
+  border: 1px solid var(--gold-border);
   background: var(--gold-soft);
 }
 

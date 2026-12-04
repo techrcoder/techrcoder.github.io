@@ -87,9 +87,9 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: var(--tracking-mono);
-  color: var(--paper);
-  background: rgba(6, 8, 9, 0.72);
-  border: 1px solid var(--hairline-strong);
+  color: var(--photo-caption-text);
+  background: var(--photo-caption-bg);
+  border: 1px solid var(--photo-caption-border);
   border-radius: var(--radius-sm);
   padding: 0.28rem 0.55rem;
   opacity: 0;

@@ -5,7 +5,8 @@ the **finance track** (hedge fund / VC / PE / IB exposure — Capstone, Bank of 
 and the **AI/builder track** (AI for Business, Assisty, Read-Rack, LLM tooling).
 
 The metaphor: a premium financial publication typeset on a trading terminal.
-Editorial serif headlines over an ink-dark canvas, with monospace "market data" accents.
+Editorial serif headlines and monospace market-data accents on an ink-dark or warm paper canvas.
+The palette follows the visitor's device setting through `prefers-color-scheme`.
 
 ---
 
@@ -26,10 +27,13 @@ Editorial serif headlines over an ink-dark canvas, with monospace "market data" 
 | Elevated | `--ink-3` | `#182029` | card hover |
 | Text | `--paper` | `#ede6d8` | warm ivory — never pure white |
 | Muted | `--paper-dim` | `#a9a498` | body text |
-| Faint | `--paper-faint` | `#737065` | mono micro-labels ONLY (too low-contrast for body) |
+| Faint | `--paper-faint` | `#8e897c` | mono micro-labels |
 | Accent | `--green` | `#34d399` | market green: up-ticks, links, live states, active nav |
 | Accent 2 | `--gold` | `#d9a441` | editorial gold: `<em>` serif italics, pull-quote rule |
 | Hairlines | `--hairline` / `--hairline-strong` | 10% / 24% ivory | all borders |
+
+The table shows the dark palette. The light palette keeps the same token roles and uses deep
+green and ochre accents on warm paper. Photo caption colors are shared across both modes.
 
 **Typography**
 - Display: **Fraunces** (variable, optical sizing) — all h1/h2/h3, footer name, stat values, detail-view body prose
@@ -87,7 +91,7 @@ Rohan's direction, July 2026 — these override any visual instinct:
 
 ## Rules to Preserve
 
-- Dark canvas + ivory type. Never hardcode colors in page modules — tokens only.
+- Both palettes share the same typography and layout. Use tokens for colors in page modules.
 - Mono labels are always uppercase with `--tracking-mono`; dates in mono.
 - Hover affordance on link-cards = lift + green ↗. Active nav = green + underline.
 - Detail-view/article body text is serif (Fraunces); everything else Inter.

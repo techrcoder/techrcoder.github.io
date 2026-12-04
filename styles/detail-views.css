@@ -109,7 +109,7 @@
 
 .status-chip--progress {
   color: var(--gold);
-  border-color: rgba(217, 164, 65, 0.4);
+  border-color: var(--gold-border);
   background: var(--gold-soft);
 }
 

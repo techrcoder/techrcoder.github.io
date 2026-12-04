@@ -10,7 +10,7 @@
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   background:
-    radial-gradient(ellipse at 85% 20%, rgba(217, 164, 65, 0.06), transparent 55%),
+    radial-gradient(ellipse at 85% 20%, var(--gold-wash), transparent 55%),
     var(--ink-1);
   padding: clamp(2rem, 5vw, 3.5rem);
   display: grid;

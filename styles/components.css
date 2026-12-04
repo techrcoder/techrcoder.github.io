@@ -126,7 +126,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--green);
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.7);
+  box-shadow: 0 0 8px var(--green-indicator);
   animation: live-pulse 2.2s ease-in-out infinite;
   vertical-align: 0.08em;
   margin-right: 0.45rem;
@@ -164,7 +164,7 @@
 
 .tag--gold {
   color: var(--gold);
-  border-color: rgba(217, 164, 65, 0.4);
+  border-color: var(--gold-border);
   background: var(--gold-soft);
 }
 
@@ -200,8 +200,8 @@
 }
 
 .btn-primary:hover {
-  background: #fff;
-  box-shadow: 0 6px 30px rgba(237, 230, 216, 0.18);
+  background: var(--button-primary-hover);
+  box-shadow: var(--shadow-button);
 }
 
 .btn-secondary {
