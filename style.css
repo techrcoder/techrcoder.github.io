@@ -14,7 +14,7 @@
 
 /* page modules */
 @import "styles/hero.css?v=20261204";
-@import "styles/now.css";
+@import "styles/now.css?v=20261204-2";
 @import "styles/links.css?v=20261204";
 @import "styles/experience.css";
 @import "styles/projects.css?v=20261204";

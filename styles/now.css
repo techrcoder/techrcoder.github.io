@@ -118,8 +118,135 @@
   margin-bottom: 0;
 }
 
+.prev-entry > summary {
+  cursor: pointer;
+  list-style: none;
+  padding-right: var(--space-8);
+}
+
+.prev-entry > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prev-entry > summary:hover,
+.prev-entry[open] > summary,
+.prev-panel {
+  background: var(--ink-2);
+}
+
+.prev-entry > summary:hover {
+  border-bottom-color: var(--hairline-strong);
+}
+
+.prev-entry[open] > summary {
+  border-bottom-color: transparent;
+}
+
+.prev-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  color: var(--paper);
+  letter-spacing: -0.01em;
+}
+
+.prev-toggle {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.prev-toggle::before {
+  content: "+";
+}
+
+.prev-entry[open] .prev-toggle::before {
+  content: "−";
+}
+
+.prev-panel {
+  /* Align with the timeline body after the 132px date column and grid gap. */
+  padding: 0 var(--space-8) var(--space-5) calc(var(--space-3) + 132px + var(--space-6));
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.prev-panel--app {
+  display: grid;
+  grid-template-columns: minmax(0, 32rem) auto;
+  align-items: start;
+  justify-content: start;
+  gap: var(--space-5);
+}
+
+.prev-app-image {
+  width: 6rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+}
+
+.prev-photos {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  max-width: 44rem;
+}
+
+.prev-photos img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.prev-photos img:nth-child(2) {
+  object-position: 50% 70%;
+}
+
+.prev-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-3);
+  color: var(--green);
+  font-size: var(--fs-small);
+}
+
+.prev-links a {
+  display: inline-block;
+  padding-block: var(--space-1);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.prev-links a:hover {
+  color: var(--green-bright);
+}
+
 .prev-more {
   display: flex;
   justify-content: flex-end;
   padding-top: var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .prev-entry > summary {
+    padding-right: var(--space-6);
+  }
+
+  .prev-panel {
+    padding-inline: var(--space-2);
+  }
+
+  .prev-panel--app {
+    gap: var(--space-3);
+  }
+
+  .prev-app-image {
+    width: 4.5rem;
+  }
+
+  .prev-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }

@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://techrcoder.github.io/assets/images/rohan_Headshot4.jpg" />
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060809'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%2334d399' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" type="text/css" href="style.css?v=20261204" />
+  <link rel="stylesheet" type="text/css" href="style.css?v=20261204-2" />
   <script defer src="assets/js/site.js"></script>
   <script type="application/ld+json">
   {
@@ -99,7 +99,7 @@
             </p>
             <div class="hero-cta">
               <a href="experience.html" class="btn btn-primary">View Experience</a>
-              <a href="assets/documents/Rohan Patel Resume.pdf" target="_blank" rel="noopener"
+              <a href="assets/documents/Rohan Patel Resume.pdf?v=20261110" target="_blank" rel="noopener"
                 class="btn btn-secondary">Resume ↗</a>
               <a href="projects.html" class="btn btn-ghost">See Projects</a>
             </div>
@@ -248,7 +248,7 @@
     </section>
 
     <!-- ═══════════════ PREVIOUSLY (track record preview) ═══════════════ -->
-    <section class="prev-section">
+    <section class="prev-section" id="previously">
       <div class="container-wide">
         <header class="section-head reveal">
           <span class="section-index">02</span>
@@ -258,50 +258,89 @@
 
         <div class="xp-timeline reveal">
 
-          <a href="detail-views/capstone.html" class="xp-row">
-            <div class="xp-row-date">
-              <span class="xp-row-year">2026</span>
-              <span class="xp-row-range">Jun–Aug</span>
-              <span class="xp-row-loc">New York</span>
-            </div>
-            <div class="xp-row-body">
-              <div class="xp-row-head">
-                <h3>Summer Analyst</h3>
+          <details class="prev-entry">
+            <summary class="xp-row">
+              <span class="xp-row-date">
+                <span class="xp-row-year">2026</span>
+                <span class="xp-row-range">Jun–Aug</span>
+                <span class="xp-row-loc">New York</span>
+              </span>
+              <span class="xp-row-body">
+                <span class="xp-row-head prev-title">Summer Analyst</span>
+                <span class="xp-row-org">Capstone Investment Advisors</span>
+              </span>
+              <span class="card-arrow prev-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="prev-panel">
+              <p class="xp-row-desc">
+                I wrote Python checks that monitored eight portfolio and counterparty risk metrics daily. I also helped
+                move reconciliation for separately managed accounts from month-end to a daily check.
+              </p>
+              <div class="prev-links">
+                <a href="detail-views/capstone.html">Full case study <span aria-hidden="true">↗</span></a>
               </div>
-              <p class="xp-row-org">Capstone Investment Advisors</p>
             </div>
-            <span class="card-arrow">↗</span>
-          </a>
+          </details>
 
-          <a href="photography.html#paris-photo-walk" class="xp-row">
-            <div class="xp-row-date">
-              <span class="xp-row-year">2026</span>
-              <span class="xp-row-range">Nov 27</span>
-              <span class="xp-row-loc">Paris</span>
-            </div>
-            <div class="xp-row-body">
-              <div class="xp-row-head">
-                <h3>Thanksgiving Week in Paris</h3>
+          <details class="prev-entry">
+            <summary class="xp-row">
+              <span class="xp-row-date">
+                <span class="xp-row-year">2026</span>
+                <span class="xp-row-range">Nov 27</span>
+                <span class="xp-row-loc">Paris</span>
+              </span>
+              <span class="xp-row-body">
+                <span class="xp-row-head prev-title">Thanksgiving Week in Paris</span>
+                <span class="xp-row-org">Four street photographs from the 16th arrondissement</span>
+              </span>
+              <span class="card-arrow prev-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="prev-panel">
+              <div class="prev-photos">
+                <img src="photography-assets/gallery/paris-man-with-trolley-480.webp" width="480" height="320"
+                  loading="lazy" decoding="async" alt="Pedestrian pulling a blue trolley past a no-entry sign on a Paris street">
+                <img src="photography-assets/gallery/paris-arc-autumn-leaves-480.webp" width="480" height="720"
+                  loading="lazy" decoding="async" alt="Arc de Triomphe seen through backlit autumn leaves">
+                <img src="photography-assets/gallery/paris-fleurus-fiat-480.webp" width="480" height="320"
+                  loading="lazy" decoding="async" alt="Orange Fiat parked in front of the Fleurus café in Paris">
+                <img src="photography-assets/gallery/paris-le-dome-480.webp" width="480" height="320"
+                  loading="lazy" decoding="async" alt="Green pedestrian signal beside the illuminated Le Dôme sign at dusk">
               </div>
-              <p class="xp-row-org">Four street photographs from the 16th arrondissement</p>
+              <div class="prev-links">
+                <a href="photography.html#paris-photo-walk">View the full roll <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-            <span class="card-arrow">↗</span>
-          </a>
+          </details>
 
-          <a href="detail-views/assisty.html" class="xp-row">
-            <div class="xp-row-date">
-              <span class="xp-row-year">2025</span>
-              <span class="xp-row-range">May</span>
-              <span class="xp-row-loc">TestFlight</span>
-            </div>
-            <div class="xp-row-body">
-              <div class="xp-row-head">
-                <h3>Built Assisty</h3>
+          <details class="prev-entry">
+            <summary class="xp-row">
+              <span class="xp-row-date">
+                <span class="xp-row-year">2025</span>
+                <span class="xp-row-range">May</span>
+                <span class="xp-row-loc">TestFlight</span>
+              </span>
+              <span class="xp-row-body">
+                <span class="xp-row-head prev-title">Built Assisty</span>
+                <span class="xp-row-org">A SwiftUI productivity app that reached 1,000 beta users</span>
+              </span>
+              <span class="card-arrow prev-toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="prev-panel prev-panel--app">
+              <div>
+                <p class="xp-row-desc">
+                  I built Assisty to adapt its task suggestions to a person’s schedule across iPhone, iPad, and Mac.
+                  The May 11 TestFlight build refined what users saw the first time they opened the app and after an
+                  update.
+                </p>
+                <div class="prev-links">
+                  <a href="detail-views/assisty.html">View the project <span aria-hidden="true">↗</span></a>
+                  <a href="journal-articles/may-11-assisty.html">May 11 TestFlight update <span aria-hidden="true">↗</span></a>
+                </div>
               </div>
-              <p class="xp-row-org">A SwiftUI productivity app that reached 1,000 beta users</p>
+              <img class="prev-app-image" src="assets/images/assisty-preview-360.webp" width="360" height="780"
+                loading="lazy" decoding="async" alt="Assisty app screenshot showing its daily planning interface">
             </div>
-            <span class="card-arrow">↗</span>
-          </a>
+          </details>
 
           <a href="experience.html" class="xp-row">
             <div class="xp-row-date">
