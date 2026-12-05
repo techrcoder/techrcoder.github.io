@@ -104,16 +104,20 @@ Journal entries live in two places:
 **Naming convention for article files:**
 `[Month]-[Day]-[Short-Slug].html`
 Examples: `Jun-15-Capstone-Start.html`, `Mar-3-Alignment-Problem.html`
+For entries with only a month-level date, use the month and year in the filename.
 
 **Journal card must include:**
 - Thumbnail image (`<img class="feed-article-img">`) — use a real image or a relevant asset; never leave blank
-- Date (`<span class="feed-date">`)
+- Date (`<time class="feed-date" datetime="…">`)
 - Title (`<h3>`)
 - 1–2 sentence teaser (`<p>`)
 - Tags (`<span class="tag">`)
 - Link to the full article (`<a class="feed-article-link">`)
 
-**Journal entries go at the top of the list** (most recent first).
+**Keep running lists newest first.** In Journal, insert each entry according to its displayed
+date. For a retrospective about a dated event, use the event date with the precision we know.
+The homepage Journal preview shows the two newest entries from the same list. Sort Previously
+by the event date or the end of a completed role.
 
 ---
 
