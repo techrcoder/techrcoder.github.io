@@ -57,6 +57,7 @@ strong, b {
   font-weight: 600;
 }
 
+main[id],
 main [id] {
   scroll-margin-top: 7rem;
 }
@@ -120,6 +121,21 @@ em, .accent-italic {
   border-radius: 2px;
 }
 
+.skip-link {
+  position: fixed;
+  z-index: 101;
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink-1);
+  color: var(--green);
+  transform: translateY(calc(-100% - var(--space-4)));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 /* ---- Scroll reveal (activated by assets/js/site.js) ----
    JS adds .js to <html>; without JS everything stays visible. */
 html.js .reveal {
@@ -133,6 +149,12 @@ html.js .reveal {
 html.js .reveal.is-visible {
   opacity: 1;
   transform: none;
+}
+
+html.js .reveal:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 
 /* stagger helpers */

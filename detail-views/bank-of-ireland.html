@@ -20,11 +20,12 @@
   <meta name="twitter:image" content="https://techrcoder.github.io/assets/images/rohan_Headshot4.jpg" />
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060809'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%2334d399' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" type="text/css" href="../style.css?v=20261204" />
+  <link rel="stylesheet" type="text/css" href="../style.css?v=20261204-4" />
   <script defer src="../assets/js/site.js"></script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
   <!-- ═══════════════ TICKER ═══════════════ -->
   <div class="ticker" aria-label="Career highlights ticker">
@@ -50,7 +51,7 @@
       <nav aria-label="Primary">
         <ul>
           <li><a href="../index.html">Home</a></li>
-          <li><a href="../experience.html" class="active">Experience</a></li>
+          <li><a href="../experience.html" class="active" aria-current="location">Experience</a></li>
           <li><a href="../projects.html">Projects</a></li>
           <li><a href="../photography.html">Photography</a></li>
           <li><a href="../journal.html">Journal</a></li>
@@ -59,7 +60,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <div class="detail-container">
 
       <a href="../experience.html" class="detail-breadcrumb mono-label">← Experience / Bank of Ireland</a>
@@ -122,9 +123,12 @@
         </p>
       </div>
 
-      <div class="detail-foot">
+      <div class="detail-foot detail-linklist">
         <a href="../experience.html" class="detail-back-link">
           Back to Experience <span class="card-arrow">↗</span>
+        </a>
+        <a href="../journal.html" class="detail-back-link">
+          Back to Journal <span class="card-arrow">↗</span>
         </a>
       </div>
 
