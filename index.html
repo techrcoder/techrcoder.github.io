@@ -20,7 +20,7 @@
   <meta name="twitter:image" content="https://techrcoder.github.io/assets/images/rohan_Headshot4.jpg" />
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060809'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%2334d399' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" type="text/css" href="style.css?v=20261204-2" />
+  <link rel="stylesheet" type="text/css" href="style.css?v=20261204-3" />
   <script defer src="assets/js/site.js"></script>
   <script type="application/ld+json">
   {
@@ -43,7 +43,7 @@
   </script>
 </head>
 
-<body>
+<body class="home-page">
 
   <!-- ═══════════════ TICKER ═══════════════ -->
   <div class="ticker" aria-label="Career highlights ticker">
@@ -115,31 +115,6 @@
             </div>
           </div>
         </div>
-
-        <!-- sparkline: the trajectory so far -->
-        <div class="hero-sparkline" aria-hidden="true">
-          <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
-            <defs>
-              <linearGradient id="sparkGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="var(--green)" stop-opacity="0.16" />
-                <stop offset="100%" stop-color="var(--green)" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <path class="spark-fill"
-              d="M0,64 L60,58 L120,62 L180,50 L240,54 L300,42 L360,48 L420,34 L480,42 L540,28 L600,36 L660,22 L720,30 L780,16 L840,24 L900,12 L960,20 L1020,8 L1080,14 L1140,5 L1200,9 L1200,80 L0,80 Z" />
-            <path class="spark-path"
-              d="M0,64 L60,58 L120,62 L180,50 L240,54 L300,42 L360,48 L420,34 L480,42 L540,28 L600,36 L660,22 L720,30 L780,16 L840,24 L900,12 L960,20 L1020,8 L1080,14 L1140,5 L1200,9" />
-            <circle class="spark-dot" cx="1200" cy="9" r="3.5" />
-          </svg>
-          <div class="spark-labels">
-            <span>Paris · École Jeannine Manuel</span>
-            <span>Assisty '22</span>
-            <span>BOI '23 · '25</span>
-            <span>USC '25</span>
-            <span>Capstone NYC '26</span>
-            <span>Eldridge Acre LA '26 ▲</span>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -160,7 +135,7 @@
             <span class="stat-key">Languages spoken</span>
           </div>
           <a class="stat" href="photography.html">
-            <span class="stat-value">22</span>
+            <span class="stat-value">30</span>
             <span class="stat-key">Photos in the gallery ↗</span>
           </a>
         </div>
@@ -247,11 +222,48 @@
       </div>
     </section>
 
+    <!-- ═══════════════ JOURNAL ═══════════════ -->
+    <section class="journal-preview" aria-labelledby="home-journal-title">
+      <div class="container-wide">
+        <header class="section-head reveal">
+          <span class="section-index">02</span>
+          <h2 class="section-title" id="home-journal-title">Journal</h2>
+          <a href="journal.html" class="section-note">View all entries <span aria-hidden="true">↗</span></a>
+        </header>
+
+        <div class="reveal">
+          <a href="detail-views/bank-of-ireland.html" class="journal-preview-row">
+            <time class="mono-label" datetime="2025-07">2025.07</time>
+            <div>
+              <h3>Wrapping up summer at Bank of Ireland, Paris</h3>
+              <p>
+                Reflecting on a second internship with the Leveraged Acquisitions Finance team, due
+                diligence work, and exploring AI-powered tools for analyst workflows.
+              </p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="journal-articles/end-of-ib.html" class="journal-preview-row">
+            <time class="mono-label" datetime="2025-05-22">2025.05.22</time>
+            <div>
+              <h3>Wrapping up IB &amp; Looking Ahead</h3>
+              <p>
+                Final exams, new projects, and preparing for USC. Reflecting on my journey and future
+                goals.
+              </p>
+            </div>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ═══════════════ PREVIOUSLY (track record preview) ═══════════════ -->
     <section class="prev-section" id="previously">
       <div class="container-wide">
         <header class="section-head reveal">
-          <span class="section-index">02</span>
+          <span class="section-index">03</span>
           <h2 class="section-title">Previously</h2>
           <span class="section-note">Work &amp; life</span>
         </header>
@@ -291,20 +303,28 @@
               </span>
               <span class="xp-row-body">
                 <span class="xp-row-head prev-title">Thanksgiving Week in Paris</span>
-                <span class="xp-row-org">Four street photographs from the 16th arrondissement</span>
+                <span class="xp-row-org">12 street photographs from the 16th arrondissement</span>
               </span>
               <span class="card-arrow prev-toggle" aria-hidden="true"></span>
             </summary>
             <div class="prev-panel">
               <div class="prev-photos">
-                <img src="photography-assets/gallery/paris-man-with-trolley-480.webp" width="480" height="320"
-                  loading="lazy" decoding="async" alt="Pedestrian pulling a blue trolley past a no-entry sign on a Paris street">
-                <img src="photography-assets/gallery/paris-arc-autumn-leaves-480.webp" width="480" height="720"
-                  loading="lazy" decoding="async" alt="Arc de Triomphe seen through backlit autumn leaves">
-                <img src="photography-assets/gallery/paris-fleurus-fiat-480.webp" width="480" height="320"
-                  loading="lazy" decoding="async" alt="Orange Fiat parked in front of the Fleurus café in Paris">
-                <img src="photography-assets/gallery/paris-le-dome-480.webp" width="480" height="320"
-                  loading="lazy" decoding="async" alt="Green pedestrian signal beside the illuminated Le Dôme sign at dusk">
+                <a href="photography.html#paris-photo-man-with-trolley">
+                  <img src="photography-assets/gallery/paris-man-with-trolley-480.webp" width="480" height="320"
+                    loading="lazy" decoding="async" alt="Pedestrian pulling a blue trolley past a no-entry sign on a Paris street">
+                </a>
+                <a href="photography.html#paris-photo-arc-autumn-leaves">
+                  <img src="photography-assets/gallery/paris-arc-autumn-leaves-480.webp" width="480" height="720"
+                    loading="lazy" decoding="async" alt="Arc de Triomphe seen through backlit autumn leaves">
+                </a>
+                <a href="photography.html#paris-photo-fleurus-fiat">
+                  <img src="photography-assets/gallery/paris-fleurus-fiat-480.webp" width="480" height="320"
+                    loading="lazy" decoding="async" alt="Orange Fiat parked in front of the Fleurus café in Paris">
+                </a>
+                <a href="photography.html#paris-photo-le-dome">
+                  <img src="photography-assets/gallery/paris-le-dome-480.webp" width="480" height="320"
+                    loading="lazy" decoding="async" alt="Green pedestrian signal beside the illuminated Le Dôme sign at dusk">
+                </a>
               </div>
               <div class="prev-links">
                 <a href="photography.html#paris-photo-walk">View the full roll <span aria-hidden="true">↗</span></a>
@@ -400,7 +420,7 @@
       <div class="container-wide">
         <div class="links-inner reveal">
           <div class="links-copy">
-            <p class="mono-label" style="color: var(--green); margin-bottom: var(--space-3);">03 / Open a line</p>
+            <p class="mono-label" style="color: var(--green); margin-bottom: var(--space-3);">04 / Open a line</p>
             <h2>Get in touch.</h2>
             <p>
               Email is the fastest way to reach me; LinkedIn works too.

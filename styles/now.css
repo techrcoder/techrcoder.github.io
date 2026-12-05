@@ -102,6 +102,60 @@
   }
 }
 
+/* ---- Homepage Journal preview ---- */
+.journal-preview .section-head {
+  margin-bottom: 0;
+}
+
+.journal-preview .section-note {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.journal-preview .section-note:hover {
+  color: var(--green-bright);
+}
+
+.journal-preview-row {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-3);
+  border-bottom: 1px solid var(--hairline);
+  transition: background var(--dur-med) var(--ease);
+}
+
+.journal-preview-row:hover {
+  background: var(--ink-2);
+}
+
+.journal-preview-row:hover h3 {
+  color: var(--green);
+}
+
+.journal-preview-row p {
+  max-width: 65ch;
+  margin-top: var(--space-1);
+  font-size: var(--fs-small);
+}
+
+@media (max-width: 640px) {
+  .journal-preview .section-head {
+    gap: var(--space-2);
+  }
+
+  .journal-preview-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .journal-preview-row time {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ------------------------------------------------------------
    PREVIOUSLY — compact track-record preview on the homepage.
    Rows reuse the .xp-row ledger styles from experience.css.
@@ -199,7 +253,12 @@
   border-radius: var(--radius-sm);
 }
 
-.prev-photos img:nth-child(2) {
+.prev-photos a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.prev-photos a:nth-child(2) img {
   object-position: 50% 70%;
 }
 

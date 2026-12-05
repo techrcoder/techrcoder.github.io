@@ -66,8 +66,12 @@ One CSS file per page area, imported by `style.css`:
 `hero.css` `now.css` `links.css` (home) · `experience.css` · `projects.css` · `photography.css` ·
 `feed.css` (journal) · `detail-views.css` (dossier template shared by detail views + journal articles).
 
-Homepage extras: animated SVG **sparkline** (career trajectory with mono era labels) and the
-**portrait card** (mono caption "FIG. 01 / NYC · SUMMER 2026") — slight rotation, straightens on hover.
+The **homepage** uses a solid canvas and a slightly rotated portrait card. Its Journal section
+links to existing entries using the same dates and titles as the Journal index.
+
+The **Thanksgiving Paris roll** uses responsive gallery thumbnails and opens uncropped photos in
+a native dialog with swipe and keyboard navigation. Each thumbnail also links directly to its
+larger image for browsers without the dialog.
 
 ---
 

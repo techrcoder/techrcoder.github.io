@@ -13,11 +13,11 @@
 @import "styles/nav-bar.css?v=20261204";
 
 /* page modules */
-@import "styles/hero.css?v=20261204";
-@import "styles/now.css?v=20261204-2";
+@import "styles/hero.css?v=20261204-3";
+@import "styles/now.css?v=20261204-3";
 @import "styles/links.css?v=20261204";
 @import "styles/experience.css";
 @import "styles/projects.css?v=20261204";
-@import "styles/photography.css?v=20261204";
+@import "styles/photography.css?v=20261204-3";
 @import "styles/feed.css";
 @import "styles/detail-views.css?v=20261204";
