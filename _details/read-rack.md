@@ -47,4 +47,4 @@ Store in eight days.
 {: .detail-subhead}
 
 Read-Rack is built on SwiftUI and Core Data. You can create reading lists, track progress book by
-book, and set reading goals, and a built-in timer keeps a reading session focused.
+book, and set reading goals, and a built-in timer helps you stay focused during a session.

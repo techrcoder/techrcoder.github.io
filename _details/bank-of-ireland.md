@@ -27,7 +27,7 @@ after my first.
 {: .detail-subhead}
 
 I first worked with the team in summer 2023, while I was still in high school. In June and July
-2025, I came back as a summer analyst on the leveraged finance desk.
+2025, I came back to the same team as a summer analyst.
 
 I screened 12 leveraged buyout financings, between €50 million and €500 million, across SaaS,
 biotech, and industrials. For each one, I stress-tested the leverage, EBITDA, and margin

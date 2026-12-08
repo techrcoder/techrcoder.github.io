@@ -28,6 +28,6 @@ Python checks. For each one, I had to define what counted as an exception and wh
 investment, risk, and compliance teams would see when a check flagged one.
 
 I also helped move reconciliation for separately managed accounts from a month-end process that
-took several days to an automated daily check, so a break now reaches the fund administrator
+took several days to an automated daily check, so a break reached the fund administrator
 within 15 to 30 minutes. I've written more about the work in my [Capstone experience
 overview](/detail-views/capstone.html).

@@ -35,7 +35,7 @@ Read-Rack is now on the App Store. It's a reading tracker for iPhone: you build 
 your progress book by book, set reading goals, and run a timer to stay focused during a session.
 
 I vibe-coded it, meaning I described what I wanted to ChatGPT and Cursor and worked from the code
-they wrote, and went from idea to App Store in eight days. ChatGPT helped with the design and the
+they wrote. I went from idea to App Store in eight days. ChatGPT helped with the design and the
 SwiftUI and Core Data code. I've linked the full ChatGPT dialogues on the [project
 page](/detail-views/read-rack.html) if you want to see how it came together. If you try it, I'd
 like to hear what you think.

@@ -4,7 +4,7 @@ sort_date: "2025-07"
 datetime: "2025-07"
 card_date: "2025.07"
 link: "/detail-views/bank-of-ireland.html"
-teaser: "A second summer on the Leveraged Acquisitions Finance desk: 12 LBO screens, credit memos, and Python tools for the analysts."
+teaser: "A second summer on the Leveraged Acquisitions Finance team: 12 LBO screens, credit memos, and Python tools for the analysts."
 tags: ["Finance", "AI / ML", "Internship"]
 card_image:
   src: "/photography-assets/parisGrandPalais_invalides.jpg"
