@@ -1,0 +1,8 @@
+{% comment %}
+  Builds `journal_entries`: every Journal card, newest first.
+  Sources: _journal/ (articles) and _journal_cards/ (cards with no article page).
+  Sorted on the string `sort_date` (YYYY-MM-DD, YYYY-MM or YYYY).
+  An entry with `archived: true` stays out of the list and the homepage preview
+  (an archived article keeps its own page and URL).
+{% endcomment %}
+{% assign journal_entries = site.journal | concat: site.journal_cards | where_exp: "e", "e.archived != true" | sort: "sort_date" | reverse %}

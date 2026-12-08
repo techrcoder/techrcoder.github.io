@@ -1,67 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Photography · Rohan Patel</title>
-  <meta name="description"
-    content="Photography by Rohan Patel: a quieter side, captured in Paris, Switzerland, Venice, and at home, between exams and travel." />
-  <link rel="canonical" href="https://techrcoder.github.io/photography.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Photography · Rohan Patel" />
-  <meta property="og:description" content="Photography by Rohan Patel: a quieter side, captured in Paris, Switzerland, Venice, and at home, between exams and travel." />
-  <meta property="og:url" content="https://techrcoder.github.io/photography.html" />
-  <meta property="og:image" content="https://techrcoder.github.io/assets/images/rohan_Headshot4.jpg" />
-  <meta property="og:site_name" content="Rohan Patel" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Photography · Rohan Patel" />
-  <meta name="twitter:description" content="Photography by Rohan Patel: a quieter side, captured in Paris, Switzerland, Venice, and at home, between exams and travel." />
-  <meta name="twitter:image" content="https://techrcoder.github.io/assets/images/rohan_Headshot4.jpg" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060809'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%2334d399' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" type="text/css" href="style.css?v=20261204-4" />
-  <script defer src="assets/js/site.js"></script>
-  <script defer src="assets/js/gallery-viewer.js"></script>
-</head>
-
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <!-- ═══════════════ TICKER ═══════════════ -->
-  <div class="ticker" aria-label="Career highlights ticker">
-    <div class="ticker-track">
-      <span class="ticker-item">Eldridge Acre Partners · Investment &amp; AI · LA <i class="up">▲</i></span>
-      <span class="ticker-item">Capstone Investment Advisors · Summer Analyst · NYC '26</span>
-      <span class="ticker-item">USC Marshall × Viterbi · B.S. AI for Business</span>
-      <span class="ticker-item">Trojan Venture Partners · Director of Technology</span>
-      <span class="ticker-item">Assisty · 1,000 beta users</span>
-      <span class="ticker-item">Bank of Ireland · IB Summer Analyst · Paris '23 · '25</span>
-      <span class="ticker-item">Altheros Capital · Private Equity Intern · LA '25</span>
-      <span class="ticker-item">Read-Rack · Idea → App Store in 8 Days <i class="up">▲</i></span>
-      <span class="ticker-item">Trojan Finance Academy · Kilmer and Coleman Scholar</span>
-      <span class="ticker-item">Eagle Scout · Troop 112 Paris</span>
-      <span class="ticker-item">EN / FR / ES / GU</span>
-    </div>
-  </div>
-
-  <!-- ═══════════════ NAV ═══════════════ -->
-  <header class="site-nav">
-    <div class="nav-inner container-wide">
-      <a href="index.html" class="logo">R<span>.</span>P<span>.</span></a>
-      <nav aria-label="Primary">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="experience.html">Experience</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="photography.html" class="active" aria-current="page">Photography</a></li>
-          <li><a href="journal.html">Journal</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main-content" tabindex="-1">
+---
+layout: "default"
+nav: "photography"
+photo_viewer: true
+title: "Photography"
+description: "Photography by Rohan Patel: a quieter side, captured in Paris, Switzerland, Venice, and at home, between exams and travel."
+lastmod: "2026-12-04"
+scripts: ["/assets/js/gallery-viewer.js"]
+---
 
     <!-- ═══════════════ PAGE HEAD ═══════════════ -->
     <div class="container-wide">
@@ -80,418 +25,49 @@
         <section class="photo-roll" id="paris-photo-walk" aria-labelledby="paris-roll-title">
           <header class="gallery-meta reveal">
             <h2 id="paris-roll-title">Thanksgiving Week in Paris</h2>
-            <span class="mono-label">Nov 27, 2026 · 18 Frames</span>
+            <span class="mono-label">Nov 27, 2026 · {{ site.data.photos.paris.size }} Frames</span>
           </header>
 
           <div class="jigsaw-gallery">
-            <figure class="jigsaw-item jigsaw-wide jigsaw-tall">
-              <a class="jigsaw-photo" id="paris-photo-man-with-trolley" data-paris-photo
-                href="photography-assets/gallery/paris-man-with-trolley-1440.webp?v=20261204-4" data-caption="The blue trolley">
-                <img fetchpriority="high" width="960" height="640"
-                  src="photography-assets/gallery/paris-man-with-trolley-960.webp?v=20261204-4"
-                  srcset="photography-assets/gallery/paris-man-with-trolley-480.webp?v=20261204-4 480w, photography-assets/gallery/paris-man-with-trolley-960.webp?v=20261204-4 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) 92vw, (max-width: 1240px) calc(46vw - 6px), 574px"
-                  alt="Pedestrian pulling a blue trolley past a no-entry sign on a Paris street"
-                  style="object-position: 70% 50%">
+            {% for p in site.data.photos.paris %}
+            {% assign q = "" %}{% if p.bust %}{% assign q = "?v=" | append: site.data.photos.bust_version %}{% endif %}
+            {% assign fig = forloop.index %}
+            <figure class="jigsaw-item{% if p.classes %} {{ p.classes }}{% endif %}">
+              <a class="jigsaw-photo" id="paris-photo-{{ p.id }}" data-paris-photo
+                href="/photography-assets/gallery/{{ p.stem }}-1440.webp{{ q }}" data-caption="{{ p.caption }}">
+                <img {% if p.priority %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} width="{{ p.width }}" height="{{ p.height }}"
+                  src="/photography-assets/gallery/{{ p.stem }}-{{ p.widths | last }}.webp{{ q }}"
+                  srcset="{% for w in p.widths %}/photography-assets/gallery/{{ p.stem }}-{{ w }}.webp{{ q }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+                  sizes="{{ site.data.photos.sizes[p.sizes] }}"
+                  alt="{{ p.alt }}"{% if p.style %}
+                  style="{{ p.style }}"{% endif %}>
               </a>
-              <figcaption class="jigsaw-caption">Fig. 01</figcaption>
+              <figcaption class="jigsaw-caption">Fig. {% if fig < 10 %}0{% endif %}{{ fig }}</figcaption>
             </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <a class="jigsaw-photo" id="paris-photo-arc-autumn-leaves" data-paris-photo
-                href="photography-assets/gallery/paris-arc-autumn-leaves-1440.webp?v=20261204-4" data-caption="Arc through autumn leaves">
-                <img loading="lazy" decoding="async" width="960" height="1440"
-                  src="photography-assets/gallery/paris-arc-autumn-leaves-960.webp?v=20261204-4"
-                  srcset="photography-assets/gallery/paris-arc-autumn-leaves-480.webp?v=20261204-4 480w, photography-assets/gallery/paris-arc-autumn-leaves-960.webp?v=20261204-4 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="Arc de Triomphe seen through backlit autumn leaves"
-                  style="object-position: 50% 42%">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 02</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item">
-              <a class="jigsaw-photo" id="paris-photo-fleurus-fiat" data-paris-photo
-                href="photography-assets/gallery/paris-fleurus-fiat-1440.webp?v=20261204-4" data-caption="Outside Fleurus">
-                <img loading="lazy" decoding="async" width="960" height="640"
-                  src="photography-assets/gallery/paris-fleurus-fiat-960.webp?v=20261204-4"
-                  srcset="photography-assets/gallery/paris-fleurus-fiat-480.webp?v=20261204-4 480w, photography-assets/gallery/paris-fleurus-fiat-960.webp?v=20261204-4 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="Orange Fiat parked in front of the Fleurus café in Paris"
-                  style="object-position: 62% 50%">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 03</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item">
-              <a class="jigsaw-photo" id="paris-photo-le-dome" data-paris-photo
-                href="photography-assets/gallery/paris-le-dome-1440.webp?v=20261204-4" data-caption="Le Dôme at dusk">
-                <img loading="lazy" decoding="async" width="960" height="640"
-                  src="photography-assets/gallery/paris-le-dome-960.webp?v=20261204-4"
-                  srcset="photography-assets/gallery/paris-le-dome-480.webp?v=20261204-4 480w, photography-assets/gallery/paris-le-dome-960.webp?v=20261204-4 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="Green pedestrian signal beside the illuminated Le Dôme sign at dusk"
-                  style="object-position: 30% 55%">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 04</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <a class="jigsaw-photo" id="paris-photo-arc-street-view" data-paris-photo
-                href="photography-assets/gallery/paris-arc-street-view-1440.webp" data-caption="At the Arc">
-                <img loading="lazy" decoding="async" width="960" height="1440"
-                  src="photography-assets/gallery/paris-arc-street-view-960.webp"
-                  srcset="photography-assets/gallery/paris-arc-street-view-480.webp 480w, photography-assets/gallery/paris-arc-street-view-960.webp 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="The Arc de Triomphe framed by autumn trees, with a small black car on the street below.">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 05</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <a class="jigsaw-photo" id="paris-photo-bench-watchers" data-paris-photo
-                href="photography-assets/gallery/paris-bench-watchers-1440.webp?v=20261204-4" data-caption="Bench watchers">
-                <img loading="lazy" decoding="async" width="960" height="1440"
-                  src="photography-assets/gallery/paris-bench-watchers-960.webp?v=20261204-4"
-                  srcset="photography-assets/gallery/paris-bench-watchers-480.webp?v=20261204-4 480w, photography-assets/gallery/paris-bench-watchers-960.webp?v=20261204-4 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="People sit on separate benches beneath bare trees beside a sunlit Paris avenue.">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 06</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <a class="jigsaw-photo" id="paris-photo-autumn-benches" data-paris-photo
-                href="photography-assets/gallery/paris-autumn-benches-1440.webp" data-caption="A place to pause">
-                <img loading="lazy" decoding="async" width="960" height="1440"
-                  src="photography-assets/gallery/paris-autumn-benches-960.webp"
-                  srcset="photography-assets/gallery/paris-autumn-benches-480.webp 480w, photography-assets/gallery/paris-autumn-benches-960.webp 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="Empty benches beneath bare branches beside a Paris avenue.">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 07</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <a class="jigsaw-photo" id="paris-photo-quiet-sidewalk" data-paris-photo
-                href="photography-assets/gallery/paris-quiet-sidewalk-1440.webp" data-caption="A quiet side street">
-                <img loading="lazy" decoding="async" width="960" height="1440"
-                  src="photography-assets/gallery/paris-quiet-sidewalk-960.webp"
-                  srcset="photography-assets/gallery/paris-quiet-sidewalk-480.webp 480w, photography-assets/gallery/paris-quiet-sidewalk-960.webp 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="A person rests against a stone building while another walks along a narrow Paris sidewalk.">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 08</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <a class="jigsaw-photo" id="paris-photo-hooded-cyclist" data-paris-photo
-                href="photography-assets/gallery/paris-hooded-cyclist-1440.webp?v=20261204-4" data-caption="Across the afternoon">
-                <img loading="lazy" decoding="async" width="960" height="1440"
-                  src="photography-assets/gallery/paris-hooded-cyclist-960.webp?v=20261204-4"
-                  srcset="photography-assets/gallery/paris-hooded-cyclist-480.webp?v=20261204-4 480w, photography-assets/gallery/paris-hooded-cyclist-960.webp?v=20261204-4 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="A hooded cyclist rides through shade in front of sunlit apartments and an autumn tree.">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 09</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <a class="jigsaw-photo" id="paris-photo-sunlit-corner" data-paris-photo
-                href="photography-assets/gallery/paris-sunlit-corner-1440.webp?v=20261204-4" data-caption="The sunlit corner">
-                <img loading="lazy" decoding="async" width="960" height="1440"
-                  src="photography-assets/gallery/paris-sunlit-corner-960.webp?v=20261204-4"
-                  srcset="photography-assets/gallery/paris-sunlit-corner-480.webp?v=20261204-4 480w, photography-assets/gallery/paris-sunlit-corner-960.webp?v=20261204-4 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="Pedestrians cross beneath a sunlit stone corner building, with a red coat standing out in the shade.">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 10</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <a class="jigsaw-photo" id="paris-photo-balcony-diagonal" data-paris-photo
-                href="photography-assets/gallery/paris-balcony-diagonal-1440.webp?v=20261204-4" data-caption="Balconies in the sun">
-                <img loading="lazy" decoding="async" width="960" height="1440"
-                  src="photography-assets/gallery/paris-balcony-diagonal-960.webp?v=20261204-4"
-                  srcset="photography-assets/gallery/paris-balcony-diagonal-480.webp?v=20261204-4 480w, photography-assets/gallery/paris-balcony-diagonal-960.webp?v=20261204-4 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="Wrought-iron balconies and pale stone façades angle upward beneath autumn branches and a blue sky.">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 11</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <a class="jigsaw-photo" id="paris-photo-autumn-avenue" data-paris-photo
-                href="photography-assets/gallery/paris-autumn-avenue-1440.webp" data-caption="Down the avenue">
-                <img loading="lazy" decoding="async" width="960" height="1440"
-                  src="photography-assets/gallery/paris-autumn-avenue-960.webp"
-                  srcset="photography-assets/gallery/paris-autumn-avenue-480.webp 480w, photography-assets/gallery/paris-autumn-avenue-960.webp 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="A tree-lined Paris avenue recedes between rows of parked cars and autumn foliage.">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 12</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <a class="jigsaw-photo" id="paris-photo-black-mercedes" data-paris-photo
-                href="photography-assets/gallery/paris-black-mercedes-1440.webp" data-caption="Under the trees">
-                <img loading="lazy" decoding="async" width="960" height="1440"
-                  src="photography-assets/gallery/paris-black-mercedes-960.webp"
-                  srcset="photography-assets/gallery/paris-black-mercedes-480.webp 480w, photography-assets/gallery/paris-black-mercedes-960.webp 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="A black Mercedes G-Class parked on a cobbled Paris street beneath bare trees.">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 13</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <a class="jigsaw-photo" id="paris-photo-eiffel-street-frame" data-paris-photo
-                href="photography-assets/gallery/paris-eiffel-street-frame-1440.webp" data-caption="Tower at the end of the street">
-                <img loading="lazy" decoding="async" width="960" height="1440"
-                  src="photography-assets/gallery/paris-eiffel-street-frame-960.webp"
-                  srcset="photography-assets/gallery/paris-eiffel-street-frame-480.webp 480w, photography-assets/gallery/paris-eiffel-street-frame-960.webp 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                  alt="The Eiffel Tower rises between shaded buildings, framed by branches and a streetlamp.">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 14</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-wide">
-              <a class="jigsaw-photo" id="paris-photo-red-bicycle" data-paris-photo
-                href="photography-assets/gallery/paris-red-bicycle-1440.webp" data-caption="Crossing at Belloy">
-                <img loading="lazy" decoding="async" width="960" height="640"
-                  src="photography-assets/gallery/paris-red-bicycle-960.webp"
-                  srcset="photography-assets/gallery/paris-red-bicycle-480.webp 480w, photography-assets/gallery/paris-red-bicycle-960.webp 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) 92vw, (max-width: 1240px) calc(46vw - 6px), 574px"
-                  alt="A cyclist on a red bicycle crosses in front of Café Belloy and a shaded Paris side street."
-                  style="object-position: 50% 68%">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 15</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-wide">
-              <a class="jigsaw-photo" id="paris-photo-cafe-corner" data-paris-photo
-                href="photography-assets/gallery/paris-cafe-corner-1440.webp" data-caption="Across the boulevard">
-                <img loading="lazy" decoding="async" width="960" height="640"
-                  src="photography-assets/gallery/paris-cafe-corner-960.webp"
-                  srcset="photography-assets/gallery/paris-cafe-corner-480.webp 480w, photography-assets/gallery/paris-cafe-corner-960.webp 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) 92vw, (max-width: 1240px) calc(46vw - 6px), 574px"
-                  alt="A cyclist passes a red-awning café beneath tall autumn trees at a Paris intersection."
-                  style="object-position: 50% 66%">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 16</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-wide">
-              <a class="jigsaw-photo" id="paris-photo-sunlit-stonework" data-paris-photo
-                href="photography-assets/gallery/paris-sunlit-stonework-1440.webp" data-caption="Afternoon on stone">
-                <img loading="lazy" decoding="async" width="960" height="640"
-                  src="photography-assets/gallery/paris-sunlit-stonework-960.webp"
-                  srcset="photography-assets/gallery/paris-sunlit-stonework-480.webp 480w, photography-assets/gallery/paris-sunlit-stonework-960.webp 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) 92vw, (max-width: 1240px) calc(46vw - 6px), 574px"
-                  alt="Afternoon light falls across a stone façade with iron window grilles beside an autumn-lined street.">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 17</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-wide">
-              <a class="jigsaw-photo" id="paris-photo-arc-down-avenue" data-paris-photo
-                href="photography-assets/gallery/paris-arc-down-avenue-1440.webp" data-caption="The long view">
-                <img loading="lazy" decoding="async" width="960" height="640"
-                  src="photography-assets/gallery/paris-arc-down-avenue-960.webp"
-                  srcset="photography-assets/gallery/paris-arc-down-avenue-480.webp 480w, photography-assets/gallery/paris-arc-down-avenue-960.webp 960w"
-                  sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) 92vw, (max-width: 1240px) calc(46vw - 6px), 574px"
-                  alt="The Arc de Triomphe appears at the end of a busy avenue framed by golden autumn trees.">
-              </a>
-              <figcaption class="jigsaw-caption">Fig. 18</figcaption>
-            </figure>
+            {% endfor %}
           </div>
         </section>
 
         <section class="photo-roll" aria-labelledby="photo-archive-title">
           <header class="gallery-meta reveal">
             <h2 id="photo-archive-title">From the Archive</h2>
-            <span class="mono-label">18 Frames</span>
+            <span class="mono-label">{{ site.data.photos.archive.size }} Frames</span>
           </header>
 
           <div class="jigsaw-gallery">
-            <figure class="jigsaw-item jigsaw-tall jigsaw-wide">
-              <img loading="lazy" decoding="async" width="1350" height="1800"
-                src="photography-assets/gallery/eiffel-tower-at-night-1350.webp"
-                srcset="photography-assets/gallery/eiffel-tower-at-night-480.webp 480w, photography-assets/gallery/eiffel-tower-at-night-960.webp 960w, photography-assets/gallery/eiffel-tower-at-night-1350.webp 1350w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(92vw), (max-width: 1240px) calc(46vw - 6px), 574px"
-                alt="Eiffel Tower lit up at night">
-              <figcaption class="jigsaw-caption">Fig. 19</figcaption>
+            {% for p in site.data.photos.archive %}
+            {% assign q = "" %}{% if p.bust %}{% assign q = "?v=" | append: site.data.photos.bust_version %}{% endif %}
+            {% assign fig = forloop.index | plus: site.data.photos.paris.size %}
+            <figure class="jigsaw-item{% if p.classes %} {{ p.classes }}{% endif %}">
+                <img {% if p.priority %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} width="{{ p.width }}" height="{{ p.height }}"
+                  src="/photography-assets/gallery/{{ p.stem }}-{{ p.widths | last }}.webp{{ q }}"
+                  srcset="{% for w in p.widths %}/photography-assets/gallery/{{ p.stem }}-{{ w }}.webp{{ q }} {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+                  sizes="{{ site.data.photos.sizes[p.sizes] }}"
+                  alt="{{ p.alt }}"{% if p.style %}
+                  style="{{ p.style }}"{% endif %}>
+              <figcaption class="jigsaw-caption">Fig. {% if fig < 10 %}0{% endif %}{{ fig }}</figcaption>
             </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <img loading="lazy" decoding="async" width="960" height="960"
-                src="photography-assets/gallery/les-invalides-960.webp"
-                srcset="photography-assets/gallery/les-invalides-480.webp 480w, photography-assets/gallery/les-invalides-960.webp 960w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                alt="Les Invalides, Paris"
-                style="transform: scale(1.2);">
-              <figcaption class="jigsaw-caption">Fig. 20</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item">
-              <img loading="lazy" decoding="async" width="960" height="1363"
-                src="photography-assets/gallery/vienna-porsche-960.webp"
-                srcset="photography-assets/gallery/vienna-porsche-480.webp 480w, photography-assets/gallery/vienna-porsche-960.webp 960w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                alt="Porsche in Vienna"
-                style="object-fit: cover; object-position: 60% 80%">
-              <figcaption class="jigsaw-caption">Fig. 21</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item">
-              <img loading="lazy" decoding="async" width="960" height="640"
-                src="photography-assets/gallery/ecole-militaire-columns-960.webp"
-                srcset="photography-assets/gallery/ecole-militaire-columns-480.webp 480w, photography-assets/gallery/ecole-militaire-columns-960.webp 960w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                alt="Pillars at École Militaire, Paris">
-              <figcaption class="jigsaw-caption">Fig. 22</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-tall">
-              <img loading="lazy" decoding="async" width="960" height="1440"
-                src="photography-assets/gallery/hot-air-balloon-at-dusk-960.webp"
-                srcset="photography-assets/gallery/hot-air-balloon-at-dusk-480.webp 480w, photography-assets/gallery/hot-air-balloon-at-dusk-960.webp 960w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                alt="Hot air balloon at dusk"
-                style="object-fit: cover; object-position: 90% 70%">
-              <figcaption class="jigsaw-caption">Fig. 23</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item">
-              <img loading="lazy" decoding="async" width="960" height="1442"
-                src="photography-assets/gallery/cyclist-at-dusk-960.webp"
-                srcset="photography-assets/gallery/cyclist-at-dusk-480.webp 480w, photography-assets/gallery/cyclist-at-dusk-960.webp 960w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                alt="Cyclist riding down a tree-lined street at dusk"
-                style="object-fit: cover; object-position: 90% 100%">
-              <figcaption class="jigsaw-caption">Fig. 24</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-wide jigsaw-tall">
-              <img loading="lazy" decoding="async" width="1440" height="1080"
-                src="photography-assets/gallery/oeschinensee-1440.webp"
-                srcset="photography-assets/gallery/oeschinensee-480.webp 480w, photography-assets/gallery/oeschinensee-960.webp 960w, photography-assets/gallery/oeschinensee-1440.webp 1440w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(92vw), (max-width: 1240px) calc(46vw - 6px), 574px"
-                alt="Oeschinensee lake and mountain hut, Kandersteg, Switzerland"
-                style="object-fit: cover; object-position: 50% 0%;">
-              <figcaption class="jigsaw-caption">Fig. 25</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item">
-              <img loading="lazy" decoding="async" width="960" height="640"
-                src="photography-assets/gallery/lake-at-evening-960.webp"
-                srcset="photography-assets/gallery/lake-at-evening-480.webp 480w, photography-assets/gallery/lake-at-evening-960.webp 960w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                alt="Lake and mountains lit by evening sun"
-                style="object-fit: cover; object-position: 90% 70%">
-              <figcaption class="jigsaw-caption">Fig. 26</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-tall jigsaw-wide">
-              <img loading="lazy" decoding="async" width="810" height="810"
-                src="photography-assets/gallery/desert-dunes-at-sunset-810.webp"
-                srcset="photography-assets/gallery/desert-dunes-at-sunset-480.webp 480w, photography-assets/gallery/desert-dunes-at-sunset-810.webp 810w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(92vw), (max-width: 1240px) calc(46vw - 6px), 574px"
-                alt="Figure walking across desert dunes at sunset"
-                style="object-fit: cover; object-position: 90% 70%;">
-              <figcaption class="jigsaw-caption">Fig. 27</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item">
-              <img loading="lazy" decoding="async" width="960" height="720"
-                src="photography-assets/gallery/venice-grand-canal-960.webp"
-                srcset="photography-assets/gallery/venice-grand-canal-480.webp 480w, photography-assets/gallery/venice-grand-canal-960.webp 960w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                alt="Venice grand canal"
-                style="object-fit: cover;">
-              <figcaption class="jigsaw-caption">Fig. 28</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item">
-              <img loading="lazy" decoding="async" width="960" height="1280"
-                src="photography-assets/gallery/saint-sulpice-960.webp"
-                srcset="photography-assets/gallery/saint-sulpice-480.webp 480w, photography-assets/gallery/saint-sulpice-960.webp 960w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                alt="Lakeside town below the mountains"
-                style="object-fit: cover;">
-              <figcaption class="jigsaw-caption">Fig. 29</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item">
-              <img loading="lazy" decoding="async" width="960" height="1440"
-                src="photography-assets/gallery/balloons-at-sunrise-960.webp"
-                srcset="photography-assets/gallery/balloons-at-sunrise-480.webp 480w, photography-assets/gallery/balloons-at-sunrise-960.webp 960w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                alt="Air balloons at sunrise"
-                style="object-fit: cover;">
-              <figcaption class="jigsaw-caption">Fig. 30</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-wide">
-              <img loading="lazy" decoding="async" width="1440" height="1733"
-                src="photography-assets/gallery/paris-mercedes-benz-1440.webp"
-                srcset="photography-assets/gallery/paris-mercedes-benz-480.webp 480w, photography-assets/gallery/paris-mercedes-benz-960.webp 960w, photography-assets/gallery/paris-mercedes-benz-1440.webp 1440w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(92vw), (max-width: 1240px) calc(46vw - 6px), 574px"
-                alt="Mercedes-Benz on a Paris street"
-                style="object-position: 0px 85%;">
-              <figcaption class="jigsaw-caption">Fig. 31</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-wide">
-              <img loading="lazy" decoding="async" width="1440" height="1184"
-                src="photography-assets/gallery/venice-boats-1440.webp"
-                srcset="photography-assets/gallery/venice-boats-480.webp 480w, photography-assets/gallery/venice-boats-960.webp 960w, photography-assets/gallery/venice-boats-1440.webp 1440w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(92vw), (max-width: 1240px) calc(46vw - 6px), 574px"
-                alt="Boats in Venice"
-                style="object-fit: cover;">
-              <figcaption class="jigsaw-caption">Fig. 32</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item">
-              <img loading="lazy" decoding="async" width="960" height="1440"
-                src="photography-assets/gallery/neon-city-street-960.webp"
-                srcset="photography-assets/gallery/neon-city-street-480.webp 480w, photography-assets/gallery/neon-city-street-960.webp 960w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                alt="City street at night lit by neon signs"
-                style="object-position: 0px 90%">
-              <figcaption class="jigsaw-caption">Fig. 33</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item">
-              <img loading="lazy" decoding="async" width="960" height="1440"
-                src="photography-assets/gallery/riverside-blossoms-960.webp"
-                srcset="photography-assets/gallery/riverside-blossoms-480.webp 480w, photography-assets/gallery/riverside-blossoms-960.webp 960w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
-                alt="Blossoming branch framing a riverside skyline"
-                style="object-position: 0px 80%">
-              <figcaption class="jigsaw-caption">Fig. 34</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-wide">
-              <img loading="lazy" decoding="async" width="1440" height="960"
-                src="photography-assets/gallery/venice-canal-boats-1440.webp"
-                srcset="photography-assets/gallery/venice-canal-boats-480.webp 480w, photography-assets/gallery/venice-canal-boats-960.webp 960w, photography-assets/gallery/venice-canal-boats-1440.webp 1440w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(92vw), (max-width: 1240px) calc(46vw - 6px), 574px"
-                alt="Boats moored along a Venice canal"
-                style="object-position: 20% 70%">
-              <figcaption class="jigsaw-caption">Fig. 35</figcaption>
-            </figure>
-
-            <figure class="jigsaw-item jigsaw-wide jigsaw-tall">
-              <img loading="lazy" decoding="async" width="1440" height="854"
-                src="photography-assets/gallery/church-in-autumn-1440.webp"
-                srcset="photography-assets/gallery/church-in-autumn-480.webp 480w, photography-assets/gallery/church-in-autumn-960.webp 960w, photography-assets/gallery/church-in-autumn-1440.webp 1440w"
-                sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(92vw), (max-width: 1240px) calc(46vw - 6px), 574px"
-                alt="Church facade framed by autumn branches"
-                style="object-position: 0% 50%">
-              <figcaption class="jigsaw-caption">Fig. 36</figcaption>
-            </figure>
+            {% endfor %}
           </div>
         </section>
 
@@ -503,44 +79,3 @@
       </div>
     </section>
 
-  </main>
-
-  <dialog class="photo-viewer" id="photo-viewer" aria-labelledby="photo-viewer-title">
-    <header class="photo-viewer-header">
-      <p class="mono-label" id="photo-viewer-title">Paris photo walk</p>
-      <div class="photo-viewer-actions">
-        <a class="photo-viewer-original" target="_blank" rel="noopener">Full image ↗</a>
-        <button class="photo-viewer-control photo-viewer-close" type="button" autofocus>Close ×</button>
-      </div>
-    </header>
-    <div class="photo-viewer-stage"></div>
-    <footer class="photo-viewer-footer">
-      <button class="photo-viewer-control photo-viewer-previous" type="button">← Previous</button>
-      <p class="photo-viewer-status" aria-live="polite" aria-atomic="true"></p>
-      <button class="photo-viewer-control photo-viewer-next" type="button">Next →</button>
-    </footer>
-  </dialog>
-
-  <!-- ═══════════════ FOOTER ═══════════════ -->
-  <footer class="site-footer">
-    <div class="container-wide">
-      <div class="footer-grid">
-        <span class="footer-name">Rohan Patel</span>
-        <div class="footer-links">
-          <a href="https://www.linkedin.com/in/rohanp1/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/techrcoder" target="_blank" rel="noopener">GitHub</a>
-          <a href="mailto:rbpatel@usc.edu">Email</a>
-        </div>
-      </div>
-      <div class="footer-colophon">
-        <p>Designed and built by hand. No template.</p>
-        <p>Los Angeles · Paris · New York</p>
-        <p>© 2026 Rohan Patel</p>
-      </div>
-      <p class="footer-tape">· · · END OF TAPE · · ·</p>
-    </div>
-  </footer>
-
-</body>
-
-</html>

@@ -1,66 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Experience · Rohan Patel</title>
-  <meta name="description"
-    content="Rohan Patel's experience at Eldridge Acre Partners, Capstone Investment Advisors, and Bank of Ireland, plus USC leadership and education." />
-  <link rel="canonical" href="https://techrcoder.github.io/experience.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Experience · Rohan Patel" />
-  <meta property="og:description" content="Rohan Patel's experience at Eldridge Acre Partners, Capstone Investment Advisors, and Bank of Ireland, plus USC leadership and education." />
-  <meta property="og:url" content="https://techrcoder.github.io/experience.html" />
-  <meta property="og:image" content="https://techrcoder.github.io/assets/images/rohan_Headshot4.jpg" />
-  <meta property="og:site_name" content="Rohan Patel" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Experience · Rohan Patel" />
-  <meta name="twitter:description" content="Rohan Patel's experience at Eldridge Acre Partners, Capstone Investment Advisors, and Bank of Ireland, plus USC leadership and education." />
-  <meta name="twitter:image" content="https://techrcoder.github.io/assets/images/rohan_Headshot4.jpg" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060809'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%2334d399' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" type="text/css" href="style.css?v=20261204-4" />
-  <script defer src="assets/js/site.js"></script>
-</head>
-
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <!-- ═══════════════ TICKER ═══════════════ -->
-  <div class="ticker" aria-label="Career highlights ticker">
-    <div class="ticker-track">
-      <span class="ticker-item">Eldridge Acre Partners · Investment &amp; AI · LA <i class="up">▲</i></span>
-      <span class="ticker-item">Capstone Investment Advisors · Summer Analyst · NYC '26</span>
-      <span class="ticker-item">USC Marshall × Viterbi · B.S. AI for Business</span>
-      <span class="ticker-item">Trojan Venture Partners · Director of Technology</span>
-      <span class="ticker-item">Assisty · 1,000 beta users</span>
-      <span class="ticker-item">Bank of Ireland · IB Summer Analyst · Paris '23 · '25</span>
-      <span class="ticker-item">Altheros Capital · Private Equity Intern · LA '25</span>
-      <span class="ticker-item">Read-Rack · Idea → App Store in 8 Days <i class="up">▲</i></span>
-      <span class="ticker-item">Trojan Finance Academy · Kilmer and Coleman Scholar</span>
-      <span class="ticker-item">Eagle Scout · Troop 112 Paris</span>
-      <span class="ticker-item">EN / FR / ES / GU</span>
-    </div>
-  </div>
-
-  <!-- ═══════════════ NAV ═══════════════ -->
-  <header class="site-nav">
-    <div class="nav-inner container-wide">
-      <a href="index.html" class="logo">R<span>.</span>P<span>.</span></a>
-      <nav aria-label="Primary">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="experience.html" class="active" aria-current="page">Experience</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="photography.html">Photography</a></li>
-          <li><a href="journal.html">Journal</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main-content" tabindex="-1">
+---
+layout: "default"
+nav: "experience"
+title: "Experience"
+description: "Rohan Patel's experience at Eldridge Acre Partners, Capstone Investment Advisors, and Bank of Ireland, plus USC leadership and education."
+lastmod: "2026-12-04"
+---
 
     <!-- ═══════════════ PAGE HEAD ═══════════════ -->
     <div class="container-wide">
@@ -68,7 +12,7 @@
         <p class="mono-label">02 / Track Record</p>
         <div class="xp-page-title">
           <h1>Experience</h1>
-          <a href="assets/documents/Rohan Patel Resume.pdf?v=20261110" target="_blank" rel="noopener"
+          <a href="{{ site.resume_url }}" target="_blank" rel="noopener"
             class="btn btn-secondary xp-resume-link">Resume <span aria-hidden="true">↗</span></a>
         </div>
         <p class="page-lead">
@@ -90,189 +34,33 @@
 
         <div class="xp-timeline">
 
-          <div class="xp-row reveal" id="eldridge-acre">
+          {% for r in site.data.experience.roles %}
+          {% if r.url %}<a href="{{ r.url }}" class="xp-row reveal">{% else %}<div class="xp-row reveal"{% if r.id %} id="{{ r.id }}"{% endif %}>{% endif %}
             <div class="xp-row-date">
-              <span class="xp-row-year">2026</span>
-              <span class="xp-row-range">Sep–Present</span>
-              <span class="xp-row-loc">Los Angeles</span>
+              <span class="xp-row-year">{{ r.year }}</span>
+              <span class="xp-row-range">{{ r.range }}</span>
+              {% if r.loc %}<span class="xp-row-loc">{{ r.loc }}</span>{% endif %}
             </div>
             <div class="xp-row-body">
               <div class="xp-row-head">
-                <h3>Investment &amp; AI Team (Part-Time)</h3>
-                <span class="xp-status xp-status--current">Current</span>
+                <h3>{{ r.title }}</h3>
+                {% if r.status %}<span class="xp-status xp-status--{{ r.status | downcase }}">{{ r.status }}</span>{% endif %}
               </div>
               <p class="xp-row-org xp-row-org--marked">
-                <span class="xp-row-mark" aria-hidden="true">EAP</span>
-                <span>Eldridge Acre Partners</span>
+                <span class="xp-row-mark" aria-hidden="true">{{ r.mark }}</span>
+                <span>{{ r.org }}</span>
               </p>
               <p class="xp-row-desc">
-                Build deal-sourcing and pipeline tools for the real estate investment team.
-                Organized more than 3,000 historical underwriting and valuation models for
-                AI-assisted search and redesigned workflows for reviewing new deals.
+                {{ r.desc }}
               </p>
               <div class="xp-row-tags">
-                <span class="tag tag--green">Real Estate</span>
-                <span class="tag">Investing</span>
-                <span class="tag">AI / ML</span>
+                {% include tags.html tags=r.tags %}
               </div>
             </div>
-          </div>
-
-          <a href="detail-views/capstone.html" class="xp-row reveal">
-            <div class="xp-row-date">
-              <span class="xp-row-year">2026</span>
-              <span class="xp-row-range">Jun–Aug</span>
-              <span class="xp-row-loc">New York</span>
-            </div>
-            <div class="xp-row-body">
-              <div class="xp-row-head">
-                <h3>Summer Analyst</h3>
-              </div>
-              <p class="xp-row-org xp-row-org--marked">
-                <span class="xp-row-mark" aria-hidden="true">CAP</span>
-                <span>Capstone Investment Advisors</span>
-              </p>
-              <p class="xp-row-desc">
-                Built Python checks for portfolio and counterparty risk, automated reconciliation
-                for separately managed accounts, and helped consolidate counterparty permissions
-                into a single front-office system.
-              </p>
-              <div class="xp-row-tags">
-                <span class="tag tag--green">Finance</span>
-                <span class="tag">Investing</span>
-              </div>
-            </div>
-            <span class="card-arrow">↗</span>
-          </a>
-
-          <div class="xp-row reveal" id="altheros-capital">
-            <div class="xp-row-date">
-              <span class="xp-row-year">2025</span>
-              <span class="xp-row-range">Sep–Dec</span>
-              <span class="xp-row-loc">Los Angeles</span>
-            </div>
-            <div class="xp-row-body">
-              <div class="xp-row-head">
-                <h3>Business Development &amp; Private Equity Intern</h3>
-              </div>
-              <p class="xp-row-org xp-row-org--marked">
-                <span class="xp-row-mark" aria-hidden="true">AC</span>
-                <span>Altheros Capital</span>
-              </p>
-              <p class="xp-row-desc">
-                Researched revenue and business development opportunities across the portfolio,
-                identifying 40+ partnership and market openings to scale revenue in 5 portfolio
-                companies. Designed go-to-market strategy for new product spinoffs and evaluated
-                10+ startup pitch competitions for exposure and capital access.
-              </p>
-              <div class="xp-row-tags">
-                <span class="tag tag--green">Private Equity</span>
-                <span class="tag">Strategy</span>
-              </div>
-            </div>
-          </div>
-
-          <a href="detail-views/bank-of-ireland.html" class="xp-row reveal">
-            <div class="xp-row-date">
-              <span class="xp-row-year">2025</span>
-              <span class="xp-row-range">Jun–Jul</span>
-              <span class="xp-row-loc">Paris</span>
-            </div>
-            <div class="xp-row-body">
-              <div class="xp-row-head">
-                <h3>Investment Banking Summer Analyst, Leveraged Finance</h3>
-              </div>
-              <p class="xp-row-org xp-row-org--marked">
-                <span class="xp-row-mark" aria-hidden="true">BOI</span>
-                <span>Bank of Ireland · Leveraged Acquisitions Desk</span>
-              </p>
-              <p class="xp-row-desc">
-                Screened 12 LBO financings across SaaS, biotech, and industrials, stress-tested
-                borrower projections, and co-authored credit committee memos. Built tools for
-                risk analysis and sourcing that cut analyst task time by about 30%.
-                Received a return offer.
-              </p>
-              <div class="xp-row-tags">
-                <span class="tag">Finance</span>
-                <span class="tag">AI / ML</span>
-              </div>
-            </div>
-            <span class="card-arrow">↗</span>
-          </a>
-
-          <div class="xp-row reveal" id="respo-vision">
-            <div class="xp-row-date">
-              <span class="xp-row-year">2024</span>
-              <span class="xp-row-range">Jun–Apr '25</span>
-              <span class="xp-row-loc">Remote · Warsaw</span>
-            </div>
-            <div class="xp-row-body">
-              <div class="xp-row-head">
-                <h3>AI Strategy &amp; ML Ops Intern</h3>
-              </div>
-              <p class="xp-row-org xp-row-org--marked">
-                <span class="xp-row-mark" aria-hidden="true">RV</span>
-                <span>ReSpo.Vision · Office of the CEO/CTO</span>
-              </p>
-              <p class="xp-row-desc">
-                Translated ML performance metrics into commercial insights for investor pitches
-                toward an eventual $5m Series A. Optimized data-annotation pipelines on Google
-                Cloud, boosting throughput by 35% and cutting model training time by 6 hours per
-                iteration.
-              </p>
-              <div class="xp-row-tags">
-                <span class="tag">AI / ML</span>
-                <span class="tag">Strategy</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="xp-row reveal">
-            <div class="xp-row-date">
-              <span class="xp-row-year">2023</span>
-              <span class="xp-row-range">Summer</span>
-              <span class="xp-row-loc">Paris</span>
-            </div>
-            <div class="xp-row-body">
-              <div class="xp-row-head">
-                <h3>Investment Banking Summer Analyst</h3>
-              </div>
-              <p class="xp-row-org xp-row-org--marked">
-                <span class="xp-row-mark" aria-hidden="true">BOI</span>
-                <span>Bank of Ireland · Leveraged Acquisitions Desk</span>
-              </p>
-              <p class="xp-row-desc">
-                First stint with the LAF desk: due-diligence reports and analyses for major
-                investment portfolios.
-              </p>
-              <div class="xp-row-tags">
-                <span class="tag">Finance</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="xp-row reveal">
-            <div class="xp-row-date">
-              <span class="xp-row-year">2022</span>
-              <span class="xp-row-range">Winter</span>
-            </div>
-            <div class="xp-row-body">
-              <div class="xp-row-head">
-                <h3>Intern</h3>
-              </div>
-              <p class="xp-row-org xp-row-org--marked">
-                <span class="xp-row-mark" aria-hidden="true">beIN</span>
-                <span>beIN Media Group</span>
-              </p>
-              <p class="xp-row-desc">
-                Shadowed the strategy &amp; investments and digital media departments.
-              </p>
-              <div class="xp-row-tags">
-                <span class="tag">Strategy</span>
-                <span class="tag">Media</span>
-              </div>
-            </div>
-          </div>
+            {% if r.url %}<span class="card-arrow">↗</span>
+          </a>{% else %}
+          </div>{% endif %}
+          {% endfor %}
 
         </div>
       </div>
@@ -289,55 +77,16 @@
 
         <div class="xp-leadership-grid">
 
-          <div class="card xp-leadership-card reveal" id="trojan-finance-academy">
-            <span class="mono-label xp-leadership-date">Oct 2026–Present</span>
-            <h3>Class of 2029 Kilmer and Coleman Scholar</h3>
-            <p class="xp-leadership-org">Trojan Finance Academy</p>
+          {% for l in site.data.experience.leadership %}
+          <div class="card xp-leadership-card reveal{% if l.delay %} reveal-delay-{{ l.delay }}{% endif %}"{% if l.id %} id="{{ l.id }}"{% endif %}>
+            <span class="mono-label xp-leadership-date">{{ l.date }}</span>
+            <h3>{{ l.title }}</h3>
+            <p class="xp-leadership-org">{{ l.org }}</p>
             <p>
-              Selected for USC Marshall's investment banking program, a cohort of 60 students.
+              {{ l.text }}
             </p>
           </div>
-
-          <div class="card xp-leadership-card reveal">
-            <span class="mono-label xp-leadership-date">Nov 2025–Present</span>
-            <h3>Director of Technology &amp; Capstone Program Analyst</h3>
-            <p class="xp-leadership-org">Trojan Venture Partners</p>
-            <p>
-              Built a five-year DCF and public comps for LivePerson and pitched a buy
-              recommendation to the investment committee.
-            </p>
-          </div>
-
-          <div class="card xp-leadership-card reveal reveal-delay-1">
-            <span class="mono-label xp-leadership-date">Jan 2026–Present</span>
-            <h3>Leaders Program Member</h3>
-            <p class="xp-leadership-org">Trojan Investing Society</p>
-            <p>
-              Selected for the spring and fall 2026 cohorts. Training in valuation,
-              technology deal analysis, and leveraged finance modeling.
-            </p>
-          </div>
-
-          <div class="card xp-leadership-card reveal reveal-delay-2">
-            <span class="mono-label xp-leadership-date">Sep 2025–May 2026</span>
-            <h3>Finance Project Team</h3>
-            <p class="xp-leadership-org">Marshall AI Association</p>
-            <p>
-              Built a financial fraud detection system using natural language processing
-              and audio analysis to flag scams targeting seniors.
-            </p>
-          </div>
-
-          <div class="card xp-leadership-card reveal reveal-delay-3">
-            <span class="mono-label xp-leadership-date">2021–2025</span>
-            <h3>Eagle Scout</h3>
-            <p class="xp-leadership-org">Troop 112 · Transatlantic Council, Paris</p>
-            <p>
-              Led a 50-person troop, organized ceremonies for the 80th anniversary of the Normandy
-              D-Day landings, and completed a 100-hour service project on the way to Eagle rank in
-              October 2024.
-            </p>
-          </div>
+          {% endfor %}
 
         </div>
       </div>
@@ -354,41 +103,26 @@
 
         <div class="xp-edu-grid">
 
-          <article class="card xp-edu-card reveal">
-            <span class="mono-label xp-edu-date">2025–2029 · Expected</span>
-            <h3>University of Southern California</h3>
-            <p class="xp-edu-degree">B.S., AI for Business · Marshall &amp; Viterbi Joint Degree</p>
+          {% for e in site.data.experience.education %}
+          <article class="card xp-edu-card reveal{% if e.delay %} reveal-delay-{{ e.delay }}{% endif %}">
+            <span class="mono-label xp-edu-date">{{ e.date }}</span>
+            <h3>{{ e.title }}</h3>
+            <p class="xp-edu-degree">{{ e.degree }}</p>
+            {% if e.blurb %}
             <p class="xp-edu-blurb">
-              Studying at the intersection of artificial intelligence, finance, and strategy,
-              focused on real-world decision-making with technology as a lever.
+              {{ e.blurb }}
             </p>
+            {% endif %}
             <div class="stat-row xp-edu-stats">
+              {% for s in e.stats %}
               <div class="stat">
-                <span class="stat-value">3.81</span>
-                <span class="stat-key">GPA / 4.00</span>
+                <span class="stat-value">{{ s.value }}</span>
+                <span class="stat-key">{{ s.key }}</span>
               </div>
-              <div class="stat">
-                <span class="stat-value">F'25</span>
-                <span class="stat-key">Dean's List</span>
-              </div>
+              {% endfor %}
             </div>
           </article>
-
-          <article class="card xp-edu-card reveal reveal-delay-1">
-            <span class="mono-label xp-edu-date">2017–2025</span>
-            <h3>École Jeannine Manuel</h3>
-            <p class="xp-edu-degree">International Baccalaureate Diploma · Paris, France</p>
-            <div class="stat-row xp-edu-stats">
-              <div class="stat">
-                <span class="stat-value">4.7</span>
-                <span class="stat-key">IB GPA / 4.0</span>
-              </div>
-              <div class="stat">
-                <span class="stat-value">2×</span>
-                <span class="stat-key">Excellence Award · Top 5%</span>
-              </div>
-            </div>
-          </article>
+          {% endfor %}
 
         </div>
       </div>
@@ -405,58 +139,25 @@
 
         <div class="xp-skills-grid">
 
-          <div class="card xp-skill-card reveal">
-            <span class="mono-label xp-skill-label">Finance</span>
-            <p>DCF, trading comps, LBO modeling, credit memos, due diligence, Capital IQ, Excel.</p>
+          {% for s in site.data.experience.skills %}
+          <div class="card xp-skill-card reveal{% if s.delay %} reveal-delay-{{ s.delay }}{% endif %}">
+            <span class="mono-label xp-skill-label">{{ s.label }}</span>
+            <p>{{ s.text }}</p>
           </div>
-
-          <div class="card xp-skill-card reveal reveal-delay-1">
-            <span class="mono-label xp-skill-label">AI / ML</span>
-            <p>Claude and OpenAI APIs, MCP integrations, retrieval-augmented generation, and AI workflows for finance.</p>
-          </div>
-
-          <div class="card xp-skill-card reveal reveal-delay-2">
-            <span class="mono-label xp-skill-label">Engineering</span>
-            <p>Python, SQL, C, Swift / SwiftUI, HTML, CSS, JavaScript, and Git.</p>
-          </div>
+          {% endfor %}
 
         </div>
 
-        <p class="mono-label xp-languages">English, French (native) &middot; Spanish, Gujarati (working)</p>
+        <p class="mono-label xp-languages">{{ site.data.experience.languages }}</p>
       </div>
     </section>
 
     <!-- ═══════════════ RESUME CTA ═══════════════ -->
     <div class="container-wide">
       <div class="xp-cta reveal">
-        <a href="assets/documents/Rohan Patel Resume.pdf?v=20261110" target="_blank" rel="noopener"
+        <a href="{{ site.resume_url }}" target="_blank" rel="noopener"
           class="btn btn-primary">Download Resume</a>
         <a href="mailto:rbpatel@usc.edu" class="btn btn-secondary">Get in Touch</a>
       </div>
     </div>
 
-  </main>
-
-  <!-- ═══════════════ FOOTER ═══════════════ -->
-  <footer class="site-footer">
-    <div class="container-wide">
-      <div class="footer-grid">
-        <span class="footer-name">Rohan Patel</span>
-        <div class="footer-links">
-          <a href="https://www.linkedin.com/in/rohanp1/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/techrcoder" target="_blank" rel="noopener">GitHub</a>
-          <a href="mailto:rbpatel@usc.edu">Email</a>
-        </div>
-      </div>
-      <div class="footer-colophon">
-        <p>Designed and built by hand. No template.</p>
-        <p>Los Angeles · Paris · New York</p>
-        <p>© 2026 Rohan Patel</p>
-      </div>
-      <p class="footer-tape">· · · END OF TAPE · · ·</p>
-    </div>
-  </footer>
-
-</body>
-
-</html>

@@ -1,0 +1,57 @@
+# Projects page. Index labels (PRJ / 01) and the "N entries" note are automatic.
+featured:
+  url: "/detail-views/assisty.html"
+  status: "Beta Release"
+  status_color: "green"
+  eyebrow: "Flagship build"
+  title: "Assisty"
+  text: "An ML-powered organization and productivity app for iPhone, iPad, and Mac. Built in SwiftUI, it combined natural-language processing and regression to learn how users planned their days. The beta reached 1,000 users. Iterations cut the crash rate by 85% and lifted daily task completion by 12%."
+  stack: "Swift · Create ML · PyTorch"
+  date: "Started 2022 · Beta 2024"
+  image:
+    src: "/assets/images/Assisty-ss.png"
+    width: 1179
+    height: 2556
+    alt: "Assisty app screenshot showing its daily planning interface"
+  icon:
+    src: "/assets/images/AssistyIcon.png"
+    width: 1024
+    height: 1024
+    alt: "Assisty app icon"
+grid:
+  - url: "/detail-views/read-rack.html"
+    image:
+      src: "/assets/images/ReadRack-ss.jpg"
+      width: 1284
+      height: 2778
+      alt: "Read-Rack app screenshot showing a reading list"
+    status: "Shipped"
+    status_color: "green"
+    title: "Read-Rack"
+    text: "An entirely vibe-coded reading-list and progress tracker for iOS, built with ChatGPT and Cursor in May 2025: idea to App Store in eight days."
+    tags: ["iOS", "Vibe-Coded"]
+    date: "May 2025"
+  - status: "Live"
+    status_color: "green"
+    title: "This Website"
+    text: "Designed and built by hand, no template. The design system, content rules, and journal architecture evolve together, in this repo, in the open. You're looking at the current build now."
+    tags: ["HTML / CSS", "Design System"]
+    date: "Ongoing"
+    source:
+      text: "Source"
+      url: "https://github.com/techrcoder/techrcoder.github.io"
+    delay: 1
+  - status: "Research"
+    status_color: "gold"
+    title: "CERN Beamline for Schools"
+    text: "Led a team of nine students on a proposal to CERN's Beamline for Schools competition, studying microplastics and their electric double layers on the T9 beamline electron beam."
+    tags: ["Physics", "Team Lead"]
+    date: "Jan–Apr 2024"
+    delay: 2
+  - status: "Prototype"
+    status_color: "gold"
+    title: "RotoPower"
+    text: "Built during a Duke University summer bioengineering course: an affordable bike-mounted power generator with a custom dynamo compartment and an energy-storage algorithm written in Python on a Raspberry Pi. Won the Most Impressive Engineering Award and a Design Visionary Certificate."
+    tags: ["Python", "Raspberry Pi"]
+    date: "Jun 2022"
+    delay: 3

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  {% include head.html %}
+</head>
+
+<body{% if page.home %} class="home-page"{% endif %}>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  {% include ticker.html %}
+  {% include nav.html %}
+
+  <main id="main-content" tabindex="-1">
+
+{{ content }}
+  </main>
+
+  {% if page.photo_viewer %}{% include photo-viewer.html %}{% endif %}
+
+  {% include footer.html %}
+
+</body>
+
+</html>

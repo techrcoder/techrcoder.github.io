@@ -1,18 +1,18 @@
+---
+layout: null
+---
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://techrcoder.github.io/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://techrcoder.github.io/experience.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://techrcoder.github.io/projects.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://techrcoder.github.io/photography.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://techrcoder.github.io/journal.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://techrcoder.github.io/detail-views/capstone.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://techrcoder.github.io/detail-views/bank-of-ireland.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://techrcoder.github.io/detail-views/assisty.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://techrcoder.github.io/detail-views/read-rack.html</loc><lastmod>2026-07-13</lastmod></url>
-  <url><loc>https://techrcoder.github.io/journal-articles/end-of-ib.html</loc><lastmod>2026-07-13</lastmod></url>
-  <url><loc>https://techrcoder.github.io/journal-articles/may-11-assisty.html</loc><lastmod>2026-07-13</lastmod></url>
-  <url><loc>https://techrcoder.github.io/journal-articles/may-3-read-rack-launch.html</loc><lastmod>2026-07-13</lastmod></url>
-  <url><loc>https://techrcoder.github.io/journal-articles/dec-4-notes-on-a-second-brain.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://techrcoder.github.io/journal-articles/nov-27-thanksgiving-in-paris.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://techrcoder.github.io/journal-articles/jun-2026-starting-in-new-york.html</loc><lastmod>2026-12-04</lastmod></url>
+{%- assign listed_pages = site.pages | where_exp: "p", "p.lastmod" | sort: "url" -%}
+{%- assign listed_details = site.details | sort: "url" -%}
+{%- assign listed_articles = site.journal | sort: "url" -%}
+{%- for p in listed_pages %}
+  <url><loc>{{ site.url }}{{ p.url }}</loc><lastmod>{{ p.lastmod }}</lastmod></url>
+{%- endfor %}
+{%- for d in listed_details %}
+  <url><loc>{{ site.url }}{{ d.url }}</loc><lastmod>{{ d.lastmod }}</lastmod></url>
+{%- endfor %}
+{%- for a in listed_articles %}
+  <url><loc>{{ site.url }}{{ a.url }}</loc><lastmod>{{ a.lastmod }}</lastmod></url>
+{%- endfor %}
 </urlset>

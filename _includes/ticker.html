@@ -1,0 +1,8 @@
+<!-- ═══════════════ TICKER ═══════════════ -->
+<div class="ticker" aria-label="Career highlights ticker">
+  <div class="ticker-track">
+    {% for item in site.data.ticker %}
+    <span class="ticker-item">{{ item }}</span>
+    {% endfor %}
+  </div>
+</div>

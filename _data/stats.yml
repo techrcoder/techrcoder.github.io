@@ -1,0 +1,10 @@
+# Homepage stat row.
+- value: "02 <i class=\"up\">▲</i>"
+  key: "iOS apps built"
+- value: "06"
+  key: "Past internships"
+- value: "04"
+  key: "Languages spoken"
+- value: "36"
+  key: "Photos in the gallery ↗"
+  href: "/photography.html"

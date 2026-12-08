@@ -1,0 +1,20 @@
+# Contact links. Used by the homepage Connect list, the footer and the Person JSON-LD.
+- key: "email"
+  name: "Email"
+  handle: "rbpatel@usc.edu"
+  url: "mailto:rbpatel@usc.edu"
+- key: "linkedin"
+  name: "LinkedIn"
+  handle: "/in/rohanp1"
+  url: "https://www.linkedin.com/in/rohanp1/"
+  external: true
+- key: "github"
+  name: "GitHub"
+  handle: "@techrcoder"
+  url: "https://github.com/techrcoder"
+  external: true
+- key: "instagram"
+  name: "Instagram"
+  handle: "@rohan_bpatel"
+  url: "https://www.instagram.com/rohan_bpatel/"
+  external: true

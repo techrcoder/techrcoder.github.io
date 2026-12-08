@@ -1,0 +1,27 @@
+# Homepage "Current Positions" cards (max 3). Numbering (01 / 03) is automatic.
+- href: "/experience.html#eldridge-acre"
+  eyebrow: "Interning"
+  title: "Investment &amp; AI at Eldridge Acre Partners"
+  text: "I work part-time with the investment and AI teams in Los Angeles, building tools for real estate deal sourcing, underwriting, and pipeline management."
+  tags:
+    - text: "Finance"
+      green: true
+    - "AI / ML"
+  date: "SEP 2026–PRESENT · LA"
+- href: "/experience.html#education"
+  eyebrow: "Studying"
+  title: "AI for Business at USC"
+  text: "Sophomore in the Marshall &amp; Viterbi joint degree. Outside class, I'm Director of Technology at Trojan Venture Partners and part of the Trojan Investing Society Leaders Program."
+  tags: ["Education", "Finance", "AI"]
+  date: "AUG 2025–PRESENT · LA"
+  delay: 1
+- href: "/experience.html#trojan-finance-academy"
+  eyebrow: "Recruiting"
+  title: "Investment Banking"
+  text: "At Bank of Ireland, I liked figuring out how a business could support an acquisition and what could go wrong. I'm pursuing investment banking and preparing through Trojan Finance Academy as a Class of 2029 Kilmer and Coleman Scholar."
+  tags:
+    - text: "Finance"
+      green: true
+    - "Education"
+  date: "OCT 2026–PRESENT · TFA"
+  delay: 2

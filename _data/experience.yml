@@ -1,0 +1,128 @@
+# Experience page content. Text fields are HTML (use &amp; for &).
+# Roles newest first. url = links to a detail view; id = anchor other pages link to.
+roles:
+  - id: "eldridge-acre"
+    year: "2026"
+    range: "Sep–Present"
+    loc: "Los Angeles"
+    title: "Investment &amp; AI Team (Part-Time)"
+    status: "Current"
+    mark: "EAP"
+    org: "Eldridge Acre Partners"
+    desc: "Build deal-sourcing and pipeline tools for the real estate investment team. Organized more than 3,000 historical underwriting and valuation models for AI-assisted search and redesigned workflows for reviewing new deals."
+    tags:
+      - text: "Real Estate"
+        green: true
+      - "Investing"
+      - "AI / ML"
+  - url: "/detail-views/capstone.html"
+    year: "2026"
+    range: "Jun–Aug"
+    loc: "New York"
+    title: "Summer Analyst"
+    mark: "CAP"
+    org: "Capstone Investment Advisors"
+    desc: "Built Python checks for portfolio and counterparty risk, automated reconciliation for separately managed accounts, and helped consolidate counterparty permissions into a single front-office system."
+    tags:
+      - text: "Finance"
+        green: true
+      - "Investing"
+  - id: "altheros-capital"
+    year: "2025"
+    range: "Sep–Dec"
+    loc: "Los Angeles"
+    title: "Business Development &amp; Private Equity Intern"
+    mark: "AC"
+    org: "Altheros Capital"
+    desc: "Researched revenue and business development opportunities across the portfolio, identifying 40+ partnership and market openings to scale revenue in 5 portfolio companies. Designed go-to-market strategy for new product spinoffs and evaluated 10+ startup pitch competitions for exposure and capital access."
+    tags:
+      - text: "Private Equity"
+        green: true
+      - "Strategy"
+  - url: "/detail-views/bank-of-ireland.html"
+    year: "2025"
+    range: "Jun–Jul"
+    loc: "Paris"
+    title: "Investment Banking Summer Analyst, Leveraged Finance"
+    mark: "BOI"
+    org: "Bank of Ireland · Leveraged Acquisitions Desk"
+    desc: "Screened 12 LBO financings across SaaS, biotech, and industrials, stress-tested borrower projections, and co-authored credit committee memos. Built tools for risk analysis and sourcing that cut analyst task time by about 30%. Received a return offer."
+    tags: ["Finance", "AI / ML"]
+  - id: "respo-vision"
+    year: "2024"
+    range: "Jun–Apr '25"
+    loc: "Remote · Warsaw"
+    title: "AI Strategy &amp; ML Ops Intern"
+    mark: "RV"
+    org: "ReSpo.Vision · Office of the CEO/CTO"
+    desc: "Translated ML performance metrics into commercial insights for investor pitches toward an eventual $5m Series A. Optimized data-annotation pipelines on Google Cloud, boosting throughput by 35% and cutting model training time by 6 hours per iteration."
+    tags: ["AI / ML", "Strategy"]
+  - year: "2023"
+    range: "Summer"
+    loc: "Paris"
+    title: "Investment Banking Summer Analyst"
+    mark: "BOI"
+    org: "Bank of Ireland · Leveraged Acquisitions Desk"
+    desc: "First stint with the LAF desk: due-diligence reports and analyses for major investment portfolios."
+    tags: ["Finance"]
+  - year: "2022"
+    range: "Winter"
+    title: "Intern"
+    mark: "beIN"
+    org: "beIN Media Group"
+    desc: "Shadowed the strategy &amp; investments and digital media departments."
+    tags: ["Strategy", "Media"]
+leadership:
+  - id: "trojan-finance-academy"
+    date: "Oct 2026–Present"
+    title: "Class of 2029 Kilmer and Coleman Scholar"
+    org: "Trojan Finance Academy"
+    text: "Selected for USC Marshall's investment banking program, a cohort of 60 students."
+  - date: "Nov 2025–Present"
+    title: "Director of Technology &amp; Capstone Program Analyst"
+    org: "Trojan Venture Partners"
+    text: "Built a five-year DCF and public comps for LivePerson and pitched a buy recommendation to the investment committee."
+  - date: "Jan 2026–Present"
+    title: "Leaders Program Member"
+    org: "Trojan Investing Society"
+    text: "Selected for the spring and fall 2026 cohorts. Training in valuation, technology deal analysis, and leveraged finance modeling."
+    delay: 1
+  - date: "Sep 2025–May 2026"
+    title: "Finance Project Team"
+    org: "Marshall AI Association"
+    text: "Built a financial fraud detection system using natural language processing and audio analysis to flag scams targeting seniors."
+    delay: 2
+  - date: "2021–2025"
+    title: "Eagle Scout"
+    org: "Troop 112 · Transatlantic Council, Paris"
+    text: "Led a 50-person troop, organized ceremonies for the 80th anniversary of the Normandy D-Day landings, and completed a 100-hour service project on the way to Eagle rank in October 2024."
+    delay: 3
+education:
+  - date: "2025–2029 · Expected"
+    title: "University of Southern California"
+    degree: "B.S., AI for Business · Marshall &amp; Viterbi Joint Degree"
+    blurb: "Studying at the intersection of artificial intelligence, finance, and strategy, focused on real-world decision-making with technology as a lever."
+    stats:
+      - value: "3.81"
+        key: "GPA / 4.00"
+      - value: "F'25"
+        key: "Dean's List"
+  - date: "2017–2025"
+    title: "École Jeannine Manuel"
+    degree: "International Baccalaureate Diploma · Paris, France"
+    stats:
+      - value: "4.7"
+        key: "IB GPA / 4.0"
+      - value: "2×"
+        key: "Excellence Award · Top 5%"
+    delay: 1
+skills:
+  - label: "Finance"
+    text: "DCF, trading comps, LBO modeling, credit memos, due diligence, Capital IQ, Excel."
+  - label: "AI / ML"
+    text: "Claude and OpenAI APIs, MCP integrations, retrieval-augmented generation, and AI workflows for finance."
+    delay: 1
+  - label: "Engineering"
+    text: "Python, SQL, C, Swift / SwiftUI, HTML, CSS, JavaScript, and Git."
+    delay: 2
+languages: "English, French (native) &middot; Spanish, Gujarati (working)"

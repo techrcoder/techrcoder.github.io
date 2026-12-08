@@ -1,0 +1,26 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{% assign tab_title = page.meta_title | default: page.title %}
+{% unless page.home %}{% assign tab_title = tab_title | append: " · Rohan Patel" %}{% endunless %}
+{% assign share_image = page.og_image | default: site.default_og_image %}
+<title>{{ tab_title }}</title>
+<meta name="description"
+  content="{{ page.description }}" />
+<link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+<meta property="og:type" content="{{ page.og_type | default: 'website' }}" />
+<meta property="og:title" content="{{ tab_title }}" />
+<meta property="og:description" content="{{ page.description }}" />
+<meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+<meta property="og:image" content="{{ site.url }}{{ share_image }}" />
+<meta property="og:site_name" content="Rohan Patel" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="{{ tab_title }}" />
+<meta name="twitter:description" content="{{ page.description }}" />
+<meta name="twitter:image" content="{{ site.url }}{{ share_image }}" />
+<link rel="icon"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060809'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%2334d399' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" type="text/css" href="/style.css?v={{ site.style_version }}" />
+{% for sheet in page.styles %}<link rel="stylesheet" type="text/css" href="{{ sheet }}" />
+{% endfor %}
+{% include scripts.html %}
+{% if page.jsonld == "person" %}{% include jsonld-person.html %}{% endif %}

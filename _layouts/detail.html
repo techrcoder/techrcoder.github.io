@@ -1,0 +1,80 @@
+---
+layout: default
+---
+{% comment %}
+  Dossier template shared by detail views and journal articles (layout: article
+  reuses it). Everything page-specific comes from front matter:
+    breadcrumb, back_url, back_links[]    navigation
+    display_date, datetime, time_tag, date_note   date line
+    status {text, kind}                   optional status chip
+    tags[]                                chips (string or {text, green: true})
+    body_image {src,width,height,alt}     optional image at the end of the body
+    cta {url,external,icon,icon_width,icon_height,icon_alt,title,text}   callout card
+    link_list_title, link_list[]          optional tag-link row
+    related {heading,url,date,title,text} optional related-entry card
+{% endcomment %}
+<div class="detail-container">
+
+  <a href="{{ page.back_url }}" class="detail-breadcrumb mono-label">{{ page.breadcrumb }}</a>
+
+  <header class="detail-head reveal">
+    <h1>{{ page.title }}</h1>
+    <div class="detail-meta">
+      <span class="detail-meta-date">{% if page.time_tag %}<time datetime="{{ page.datetime }}">{{ page.display_date }}</time>{% else %}{{ page.display_date }}{% endif %}{% if page.date_note %} · {{ page.date_note }}{% endif %}</span>
+      {% if page.status %}<span class="status-chip status-chip--{{ page.status.kind }}">{{ page.status.text }}</span>{% endif %}
+      <div class="detail-tags">
+        {% include tags.html tags=page.tags %}
+      </div>
+    </div>
+  </header>
+
+  <div class="detail-body reveal">
+    {{ content }}
+    {% if page.body_image %}
+    <img loading="lazy" decoding="async" width="{{ page.body_image.width }}" height="{{ page.body_image.height }}"
+      src="{{ page.body_image.src }}"
+      alt="{{ page.body_image.alt }}" />
+    {% endif %}
+  </div>
+
+  {% if page.cta %}
+  <a href="{{ page.cta.url }}"{% if page.cta.external %} target="_blank" rel="noopener"{% endif %}
+    class="card detail-callout reveal">
+    <img loading="lazy" decoding="async" width="{{ page.cta.icon_width }}" height="{{ page.cta.icon_height }}" src="{{ page.cta.icon }}" alt="{{ page.cta.icon_alt }}" class="detail-callout-icon" />
+    <div class="detail-callout-body">
+      <h3>{{ page.cta.title }}</h3>
+      <p>{{ page.cta.text }}</p>
+    </div>
+    <span class="card-arrow">↗</span>
+  </a>
+  {% endif %}
+
+  {% if page.link_list %}
+  {% if page.link_list_title %}<h2>{{ page.link_list_title }}</h2>{% endif %}
+  <div class="detail-linklist">
+    {% for link in page.link_list %}
+    <a href="{{ link.url }}"{% if link.external %} target="_blank" rel="noopener"{% endif %} class="tag tag-link">{{ link.text }}</a>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if page.related %}
+  <hr class="detail-divider" />
+
+  <h2>{{ page.related.heading }}</h2>
+  <a href="{{ page.related.url }}" class="card detail-related">
+    <span class="mono-label">{{ page.related.date }}</span>
+    <h4>{{ page.related.title }}</h4>
+    <p>{{ page.related.text }}</p>
+  </a>
+  {% endif %}
+
+  <div class="detail-foot{% if page.back_links.size > 1 %} detail-linklist{% endif %}">
+    {% for link in page.back_links %}
+    <a href="{{ link.url }}" class="detail-back-link">
+      {{ link.label }} <span class="card-arrow">↗</span>
+    </a>
+    {% endfor %}
+  </div>
+
+</div>

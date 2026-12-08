@@ -1,0 +1,22 @@
+{% comment %}
+  The only copy of the site navigation. The active item comes from the page's
+  `nav:` front matter key (home, experience, projects, photography, journal).
+  Article and detail pages mark their parent section with aria-current="location".
+{% endcomment %}
+{% assign nav_current = "page" %}
+{% if page.collection %}{% assign nav_current = "location" %}{% endif %}
+<!-- ═══════════════ NAV ═══════════════ -->
+<header class="site-nav">
+  <div class="nav-inner container-wide">
+    <a href="/index.html" class="logo">R<span>.</span>P<span>.</span></a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="/index.html"{% if page.nav == "home" %} class="active" aria-current="{{ nav_current }}"{% endif %}>Home</a></li>
+        <li><a href="/experience.html"{% if page.nav == "experience" %} class="active" aria-current="{{ nav_current }}"{% endif %}>Experience</a></li>
+        <li><a href="/projects.html"{% if page.nav == "projects" %} class="active" aria-current="{{ nav_current }}"{% endif %}>Projects</a></li>
+        <li><a href="/photography.html"{% if page.nav == "photography" %} class="active" aria-current="{{ nav_current }}"{% endif %}>Photography</a></li>
+        <li><a href="/journal.html"{% if page.nav == "journal" %} class="active" aria-current="{{ nav_current }}"{% endif %}>Journal</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

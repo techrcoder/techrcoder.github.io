@@ -1,66 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Projects · Rohan Patel</title>
-  <meta name="description"
-    content="The Lab: Rohan Patel's projects, where the AI and builder side shows. Assisty, Read-Rack, this website, and a few research and engineering experiments." />
-  <link rel="canonical" href="https://techrcoder.github.io/projects.html" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Projects · Rohan Patel" />
-  <meta property="og:description" content="The Lab: Rohan Patel's projects, where the AI and builder side shows. Assisty, Read-Rack, this website, and a few research and engineering experiments." />
-  <meta property="og:url" content="https://techrcoder.github.io/projects.html" />
-  <meta property="og:image" content="https://techrcoder.github.io/assets/images/rohan_Headshot4.jpg" />
-  <meta property="og:site_name" content="Rohan Patel" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Projects · Rohan Patel" />
-  <meta name="twitter:description" content="The Lab: Rohan Patel's projects, where the AI and builder side shows. Assisty, Read-Rack, this website, and a few research and engineering experiments." />
-  <meta name="twitter:image" content="https://techrcoder.github.io/assets/images/rohan_Headshot4.jpg" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060809'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%2334d399' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" type="text/css" href="style.css?v=20261204-4" />
-  <script defer src="assets/js/site.js"></script>
-</head>
-
-<body>
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <!-- ═══════════════ TICKER ═══════════════ -->
-  <div class="ticker" aria-label="Career highlights ticker">
-    <div class="ticker-track">
-      <span class="ticker-item">Eldridge Acre Partners · Investment &amp; AI · LA <i class="up">▲</i></span>
-      <span class="ticker-item">Capstone Investment Advisors · Summer Analyst · NYC '26</span>
-      <span class="ticker-item">USC Marshall × Viterbi · B.S. AI for Business</span>
-      <span class="ticker-item">Trojan Venture Partners · Director of Technology</span>
-      <span class="ticker-item">Assisty · 1,000 beta users</span>
-      <span class="ticker-item">Bank of Ireland · IB Summer Analyst · Paris '23 · '25</span>
-      <span class="ticker-item">Altheros Capital · Private Equity Intern · LA '25</span>
-      <span class="ticker-item">Read-Rack · Idea → App Store in 8 Days <i class="up">▲</i></span>
-      <span class="ticker-item">Trojan Finance Academy · Kilmer and Coleman Scholar</span>
-      <span class="ticker-item">Eagle Scout · Troop 112 Paris</span>
-      <span class="ticker-item">EN / FR / ES / GU</span>
-    </div>
-  </div>
-
-  <!-- ═══════════════ NAV ═══════════════ -->
-  <header class="site-nav">
-    <div class="nav-inner container-wide">
-      <a href="index.html" class="logo">R<span>.</span>P<span>.</span></a>
-      <nav aria-label="Primary">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="experience.html">Experience</a></li>
-          <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
-          <li><a href="photography.html">Photography</a></li>
-          <li><a href="journal.html">Journal</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main-content" tabindex="-1">
+---
+layout: "default"
+nav: "projects"
+title: "Projects"
+description: "The Lab: Rohan Patel's projects, where the AI and builder side shows. Assisty, Read-Rack, this website, and a few research and engineering experiments."
+lastmod: "2026-12-04"
+---
 
     <!-- ═══════════════ PAGE HEAD ═══════════════ -->
     <div class="container">
@@ -76,34 +20,32 @@
     </div>
 
     <!-- ═══════════════ FEATURED PROJECT ═══════════════ -->
+    {% assign f = site.data.projects.featured %}
     <section class="feature-project container-wide reveal">
-      <a href="detail-views/assisty.html" class="feature-card card">
+      <a href="{{ f.url }}" class="feature-card card">
         <div class="feature-grid">
 
           <div class="feature-copy">
             <div class="feature-meta-row">
               <span class="proj-index">PRJ / 01</span>
-              <span class="proj-status proj-status--green">Beta Release</span>
+              <span class="proj-status proj-status--{{ f.status_color }}">{{ f.status }}</span>
             </div>
-            <span class="feature-eyebrow">Flagship build</span>
-            <h2>Assisty</h2>
+            <span class="feature-eyebrow">{{ f.eyebrow }}</span>
+            <h2>{{ f.title }}</h2>
             <p>
-              An ML-powered organization and productivity app for iPhone, iPad, and Mac. Built in
-              SwiftUI, it combined natural-language processing and regression to learn how users
-              planned their days. The beta reached 1,000 users. Iterations cut the crash rate by
-              85% and lifted daily task completion by 12%.
+              {{ f.text }}
             </p>
-            <p class="mono-label feature-stack">Swift · Create ML · PyTorch</p>
+            <p class="mono-label feature-stack">{{ f.stack }}</p>
             <div class="feature-footer">
-              <span class="feature-date">Started 2022 · Beta 2024</span>
+              <span class="feature-date">{{ f.date }}</span>
               <span class="card-arrow">↗</span>
             </div>
           </div>
 
           <div class="feature-visual">
-            <img width="1179" height="2556" src="assets/images/Assisty-ss.png" alt="Assisty app screenshot showing its daily planning interface" />
+            <img width="{{ f.image.width }}" height="{{ f.image.height }}" src="{{ f.image.src }}" alt="{{ f.image.alt }}" />
             <div class="feature-visual-icon">
-              <img width="1024" height="1024" src="assets/images/AssistyIcon.png" alt="Assisty app icon" />
+              <img width="{{ f.icon.width }}" height="{{ f.icon.height }}" src="{{ f.icon.src }}" alt="{{ f.icon.alt }}" />
             </div>
           </div>
 
@@ -116,104 +58,38 @@
       <header class="section-head reveal">
         <span class="section-index">02</span>
         <h2 class="section-title">Other builds</h2>
-        <span class="section-note">4 entries</span>
+        <span class="section-note">{{ site.data.projects.grid.size }} entries</span>
       </header>
 
       <div class="projects-grid">
 
-        <a href="detail-views/read-rack.html" class="card project-card reveal">
+        {% for p in site.data.projects.grid %}
+        {% assign num = forloop.index | plus: 1 %}
+        {% if p.url %}<a href="{{ p.url }}" class="card project-card reveal{% if p.delay %} reveal-delay-{{ p.delay }}{% endif %}">
           <div class="project-card-image">
-            <img loading="lazy" decoding="async" width="1284" height="2778" src="assets/images/ReadRack-ss.jpg" alt="Read-Rack app screenshot showing a reading list" />
-          </div>
+            <img loading="lazy" decoding="async" width="{{ p.image.width }}" height="{{ p.image.height }}" src="{{ p.image.src }}" alt="{{ p.image.alt }}" />
+          </div>{% else %}<div class="card project-card project-card--type reveal{% if p.delay %} reveal-delay-{{ p.delay }}{% endif %}">{% endif %}
           <div class="project-card-body">
             <div class="project-card-meta">
-              <span class="proj-index">PRJ / 02</span>
-              <span class="proj-status proj-status--green">Shipped</span>
+              <span class="proj-index">PRJ / 0{{ num }}</span>
+              <span class="proj-status proj-status--{{ p.status_color }}">{{ p.status }}</span>
             </div>
-            <h3>Read-Rack</h3>
+            <h3>{{ p.title }}</h3>
             <p>
-              An entirely vibe-coded reading-list and progress tracker for iOS, built with ChatGPT
-              and Cursor in May 2025: idea to App Store in eight days.
+              {{ p.text }}
             </p>
             <div class="project-card-tags">
-              <span class="tag">iOS</span>
-              <span class="tag">Vibe-Coded</span>
+              {% include tags.html tags=p.tags %}
             </div>
             <div class="project-card-footer">
-              <span class="project-card-date">May 2025</span>
-              <span class="card-arrow">↗</span>
+              <span class="project-card-date">{{ p.date }}</span>
+              {% if p.url %}<span class="card-arrow">↗</span>{% endif %}
+              {% if p.source %}<a href="{{ p.source.url }}" target="_blank" rel="noopener"
+                class="tag tag-link">{{ p.source.text }} ↗</a>{% endif %}
             </div>
           </div>
-        </a>
-
-        <div class="card project-card project-card--type reveal reveal-delay-1">
-          <div class="project-card-body">
-            <div class="project-card-meta">
-              <span class="proj-index">PRJ / 03</span>
-              <span class="proj-status proj-status--green">Live</span>
-            </div>
-            <h3>This Website</h3>
-            <p>
-              Designed and built by hand, no template. The design system, content rules, and
-              journal architecture evolve together, in this repo, in the open. You're looking at
-              the current build now.
-            </p>
-            <div class="project-card-tags">
-              <span class="tag">HTML / CSS</span>
-              <span class="tag">Design System</span>
-            </div>
-            <div class="project-card-footer">
-              <span class="project-card-date">Ongoing</span>
-              <a href="https://github.com/techrcoder/techrcoder.github.io" target="_blank" rel="noopener"
-                class="tag tag-link">Source ↗</a>
-            </div>
-          </div>
-        </div>
-
-        <div class="card project-card project-card--type reveal reveal-delay-2">
-          <div class="project-card-body">
-            <div class="project-card-meta">
-              <span class="proj-index">PRJ / 04</span>
-              <span class="proj-status proj-status--gold">Research</span>
-            </div>
-            <h3>CERN Beamline for Schools</h3>
-            <p>
-              Led a team of nine students on a proposal to CERN's Beamline for Schools competition,
-              studying microplastics and their electric double layers on the T9 beamline electron
-              beam.
-            </p>
-            <div class="project-card-tags">
-              <span class="tag">Physics</span>
-              <span class="tag">Team Lead</span>
-            </div>
-            <div class="project-card-footer">
-              <span class="project-card-date">Jan–Apr 2024</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card project-card project-card--type reveal reveal-delay-3">
-          <div class="project-card-body">
-            <div class="project-card-meta">
-              <span class="proj-index">PRJ / 05</span>
-              <span class="proj-status proj-status--gold">Prototype</span>
-            </div>
-            <h3>RotoPower</h3>
-            <p>
-              Built during a Duke University summer bioengineering course: an affordable
-              bike-mounted power generator with a custom dynamo compartment and an energy-storage
-              algorithm written in Python on a Raspberry Pi. Won the Most Impressive Engineering
-              Award and a Design Visionary Certificate.
-            </p>
-            <div class="project-card-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Raspberry Pi</span>
-            </div>
-            <div class="project-card-footer">
-              <span class="project-card-date">Jun 2022</span>
-            </div>
-          </div>
-        </div>
+        {% if p.url %}</a>{% else %}</div>{% endif %}
+        {% endfor %}
 
       </div>
     </section>
@@ -226,28 +102,3 @@
       <a href="https://github.com/techrcoder" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
     </section>
 
-  </main>
-
-  <!-- ═══════════════ FOOTER ═══════════════ -->
-  <footer class="site-footer">
-    <div class="container-wide">
-      <div class="footer-grid">
-        <span class="footer-name">Rohan Patel</span>
-        <div class="footer-links">
-          <a href="https://www.linkedin.com/in/rohanp1/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/techrcoder" target="_blank" rel="noopener">GitHub</a>
-          <a href="mailto:rbpatel@usc.edu">Email</a>
-        </div>
-      </div>
-      <div class="footer-colophon">
-        <p>Designed and built by hand. No template.</p>
-        <p>Los Angeles · Paris · New York</p>
-        <p>© 2026 Rohan Patel</p>
-      </div>
-      <p class="footer-tape">· · · END OF TAPE · · ·</p>
-    </div>
-  </footer>
-
-</body>
-
-</html>

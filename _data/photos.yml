@@ -1,0 +1,320 @@
+# Photography page. `paris` is the clickable Thanksgiving roll (opens the viewer),
+# `archive` is the plain gallery. Captions "Fig. NN" run in order across both lists.
+# Per photo: stem = file name without size/extension in photography-assets/gallery/,
+# widths = generated -NNN.webp sizes (last one is the src), bust = add ?v=bust_version,
+# sizes = key into the `sizes:` map, style/priority optional.
+bust_version: "20261204-4"
+sizes:
+  wide: "(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) 92vw, (max-width: 1240px) calc(46vw - 6px), 574px"
+  tile: "(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(46vw - 6px), (max-width: 1240px) calc(23vw - 9px), 281px"
+  archive_wide: "(max-width: 640px) calc(100vw - 2.5rem), (max-width: 860px) calc(92vw), (max-width: 1240px) calc(46vw - 6px), 574px"
+paris:
+  - id: "man-with-trolley"
+    caption: "The blue trolley"
+    classes: "jigsaw-wide jigsaw-tall"
+    stem: "paris-man-with-trolley"
+    bust: true
+    widths: [480, 960]
+    width: 960
+    height: 640
+    sizes: "wide"
+    alt: "Pedestrian pulling a blue trolley past a no-entry sign on a Paris street"
+    style: "object-position: 70% 50%"
+    priority: true
+  - id: "arc-autumn-leaves"
+    caption: "Arc through autumn leaves"
+    classes: "jigsaw-tall"
+    stem: "paris-arc-autumn-leaves"
+    bust: true
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "Arc de Triomphe seen through backlit autumn leaves"
+    style: "object-position: 50% 42%"
+  - id: "fleurus-fiat"
+    caption: "Outside Fleurus"
+    stem: "paris-fleurus-fiat"
+    bust: true
+    widths: [480, 960]
+    width: 960
+    height: 640
+    sizes: "tile"
+    alt: "Orange Fiat parked in front of the Fleurus café in Paris"
+    style: "object-position: 62% 50%"
+  - id: "le-dome"
+    caption: "Le Dôme at dusk"
+    stem: "paris-le-dome"
+    bust: true
+    widths: [480, 960]
+    width: 960
+    height: 640
+    sizes: "tile"
+    alt: "Green pedestrian signal beside the illuminated Le Dôme sign at dusk"
+    style: "object-position: 30% 55%"
+  - id: "arc-street-view"
+    caption: "At the Arc"
+    classes: "jigsaw-tall"
+    stem: "paris-arc-street-view"
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "The Arc de Triomphe framed by autumn trees, with a small black car on the street below."
+  - id: "bench-watchers"
+    caption: "Bench watchers"
+    classes: "jigsaw-tall"
+    stem: "paris-bench-watchers"
+    bust: true
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "People sit on separate benches beneath bare trees beside a sunlit Paris avenue."
+  - id: "autumn-benches"
+    caption: "A place to pause"
+    classes: "jigsaw-tall"
+    stem: "paris-autumn-benches"
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "Empty benches beneath bare branches beside a Paris avenue."
+  - id: "quiet-sidewalk"
+    caption: "A quiet side street"
+    classes: "jigsaw-tall"
+    stem: "paris-quiet-sidewalk"
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "A person rests against a stone building while another walks along a narrow Paris sidewalk."
+  - id: "hooded-cyclist"
+    caption: "Across the afternoon"
+    classes: "jigsaw-tall"
+    stem: "paris-hooded-cyclist"
+    bust: true
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "A hooded cyclist rides through shade in front of sunlit apartments and an autumn tree."
+  - id: "sunlit-corner"
+    caption: "The sunlit corner"
+    classes: "jigsaw-tall"
+    stem: "paris-sunlit-corner"
+    bust: true
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "Pedestrians cross beneath a sunlit stone corner building, with a red coat standing out in the shade."
+  - id: "balcony-diagonal"
+    caption: "Balconies in the sun"
+    classes: "jigsaw-tall"
+    stem: "paris-balcony-diagonal"
+    bust: true
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "Wrought-iron balconies and pale stone façades angle upward beneath autumn branches and a blue sky."
+  - id: "autumn-avenue"
+    caption: "Down the avenue"
+    classes: "jigsaw-tall"
+    stem: "paris-autumn-avenue"
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "A tree-lined Paris avenue recedes between rows of parked cars and autumn foliage."
+  - id: "black-mercedes"
+    caption: "Under the trees"
+    classes: "jigsaw-tall"
+    stem: "paris-black-mercedes"
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "A black Mercedes G-Class parked on a cobbled Paris street beneath bare trees."
+  - id: "eiffel-street-frame"
+    caption: "Tower at the end of the street"
+    classes: "jigsaw-tall"
+    stem: "paris-eiffel-street-frame"
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "The Eiffel Tower rises between shaded buildings, framed by branches and a streetlamp."
+  - id: "red-bicycle"
+    caption: "Crossing at Belloy"
+    classes: "jigsaw-wide"
+    stem: "paris-red-bicycle"
+    widths: [480, 960]
+    width: 960
+    height: 640
+    sizes: "wide"
+    alt: "A cyclist on a red bicycle crosses in front of Café Belloy and a shaded Paris side street."
+    style: "object-position: 50% 68%"
+  - id: "cafe-corner"
+    caption: "Across the boulevard"
+    classes: "jigsaw-wide"
+    stem: "paris-cafe-corner"
+    widths: [480, 960]
+    width: 960
+    height: 640
+    sizes: "wide"
+    alt: "A cyclist passes a red-awning café beneath tall autumn trees at a Paris intersection."
+    style: "object-position: 50% 66%"
+  - id: "sunlit-stonework"
+    caption: "Afternoon on stone"
+    classes: "jigsaw-wide"
+    stem: "paris-sunlit-stonework"
+    widths: [480, 960]
+    width: 960
+    height: 640
+    sizes: "wide"
+    alt: "Afternoon light falls across a stone façade with iron window grilles beside an autumn-lined street."
+  - id: "arc-down-avenue"
+    caption: "The long view"
+    classes: "jigsaw-wide"
+    stem: "paris-arc-down-avenue"
+    widths: [480, 960]
+    width: 960
+    height: 640
+    sizes: "wide"
+    alt: "The Arc de Triomphe appears at the end of a busy avenue framed by golden autumn trees."
+archive:
+  - classes: "jigsaw-tall jigsaw-wide"
+    stem: "eiffel-tower-at-night"
+    widths: [480, 960, 1350]
+    width: 1350
+    height: 1800
+    sizes: "archive_wide"
+    alt: "Eiffel Tower lit up at night"
+  - classes: "jigsaw-tall"
+    stem: "les-invalides"
+    widths: [480, 960]
+    width: 960
+    height: 960
+    sizes: "tile"
+    alt: "Les Invalides, Paris"
+    style: "transform: scale(1.2);"
+  - stem: "vienna-porsche"
+    widths: [480, 960]
+    width: 960
+    height: 1363
+    sizes: "tile"
+    alt: "Porsche in Vienna"
+    style: "object-fit: cover; object-position: 60% 80%"
+  - stem: "ecole-militaire-columns"
+    widths: [480, 960]
+    width: 960
+    height: 640
+    sizes: "tile"
+    alt: "Pillars at École Militaire, Paris"
+  - classes: "jigsaw-tall"
+    stem: "hot-air-balloon-at-dusk"
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "Hot air balloon at dusk"
+    style: "object-fit: cover; object-position: 90% 70%"
+  - stem: "cyclist-at-dusk"
+    widths: [480, 960]
+    width: 960
+    height: 1442
+    sizes: "tile"
+    alt: "Cyclist riding down a tree-lined street at dusk"
+    style: "object-fit: cover; object-position: 90% 100%"
+  - classes: "jigsaw-wide jigsaw-tall"
+    stem: "oeschinensee"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1080
+    sizes: "archive_wide"
+    alt: "Oeschinensee lake and mountain hut, Kandersteg, Switzerland"
+    style: "object-fit: cover; object-position: 50% 0%;"
+  - stem: "lake-at-evening"
+    widths: [480, 960]
+    width: 960
+    height: 640
+    sizes: "tile"
+    alt: "Lake and mountains lit by evening sun"
+    style: "object-fit: cover; object-position: 90% 70%"
+  - classes: "jigsaw-tall jigsaw-wide"
+    stem: "desert-dunes-at-sunset"
+    widths: [480, 810]
+    width: 810
+    height: 810
+    sizes: "archive_wide"
+    alt: "Figure walking across desert dunes at sunset"
+    style: "object-fit: cover; object-position: 90% 70%;"
+  - stem: "venice-grand-canal"
+    widths: [480, 960]
+    width: 960
+    height: 720
+    sizes: "tile"
+    alt: "Venice grand canal"
+    style: "object-fit: cover;"
+  - stem: "saint-sulpice"
+    widths: [480, 960]
+    width: 960
+    height: 1280
+    sizes: "tile"
+    alt: "Lakeside town below the mountains"
+    style: "object-fit: cover;"
+  - stem: "balloons-at-sunrise"
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "Air balloons at sunrise"
+    style: "object-fit: cover;"
+  - classes: "jigsaw-wide"
+    stem: "paris-mercedes-benz"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1733
+    sizes: "archive_wide"
+    alt: "Mercedes-Benz on a Paris street"
+    style: "object-position: 0px 85%;"
+  - classes: "jigsaw-wide"
+    stem: "venice-boats"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1184
+    sizes: "archive_wide"
+    alt: "Boats in Venice"
+    style: "object-fit: cover;"
+  - stem: "neon-city-street"
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "City street at night lit by neon signs"
+    style: "object-position: 0px 90%"
+  - stem: "riverside-blossoms"
+    widths: [480, 960]
+    width: 960
+    height: 1440
+    sizes: "tile"
+    alt: "Blossoming branch framing a riverside skyline"
+    style: "object-position: 0px 80%"
+  - classes: "jigsaw-wide"
+    stem: "venice-canal-boats"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 960
+    sizes: "archive_wide"
+    alt: "Boats moored along a Venice canal"
+    style: "object-position: 20% 70%"
+  - classes: "jigsaw-wide jigsaw-tall"
+    stem: "church-in-autumn"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 854
+    sizes: "archive_wide"
+    alt: "Church facade framed by autumn branches"
+    style: "object-position: 0% 50%"

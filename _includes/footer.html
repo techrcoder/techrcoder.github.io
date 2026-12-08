@@ -1,0 +1,21 @@
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer class="site-footer">
+  <div class="container-wide">
+    <div class="footer-grid">
+      <span class="footer-name">Rohan Patel</span>
+      <div class="footer-links">
+        {% assign footer_keys = "linkedin,github,email" | split: "," %}
+        {% for key in footer_keys %}
+        {% assign c = site.data.contact | where: "key", key | first %}
+        <a href="{{ c.url }}"{% if c.external %} target="_blank" rel="noopener"{% endif %}>{{ c.name }}</a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="footer-colophon">
+      <p>Designed and built by hand. No template.</p>
+      <p>Los Angeles · Paris · New York</p>
+      <p>© 2026 Rohan Patel</p>
+    </div>
+    <p class="footer-tape">· · · END OF TAPE · · ·</p>
+  </div>
+</footer>

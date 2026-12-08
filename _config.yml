@@ -1,0 +1,60 @@
+# Jekyll config for GitHub Pages (classic Pages build, github-pages gem).
+# User site served from the root, so there is no baseurl.
+title: Rohan Patel
+url: "https://techrcoder.github.io"
+
+# Never apply a Pages theme: the site ships its own CSS.
+theme: null
+
+# Shared values used by the layouts and pages.
+style_version: "20261204-4"
+resume_url: "/assets/documents/Rohan Patel Resume.pdf?v=20261110"
+default_og_image: "/assets/images/rohan_Headshot4.jpg"
+
+# Journal articles and detail views are collections that keep today's URLs.
+# journal_cards holds Journal list cards that have no article page of their own.
+collections:
+  journal:
+    output: true
+    permalink: /journal-articles/:name.html
+  details:
+    output: true
+    permalink: /detail-views/:name.html
+  journal_cards:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+      type: journal
+    values:
+      layout: article
+      og_type: article
+      nav: journal
+      breadcrumb: "← The Ledger"
+      back_links:
+        - label: Back to the Ledger
+          url: /journal.html
+      back_url: /journal.html
+  - scope:
+      path: ""
+      type: details
+    values:
+      layout: detail
+      og_type: article
+
+# Keep the prose exactly as written: no curly-quote or ellipsis rewriting.
+markdown: kramdown
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+  typographic_symbols: {}
+
+exclude:
+  - AGENT_RULES.md
+  - DESIGN.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .vscode
+  - scripts

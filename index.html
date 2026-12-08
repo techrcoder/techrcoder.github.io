@@ -1,85 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rohan Patel</title>
-  <meta name="description"
-    content="Rohan Patel studies AI for Business at USC and works on the Investment &amp; AI teams at Eldridge Acre Partners. Explore his experience, software projects, photography, and journal." />
-  <link rel="canonical" href="https://techrcoder.github.io/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Rohan Patel" />
-  <meta property="og:description" content="Rohan Patel studies AI for Business at USC and works on the Investment &amp; AI teams at Eldridge Acre Partners. Explore his experience, software projects, photography, and journal." />
-  <meta property="og:url" content="https://techrcoder.github.io/" />
-  <meta property="og:image" content="https://techrcoder.github.io/assets/images/rohan_Headshot4.jpg" />
-  <meta property="og:site_name" content="Rohan Patel" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Rohan Patel" />
-  <meta name="twitter:description" content="Rohan Patel studies AI for Business at USC and works on the Investment &amp; AI teams at Eldridge Acre Partners. Explore his experience, software projects, photography, and journal." />
-  <meta name="twitter:image" content="https://techrcoder.github.io/assets/images/rohan_Headshot4.jpg" />
-  <link rel="icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060809'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%2334d399' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" type="text/css" href="style.css?v=20261204-4" />
-  <script defer src="assets/js/site.js"></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Rohan Patel",
-    "url": "https://techrcoder.github.io/",
-    "image": "https://techrcoder.github.io/assets/images/rohan_Headshot4.jpg",
-    "email": "mailto:rbpatel@usc.edu",
-    "jobTitle": "Investment & AI Teams (Part-Time)",
-    "worksFor": { "@type": "Organization", "name": "Eldridge Acre Partners" },
-    "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Southern California" },
-    "knowsLanguage": ["en", "fr", "es"],
-    "sameAs": [
-      "https://www.linkedin.com/in/rohanp1/",
-      "https://github.com/techrcoder",
-      "https://www.instagram.com/rohan_bpatel/"
-    ]
-  }
-  </script>
-</head>
-
-<body class="home-page">
-  <a class="skip-link" href="#main-content">Skip to content</a>
-
-  <!-- ═══════════════ TICKER ═══════════════ -->
-  <div class="ticker" aria-label="Career highlights ticker">
-    <div class="ticker-track">
-      <span class="ticker-item">Eldridge Acre Partners · Investment &amp; AI · LA <i class="up">▲</i></span>
-      <span class="ticker-item">Capstone Investment Advisors · Summer Analyst · NYC '26</span>
-      <span class="ticker-item">USC Marshall × Viterbi · B.S. AI for Business</span>
-      <span class="ticker-item">Trojan Venture Partners · Director of Technology</span>
-      <span class="ticker-item">Assisty · 1,000 beta users</span>
-      <span class="ticker-item">Bank of Ireland · IB Summer Analyst · Paris '23 · '25</span>
-      <span class="ticker-item">Altheros Capital · Private Equity Intern · LA '25</span>
-      <span class="ticker-item">Read-Rack · Idea → App Store in 8 Days <i class="up">▲</i></span>
-      <span class="ticker-item">Trojan Finance Academy · Kilmer and Coleman Scholar</span>
-      <span class="ticker-item">Eagle Scout · Troop 112 Paris</span>
-      <span class="ticker-item">EN / FR / ES / GU</span>
-    </div>
-  </div>
-
-  <!-- ═══════════════ NAV ═══════════════ -->
-  <header class="site-nav">
-    <div class="nav-inner container-wide">
-      <a href="index.html" class="logo">R<span>.</span>P<span>.</span></a>
-      <nav aria-label="Primary">
-        <ul>
-          <li><a href="index.html" class="active" aria-current="page">Home</a></li>
-          <li><a href="experience.html">Experience</a></li>
-          <li><a href="projects.html">Projects</a></li>
-          <li><a href="photography.html">Photography</a></li>
-          <li><a href="journal.html">Journal</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main-content" tabindex="-1">
+---
+layout: "default"
+nav: "home"
+home: true
+title: "Rohan Patel"
+description: "Rohan Patel studies AI for Business at USC and works on the Investment &amp; AI teams at Eldridge Acre Partners. Explore his experience, software projects, photography, and journal."
+jsonld: "person"
+lastmod: "2026-12-04"
+---
 
     <!-- ═══════════════ HERO ═══════════════ -->
     <section class="hero">
@@ -99,16 +26,16 @@
               shoot street photography, and I love to hike, backpack, ski, and play basketball.
             </p>
             <div class="hero-cta">
-              <a href="experience.html" class="btn btn-primary">View Experience</a>
-              <a href="assets/documents/Rohan Patel Resume.pdf?v=20261110" target="_blank" rel="noopener"
+              <a href="/experience.html" class="btn btn-primary">View Experience</a>
+              <a href="{{ site.resume_url }}" target="_blank" rel="noopener"
                 class="btn btn-secondary">Resume ↗</a>
-              <a href="projects.html" class="btn btn-ghost">See Projects</a>
+              <a href="/projects.html" class="btn btn-ghost">See Projects</a>
             </div>
           </div>
 
           <div class="hero-portrait">
             <div class="portrait-card">
-              <img fetchpriority="high" width="1708" height="1800" src="assets/images/rohan_Headshot4.jpg" alt="Portrait of Rohan Patel" />
+              <img fetchpriority="high" width="1708" height="1800" src="/assets/images/rohan_Headshot4.jpg" alt="Portrait of Rohan Patel" />
               <div class="portrait-caption">
                 <span>Fig. 01</span>
                 <span>Rohan Patel</span>
@@ -123,22 +50,12 @@
     <section class="hero-stats reveal">
       <div class="container-wide">
         <div class="stat-row">
-          <div class="stat">
-            <span class="stat-value">02 <i class="up">▲</i></span>
-            <span class="stat-key">iOS apps built</span>
-          </div>
-          <div class="stat">
-            <span class="stat-value">06</span>
-            <span class="stat-key">Past internships</span>
-          </div>
-          <div class="stat">
-            <span class="stat-value">04</span>
-            <span class="stat-key">Languages spoken</span>
-          </div>
-          <a class="stat" href="photography.html">
-            <span class="stat-value">36</span>
-            <span class="stat-key">Photos in the gallery ↗</span>
-          </a>
+          {% for s in site.data.stats %}
+          {% if s.href %}<a class="stat" href="{{ s.href }}">{% else %}<div class="stat">{% endif %}
+            <span class="stat-value">{{ s.value }}</span>
+            <span class="stat-key">{{ s.key }}</span>
+          {% if s.href %}</a>{% else %}</div>{% endif %}
+          {% endfor %}
         </div>
       </div>
     </section>
@@ -154,70 +71,26 @@
 
         <div class="now-grid">
 
-          <a href="experience.html#eldridge-acre" class="card now-card reveal">
+          {% for n in site.data.now %}
+          <a href="{{ n.href }}" class="card now-card reveal{% if n.delay %} reveal-delay-{{ n.delay }}{% endif %}">
             <div class="now-card-meta">
-              <span class="pos">01 / 03</span>
+              <span class="pos">0{{ forloop.index }} / 0{{ forloop.length }}</span>
               <span class="status">Current</span>
             </div>
-            <span class="now-card-eyebrow">Interning</span>
-            <h3>Investment &amp; AI at Eldridge Acre Partners</h3>
+            <span class="now-card-eyebrow">{{ n.eyebrow }}</span>
+            <h3>{{ n.title }}</h3>
             <p>
-              I work part-time with the investment and AI teams in Los Angeles, building tools for real
-              estate deal sourcing, underwriting, and pipeline management.
+              {{ n.text }}
             </p>
             <div class="now-card-tags">
-              <span class="tag tag--green">Finance</span>
-              <span class="tag">AI / ML</span>
+              {% include tags.html tags=n.tags %}
             </div>
             <div class="now-card-footer">
-              <span class="now-card-date">SEP 2026–PRESENT · LA</span>
+              <span class="now-card-date">{{ n.date }}</span>
               <span class="card-arrow">↗</span>
             </div>
           </a>
-
-          <a href="experience.html#education" class="card now-card reveal reveal-delay-1">
-            <div class="now-card-meta">
-              <span class="pos">02 / 03</span>
-              <span class="status">Current</span>
-            </div>
-            <span class="now-card-eyebrow">Studying</span>
-            <h3>AI for Business at USC</h3>
-            <p>
-              Sophomore in the Marshall &amp; Viterbi joint degree. Outside class, I'm Director of
-              Technology at Trojan Venture Partners and part of the Trojan Investing Society Leaders Program.
-            </p>
-            <div class="now-card-tags">
-              <span class="tag">Education</span>
-              <span class="tag">Finance</span>
-              <span class="tag">AI</span>
-            </div>
-            <div class="now-card-footer">
-              <span class="now-card-date">AUG 2025–PRESENT · LA</span>
-              <span class="card-arrow">↗</span>
-            </div>
-          </a>
-
-          <a href="experience.html#trojan-finance-academy" class="card now-card reveal reveal-delay-2">
-            <div class="now-card-meta">
-              <span class="pos">03 / 03</span>
-              <span class="status">Current</span>
-            </div>
-            <span class="now-card-eyebrow">Recruiting</span>
-            <h3>Investment Banking</h3>
-            <p>
-              At Bank of Ireland, I liked figuring out how a business could support an acquisition
-              and what could go wrong. I'm pursuing investment banking and preparing through Trojan
-              Finance Academy as a Class of 2029 Kilmer and Coleman Scholar.
-            </p>
-            <div class="now-card-tags">
-              <span class="tag tag--green">Finance</span>
-              <span class="tag">Education</span>
-            </div>
-            <div class="now-card-footer">
-              <span class="now-card-date">OCT 2026–PRESENT · TFA</span>
-              <span class="card-arrow">↗</span>
-            </div>
-          </a>
+          {% endfor %}
 
         </div>
       </div>
@@ -232,24 +105,23 @@
           <a href="journal.html" class="section-note">View all entries <span aria-hidden="true">↗</span></a>
         </header>
 
+        {% include journal-entries.html %}
+        {% assign shown = 0 %}
         <div class="reveal">
-          <a href="journal-articles/dec-4-notes-on-a-second-brain.html" class="journal-preview-row">
-            <time class="mono-label" datetime="2026-12-04">2026.12.04</time>
+          {% for e in journal_entries %}
+          {% assign href = e.link %}{% if e.collection == "journal" %}{% assign href = e.url %}{% endif %}
+          {% if href and shown < 2 %}
+          {% assign shown = shown | plus: 1 %}
+          <a href="{{ href }}" class="journal-preview-row">
+            <time class="mono-label" datetime="{{ e.datetime }}">{{ e.card_date }}</time>
             <div>
-              <h3>What I want from a second brain</h3>
-              <p>Keeping track of project decisions, their dates, and the sources I’d check before making another change.</p>
+              <h3>{{ e.card_title | default: e.title }}</h3>
+              <p>{{ e.teaser }}</p>
             </div>
             <span class="card-arrow" aria-hidden="true">↗</span>
           </a>
-
-          <a href="journal-articles/nov-27-thanksgiving-in-paris.html" class="journal-preview-row">
-            <time class="mono-label" datetime="2026-11-27">2026.11.27</time>
-            <div>
-              <h3>Thanksgiving Week in Paris</h3>
-              <p>Eighteen frames from a Thanksgiving week walk through Paris’s 16th arrondissement with a Canon T2i.</p>
-            </div>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-          </a>
+          {% endif %}
+          {% endfor %}
         </div>
       </div>
     </section>
@@ -264,143 +136,68 @@
         </header>
 
         <div class="xp-timeline reveal">
+          {% assign paris = site.data.photos.paris %}
 
+          {% for e in site.data.timeline %}
+          {% if e.kind == "expand" %}
           <details class="prev-entry">
             <summary class="xp-row">
               <span class="xp-row-date">
-                <span class="xp-row-year">2026</span>
-                <span class="xp-row-range">Nov 27</span>
-                <span class="xp-row-loc">Paris</span>
+                <span class="xp-row-year">{{ e.year }}</span>
+                <span class="xp-row-range">{{ e.range }}</span>
+                <span class="xp-row-loc">{{ e.loc }}</span>
               </span>
               <span class="xp-row-body">
-                <span class="xp-row-head prev-title">Thanksgiving Week in Paris</span>
-                <span class="xp-row-org">18 street photographs from the 16th arrondissement</span>
+                <span class="xp-row-head prev-title">{{ e.title }}</span>
+                <span class="xp-row-org">{{ e.org }}</span>
               </span>
               <span class="card-arrow prev-toggle" aria-hidden="true"></span>
             </summary>
-            <div class="prev-panel">
+            <div class="prev-panel{% if e.image %} prev-panel--app{% endif %}">
+              {% if e.image %}<div>{% endif %}
+              {% if e.photos %}
               <div class="prev-photos">
-                <a href="photography.html#paris-photo-man-with-trolley">
-                  <img src="photography-assets/gallery/paris-man-with-trolley-480.webp?v=20261204-4" width="480" height="320"
-                    loading="lazy" decoding="async" alt="Pedestrian pulling a blue trolley past a no-entry sign on a Paris street">
+                {% for id in e.photos %}
+                {% assign p = paris | where: "id", id | first %}
+                <a href="/photography.html#paris-photo-{{ p.id }}">
+                  <img src="/photography-assets/gallery/{{ p.stem }}-480.webp{% if p.bust %}?v={{ site.data.photos.bust_version }}{% endif %}" width="480" height="{{ p.height | times: 480 | divided_by: p.width }}"
+                    loading="lazy" decoding="async" alt="{{ p.alt }}">
                 </a>
-                <a href="photography.html#paris-photo-arc-autumn-leaves">
-                  <img src="photography-assets/gallery/paris-arc-autumn-leaves-480.webp?v=20261204-4" width="480" height="720"
-                    loading="lazy" decoding="async" alt="Arc de Triomphe seen through backlit autumn leaves">
-                </a>
-                <a href="photography.html#paris-photo-fleurus-fiat">
-                  <img src="photography-assets/gallery/paris-fleurus-fiat-480.webp?v=20261204-4" width="480" height="320"
-                    loading="lazy" decoding="async" alt="Orange Fiat parked in front of the Fleurus café in Paris">
-                </a>
-                <a href="photography.html#paris-photo-le-dome">
-                  <img src="photography-assets/gallery/paris-le-dome-480.webp?v=20261204-4" width="480" height="320"
-                    loading="lazy" decoding="async" alt="Green pedestrian signal beside the illuminated Le Dôme sign at dusk">
-                </a>
+                {% endfor %}
               </div>
-              <div class="prev-links">
-                <a href="photography.html#paris-photo-walk">View the full roll <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </details>
-
-          <details class="prev-entry">
-            <summary class="xp-row">
-              <span class="xp-row-date">
-                <span class="xp-row-year">2026</span>
-                <span class="xp-row-range">Jun–Aug</span>
-                <span class="xp-row-loc">New York</span>
-              </span>
-              <span class="xp-row-body">
-                <span class="xp-row-head prev-title">Summer Analyst</span>
-                <span class="xp-row-org">Capstone Investment Advisors</span>
-              </span>
-              <span class="card-arrow prev-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="prev-panel">
+              {% endif %}
+              {% if e.desc %}
               <p class="xp-row-desc">
-                I wrote Python checks that monitored eight portfolio and counterparty risk metrics daily. I also helped
-                move reconciliation for separately managed accounts from month-end to a daily check.
+                {{ e.desc }}
               </p>
+              {% endif %}
               <div class="prev-links">
-                <a href="detail-views/capstone.html">Full case study <span aria-hidden="true">↗</span></a>
+                {% for l in e.links %}
+                <a href="{{ l.url }}">{{ l.text }} <span aria-hidden="true">↗</span></a>
+                {% endfor %}
               </div>
+              {% if e.image %}</div>
+              <img class="prev-app-image" src="{{ e.image.src }}" width="{{ e.image.width }}" height="{{ e.image.height }}"
+                loading="lazy" decoding="async" alt="{{ e.image.alt }}">{% endif %}
             </div>
           </details>
-
-          <a href="experience.html#altheros-capital" class="xp-row">
+          {% else %}
+          <a href="{{ e.url }}" class="xp-row">
             <div class="xp-row-date">
-              <span class="xp-row-year">2025</span>
-              <span class="xp-row-range">Sep–Dec</span>
-              <span class="xp-row-loc">Los Angeles</span>
+              <span class="xp-row-year">{{ e.year }}</span>
+              <span class="xp-row-range">{{ e.range }}</span>
+              <span class="xp-row-loc">{{ e.loc }}</span>
             </div>
             <div class="xp-row-body">
               <div class="xp-row-head">
-                <h3>Business Development &amp; Private Equity Intern</h3>
+                <h3>{{ e.title }}</h3>
               </div>
-              <p class="xp-row-org">Altheros Capital</p>
+              <p class="xp-row-org">{{ e.org }}</p>
             </div>
             <span class="card-arrow">↗</span>
           </a>
-
-          <a href="detail-views/bank-of-ireland.html" class="xp-row">
-            <div class="xp-row-date">
-              <span class="xp-row-year">2025</span>
-              <span class="xp-row-range">Jun–Jul</span>
-              <span class="xp-row-loc">Paris</span>
-            </div>
-            <div class="xp-row-body">
-              <div class="xp-row-head">
-                <h3>Investment Banking Summer Analyst</h3>
-              </div>
-              <p class="xp-row-org">Bank of Ireland · Leveraged Acquisitions Desk</p>
-            </div>
-            <span class="card-arrow">↗</span>
-          </a>
-
-          <details class="prev-entry">
-            <summary class="xp-row">
-              <span class="xp-row-date">
-                <span class="xp-row-year">2025</span>
-                <span class="xp-row-range">May</span>
-                <span class="xp-row-loc">TestFlight</span>
-              </span>
-              <span class="xp-row-body">
-                <span class="xp-row-head prev-title">Built Assisty</span>
-                <span class="xp-row-org">A SwiftUI productivity app that reached 1,000 beta users</span>
-              </span>
-              <span class="card-arrow prev-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="prev-panel prev-panel--app">
-              <div>
-                <p class="xp-row-desc">
-                  I built Assisty to adapt its task suggestions to a person’s schedule across iPhone, iPad, and Mac.
-                  The May 11 TestFlight build refined what users saw the first time they opened the app and after an
-                  update.
-                </p>
-                <div class="prev-links">
-                  <a href="detail-views/assisty.html">View the project <span aria-hidden="true">↗</span></a>
-                  <a href="journal-articles/may-11-assisty.html">May 11 TestFlight update <span aria-hidden="true">↗</span></a>
-                </div>
-              </div>
-              <img class="prev-app-image" src="assets/images/assisty-preview-360.webp" width="360" height="780"
-                loading="lazy" decoding="async" alt="Assisty app screenshot showing its daily planning interface">
-            </div>
-          </details>
-
-          <a href="experience.html#respo-vision" class="xp-row">
-            <div class="xp-row-date">
-              <span class="xp-row-year">2024</span>
-              <span class="xp-row-range">Jun–Apr '25</span>
-              <span class="xp-row-loc">Remote</span>
-            </div>
-            <div class="xp-row-body">
-              <div class="xp-row-head">
-                <h3>AI Strategy &amp; ML Ops Intern</h3>
-              </div>
-              <p class="xp-row-org">ReSpo.Vision · Office of the CEO/CTO</p>
-            </div>
-            <span class="card-arrow">↗</span>
-          </a>
+          {% endif %}
+          {% endfor %}
 
         </div>
 
@@ -422,57 +219,16 @@
             </p>
           </div>
           <ul class="social-links">
+            {% for c in site.data.contact %}
             <li>
-              <a href="mailto:rbpatel@usc.edu">
-                <span class="social-name">Email</span>
-                <span class="social-handle">rbpatel@usc.edu</span>
+              <a href="{{ c.url }}"{% if c.external %} target="_blank" rel="noopener"{% endif %}>
+                <span class="social-name">{{ c.name }}</span>
+                <span class="social-handle">{{ c.handle }}</span>
               </a>
             </li>
-            <li>
-              <a href="https://www.linkedin.com/in/rohanp1/" target="_blank" rel="noopener">
-                <span class="social-name">LinkedIn</span>
-                <span class="social-handle">/in/rohanp1</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://github.com/techrcoder" target="_blank" rel="noopener">
-                <span class="social-name">GitHub</span>
-                <span class="social-handle">@techrcoder</span>
-              </a>
-            </li>
-            <li>
-              <a href="https://www.instagram.com/rohan_bpatel/" target="_blank" rel="noopener">
-                <span class="social-name">Instagram</span>
-                <span class="social-handle">@rohan_bpatel</span>
-              </a>
-            </li>
+            {% endfor %}
           </ul>
         </div>
       </div>
     </section>
 
-  </main>
-
-  <!-- ═══════════════ FOOTER ═══════════════ -->
-  <footer class="site-footer">
-    <div class="container-wide">
-      <div class="footer-grid">
-        <span class="footer-name">Rohan Patel</span>
-        <div class="footer-links">
-          <a href="https://www.linkedin.com/in/rohanp1/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/techrcoder" target="_blank" rel="noopener">GitHub</a>
-          <a href="mailto:rbpatel@usc.edu">Email</a>
-        </div>
-      </div>
-      <div class="footer-colophon">
-        <p>Designed and built by hand. No template.</p>
-        <p>Los Angeles · Paris · New York</p>
-        <p>© 2026 Rohan Patel</p>
-      </div>
-      <p class="footer-tape">· · · END OF TAPE · · ·</p>
-    </div>
-  </footer>
-
-</body>
-
-</html>

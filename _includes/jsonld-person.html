@@ -1,0 +1,21 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Rohan Patel",
+  "url": "{{ site.url }}/",
+  "image": "{{ site.url }}{{ site.default_og_image }}",
+  "email": "{{ site.data.contact | where: "key", "email" | map: "url" | first }}",
+  "jobTitle": "Investment & AI Teams (Part-Time)",
+  "worksFor": { "@type": "Organization", "name": "Eldridge Acre Partners" },
+  "affiliation": { "@type": "CollegeOrUniversity", "name": "University of Southern California" },
+  "knowsLanguage": ["en", "fr", "es"],
+  "sameAs": [
+    {% assign same_as_keys = "linkedin,github,instagram" | split: "," %}
+    {% for key in same_as_keys %}
+    {% assign c = site.data.contact | where: "key", key | first %}
+    "{{ c.url }}"{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
