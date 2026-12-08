@@ -7,7 +7,8 @@ sort_date: "2025-05-22"
 datetime: "2025-05-22"
 card_date: "2025.05.22"
 display_date: "May 22, 2025"
-teaser: "International Baccalaureate exams, new projects, and preparing for USC. Reflecting on my journey and future goals."
+card_title: "Finishing the International Baccalaureate"
+teaser: "Finishing IB exams in high school, and what I wanted from USC before I got there."
 tags: ["School", "Personal"]
 card_image:
   src: "/photography-assets/airballoon1.jpeg"

@@ -16,7 +16,7 @@
   loc: "New York"
   title: "Summer Analyst"
   org: "Capstone Investment Advisors"
-  desc: "I wrote Python checks that monitored eight portfolio and counterparty risk metrics daily. I also helped move reconciliation for separately managed accounts from month-end to a daily check."
+  desc: "I wrote Python checks that monitored eight portfolio and counterparty risk metrics daily, and helped turn a multi-day month-end reconciliation into an automated daily check."
   links:
     - text: "Full case study"
       url: "/detail-views/capstone.html"

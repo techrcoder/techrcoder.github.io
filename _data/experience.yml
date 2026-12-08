@@ -9,7 +9,7 @@ roles:
     status: "Current"
     mark: "EAP"
     org: "Eldridge Acre Partners"
-    desc: "Build deal-sourcing and pipeline tools for the real estate investment team. Organized more than 3,000 historical underwriting and valuation models for AI-assisted search and redesigned workflows for reviewing new deals."
+    desc: "Build agentic deal sourcing and pipeline tools for a $1B+ AUM real estate investment and lending firm, handling intake from 10+ deal sources a day. Mapped more than 3,000 historical underwriting, sources and uses, and DCF models for AI-assisted search, and redesigned how the team reviews new deals."
     tags:
       - text: "Real Estate"
         green: true
@@ -22,7 +22,7 @@ roles:
     title: "Summer Analyst"
     mark: "CAP"
     org: "Capstone Investment Advisors"
-    desc: "Built Python checks for portfolio and counterparty risk, automated reconciliation for separately managed accounts, and helped consolidate counterparty permissions into a single front-office system."
+    desc: "Built Python checks for eight portfolio and counterparty risk metrics, turned a multi-day month-end reconciliation for separately managed accounts into an automated daily check, and helped move 400+ counterparty-permission sets into one front-office system."
     tags:
       - text: "Finance"
         green: true
@@ -63,7 +63,7 @@ roles:
     title: "Investment Banking Summer Analyst"
     mark: "BOI"
     org: "Bank of Ireland · Leveraged Acquisitions Desk"
-    desc: "First stint with the LAF desk: due-diligence reports and analyses for major investment portfolios."
+    desc: "First summer with the Leveraged Acquisitions Finance team, while in high school: due diligence reports and analyses."
     tags: ["Finance"]
   - year: "2022"
     range: "Winter"
@@ -101,7 +101,7 @@ education:
   - date: "2025–2029 · Expected"
     title: "University of Southern California"
     degree: "B.S., AI for Business · Marshall &amp; Viterbi Joint Degree"
-    blurb: "Studying at the intersection of artificial intelligence, finance, and strategy, focused on real-world decision-making with technology as a lever."
+    blurb: "A joint business and engineering degree. Coursework so far includes Financial Valuation, Statistics and Data Science, Advanced Business Finance, and AI Engineering."
     stats:
       - value: "3.81"
         key: "GPA / 4.00"

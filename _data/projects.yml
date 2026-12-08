@@ -34,8 +34,8 @@ grid:
   - status: "Live"
     status_color: "green"
     title: "This Website"
-    text: "Designed and built by hand, no template. The design system, content rules, and journal architecture evolve together, in this repo, in the open. You're looking at the current build now."
-    tags: ["HTML / CSS", "Design System"]
+    text: "Designed and built by hand, with no template. It runs on Jekyll and GitHub Pages, so each Journal entry is one file and every page shares the same nav and design system."
+    tags: ["Jekyll", "Design System"]
     date: "Ongoing"
     source:
       text: "Source"

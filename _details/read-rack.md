@@ -1,7 +1,7 @@
 ---
 title: "Read-Rack"
-description: "Read-Rack is Rohan Patel's vibe-coded SwiftUI reading tracker for iPhone, built with ChatGPT and Cursor between May 3 and May 11, 2025, and shipped to the App Store."
-lastmod: "2026-07-13"
+description: "Read-Rack is Rohan Patel's vibe-coded SwiftUI reading tracker for iPhone, built with ChatGPT and Cursor in eight days and shipped to the App Store in May 2025."
+lastmod: "2026-12-08"
 nav: "projects"
 breadcrumb: "← Projects / Read-Rack"
 back_url: "/projects.html"
@@ -35,20 +35,16 @@ related:
   heading: "Related Journal Entry"
   url: "/journal-articles/may-3-read-rack-launch.html"
   date: "May 3, 2025"
-  title: "New App on the App Store!"
-  text: "Read-Rack goes public. The launch story."
+  title: "Read-Rack is on the App Store"
+  text: "What the app does and how I built it in eight days."
 back_links:
   - label: "Back to Projects"
     url: "/projects.html"
 ---
 
-A reading tracker for iPhone, entirely vibe-coded with ChatGPT and Cursor: idea to App Store in
-eight days.
+A reading tracker for iPhone that I vibe-coded with ChatGPT and Cursor, going from idea to App
+Store in eight days.
 {: .detail-subhead}
 
-Read-Rack was designed to be a simple, easy-to-use app that helps readers track their progress
-and manage their reading lists. It's built on the native SwiftUI and Core Data frameworks, with
-a clean, modern interface.
-
-Users can create and manage reading lists, track progress book by book, and set reading goals.
-The app also includes a built-in timer to help readers stay focused during a session.
+Read-Rack is built on SwiftUI and Core Data. You can create reading lists, track progress book by
+book, and set reading goals, and a built-in timer keeps a reading session focused.

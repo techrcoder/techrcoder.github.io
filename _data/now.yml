@@ -1,8 +1,8 @@
 # Homepage "Current Positions" cards (max 3). Numbering (01 / 03) is automatic.
 - href: "/experience.html#eldridge-acre"
-  eyebrow: "Interning"
+  eyebrow: "Working"
   title: "Investment &amp; AI at Eldridge Acre Partners"
-  text: "I work part-time with the investment and AI teams in Los Angeles, building tools for real estate deal sourcing, underwriting, and pipeline management."
+  text: "I work part-time on the investment and AI teams at a real estate investment and lending firm in Los Angeles. I build the deal sourcing and pipeline tools, and I mapped more than 3,000 past underwriting models so the team can search them with AI."
   tags:
     - text: "Finance"
       green: true
@@ -18,7 +18,7 @@
 - href: "/experience.html#trojan-finance-academy"
   eyebrow: "Recruiting"
   title: "Investment Banking"
-  text: "At Bank of Ireland, I liked figuring out how a business could support an acquisition and what could go wrong. I'm pursuing investment banking and preparing through Trojan Finance Academy as a Class of 2029 Kilmer and Coleman Scholar."
+  text: "At Bank of Ireland, I liked figuring out how a business could support an acquisition and what could go wrong. I'm recruiting for investment banking through Trojan Finance Academy, Marshall's program for 60 USC students pursuing banking, as a Class of 2029 Kilmer and Coleman Scholar."
   tags:
     - text: "Finance"
       green: true

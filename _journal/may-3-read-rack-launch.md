@@ -1,14 +1,14 @@
 ---
-title: "Published Read-Rack to the App Store!"
-meta_title: "Read-Rack Launches on the App Store"
-card_title: "New App on the App Store!"
-description: "Read-Rack goes public on the App Store: a reading-list and progress tracker vibe-coded with ChatGPT and Cursor in about a week."
-lastmod: "2026-07-13"
+title: "Read-Rack is on the App Store"
+meta_title: "Read-Rack is on the App Store"
+card_title: "Read-Rack is on the App Store"
+description: "Read-Rack goes public on the App Store: a reading-list and progress tracker vibe-coded with ChatGPT and Cursor in eight days."
+lastmod: "2026-12-08"
 sort_date: "2025-05-03"
 datetime: "2025-05-03"
 card_date: "2025.05.03"
 display_date: "May 3, 2025"
-teaser: "Read-Rack goes public. <strong>Click through</strong> for the story."
+teaser: "My reading tracker is live on the App Store, vibe-coded with ChatGPT and Cursor in eight days."
 tags: ["Coding", "AI / ML"]
 card_image:
   src: "/assets/images/ReadRackIcon.png"
@@ -31,11 +31,11 @@ cta:
   text: "Available on the App Store, designed for iPhone."
 ---
 
-I've launched Read-Rack to the App Store! This is a major milestone for me as a developer, and
-I'm excited to share it with the world. The app is designed to help users manage their reading
-lists and track their progress. I hope you enjoy using it as much as I enjoyed building it!
+Read-Rack is now on the App Store. It's a reading tracker for iPhone: you build reading lists, log
+your progress book by book, set reading goals, and run a timer to stay focused during a session.
 
-Read-Rack development was based entirely on vibe-coding principles, taking advantage of the
-ground-breaking AI technologies that are available today. I used ChatGPT to help me with the
-design and implementation of the app, and I'm really happy with how it turned out. The app is
-now available for download on the App Store, and I can't wait to hear your feedback!
+I vibe-coded it, meaning I described what I wanted to ChatGPT and Cursor and worked from the code
+they wrote, and went from idea to App Store in eight days. ChatGPT helped with the design and the
+SwiftUI and Core Data code. I've linked the full ChatGPT dialogues on the [project
+page](/detail-views/read-rack.html) if you want to see how it came together. If you try it, I'd
+like to hear what you think.

@@ -1,14 +1,14 @@
 ---
-title: "New Assisty TestFlight Launched"
-meta_title: "Latest Assisty TestFlight Build"
-card_title: "Latest Assisty Testflight Build"
-description: "Assisty V1 (Build 7) launches to public beta testers on TestFlight, with a smarter onboarding experience for first-time and returning users."
-lastmod: "2026-07-13"
+title: "New Assisty TestFlight Build"
+meta_title: "New Assisty TestFlight Build"
+card_title: "New Assisty TestFlight Build"
+description: "Assisty V1 (Build 7) on TestFlight: onboarding that tells a first-time user from someone returning after an update."
+lastmod: "2026-12-08"
 sort_date: "2025-05-11"
 datetime: "2025-05-11"
 card_date: "2025.05.11"
 display_date: "May 11, 2025"
-teaser: "Launched the latest build to public beta testers."
+teaser: "Build 7 reworks onboarding for new users and after updates."
 tags: ["Coding", "AI / ML"]
 card_image:
   src: "/assets/images/AssistyIcon.png"
@@ -30,6 +30,6 @@ cta:
   text: "This post records the May 2025 beta update. Read about the app and how it was built."
 ---
 
-Assisty V1 (Build 7) is now available for download on TestFlight. This build includes changes to
-the system for capturing user's last opened date and version to provide a better onboarding
-experience for first-timers and when the app is updated.
+Assisty V1 (Build 7) is now on TestFlight. This build changes how the app records each user's
+last opened date and app version, so it can tell a first-time user from someone returning after
+an update and show each of them the right onboarding.

@@ -1,14 +1,14 @@
 ---
 title: "What I want from a second brain"
-description: "A note on keeping current work separate from dated reflections, and making decisions easier to retrieve with their sources intact."
+description: "Why I write decisions down with their dates and sources, using this site's newest-first rule as the example."
 og_image: "/assets/images/ThisWebsite-ss.png"
-lastmod: "2026-12-04"
+lastmod: "2026-12-08"
 sort_date: "2026-12-04"
 datetime: "2026-12-04"
 card_date: "2026.12.04"
 display_date: "Dec 4, 2026"
 time_tag: true
-teaser: "Keeping track of project decisions, their dates, and the sources I’d check before making another change."
+teaser: "Why I write decisions down with their dates and sources, using this site’s newest-first rule as the example."
 tags: ["AI / ML", "Projects"]
 card_image:
   src: "/assets/images/ThisWebsite-ss.png"
@@ -21,16 +21,16 @@ link_list:
     url: "/projects.html"
 ---
 
-I've been working on AI tools for apps and thinking about how a second brain could help me keep
-track of decisions. This website offers a small example. Current work goes on the homepage,
-while the Journal holds dated notes. When I come back to an app after time away, I'd like to be
-able to see what I was working on and when that changed.
+This fall I've been building AI tools around my own work, and the part I care about most is a
+second brain: a place where a decision gets written down with its date and the source behind it,
+so I can find it again after time away.
 
-The homepage recently put my Capstone internship above the Thanksgiving photo walk, even though
-the internship ended in August. I moved the photo walk up so the entries run newest first. A
-short note could record the rule and link to the page. The next time I add something, that gives
-me a way to check why the list is ordered that way.
+This website gave me a small example last week. The homepage still listed my Capstone internship
+above the Thanksgiving photo walk, even though the internship ended in August. I moved the photo
+walk up and wrote the rule into the site's notes: running lists go newest first, by the date of
+the event. The next time I add an entry, I don't have to remember why the list looks the way it
+does.
 
-AI could find that note and point me to related decisions. I'd still open the linked pages and
-check the dates before making a public update. If I wanted to describe a new app feature, for
-example, I'd check the build or release notes to see what actually shipped.
+That's where AI helps. It's good at finding the note and pointing me to related decisions, but
+the note is not the source. Before I post something public, like a new app feature, I still open
+the build or the release notes and check what actually shipped.

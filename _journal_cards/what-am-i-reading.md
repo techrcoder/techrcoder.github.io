@@ -1,5 +1,6 @@
 ---
 title: "What am I reading?"
+archived: true
 sort_date: "2025-03"
 datetime: "2025-03"
 card_date: "2025.03"

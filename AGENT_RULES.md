@@ -214,7 +214,8 @@ Set `nav: home | experience | projects | photography | journal` in a page's fron
 - Do not add emoji to page content unless Rohan uses them in his direction
 - Do not use em dashes in any user-facing text (prose: comma/colon/period; labels: `·` or `/`; ranges: en dash). See "Content Voice Rules" in DESIGN.md
 - Do not write slogan headlines or self-labels — state facts (role, firm, city, date) and let them speak. Homepage H1 is his name only
-- Do not reword journal-article prose — it is Rohan's own writing; punctuation-level fixes only
+- Do not reword journal-article prose: it is Rohan's own writing, so make punctuation-level fixes only unless he approves a rewrite (he approved the 2026-12-08 voice pass)
+- Unfinished posts live in `_drafts/` (not built). They hold questions for Rohan; never fill them with invented details
 
 ---
 

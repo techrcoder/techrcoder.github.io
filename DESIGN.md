@@ -101,7 +101,7 @@ Rohan's direction, July 2026 — these override any visual instinct:
 - Detail-view/article body text is serif (Fraunces); everything else Inter.
 - No emoji in page content. No pure white, no pure black.
 - Finance motifs stay *tasteful*: chips, indices, ticks — never gimmicky charts for their own sake.
-- Every page carries ticker + nav + footer identically (adjust `../` prefixes in subdirectories).
+- Every page carries ticker + nav + footer identically (shared Jekyll includes in `_includes/`; asset paths are root-absolute).
 - Accessibility: single h1/page, `aria-label` on nav, alt text everywhere, reduced-motion coverage
   for every infinite animation, `:focus-visible` outlines.
 
@@ -117,6 +117,6 @@ Rohan's direction, July 2026 — these override any visual instinct:
 - Projects: featured Assisty + project grid with status chips
 - Photography: jigsaw gallery ("Field Notes")
 - Journal: dated ledger rows, most recent first
-- Detail views (`detail-views/`) + journal articles (`journal-articles/`) share the dossier template
+- Detail views (`_details/`, served at `/detail-views/`) + journal articles (`_journal/`, served at `/journal-articles/`) share the dossier template
 
 See `AGENT_RULES.md` for how agents should apply content updates.
