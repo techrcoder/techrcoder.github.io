@@ -1,7 +1,9 @@
 {% comment %}
   Renders a list of tag chips. Each item is either a plain string or
-  {text: "...", green: true} for the highlighted first chip.
+  {text: "...", green: true}. Each chip carries data-desk (see desk.html);
+  the first chip of the list is filled (tag--first). `green: true` still
+  highlights a chip that has no desk.
 {% endcomment %}
-{% for t in include.tags %}
-<span class="tag{% if t.green %} tag--green{% endif %}">{{ t.text | default: t }}</span>
+{% for t in include.tags %}{% include desk.html tag=t %}
+<span class="tag{% if forloop.first %} tag--first{% endif %}{% if t.green %} tag--green{% endif %}"{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>{{ t.text | default: t }}</span>
 {% endfor %}

@@ -1,0 +1,30 @@
+# Desk for each tag, keyed by the tag text run through Liquid `slugify`.
+# A tag that is not listed here has no desk and renders neutral.
+# Desk colors live in styles/tokens.css (see DESIGN.md, "Desks").
+finance: fin
+investing: fin
+private-equity: fin
+real-estate: fin
+strategy: fin
+internship: fin
+ai-ml: build
+ai: build
+coding: build
+projects: build
+ios: build
+vibe-coded: build
+jekyll: build
+design-system: build
+python: build
+raspberry-pi: build
+physics: build
+team-lead: build
+swiftui: build
+core-data: build
+photography: paris
+paris: paris
+media: paris
+school: notes
+personal: notes
+education: notes
+reading: notes

@@ -1,0 +1,8 @@
+{% comment %}
+  Looks up the desk for one tag (a string, or {text: "..."}) in _data/desks.yml.
+  Sets `desk_name` (fin, build, paris, notes) or leaves it empty for an unknown tag.
+  Usage: {% include desk.html tag=some_tag %}
+{% endcomment %}
+{% assign desk_tag = include.tag.text | default: include.tag %}
+{% assign desk_slug = desk_tag | slugify %}
+{% assign desk_name = site.data.desks[desk_slug] %}

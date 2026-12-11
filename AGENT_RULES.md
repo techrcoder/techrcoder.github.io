@@ -28,8 +28,9 @@ Open http://localhost:4173. `bundle exec jekyll build` writes the site to `_site
 | Homepage hero, section headings, page intro paragraphs | the page file itself (`index.html`, `projects.html`, …) |
 | Homepage "Current Positions" (Now) cards | `_data/now.yml` |
 | Homepage stat row | `_data/stats.yml` |
-| Homepage "Previously" list | `_data/timeline.yml` |
-| Experience page: roles, leadership, education, skills, languages | `_data/experience.yml` |
+| Homepage "Previously" list (each entry carries a `desk`: fin, build, paris or notes) | `_data/timeline.yml` |
+| Experience page: roles, leadership, education, skills, languages (a role may carry `print: {value, key}`, a figure taken from its description) | `_data/experience.yml` |
+| Which desk color a tag gets | `_data/desks.yml` (keyed by the slugified tag; unlisted tags render neutral) |
 | Projects page: featured project and project grid | `_data/projects.yml` |
 | Photography page: Thanksgiving roll and archive | `_data/photos.yml` (originals and WebP sizes stay in `photography-assets/`) |
 | Journal articles (page, list card and homepage preview) | one file each in `_journal/` |

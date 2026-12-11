@@ -17,7 +17,7 @@ layout: default
 
   <a href="{{ page.back_url }}" class="detail-breadcrumb mono-label">{{ page.breadcrumb }}</a>
 
-  <header class="detail-head reveal">
+  <header class="detail-head">
     <h1>{{ page.title }}</h1>
     <div class="detail-meta">
       <span class="detail-meta-date">{% if page.time_tag %}<time datetime="{{ page.datetime }}">{{ page.display_date }}</time>{% else %}{{ page.display_date }}{% endif %}{% if page.date_note %} · {{ page.date_note }}{% endif %}</span>
@@ -28,7 +28,7 @@ layout: default
     </div>
   </header>
 
-  <div class="detail-body reveal">
+  <div class="detail-body">
     {{ content }}
     {% if page.body_image %}
     <img loading="lazy" decoding="async" width="{{ page.body_image.width }}" height="{{ page.body_image.height }}"

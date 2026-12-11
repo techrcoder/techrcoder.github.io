@@ -5,7 +5,7 @@
   {% include head.html %}
 </head>
 
-<body{% if page.home %} class="home-page"{% endif %}>
+<body{% if page.home %} class="home-page"{% endif %}{% if page.nav %} data-page="{{ page.nav }}"{% endif %}>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
   {% include ticker.html %}

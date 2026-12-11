@@ -35,7 +35,8 @@ lastmod: "2026-12-04"
         <div class="xp-timeline">
 
           {% for r in site.data.experience.roles %}
-          {% if r.url %}<a href="{{ r.url }}" class="xp-row reveal">{% else %}<div class="xp-row reveal"{% if r.id %} id="{{ r.id }}"{% endif %}>{% endif %}
+          {% assign first_tag = r.tags | first %}{% include desk.html tag=first_tag %}
+          {% if r.url %}<a href="{{ r.url }}" class="xp-row reveal{% if r.print %} xp-row--print{% endif %}"{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>{% else %}<div class="xp-row reveal{% if r.print %} xp-row--print{% endif %}"{% if r.id %} id="{{ r.id }}"{% endif %}{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>{% endif %}
             <div class="xp-row-date">
               <span class="xp-row-year">{{ r.year }}</span>
               <span class="xp-row-range">{{ r.range }}</span>
@@ -46,6 +47,7 @@ lastmod: "2026-12-04"
                 <h3>{{ r.title }}</h3>
                 {% if r.status %}<span class="xp-status xp-status--{{ r.status | downcase }}">{{ r.status }}</span>{% endif %}
               </div>
+              {% if r.print %}<p class="xp-row-print-chip"><span class="xp-row-print-value">{{ r.print.value }}</span> <span class="xp-row-print-key">{{ r.print.key }}</span></p>{% endif %}
               <p class="xp-row-org xp-row-org--marked">
                 <span class="xp-row-mark" aria-hidden="true">{{ r.mark }}</span>
                 <span>{{ r.org }}</span>
@@ -57,6 +59,12 @@ lastmod: "2026-12-04"
                 {% include tags.html tags=r.tags %}
               </div>
             </div>
+            {% if r.print %}
+            <div class="xp-row-print">
+              <span class="xp-row-print-value">{{ r.print.value }}</span>
+              <span class="xp-row-print-key">{{ r.print.key }}</span>
+            </div>
+            {% endif %}
             {% if r.url %}<span class="card-arrow">↗</span>
           </a>{% else %}
           </div>{% endif %}

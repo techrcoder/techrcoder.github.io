@@ -1,6 +1,8 @@
 # Homepage "Previously" list, newest first. kind: expand = expandable entry, link = plain link row.
+# desk: the desk of the entry's first tag (fin, build, paris, notes), for the dot before the date.
 # photos: ids from photos.yml (paris roll).
 - kind: "expand"
+  desk: "paris"
   year: "2026"
   range: "Nov 27"
   loc: "Paris"
@@ -11,6 +13,7 @@
     - text: "View the full roll"
       url: "/photography.html#paris-photo-walk"
 - kind: "expand"
+  desk: "fin"
   year: "2026"
   range: "Jun–Aug"
   loc: "New York"
@@ -21,6 +24,7 @@
     - text: "Full case study"
       url: "/detail-views/capstone.html"
 - kind: "link"
+  desk: "fin"
   url: "/experience.html#altheros-capital"
   year: "2025"
   range: "Sep–Dec"
@@ -28,6 +32,7 @@
   title: "Business Development &amp; Private Equity Intern"
   org: "Altheros Capital"
 - kind: "link"
+  desk: "fin"
   url: "/detail-views/bank-of-ireland.html"
   year: "2025"
   range: "Jun–Jul"
@@ -35,6 +40,7 @@
   title: "Investment Banking Summer Analyst"
   org: "Bank of Ireland · Leveraged Acquisitions Desk"
 - kind: "expand"
+  desk: "build"
   year: "2025"
   range: "May"
   loc: "TestFlight"
@@ -52,6 +58,7 @@
     height: 780
     alt: "Assisty app screenshot showing its daily planning interface"
 - kind: "link"
+  desk: "build"
   url: "/experience.html#respo-vision"
   year: "2024"
   range: "Jun–Apr '25"

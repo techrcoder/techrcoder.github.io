@@ -40,7 +40,6 @@
 .xp-timeline {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--hairline);
 }
 
 .xp-row {
@@ -71,7 +70,7 @@ a.xp-row:hover {
 .xp-row-year {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 500;
   color: var(--paper);
   line-height: 1;
@@ -79,10 +78,10 @@ a.xp-row:hover {
 
 .xp-row-range {
   display: block;
-  font-size: var(--fs-meta);
+  font-size: 0.8rem;
   letter-spacing: var(--tracking-mono);
   text-transform: uppercase;
-  color: var(--paper-faint);
+  color: var(--paper-dim);
   margin-top: var(--space-2);
 }
 
@@ -93,7 +92,6 @@ a.xp-row:hover {
   text-transform: uppercase;
   color: var(--paper-faint);
   margin-top: var(--space-1);
-  opacity: 0.75;
 }
 
 .xp-row-head {
@@ -110,7 +108,7 @@ a.xp-row:hover {
 
 .xp-status {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -121,16 +119,22 @@ a.xp-row:hover {
 }
 
 .xp-status--current {
-  color: var(--green);
-  border-color: var(--green-border);
-  background: var(--green-soft);
+  color: var(--ink-0);
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.xp-row-org,
+.xp-leadership-org,
+.xp-edu-degree {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--paper);
 }
 
 .xp-row-org {
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  letter-spacing: 0.03em;
-  color: var(--paper-dim);
   margin-bottom: var(--space-3);
 }
 
@@ -159,8 +163,9 @@ a.xp-row:hover {
 
 .xp-row-desc {
   color: var(--paper-dim);
-  font-size: var(--fs-small);
-  max-width: 62ch;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  max-width: 60ch;
 }
 
 .xp-row-tags {
@@ -177,6 +182,89 @@ a.xp-row:hover {
 a.xp-row .card-arrow {
   opacity: 1;
   transform: none;
+}
+
+/* ------------------------------------------------------------
+   DESK: Experience rows take their first tag's desk color:
+   3px left rule + company mark. (Previously rows only get a dot.)
+   ------------------------------------------------------------ */
+.xp-section .xp-row[data-desk] {
+  box-shadow: inset 3px 0 0 var(--desk);
+}
+
+.xp-section .xp-row[data-desk] .xp-row-mark {
+  color: var(--desk);
+  border-color: var(--desk-border);
+}
+
+/* ------------------------------------------------------------
+   PRINT: optional result figure per row (`print` in experience.yml).
+   >= 900px: third grid column. Below: an inline chip under the title.
+   ------------------------------------------------------------ */
+.xp-row-print {
+  display: none;
+}
+
+.xp-row-print-value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--desk, var(--paper));
+}
+
+.xp-row-print-key {
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-mono);
+}
+
+.xp-row-print-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--desk-border, var(--hairline-strong));
+  border-radius: var(--radius-sm);
+  background: var(--desk-soft, transparent);
+}
+
+.xp-row-print-chip .xp-row-print-value {
+  font-size: 1.1rem;
+}
+
+.xp-row-print-chip .xp-row-print-key {
+  color: var(--paper-dim);
+}
+
+@media (min-width: 900px) {
+  .xp-row--print {
+    grid-template-columns: 132px minmax(0, 1fr) 9rem;
+  }
+
+  a.xp-row--print {
+    padding-right: var(--space-3);
+  }
+
+  .xp-row-print {
+    display: block;
+  }
+
+  .xp-row-print .xp-row-print-value {
+    display: block;
+    font-size: 2rem;
+  }
+
+  .xp-row-print .xp-row-print-key {
+    display: block;
+    margin-top: var(--space-2);
+    color: var(--paper-faint);
+  }
+
+  .xp-row-print-chip {
+    display: none;
+  }
 }
 
 /* ------------------------------------------------------------
@@ -204,9 +292,6 @@ a.xp-row .card-arrow {
 }
 
 .xp-leadership-org {
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  color: var(--paper-dim);
   margin-bottom: var(--space-3);
 }
 
@@ -242,9 +327,6 @@ a.xp-row .card-arrow {
 }
 
 .xp-edu-degree {
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  color: var(--paper-dim);
   margin-bottom: var(--space-4);
 }
 

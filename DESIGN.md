@@ -21,19 +21,24 @@ The palette follows the visitor's device setting through `prefers-color-scheme`.
 
 | Role | Token | Value | Notes |
 |---|---|---|---|
-| Canvas | `--ink-0` | `#060809` | page background + faint chart-grid texture |
-| Band | `--ink-1` | `#0b0f12` | ticker, footer, alternate sections |
-| Surface | `--ink-2` | `#10161b` | cards |
-| Elevated | `--ink-3` | `#182029` | card hover |
+| Canvas | `--ink-0` | `#080b0c` | page background + faint chart-grid texture |
+| Band | `--ink-1` | `#0d1214` | ticker, footer, alternate sections |
+| Surface | `--ink-2` | `#11171b` | cards |
+| Elevated | `--ink-3` | `#19212a` | card hover |
 | Text | `--paper` | `#ede6d8` | warm ivory — never pure white |
-| Muted | `--paper-dim` | `#a9a498` | body text |
-| Faint | `--paper-faint` | `#8e897c` | mono micro-labels |
+| Muted | `--paper-dim` | `#b1ac9f` | body text |
+| Faint | `--paper-faint` | `#969184` | mono micro-labels |
 | Accent | `--green` | `#34d399` | market green: up-ticks, links, live states, active nav |
 | Accent 2 | `--gold` | `#d9a441` | editorial gold: `<em>` serif italics, pull-quote rule |
+| Desks | `--desk-fin` / `-build` / `-paris` / `-notes` | `#3fd39a` / `#86a9f5` / `#f0906d` / `#e2b24f` | one color per kind of work, each with `-soft` (9%) and `-border` (35%) variants |
+| Page accent | `--accent` | `var(--green)` | set per page by `body[data-page]`; see Desks |
 | Hairlines | `--hairline` / `--hairline-strong` | 10% / 24% ivory | all borders |
 
-The table shows the dark palette. The light palette keeps the same token roles and uses deep
-green and ochre accents on warm paper. Photo caption colors are shared across both modes.
+The table shows the dark palette. The light palette keeps the same token roles on warm paper
+(canvas `#f6f2e8`, surface `#fffcf5`, text `#17211f`, green `#00664a`; desks `#00664a` / `#1e4f9c` /
+`#a3401f` / `#7d5408`). Photo caption colors are shared across both modes. Every text token and
+desk color is at least 4.5:1 on canvas and surface in both modes; check with
+`python3 .claude/scripts/contrast.py` after touching `tokens.css`.
 
 **Typography**
 - Display: **Fraunces** (variable, optical sizing) — all h1/h2/h3, footer name, stat values, detail-view body prose
@@ -57,8 +62,37 @@ green and ochre accents on warm paper. Photo caption colors are shared across bo
 - **Stat row** — `.stat-row`/`.stat`: serif figures + mono keys with hairline separators.
 - **Pull quote** — `.pull-quote`: gold left rule, italic Fraunces, mono cite.
 - **Footer** — italic serif name, mono links with ↗, colophon, and the `· · · END OF TAPE · · ·` line.
-- **Reveal** — `.reveal` (+ `.reveal-delay-1/2/3`) scroll-in via `assets/js/site.js` IntersectionObserver.
-  No-JS and reduced-motion safe (content always visible without JS).
+- **Reveal** — `.reveal` (+ `.reveal-delay-1/2/3`) scroll-in via `assets/js/site.js`. Elements already
+  in view at load show at once with no fade; the rest fade in (400ms, 8px rise) as they scroll into
+  view, and a 1.2s timer reveals anything still hidden. Detail-view heads and bodies are not
+  revealed. No-JS and reduced-motion safe (content always visible without JS).
+
+## Desks
+
+Each kind of work has a color, so a tag, a row and a page all read at a glance.
+
+| Desk | Tags (slugified, in `_data/desks.yml`) |
+|---|---|
+| `fin` | finance, investing, private-equity, real-estate, strategy, internship |
+| `build` | ai-ml, ai, coding, projects, ios, vibe-coded, jekyll, design-system, python, raspberry-pi, physics, team-lead, swiftui, core-data |
+| `paris` | photography, paris, media |
+| `notes` | school, personal, education, reading |
+
+A tag not in the table has no desk and renders neutral. `_includes/tags.html` puts `data-desk` on each
+chip and fills the first chip of a list; `green: true` still works for a chip with no desk.
+Anywhere `data-desk` is set, `--desk`, `--desk-soft` and `--desk-border` are available (`tokens.css`).
+
+- **Experience rows** take the desk of their first tag: 3px left rule and the company mark.
+- **Journal** rows (`.feed-article`) get the same left rule and a desk-colored date; the homepage
+  Journal preview and Previously rows get a 6px dot before the date (Previously uses `desk:` in
+  `_data/timeline.yml`).
+- **Page accent**: `<body data-page>` comes from the page's `nav`. `--accent` is green on home and
+  experience, build blue on projects, paris coral on photography, notes gold on journal. It colors only
+  section index numbers, the active nav link and underline, card crop-marks, the page-head label and
+  the feed hover title. CURRENT chips (solid green fill), the ▲ tick and live states always stay green.
+- **Result column** (Experience): an optional `print: {value, key}` on a role in `_data/experience.yml`
+  adds a figure in the desk color. At 900px and wider it is a third grid column; below that it is an inline
+  chip under the role title. Use only numbers already in the role's description.
 
 ## Page Modules
 
@@ -97,7 +131,7 @@ Rohan's direction, July 2026 — these override any visual instinct:
 
 - Both palettes share the same typography and layout. Use tokens for colors in page modules.
 - Mono labels are always uppercase with `--tracking-mono`; dates in mono.
-- Hover affordance on link-cards = lift + green ↗. Active nav = green + underline.
+- Hover affordance on link-cards = lift + green ↗. Active nav = page accent + underline.
 - Detail-view/article body text is serif (Fraunces); everything else Inter.
 - No emoji in page content. No pure white, no pure black.
 - Finance motifs stay *tasteful*: chips, indices, ticks — never gimmicky charts for their own sake.

@@ -41,7 +41,18 @@ a.feed-article:hover .feed-article-img {
 }
 
 a.feed-article:hover h3 {
-  color: var(--green);
+  color: var(--accent);
+}
+
+/* desk: 3px rule on the left edge, date chip in the desk color */
+.feed-article[data-desk] {
+  box-shadow: inset 3px 0 0 var(--desk);
+}
+
+.feed-article[data-desk] .feed-date {
+  color: var(--desk);
+  background: var(--desk-soft);
+  border-color: var(--desk-border);
 }
 
 /* ---- Thumbnail ---- */
@@ -96,7 +107,7 @@ a.feed-article:hover h3 {
 }
 
 .feed-article-content p {
-  font-size: var(--fs-small);
+  font-size: 0.98rem;
   line-height: 1.65;
   max-width: 62ch;
 }

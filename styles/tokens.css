@@ -9,15 +9,15 @@
   color-scheme: dark;
 
   /* ---- Ink scale (backgrounds, darkest → lightest) ---- */
-  --ink-0: #060809;            /* page canvas */
-  --ink-1: #0b0f12;            /* alternate section band */
-  --ink-2: #10161b;            /* card / surface */
-  --ink-3: #182029;            /* elevated / hover surface */
+  --ink-0: #080b0c;            /* page canvas */
+  --ink-1: #0d1214;            /* alternate section band */
+  --ink-2: #11171b;            /* card / surface */
+  --ink-3: #19212a;            /* elevated / hover surface */
 
   /* ---- Paper scale (type, warm ivory) ---- */
   --paper: #ede6d8;            /* primary text */
-  --paper-dim: #a9a498;        /* secondary text */
-  --paper-faint: #8e897c;      /* meta / faint labels */
+  --paper-dim: #b1ac9f;        /* secondary text */
+  --paper-faint: #969184;      /* meta / faint labels */
 
   /* ---- Hairlines ---- */
   --hairline: rgba(237, 230, 216, 0.10);
@@ -34,9 +34,26 @@
 
   --red: #f87171;              /* used sparingly (down-ticks, humor) */
 
+  /* ---- Desks: one color per kind of work (see DESIGN.md "Desks") ---- */
+  --desk-fin: #3fd39a;
+  --desk-fin-soft: rgba(63, 211, 154, 0.09);
+  --desk-fin-border: rgba(63, 211, 154, 0.35);
+  --desk-build: #86a9f5;
+  --desk-build-soft: rgba(134, 169, 245, 0.09);
+  --desk-build-border: rgba(134, 169, 245, 0.35);
+  --desk-paris: #f0906d;
+  --desk-paris-soft: rgba(240, 144, 109, 0.09);
+  --desk-paris-border: rgba(240, 144, 109, 0.35);
+  --desk-notes: #e2b24f;
+  --desk-notes-soft: rgba(226, 178, 79, 0.09);
+  --desk-notes-border: rgba(226, 178, 79, 0.35);
+
+  /* Page accent: set per page by body[data-page] below. */
+  --accent: var(--green);
+
   /* ---- Component colors ---- */
   --canvas-grid: rgba(237, 230, 216, 0.025);
-  --nav-glass: rgba(6, 8, 9, 0.82);
+  --nav-glass: rgba(8, 11, 12, 0.82);
   --green-wash: rgba(52, 211, 153, 0.07);
   --green-spark: rgba(52, 211, 153, 0.35);
   --green-indicator: rgba(52, 211, 153, 0.7);
@@ -61,14 +78,14 @@
   --fs-h3: 1.28rem;
   --fs-body: 1.02rem;
   --fs-small: 0.9rem;
-  --fs-meta: 0.72rem;          /* mono micro-labels, uppercase */
+  --fs-meta: 0.78rem;          /* mono micro-labels, uppercase */
 
   --lh-display: 1.04;
   --lh-tight: 1.18;
   --lh-snug: 1.4;
   --lh-body: 1.72;
 
-  --tracking-mono: 0.14em;     /* uppercase mono label tracking */
+  --tracking-mono: 0.1em;      /* uppercase mono label tracking */
 
   /* ---- Spacing ---- */
   --space-1: 0.25rem;
@@ -103,38 +120,62 @@
   --dur-fast: 160ms;
   --dur-med: 320ms;
   --dur-slow: 700ms;
+  --dur-reveal: 400ms;         /* scroll reveal only */
 }
 
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --ink-0: #f7f3e9;
-    --ink-1: #eee9dd;
-    --ink-2: #fffbf2;
-    --ink-3: #f0eadc;
-    --paper: #182423;
-    --paper-dim: #46534c;
-    --paper-faint: #62665b;
-    --hairline: rgba(24, 36, 35, 0.16);
-    --hairline-strong: rgba(24, 36, 35, 0.33);
-    --green: #006148;
-    --green-bright: #004834;
-    --green-soft: rgba(0, 97, 72, 0.09);
-    --green-border: rgba(0, 97, 72, 0.4);
+    --ink-0: #f6f2e8;
+    --ink-1: #ece6d9;
+    --ink-2: #fffcf5;
+    --ink-3: #efe9db;
+    --paper: #17211f;
+    --paper-dim: #43504a;
+    --paper-faint: #55594f;
+    --hairline: rgba(23, 33, 31, 0.16);
+    --hairline-strong: rgba(23, 33, 31, 0.33);
+    --green: #00664a;
+    --green-bright: #004d37;
+    --green-soft: rgba(0, 102, 74, 0.09);
+    --green-border: rgba(0, 102, 74, 0.4);
     --gold: #81580f;
     --gold-soft: rgba(129, 88, 15, 0.1);
     --red: #a73232;
-    --canvas-grid: rgba(24, 36, 35, 0.055);
-    --nav-glass: rgba(247, 243, 233, 0.89);
-    --green-wash: rgba(0, 97, 72, 0.075);
-    --green-spark: rgba(0, 97, 72, 0.2);
-    --green-indicator: rgba(0, 97, 72, 0.35);
+    --desk-fin: #00664a;
+    --desk-fin-soft: rgba(0, 102, 74, 0.09);
+    --desk-fin-border: rgba(0, 102, 74, 0.35);
+    --desk-build: #1e4f9c;
+    --desk-build-soft: rgba(30, 79, 156, 0.09);
+    --desk-build-border: rgba(30, 79, 156, 0.35);
+    --desk-paris: #a3401f;
+    --desk-paris-soft: rgba(163, 64, 31, 0.09);
+    --desk-paris-border: rgba(163, 64, 31, 0.35);
+    --desk-notes: #7d5408;
+    --desk-notes-soft: rgba(125, 84, 8, 0.09);
+    --desk-notes-border: rgba(125, 84, 8, 0.35);
+    --canvas-grid: rgba(23, 33, 31, 0.035);
+    --nav-glass: rgba(246, 242, 232, 0.89);
+    --green-wash: rgba(0, 102, 74, 0.075);
+    --green-spark: rgba(0, 102, 74, 0.2);
+    --green-indicator: rgba(0, 102, 74, 0.35);
     --gold-wash: rgba(129, 88, 15, 0.08);
     --gold-border: rgba(129, 88, 15, 0.38);
     --button-primary-hover: #104d3b;
-    --shadow-button: 0 6px 20px rgba(24, 36, 35, 0.16);
-    --shadow-card: 0 1px 0 rgba(255, 251, 242, 0.55) inset, 0 12px 32px rgba(24, 36, 35, 0.12);
-    --shadow-lift: 0 18px 42px rgba(24, 36, 35, 0.18);
-    --glow-green: 0 0 24px rgba(0, 97, 72, 0.14);
+    --shadow-button: 0 6px 20px rgba(23, 33, 31, 0.16);
+    --shadow-card: 0 1px 0 rgba(255, 252, 245, 0.55) inset, 0 12px 32px rgba(23, 33, 31, 0.12);
+    --shadow-lift: 0 18px 42px rgba(23, 33, 31, 0.18);
+    --glow-green: 0 0 24px rgba(0, 102, 74, 0.14);
   }
 }
+
+/* ---- Desk scope: any element with data-desk exposes --desk, --desk-soft, --desk-border ---- */
+[data-desk="fin"]   { --desk: var(--desk-fin);   --desk-soft: var(--desk-fin-soft);   --desk-border: var(--desk-fin-border); }
+[data-desk="build"] { --desk: var(--desk-build); --desk-soft: var(--desk-build-soft); --desk-border: var(--desk-build-border); }
+[data-desk="paris"] { --desk: var(--desk-paris); --desk-soft: var(--desk-paris-soft); --desk-border: var(--desk-paris-border); }
+[data-desk="notes"] { --desk: var(--desk-notes); --desk-soft: var(--desk-notes-soft); --desk-border: var(--desk-notes-border); }
+
+/* ---- Page accent: <body data-page="..."> comes from each page's `nav` front matter ---- */
+body[data-page="projects"]    { --accent: var(--desk-build); }
+body[data-page="photography"] { --accent: var(--desk-paris); }
+body[data-page="journal"]     { --accent: var(--desk-notes); }

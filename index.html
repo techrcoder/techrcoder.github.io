@@ -114,7 +114,8 @@ lastmod: "2026-12-04"
           {% assign href = e.link %}{% if e.collection == "journal" %}{% assign href = e.url %}{% endif %}
           {% if href and shown < 2 %}
           {% assign shown = shown | plus: 1 %}
-          <a href="{{ href }}" class="journal-preview-row">
+          {% assign first_tag = e.tags | first %}{% include desk.html tag=first_tag %}
+          <a href="{{ href }}" class="journal-preview-row"{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>
             <time class="mono-label" datetime="{{ e.datetime }}">{{ e.card_date }}</time>
             <div>
               <h3>{{ e.card_title | default: e.title }}</h3>
@@ -143,7 +144,7 @@ lastmod: "2026-12-04"
           {% for e in site.data.timeline %}
           {% if e.kind == "expand" %}
           <details class="prev-entry">
-            <summary class="xp-row">
+            <summary class="xp-row"{% if e.desk %} data-desk="{{ e.desk }}"{% endif %}>
               <span class="xp-row-date">
                 <span class="xp-row-year">{{ e.year }}</span>
                 <span class="xp-row-range">{{ e.range }}</span>
@@ -184,7 +185,7 @@ lastmod: "2026-12-04"
             </div>
           </details>
           {% else %}
-          <a href="{{ e.url }}" class="xp-row">
+          <a href="{{ e.url }}" class="xp-row"{% if e.desk %} data-desk="{{ e.desk }}"{% endif %}>
             <div class="xp-row-date">
               <span class="xp-row-year">{{ e.year }}</span>
               <span class="xp-row-range">{{ e.range }}</span>

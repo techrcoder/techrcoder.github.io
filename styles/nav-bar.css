@@ -71,7 +71,7 @@
   right: 100%;
   bottom: 0;
   height: 1px;
-  background: var(--green);
+  background: var(--accent);
   transition: right var(--dur-med) var(--ease);
 }
 
@@ -84,7 +84,7 @@
 }
 
 .site-nav nav a.active {
-  color: var(--green);
+  color: var(--accent);
 }
 
 .site-nav nav a.active::after {
@@ -102,6 +102,15 @@
     flex-wrap: wrap;
     justify-content: flex-end;
     column-gap: 1.1rem;
-    row-gap: 0.2rem;
+    row-gap: 0;
+  }
+
+  /* ~44px tap targets; the underline stays close to the text */
+  .site-nav nav a {
+    padding-block: 0.7rem;
+  }
+
+  .site-nav nav a::after {
+    bottom: 0.5rem;
   }
 }

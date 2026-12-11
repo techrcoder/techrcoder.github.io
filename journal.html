@@ -23,7 +23,8 @@ lastmod: "2026-12-04"
         {% for e in journal_entries %}
         {% assign href = e.link %}{% if e.collection == "journal" %}{% assign href = e.url %}{% endif %}
         {% assign img = e.card_image %}
-        {% if href %}<a href="{{ href }}" class="feed-article reveal{% if e.reveal_delay %} reveal-delay-{{ e.reveal_delay }}{% endif %}">{% else %}<article class="feed-article reveal">{% endif %}
+        {% assign first_tag = e.tags | first %}{% include desk.html tag=first_tag %}
+        {% if href %}<a href="{{ href }}" class="feed-article reveal{% if e.reveal_delay %} reveal-delay-{{ e.reveal_delay }}{% endif %}"{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>{% else %}<article class="feed-article reveal"{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>{% endif %}
           <div class="feed-article-media{% if img.icon %} feed-article-media--icon{% endif %}">
             <img loading="lazy" decoding="async" width="{{ img.width }}" height="{{ img.height }}" src="{{ img.src }}"
               alt="{{ img.alt }}" class="feed-article-img{% if img.icon %} feed-article-img--icon{% endif %}"{% if img.style %}

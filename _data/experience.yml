@@ -10,6 +10,9 @@ roles:
     mark: "EAP"
     org: "Eldridge Acre Partners"
     desc: "Build agentic deal sourcing and pipeline tools for a $1B+ AUM real estate investment and lending firm, handling intake from 10+ deal sources a day. Mapped more than 3,000 historical underwriting, sources and uses, and DCF models for AI-assisted search, and redesigned how the team reviews new deals."
+    print:
+      value: "3,000+"
+      key: "Models mapped"
     tags:
       - text: "Real Estate"
         green: true
@@ -23,6 +26,9 @@ roles:
     mark: "CAP"
     org: "Capstone Investment Advisors"
     desc: "Built Python checks for eight portfolio and counterparty risk metrics, turned a multi-day month-end reconciliation for separately managed accounts into an automated daily check, and helped move 400+ counterparty-permission sets into one front-office system."
+    print:
+      value: "8"
+      key: "Risk metrics"
     tags:
       - text: "Finance"
         green: true
@@ -35,6 +41,9 @@ roles:
     mark: "AC"
     org: "Altheros Capital"
     desc: "Researched revenue and business development opportunities across the portfolio, identifying 40+ partnership and market openings to scale revenue in 5 portfolio companies. Designed go-to-market strategy for new product spinoffs and evaluated 10+ startup pitch competitions for exposure and capital access."
+    print:
+      value: "40+"
+      key: "Openings found"
     tags:
       - text: "Private Equity"
         green: true
@@ -47,6 +56,9 @@ roles:
     mark: "BOI"
     org: "Bank of Ireland · Leveraged Acquisitions Desk"
     desc: "Screened 12 LBO financings across SaaS, biotech, and industrials, stress-tested borrower projections, and co-authored credit committee memos. Built tools for risk analysis and sourcing that cut analyst task time by about 30%. Received a return offer."
+    print:
+      value: "~30%"
+      key: "Analyst time cut"
     tags: ["Finance", "AI / ML"]
   - id: "respo-vision"
     year: "2024"
@@ -56,6 +68,9 @@ roles:
     mark: "RV"
     org: "ReSpo.Vision · Office of the CEO/CTO"
     desc: "Translated ML performance metrics into commercial insights for investor pitches toward an eventual $5m Series A. Optimized data-annotation pipelines on Google Cloud, boosting throughput by 35% and cutting model training time by 6 hours per iteration."
+    print:
+      value: "35%"
+      key: "Throughput gain"
     tags: ["AI / ML", "Strategy"]
   - year: "2023"
     range: "Summer"
