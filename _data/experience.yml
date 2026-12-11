@@ -24,6 +24,7 @@ roles:
     loc: "New York"
     title: "Summer Analyst"
     mark: "CAP"
+    logo: "/assets/images/logos/capstone.png"
     org: "Capstone Investment Advisors"
     desc: "Built Python checks for eight portfolio and counterparty risk metrics, turned a multi-day month-end reconciliation for separately managed accounts into an automated daily check, and helped move 400+ counterparty-permission sets into one front-office system."
     print:
@@ -39,6 +40,7 @@ roles:
     loc: "Los Angeles"
     title: "Business Development &amp; Private Equity Intern"
     mark: "AC"
+    logo: "/assets/images/logos/altheros-capital.svg"
     org: "Altheros Capital"
     desc: "Researched revenue and business development opportunities across the portfolio, identifying 40+ partnership and market openings to scale revenue in 5 portfolio companies. Designed go-to-market strategy for new product spinoffs and evaluated 10+ startup pitch competitions for exposure and capital access."
     print:
@@ -54,6 +56,7 @@ roles:
     loc: "Paris"
     title: "Investment Banking Summer Analyst, Leveraged Finance"
     mark: "BOI"
+    logo: "/assets/images/logos/bank-of-ireland.png"
     org: "Bank of Ireland · Leveraged Acquisitions Desk"
     desc: "Screened 12 LBO financings across SaaS, biotech, and industrials, stress-tested borrower projections, and co-authored credit committee memos. Built tools for risk analysis and sourcing that cut analyst task time by about 30%. Received a return offer."
     print:
@@ -66,6 +69,7 @@ roles:
     loc: "Remote · Warsaw"
     title: "AI Strategy &amp; ML Ops Intern"
     mark: "RV"
+    logo: "/assets/images/logos/respo-vision.png"
     org: "ReSpo.Vision · Office of the CEO/CTO"
     desc: "Translated ML performance metrics into commercial insights for investor pitches toward an eventual $5m Series A. Optimized data-annotation pipelines on Google Cloud, boosting throughput by 35% and cutting model training time by 6 hours per iteration."
     print:
@@ -77,6 +81,7 @@ roles:
     loc: "Paris"
     title: "Investment Banking Summer Analyst"
     mark: "BOI"
+    logo: "/assets/images/logos/bank-of-ireland.png"
     org: "Bank of Ireland · Leveraged Acquisitions Desk"
     desc: "First summer with the Leveraged Acquisitions Finance team, while in high school: due diligence reports and analyses."
     tags: ["Finance"]
@@ -84,6 +89,7 @@ roles:
     range: "Winter"
     title: "Intern"
     mark: "beIN"
+    logo: "/assets/images/logos/bein-media-group.png"
     org: "beIN Media Group"
     desc: "Shadowed the strategy &amp; investments and digital media departments."
     tags: ["Strategy", "Media"]

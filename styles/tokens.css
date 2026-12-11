@@ -63,6 +63,9 @@
   --shadow-button: 0 6px 30px rgba(237, 230, 216, 0.18);
 
   /* Photo captions sit over images in both modes. */
+  /* Company logo tiles on Experience stay light in both modes. */
+  --logo-tile: #fbf8f1;
+
   --photo-caption-bg: rgba(6, 8, 9, 0.82);
   --photo-caption-text: #ede6d8;
   --photo-caption-border: rgba(237, 230, 216, 0.24);

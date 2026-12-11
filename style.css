@@ -7,17 +7,17 @@
 @import url("https://rsms.me/inter/inter.css");
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap");
 
-@import "styles/tokens.css?v=20261210";
-@import "styles/base.css?v=20261210";
-@import "styles/components.css?v=20261210";
-@import "styles/nav-bar.css?v=20261210";
+@import "styles/tokens.css?v=20261210b";
+@import "styles/base.css?v=20261210b";
+@import "styles/components.css?v=20261210b";
+@import "styles/nav-bar.css?v=20261210b";
 
 /* page modules */
 @import "styles/hero.css?v=20261204-3";
-@import "styles/now.css?v=20261210";
+@import "styles/now.css?v=20261210b";
 @import "styles/links.css?v=20261204";
-@import "styles/experience.css?v=20261210";
+@import "styles/experience.css?v=20261210b";
 @import "styles/projects.css?v=20261204";
 @import "styles/photography.css?v=20261204-3";
-@import "styles/feed.css?v=20261210";
-@import "styles/detail-views.css?v=20261210";
+@import "styles/feed.css?v=20261210b";
+@import "styles/detail-views.css?v=20261210b";

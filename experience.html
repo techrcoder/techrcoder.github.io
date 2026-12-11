@@ -49,7 +49,7 @@ lastmod: "2026-12-04"
               </div>
               {% if r.print %}<p class="xp-row-print-chip"><span class="xp-row-print-value">{{ r.print.value }}</span> <span class="xp-row-print-key">{{ r.print.key }}</span></p>{% endif %}
               <p class="xp-row-org xp-row-org--marked">
-                <span class="xp-row-mark" aria-hidden="true">{{ r.mark }}</span>
+                {% if r.logo %}<span class="xp-row-mark xp-row-mark--logo" aria-hidden="true"><img src="{{ r.logo }}" alt="" width="32" height="32" loading="lazy" decoding="async" /></span>{% else %}<span class="xp-row-mark" aria-hidden="true">{{ r.mark }}</span>{% endif %}
                 <span>{{ r.org }}</span>
               </p>
               <p class="xp-row-desc">

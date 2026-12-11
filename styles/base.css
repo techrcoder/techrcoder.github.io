@@ -17,10 +17,14 @@ html {
 body {
   background-color: var(--ink-0);
   /* faint chart-paper grid on the canvas */
+  /* The grid shows behind the page header and fades out before the content, so body
+     text always sits on a plain canvas. The first layer paints the canvas over it. */
   background-image:
+    linear-gradient(to bottom, transparent 0, transparent 360px, var(--ink-0) 720px),
     linear-gradient(var(--canvas-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--canvas-grid) 1px, transparent 1px);
-  background-size: 56px 56px;
+  background-size: 100% 100%, 56px 56px, 56px 56px;
+  background-repeat: no-repeat, repeat, repeat;
   color: var(--paper);
   font-family: var(--font-sans);
   font-size: var(--fs-body);

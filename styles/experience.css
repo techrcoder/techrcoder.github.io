@@ -148,10 +148,10 @@ a.xp-row:hover {
 .xp-row-mark {
   display: grid;
   place-items: center;
-  inline-size: 2.25rem;
-  block-size: 1.5rem;
+  inline-size: 2.5rem;
+  block-size: 2rem;
   border: 1px solid var(--hairline-strong);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: var(--ink-1);
   color: var(--paper-dim);
   font-family: var(--font-display);
@@ -159,6 +159,26 @@ a.xp-row:hover {
   font-weight: 600;
   line-height: 1;
   letter-spacing: 0;
+}
+
+/* Company logo in the lettermark slot (`logo` in experience.yml). The tile stays light in
+   both modes so logos drawn for white backgrounds keep their contrast. */
+.xp-row-mark--logo {
+  inline-size: 2rem;
+  padding: 3px;
+  background: var(--logo-tile);
+  overflow: hidden;
+}
+
+.xp-section .xp-row[data-desk] .xp-row-mark--logo {
+  border-color: var(--hairline-strong);
+}
+
+.xp-row-mark--logo img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  border-radius: 2px;
 }
 
 .xp-row-desc {
