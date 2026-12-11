@@ -50,6 +50,7 @@ kramdown:
   typographic_symbols: {}
 
 exclude:
+  - CLAUDE.md
   - AGENT_RULES.md
   - DESIGN.md
   - README.md
