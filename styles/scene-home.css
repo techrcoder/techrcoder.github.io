@@ -1301,3 +1301,65 @@ html:not(.tour-on) .tour .tc--js .tc-file.is-active .tour-city-name::before {
     padding-top: 0;
   }
 }
+
+/* ---- Outdoors, the PCT stop: a slow, endless strip of hiking photos (_data/photos.yml `hikes`).
+   The track holds the set twice and slides by half its width, so the loop never jumps. ---- */
+.tour-hikes {
+  margin-top: var(--space-5, 1.75rem);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.tour-hikes-track {
+  display: flex;
+  gap: 0.6rem;
+  width: max-content;
+  animation: tour-hikes-slide 60s linear infinite;
+}
+
+.tour-hikes:hover .tour-hikes-track,
+.tour-hikes:focus-within .tour-hikes-track {
+  animation-play-state: paused;
+}
+
+.tour-hike {
+  position: relative;
+  flex: none;
+  height: 168px;
+  margin: 0;
+}
+
+.tour-hike img {
+  display: block;
+  height: 100%;
+  width: auto;
+  object-fit: cover;
+}
+
+.tour-hike figcaption {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes tour-hikes-slide {
+  to { transform: translateX(calc(-50% - 0.3rem)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-hikes { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .tour-hikes-track { animation: none; }
+  .tour-hike[aria-hidden="true"] { display: none; }
+}
+
+html[data-reduce-motion] .tour-hikes { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+html[data-reduce-motion] .tour-hikes-track { animation: none; }
+html[data-reduce-motion] .tour-hike[aria-hidden="true"] { display: none; }

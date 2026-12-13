@@ -325,6 +325,21 @@
                       <div class="tour-pct-bar" aria-hidden="true"><span class="tour-pct-fill"></span></div>
                       <p class="mono-label tour-pct-ends"><span>Campo, Mexico</span><span>Manning Park, Canada</span></p>
                     </div>
+                    {% comment %} A slow, endless strip of hiking photos (_data/photos.yml `hikes`): the set twice, the copy
+                      hidden from screen readers, so the loop is seamless. Hover pauses it; reduced motion makes it a
+                      plain scroller. {% endcomment %}
+                    <div class="tour-hikes" role="group" aria-label="Hiking photos">
+                      <div class="tour-hikes-track">
+                        {% for round in (1..2) %}{% for ph in site.data.photos.hikes %}
+                        <figure class="tour-hike"{% if round == 2 %} aria-hidden="true"{% endif %}>
+                          <img src="/photography-assets/gallery/{{ ph.stem }}-480.webp"
+                            srcset="/photography-assets/gallery/{{ ph.stem }}-480.webp 480w, /photography-assets/gallery/{{ ph.stem }}-960.webp 960w"
+                            sizes="(min-width: 1024px) 160px, 45vw" width="{{ ph.width }}" height="{{ ph.height }}"
+                            loading="lazy" decoding="async" alt="{% if round == 1 %}{{ ph.alt }}{% endif %}">
+                          {% if ph.caption %}<figcaption>{{ ph.caption }}</figcaption>{% endif %}
+                        </figure>{% endfor %}{% endfor %}
+                      </div>
+                    </div>
                   </article>
                 </div>
               </div>

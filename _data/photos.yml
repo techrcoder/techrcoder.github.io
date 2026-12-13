@@ -711,3 +711,38 @@ archive:
     sizes: "archive_wide"
     alt: "Church facade framed by autumn branches"
     style: "object-position: 0% 50%"
+# Home tour, Outdoors stop 2 (the PCT): a slow auto-scrolling strip of hiking photos.
+# caption only where the place is known for sure; Rohan to name the rest.
+hikes:
+  - stem: "hike-tre-cime"
+    widths: [480, 960]
+    width: 960
+    height: 1280
+    alt: "Rohan on a ridge with arms spread, facing the three rock towers of Tre Cime di Lavaredo in the Dolomites"
+    caption: "Tre Cime di Lavaredo, Italy"
+  - stem: "hike-half-dome"
+    widths: [480, 960]
+    width: 960
+    height: 1280
+    alt: "A younger Rohan at a viewpoint in front of Half Dome, Yosemite"
+    caption: "Half Dome, Yosemite"
+  - stem: "hike-desert-trail"
+    widths: [480, 960]
+    width: 960
+    height: 1280
+    alt: "Rohan hiking up a rocky desert trail below red cliffs"
+  - stem: "hike-jungle-trail"
+    widths: [480, 960]
+    width: 960
+    height: 1280
+    alt: "Rohan walking a narrow trail through dense jungle"
+  - stem: "hike-jungle-river"
+    widths: [480, 960]
+    width: 960
+    height: 1280
+    alt: "Rohan standing in a shallow jungle river with his arms spread"
+  - stem: "hike-green-ridge"
+    widths: [480, 960]
+    width: 960
+    height: 720
+    alt: "Rohan on a grassy trail below green cliffs"
