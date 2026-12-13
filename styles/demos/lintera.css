@@ -1,0 +1,118 @@
+/* demos/lintera.css — owner: lane L8 demos-mac. Styles for .osd-lintera only (shared primitives: styles/os-demos.css).
+   Loaded with demos/lintera.js on first open. */
+
+.osd-lintera .osd-ln-sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Sidebar */
+.osd-lintera .osd-ln-sample { flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 9px; margin-bottom: 2px; }
+.osd-lintera .osd-ln-sample-title { font-weight: 600; }
+.osd-lintera .osd-ln-sample-text { font-size: 11.5px; color: var(--osd-dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.osd-lintera .osd-ln-side-note { padding: 10px 9px; font-size: 11.5px; }
+
+/* Toolbar */
+.osd-lintera .osd-ln-offline { gap: 5px; background: rgba(31, 157, 77, 0.12); color: var(--osd-good); }
+.osd-lintera .osd-ln-lock svg { width: 11px; height: 11px; }
+.osd-lintera .osd-ln-gear { padding: 4px 7px; }
+.osd-lintera .osd-ln-gear svg { width: 17px; height: 17px; }
+.osd-lintera .osd-ln-gear[aria-expanded="true"] { background: var(--osd-select); }
+
+/* Body */
+.osd-lintera .osd-ln-scroll { padding: 12px 14px 18px; display: flex; flex-direction: column; gap: 12px; background: var(--osd-surface); }
+.osd-lintera .osd-ln-flow { display: flex; flex-direction: column; gap: 12px; }
+.osd-lintera .osd-ln-flow:empty { display: none; }
+.osd-lintera .osd-ln-card {
+  padding: 12px 14px;
+  border: 1px solid var(--osd-line);
+  border-radius: 10px;
+  background: var(--osd-bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  display: flex; flex-direction: column; gap: 8px;
+  min-width: 0;
+}
+.osd-lintera .osd-ln-card-title { font: 600 13px/1.3 var(--osd-font); }
+.osd-lintera .osd-ln-draft { font-size: 13.5px; min-height: 64px; }
+.osd-lintera .osd-ln-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.osd-lintera .osd-ln-row .osd-btn--quiet { margin-left: auto; }
+.osd-lintera .osd-ln-kbd { font-size: 12px; }
+.osd-lintera .osd-ln-small { font-size: 11.5px; }
+
+.osd-lintera .osd-ln-think { flex-direction: row; align-items: center; gap: 10px; color: var(--osd-dim); }
+.osd-lintera .osd-ln-spin {
+  width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--osd-line); border-top-color: var(--osd-accent);
+  animation: osd-ln-spin 0.8s linear infinite;
+}
+@keyframes osd-ln-spin { to { transform: rotate(360deg); } }
+
+.osd-lintera .osd-ln-issues { display: flex; flex-wrap: wrap; gap: 6px; }
+.osd-lintera .osd-ln-issue {
+  padding: 2px 9px; border-radius: 999px; font: 600 11.5px/1.6 var(--osd-font);
+  background: rgba(194, 124, 0, 0.13); color: var(--osd-warn);
+}
+
+.osd-lintera .osd-ln-form { gap: 10px; }
+.osd-lintera .osd-ln-q { display: grid; grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: 4px 12px; }
+.osd-lintera .osd-ln-q-label { font-size: 12.5px; }
+.osd-lintera .osd-ln-select { padding-right: 6px; }
+
+.osd-lintera .osd-ln-result-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.osd-lintera .osd-ln-result-head .osd-ln-card-title { margin-right: auto; }
+.osd-lintera .osd-ln-tabs > button { font-size: 12px; }
+.osd-lintera .osd-ln-pre {
+  margin: 0; padding: 10px 12px; border-radius: 8px; background: var(--osd-surface);
+  font: 12.5px/1.55 var(--osd-mono); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.osd-lintera .osd-ln-diff { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 10px; }
+.osd-lintera .osd-ln-col { border: 1px solid var(--osd-line); border-radius: 8px; overflow: hidden; min-width: 0; }
+.osd-lintera .osd-ln-col-head {
+  padding: 5px 10px; font: 600 11px/1.4 var(--osd-font); color: var(--osd-dim);
+  background: var(--osd-surface); border-bottom: 1px solid var(--osd-line);
+}
+.osd-lintera .osd-ln-col-body { padding: 8px 10px; font: 12.5px/1.6 var(--osd-mono); overflow-wrap: anywhere; }
+.osd-lintera .osd-ln-col-body:focus-visible { outline-offset: -2px; }
+.osd-lintera .osd-ln-add { text-decoration: none; background: rgba(31, 157, 77, 0.16); color: inherit; border-radius: 3px; padding: 0 1px; }
+.osd-lintera .osd-ln-del { background: rgba(217, 45, 32, 0.14); color: var(--osd-bad); border-radius: 3px; padding: 0 1px; }
+
+/* Status bar */
+.osd-lintera .osd-ln-status {
+  flex: none; padding: 5px 12px; font-size: 11px;
+  border-top: 1px solid var(--osd-line); background: var(--osd-bg);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* Settings popover */
+.osd-lintera .osd-ln-pop {
+  position: absolute; top: 46px; right: 10px; z-index: 20;
+  width: 264px; max-width: calc(100% - 20px); max-height: calc(100% - 56px); overflow: auto;
+  padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
+  border-radius: 12px; background: var(--osd-bg);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+.osd-lintera .osd-ln-pop[hidden] { display: none; }
+.osd-lintera .osd-ln-pop-title { font-weight: 700; }
+.osd-lintera .osd-ln-pop-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; gap: 8px; font-size: 12.5px; }
+.osd-lintera .osd-ln-temp { display: flex; align-items: center; gap: 8px; }
+.osd-lintera .osd-ln-temp input { flex: 1; min-width: 0; accent-color: var(--osd-accent); }
+.osd-lintera .osd-ln-temp-v { width: 24px; text-align: right; font-variant-numeric: tabular-nums; }
+.osd-lintera .osd-ln-check { display: flex; align-items: center; gap: 6px; font-size: 12.5px; }
+.osd-lintera .osd-ln-check input { accent-color: var(--osd-accent); }
+.osd-lintera .osd-ln-pop .osd-btn { align-self: flex-end; }
+
+@container osd (max-width: 560px) {
+  .osd-lintera .osd-ln-sample { width: auto; max-width: 180px; }
+  .osd-lintera .osd-ln-sample-text, .osd-lintera .osd-ln-side-note { display: none; }
+  .osd-lintera .osd-ln-scroll { padding: 10px; }
+  .osd-lintera .osd-ln-q { grid-template-columns: 1fr; }
+  .osd-lintera .osd-ln-diff { grid-template-columns: 1fr; }
+  .osd-lintera .osd-ln-kbd { display: none; }
+}
+@container osd (max-width: 380px) {
+  .osd-lintera .osd-ln-offline { font-size: 0; gap: 0; padding: 3px 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .osd-lintera .osd-ln-spin { animation: none; }
+}

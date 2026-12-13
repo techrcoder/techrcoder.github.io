@@ -1,0 +1,218 @@
+/* demos/statisty.css — owner: lane L9 demos-suite. Styles for .osd-statisty only (shared primitives: styles/os-demos.css).
+   Loaded with demos/statisty.js on first open. A menu bar strip on top, the frosted panel under it. */
+
+.osd-statisty {
+  --sty-card: rgba(255, 255, 255, 0.72);
+  --sty-card-line: rgba(0, 0, 0, 0.06);
+  --sty-track: rgba(0, 0, 0, 0.07);
+  --sty-wall: radial-gradient(120% 90% at 15% 0%, #f6d9e6 0%, transparent 55%),
+              radial-gradient(110% 90% at 100% 20%, #cfe0fb 0%, transparent 60%),
+              linear-gradient(170deg, #e9eefb, #d7e1f3);
+}
+@media (prefers-color-scheme: dark) {
+  .osd-statisty {
+    --sty-card: rgba(255, 255, 255, 0.06);
+    --sty-card-line: rgba(255, 255, 255, 0.08);
+    --sty-track: rgba(255, 255, 255, 0.1);
+    --sty-wall: radial-gradient(120% 90% at 15% 0%, #4a2f45 0%, transparent 55%),
+                radial-gradient(110% 90% at 100% 20%, #24375a 0%, transparent 60%),
+                linear-gradient(170deg, #22252e, #16181d);
+  }
+}
+
+.osd-statisty .sty-stage {
+  display: flex;
+  flex-direction: column;
+  place-items: stretch;
+  padding: 0;
+  background: var(--sty-wall);
+}
+
+/* ---------- menu bar strip ---------- */
+.osd-statisty .sty-menubar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px 0 14px;
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  backdrop-filter: blur(20px) saturate(1.5);
+  box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.12);
+  font: 500 13px/1 var(--osd-font);
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .osd-statisty .sty-menubar { background: rgba(30, 30, 34, 0.6); box-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.1); } }
+.osd-statisty .sty-mb-left { display: flex; align-items: center; gap: 16px; min-width: 0; overflow: hidden; }
+.osd-statisty .sty-mb-app { font-weight: 700; }
+.osd-statisty .sty-mb-right { display: flex; align-items: center; gap: 10px; }
+.osd-statisty .sty-mb-items {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 24px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+}
+.osd-statisty .sty-mb-items:hover { background: var(--osd-hover); }
+.osd-statisty .sty-mb-items[aria-expanded="true"] { background: rgba(0, 0, 0, 0.1); }
+@media (prefers-color-scheme: dark) { .osd-statisty .sty-mb-items[aria-expanded="true"] { background: rgba(255, 255, 255, 0.16); } }
+.osd-statisty .sty-mb-item { display: flex; flex-direction: column; align-items: flex-start; min-width: 34px; padding: 0 3px; }
+.osd-statisty .sty-mb-label { font: 700 7.5px/1 var(--osd-font); letter-spacing: 0.04em; }
+.osd-statisty .sty-mb-value { font: 600 12px/1.1 var(--osd-font); font-variant-numeric: tabular-nums; }
+.osd-statisty .sty-mb-clock { font-variant-numeric: tabular-nums; }
+
+/* ---------- panel area ---------- */
+.osd-statisty .sty-area {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  padding: 8px 12px 14px;
+  overflow: hidden;
+}
+.osd-statisty .sty-hint { margin: auto; color: var(--osd-dim); text-align: center; padding: 16px; }
+.osd-statisty .sty-panel {
+  width: min(100%, 372px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 auto;
+}
+@container osd (min-width: 720px) {
+  .osd-statisty .sty-area { padding: 10px 40px 24px; }
+  .osd-statisty .sty-panel { margin: 0 0 0 auto; width: 384px; }
+}
+.osd-statisty .sty-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.osd-statisty .sty-title { display: flex; align-items: center; gap: 8px; font: 700 15px/1.2 var(--osd-font); }
+.osd-statisty .sty-logo {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: conic-gradient(from 210deg, #6f8cff, #c472d8, #f2c14e, #5fc46e, #6f8cff);
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.82);
+}
+.osd-statisty .sty-tabs { display: flex; width: 100%; }
+.osd-statisty .sty-tab { flex: 1; padding: 4px 6px; font-weight: 500; }
+.osd-statisty .sty-view { display: flex; flex-direction: column; gap: 8px; }
+.osd-statisty .sty-view[hidden] { display: none; }
+.osd-statisty .sty-view:focus-visible { outline-offset: 3px; }
+
+.osd-statisty .sty-card {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--sty-card);
+  box-shadow: inset 0 0 0 0.5px var(--sty-card-line);
+}
+.osd-statisty .sty-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.osd-statisty .sty-card-title { font: 600 11px/1.4 var(--osd-font); color: var(--osd-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.osd-statisty .sty-big { font: 700 20px/1.1 var(--osd-font); font-variant-numeric: tabular-nums; }
+.osd-statisty .sty-big--sm { font-size: 15px; }
+.osd-statisty .sty-note { font-size: 11px; color: var(--osd-dim); }
+.osd-statisty .sty-modes { padding: 0 4px; }
+
+.osd-statisty .sty-kv { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.osd-statisty .sty-kv-row { display: flex; justify-content: space-between; gap: 8px; }
+.osd-statisty .sty-kv dt { display: flex; align-items: center; gap: 6px; color: var(--osd-dim); }
+.osd-statisty .sty-kv dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.osd-statisty .sty-kv--grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; margin-top: 8px; }
+.osd-statisty .sty-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+
+/* ring */
+.osd-statisty .sty-ringrow { display: flex; align-items: center; gap: 16px; }
+.osd-statisty .sty-ringwrap { position: relative; width: 84px; height: 84px; flex: none; }
+.osd-statisty .sty-ring { width: 100%; height: 100%; }
+.osd-statisty .sty-ring-track { fill: none; stroke: var(--sty-track); stroke-width: 9; }
+.osd-statisty .sty-ring-arc { fill: none; stroke-width: 9; stroke-linecap: round; transition: stroke-dasharray 600ms ease; }
+.osd-statisty .sty-ring-value { position: absolute; inset: 0; display: grid; place-items: center; font: 700 19px/1 var(--osd-font); font-variant-numeric: tabular-nums; }
+
+/* sparkline */
+.osd-statisty .sty-spark { width: 100%; height: 48px; margin-top: 8px; overflow: visible; }
+.osd-statisty .sty-spark-line { fill: none; stroke-width: 1.8; stroke-linejoin: round; }
+.osd-statisty .sty-spark-area { opacity: 0.14; }
+
+/* cores */
+.osd-statisty .sty-cores { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; height: 74px; }
+.osd-statisty .sty-core { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; }
+.osd-statisty .sty-core-track { position: relative; flex: 1; border-radius: 5px; background: var(--sty-track); overflow: hidden; }
+.osd-statisty .sty-core-fill {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 0;
+  border-radius: 5px;
+  background: linear-gradient(0deg, #6f8cff, #a57cf0);
+  transition: height 500ms ease;
+}
+.osd-statisty .sty-core--e .sty-core-fill { background: linear-gradient(0deg, #5cc1c4, #7fd6c2); }
+.osd-statisty .sty-core-name { font: 600 9.5px/1 var(--osd-font); color: var(--osd-dim); text-align: center; }
+
+/* apps */
+.osd-statisty .sty-apps { display: flex; flex-direction: column; gap: 6px; }
+.osd-statisty .sty-app { display: flex; align-items: center; gap: 8px; }
+.osd-statisty .sty-app-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 700 11px/1 var(--osd-font);
+  flex: none;
+}
+.osd-statisty .sty-app-icon--0 { background: linear-gradient(160deg, #5aa2ff, #2f6fe0); }
+.osd-statisty .sty-app-icon--1 { background: linear-gradient(160deg, #8f7bf2, #5b45c9); }
+.osd-statisty .sty-app-icon--2 { background: linear-gradient(160deg, #ff7a8a, #e0405a); }
+.osd-statisty .sty-app-name { flex: 1; min-width: 0; }
+.osd-statisty .sty-app-value { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* memory */
+.osd-statisty .sty-stack { display: flex; height: 14px; margin-top: 4px; border-radius: 7px; background: var(--sty-track); overflow: hidden; gap: 2px; }
+.osd-statisty .sty-stack-seg { height: 100%; transition: width 500ms ease; }
+.osd-statisty .sty-pressure { height: 8px; margin: 4px 0 8px; border-radius: 4px; background: var(--sty-track); }
+.osd-statisty .sty-pressure::after { background: linear-gradient(90deg, #5fc46e, #9bd65a); }
+.osd-statisty .sty-pressure.is-warn::after { background: linear-gradient(90deg, #5fc46e, #f2c14e); }
+
+/* power flow */
+.osd-statisty .sty-flow { width: 100%; height: auto; overflow: visible; }
+.osd-statisty .sty-flow-label { font: 600 10px var(--osd-font); fill: var(--osd-text); font-variant-numeric: tabular-nums; }
+.osd-statisty .sty-flow rect { transition: y 500ms ease, height 500ms ease; }
+
+/* fans */
+.osd-statisty .sty-gauges { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.osd-statisty .sty-gaugebox { position: relative; display: flex; flex-direction: column; align-items: center; }
+.osd-statisty .sty-gauge { width: 100%; max-width: 132px; height: auto; }
+.osd-statisty .sty-gauge-track { fill: none; stroke: var(--sty-track); stroke-width: 9; stroke-linecap: round; }
+.osd-statisty .sty-gauge-arc { fill: none; stroke: #5cc1c4; stroke-width: 9; stroke-linecap: round; transition: stroke-dasharray 600ms ease; }
+.osd-statisty .sty-gauge-value { position: absolute; top: 34%; font: 700 17px/1 var(--osd-font); font-variant-numeric: tabular-nums; }
+.osd-statisty .sty-gauge-unit { position: absolute; top: 56%; font-size: 10px; color: var(--osd-dim); }
+.osd-statisty .sty-gauge-name { margin-top: -4px; font-weight: 600; font-size: 12px; }
+
+.osd-statisty .sty-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* small windows and phones */
+@container osd (max-width: 420px) {
+  .osd-statisty .sty-mb-menu { display: none; }
+  .osd-statisty .sty-mb-clock { display: none; }
+  .osd-statisty .sty-area { padding: 6px 6px 8px; }
+  .osd-statisty .sty-panel { padding: 10px; }
+  .osd-statisty .sty-tab { padding: 4px 2px; font-size: 12px; }
+  .osd-statisty .sty-ringwrap { width: 70px; height: 70px; }
+}
+@container osd (max-width: 340px) {
+  .osd-statisty .sty-mb-left { display: none; }
+  .osd-statisty .sty-menubar { justify-content: flex-end; }
+}
+[data-osd-host="phone"] .osd-statisty .sty-area { padding: 0; }
+[data-osd-host="phone"] .osd-statisty .sty-panel { width: 100%; }

@@ -158,8 +158,6 @@ education:
     title: "École Jeannine Manuel"
     degree: "International Baccalaureate Diploma · Paris, France"
     stats:
-      - value: "4.7"
-        key: "IB GPA / 4.0"
       - value: "2×"
         key: "Excellence Award · Top 5%"
     delay: 1

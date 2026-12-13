@@ -4,15 +4,27 @@
    windows, a Finder over the folders in #os-data, and project windows. Other scripts add apps
    (Contact, Terminal, Photos) and project demos through window.OS (below).
 
-   window.OS is created at parse time so os-apps.js can register before the page is ready:
-     OS.register(name, {title, icon, dock, width, height, mount(body, ctx)})   an app window
-     OS.registerDemo(name, {mount(el, ctx)})                                    a demo inside a project window
-     OS.open(name, opts)                                                        open or focus an app
-   mount may return a cleanup function, called when the window closes.
+   window.OS is created at parse time so other scripts can register before the page is ready.
+   The full contract (shapes, routes, ownership) is .claude/plans/rohanos-build.md. In short:
+     OS.register(name, {title, icon, dock, order, width, height, flush, keywords, search, mount(body, ctx, opts)})
+                                         an app window; opts.path is the part of the route after "#name/"
+     OS.registerDemo(name, def)          def.kind: "inline" (inside a project window, mount(el, ctx)),
+                                         "app" (own window, mount(el, ctx)), "script" (Terminal, run(io, args)),
+                                         "web" (Browser page, page: {...}). Lazy demos are listed in
+                                         _data/os_demos.yml and loaded on first open (OS.loadDemo).
+     OS.registerScript(name, def)        = registerDemo with kind "script"
+     OS.registerPage(id, page)           a page the Browser can show
+     OS.registerSpotlight({open, close, toggle, isOpen})   the Spotlight overlay (menu bar button, Cmd/Ctrl+Space)
+     OS.open(name, opts) / OS.openTarget(target)            open or focus things; targets are {kind, ...}
+     OS.parse(hash) / OS.hashFor(target)                    the route grammar, shared with the phone view
+     OS.index() / OS.search(query)                          everything searchable (Spotlight, Terminal)
+     OS.data() / OS.folders() / OS.docs() / OS.demoList() / OS.pages() / OS.page(id, cb) / OS.util
+   mount and run may return a cleanup function, called when the window closes or the script stops.
 
    The engine only boots when <html> has class "os-on" (set by projects.html for a big window and
    a mouse). Then it adds "os-live". If boot fails, "os-on" is removed so the plain list shows.
-   All text from the data goes in with textContent, never innerHTML. Routes: see parseRoute(). */
+   The read-only API (data, index, parse, loadDemo) also works without booting, for the phone view.
+   All text from the data goes in with textContent, never innerHTML. Routes: see parseHash(). */
 
 (function () {
   "use strict";
@@ -20,20 +32,25 @@
   var docEl = document.documentElement;
   var MEDIA = "(min-width: 1024px) and (min-height: 700px) and (pointer: fine)";
   var MIN_W = 320, MIN_H = 220;      // smallest a window can be resized to
-  var KEEP = 80;                     // px of a window that must stay on the desktop sideways
-  var BAR_H = 36;                    // title bar height kept on the desktop at the bottom
+  var EDGES = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];   // resize handles: four sides, four corners
 
   var apps = {};                     // registered apps by name
-  var appOrder = [];                 // registration order (dock order)
+  var appOrder = [];                 // registration order (dock order, after def.order)
   var demos = {};                    // registered demos by name
+  var pages = {}, pageOrder = [];    // Browser pages by id, in registration order
+  var manifest = {}, manifestOrder = [];   // lazy demos from _data/os_demos.yml (#os-data "demos")
+  var loading = {};                  // demo name -> callbacks waiting for its script
+  var spotlight = null;              // the registered Spotlight overlay
 
   var S = {                          // everything the running desktop knows
     live: false, failed: false,
     data: null, root: null, folders: [], byId: {}, aliases: {},
     screen: null, desktop: null, dock: null, appLabel: null, clock: null, clockTimer: 0,
     wins: [], seq: 0, cascade: 0, active: null, finder: null,
-    menuLeft: null, contactItem: null,
+    menuLeft: null, contactItem: null, spotBtn: null,
     quiet: false,                    // true while a route is applied without moving keyboard focus
+    lastHash: "",                    // the hash the desktop last showed (back closes its window)
+    navN: 0,                         // position of the current history entry (history.state.osn)
     expandBtns: [], resizeObs: null
   };
 
@@ -56,6 +73,19 @@
   // "Texty+" -> "texty", "Call Agent" -> "call-agent"
   function slugify(title) {
     return String(title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
+  // Data fields written as HTML ("Investment &amp; AI") -> plain text. A <template> is inert:
+  // nothing in it runs or loads.
+  function plain(html) {
+    var t = document.createElement("template");
+    t.innerHTML = String(html == null ? "" : html);
+    return t.content.textContent.replace(/\s+/g, " ").trim();
+  }
+
+  // Call fn, logging instead of throwing: one broken app must not break the desktop.
+  function safe(fn, a, b) {
+    try { return fn(a, b); } catch (err) { console.error("[os]", err); return null; }
   }
 
   /* ───────────── icons (trusted constants, not data) ───────────── */
@@ -96,6 +126,11 @@
     '<rect x="1" y="2" width="14" height="2.4" rx="1.2"/><rect x="1" y="6.8" width="14" height="2.4" rx="1.2"/>' +
     '<rect x="1" y="11.6" width="14" height="2.4" rx="1.2"/></g></svg>';
 
+  var ICON_SEARCH =
+    '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">' +
+    '<circle cx="6.8" cy="6.8" r="4.6" fill="none" stroke="currentColor" stroke-width="1.8"/>' +
+    '<path d="M10.3 10.3l3.9 3.9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
   /* ───────────── public API ───────────── */
 
   var OS = {
@@ -106,32 +141,95 @@
       if (S.live) {                    // registered after boot: catch up the dock, menu bar and route
         buildDock();
         addContactMenu();
-        if (docEl.classList.contains("os-on") && parseRoute().app === name) quietly(function () { openApp(name); });
+        var t = docEl.classList.contains("os-on") ? parseHash(location.hash) : null;
+        if (t && t.kind === "app" && t.name === name) quietly(function () { openApp(name, { path: t.path, push: false }); });
       }
     },
-    registerDemo: function (name, def) { if (name && def) demos[name] = def; },
-    open: openApp
+    // def.kind defaults to the manifest's kind, else "inline" (mounted inside a project window).
+    registerDemo: function (name, def) {
+      if (!name || !def) return;
+      if (!def.kind) def.kind = manifest[name] ? manifest[name].kind : "inline";
+      demos[name] = def;
+      if (def.kind === "web" && def.page) {
+        var m = manifest[name] || {};
+        OS.registerPage(def.page.id || m.page || name, Object.assign({ demo: name, project: def.project || m.project }, def.page));
+      }
+      var wait = loading[name];
+      if (wait) { delete loading[name]; wait.forEach(function (cb) { safe(cb, def); }); }
+    },
+    registerScript: function (name, def) { if (def) { def.kind = "script"; OS.registerDemo(name, def); } },
+    registerPage: function (id, page) {
+      if (!id || !page) return;
+      if (!pages[id]) pageOrder.push(id);
+      page.id = id;
+      pages[id] = page;
+    },
+    registerSpotlight: function (def) {
+      if (!def || typeof def.open !== "function") return;
+      spotlight = def;
+      if (S.spotBtn) S.spotBtn.hidden = false;
+    },
+    open: function (name, opts) { return openApp(name, opts); },
+    openTarget: function (target, opts) { return openTarget(target, opts); },
+    openDemo: function (name, opts) { return openTarget({ kind: "demo", name: name }, opts); },
+    openProject: function (folderId, slug) { return openProject(folderId, slug, true); },
+    openDoc: function (slug) { return openTarget({ kind: "doc", slug: slug }); },
+    run: function (name) { return openTarget({ kind: "script", name: name }); },
+    loadDemo: loadDemo,
+    getDemo: function (name) { return demos[name] || null; },   // a registered def (inline demos too)
+    demo: demoInfo,
+    demoList: demoList,
+    page: resolvePage,
+    pages: listPages,
+    index: buildIndex,
+    search: search,
+    parse: parseHash,
+    hashFor: hashFor,
+    data: ensureData,
+    folders: function () { ensureData(); return S.folders; },
+    docs: function () { ensureData(); var f = S.byId[docFolderId()]; return f ? f.items : []; },
+    screen: function () { return S.screen; },
+    isLive: function () { return S.live && docEl.classList.contains("os-on"); },
+    media: MEDIA,
+    util: { h: h, clear: clear, slugify: slugify, plain: plain, reduced: reduced }
   };
   window.OS = OS;
 
   /* ───────────── data ───────────── */
 
+  // Parse #os-data once (desktop boot, or the phone view through the read-only API).
+  function ensureData() {
+    if (S.data) return S.data;
+    var el = document.getElementById("os-data");
+    if (!el) return null;
+    S.data = JSON.parse(el.textContent);
+    indexData();
+    return S.data;
+  }
+
   // Index the folders and their items: slug, position (for the monogram colour), lookup key.
+  // An item may set its own slug; otherwise it comes from the title (keep titles stable: routes use them).
   function indexData() {
     var d = S.data;
     S.root = { id: d.root.id || "coding", name: d.root.name, note: d.root.note || "" };
     S.folders = (d.folders || []).map(function (f) {
       var used = {};
-      var folder = { id: f.id, name: f.name, note: f.note || "", items: [] };
+      var folder = { id: f.id, name: f.name, note: f.note || "", type: f.type || "projects", aliases: f.aliases || [], items: [] };
       (f.items || []).forEach(function (item, i) {
-        var slug = slugify(item.title), base = slug, n = 2;
+        if (!item || !item.title) return;
+        var slug = slugify(item.slug || item.title), base = slug, n = 2;
         while (used[slug]) slug = base + "-" + n++;      // keep slugs unique inside a folder
         used[slug] = true;
         folder.items.push({ item: item, folderId: f.id, slug: slug, idx: i, key: f.id + "/" + slug });
       });
       S.byId[f.id] = folder;
-      (f.aliases || []).forEach(function (a) { S.aliases[a] = f.id; });
+      folder.aliases.forEach(function (a) { S.aliases[a] = f.id; });
       return folder;
+    });
+    (d.demos || []).forEach(function (m) {
+      if (!m || !m.name || manifest[m.name]) return;
+      manifest[m.name] = m;
+      manifestOrder.push(m.name);
     });
   }
 
@@ -142,49 +240,278 @@
     return null;
   }
 
+  function docFolderId() {
+    for (var i = 0; i < S.folders.length; i++) if (S.folders[i].type === "documents") return S.folders[i].id;
+    return null;
+  }
+
+  // "apps/aritho" -> the entry, or null
+  function entryForKey(key) {
+    var at = String(key || "").indexOf("/");
+    return at > 0 ? findEntry(key.slice(0, at), key.slice(at + 1)) : null;
+  }
+
+  /* ───────────── demos and pages ───────────── */
+
+  // What is known about a demo: the manifest entry, overlaid by what its file registered.
+  function demoInfo(name) {
+    ensureData();
+    var m = manifest[name], d = demos[name];
+    if (!m && (!d || d.kind === "inline")) return null;
+    var info = Object.assign({ name: name }, m || {});
+    if (d) ["title", "subtitle", "summary", "kind", "project", "width", "height", "page"].forEach(function (k) {
+      if (d[k] != null) info[k] = d[k];
+    });
+    if (!info.title) info.title = name;
+    if (!info.kind) info.kind = "app";
+    return info;
+  }
+
+  // Every non-inline demo: manifest order first, then any registered without a manifest entry.
+  function demoList() {
+    ensureData();
+    var names = manifestOrder.slice();
+    Object.keys(demos).forEach(function (n) { if (demos[n].kind !== "inline" && names.indexOf(n) < 0) names.push(n); });
+    return names.map(demoInfo).filter(Boolean);
+  }
+
+  // Load a lazy demo's script (and style sheet) once, then call cb(def), or cb(null) on failure.
+  function loadDemo(name, cb) {
+    ensureData();
+    cb = cb || function () {};
+    var d = demos[name];
+    if (d && (d.kind !== "inline" || !manifest[name])) { cb(d); return; }
+    var m = manifest[name];
+    if (!m || !m.src) { cb(null); return; }
+    if (loading[name]) { loading[name].push(cb); return; }
+    loading[name] = [cb];
+    if (m.css && !document.querySelector('link[data-os-demo="' + name + '"]')) {
+      var link = h("link", null, null, { rel: "stylesheet", href: m.css, "data-os-demo": name });
+      document.head.appendChild(link);
+    }
+    var fail = function () {
+      var wait = loading[name];
+      if (!wait) return;
+      delete loading[name];
+      console.error("[os] demo could not load:", name);
+      wait.forEach(function (fn) { safe(fn, null); });
+    };
+    var script = h("script", null, null, { src: m.src, "data-os-demo": name });
+    script.async = true;
+    script.onerror = fail;
+    // A file that loads but never registers: give up after the script has run.
+    script.onload = function () { setTimeout(function () { if (loading[name]) fail(); }, 0); };
+    setTimeout(fail, 15000);
+    document.head.appendChild(script);
+  }
+
+  // A Browser page by id: registered pages at once; a lazy web demo's page after its file loads.
+  function resolvePage(id, cb) {
+    cb = cb || function () {};
+    if (pages[id]) { cb(pages[id]); return; }
+    var owner = null;
+    manifestOrder.forEach(function (n) { var m = manifest[n]; if (m.kind === "web" && (m.page || n) === id) owner = n; });
+    if (!owner) { cb(null); return; }
+    loadDemo(owner, function () { cb(pages[id] || null); });
+  }
+
+  // Registered pages, plus stubs for lazy web demos whose files have not loaded yet.
+  function listPages() {
+    ensureData();
+    var out = pageOrder.map(function (id) { return pages[id]; });
+    manifestOrder.forEach(function (n) {
+      var m = manifest[n], id = m.page || n;
+      if (m.kind === "web" && !pages[id]) out.push({ id: id, title: m.title, address: m.address || "", group: "demos", demo: n, project: m.project, stub: true });
+    });
+    return out;
+  }
+
+  /* ───────────── search index ───────────── */
+
+  var KIND_RANK = { app: 0, project: 1, doc: 2, demo: 3, page: 4, album: 5, folder: 6 };
+
+  function words(list) {
+    return list.map(function (v) { return Array.isArray(v) ? v.join(" ") : v == null ? "" : String(v); }).join(" ");
+  }
+
+  // Everything Spotlight and the Terminal can find: [{id, kind, title, subtitle, keywords, icon, target, route}]
+  function buildIndex() {
+    if (!ensureData()) return [];
+    var out = [];
+    function add(e) { e.route = hashFor(e.target); out.push(e); }
+    S.folders.forEach(function (folder) {
+      add({ id: "folder:" + folder.id, kind: "folder", title: folder.name, subtitle: "Folder · " + plural(folder.items.length, "item"),
+        keywords: words([folder.id, folder.aliases]), target: { kind: "folder", id: folder.id } });
+      folder.items.forEach(function (entry) {
+        var it = entry.item, doc = folder.type === "documents";
+        add({
+          id: (doc ? "doc:" : "project:") + entry.key, kind: doc ? "doc" : "project", title: plain(it.title),
+          subtitle: doc ? (it.kind_label || "Document") : folder.name,
+          keywords: plain(words([entry.slug, it.eyebrow, it.status, it.stack, it.tags, it.date, it.description, it.text])),
+          icon: it.icon && it.icon.src ? { src: it.icon.src } : null,
+          target: doc ? { kind: "doc", folder: folder.id, slug: entry.slug } : { kind: "project", folder: folder.id, slug: entry.slug }
+        });
+      });
+    });
+    var albums = (S.data.photos && S.data.photos.albums) || [];
+    albums.forEach(function (a) {
+      add({ id: "album:" + a.id, kind: "album", title: a.name, subtitle: "Photos album · " + plural((a.items || []).length, "photo"),
+        keywords: words([a.id, "photos photography"]), target: { kind: "album", id: a.id } });
+    });
+    appOrder.forEach(function (name) {
+      var def = apps[name];
+      if (def.search === false) return;
+      add({ id: "app:" + name, kind: "app", title: def.title || name, subtitle: def.subtitle || "App",
+        keywords: words([name, def.keywords]), target: { kind: "app", name: name } });
+    });
+    demoList().forEach(function (d) {
+      var label = d.kind === "script" ? "Script demo · runs in Terminal" : d.kind === "web" ? "Web demo · opens in Browser" : "App demo";
+      add({ id: "demo:" + d.name, kind: "demo", title: d.title + " demo", subtitle: label,
+        keywords: words([d.name, d.summary, "demo try sample"]), target: { kind: "demo", name: d.name } });
+    });
+    listPages().forEach(function (p) {
+      if (p.demo && demoInfo(p.demo)) return;            // already listed as its demo
+      add({ id: "page:" + p.id, kind: "page", title: p.title || p.id, subtitle: p.address || "Web page",
+        keywords: words([p.id, p.date, p.group, p.keywords]), target: { kind: "page", id: p.id } });
+    });
+    return out;
+  }
+
+  // Ranked matches for a query: every word must match the title, keywords or subtitle.
+  function search(query, limit) {
+    var q = String(query || "").toLowerCase().trim();
+    if (!q) return [];
+    var terms = q.split(/\s+/);
+    var scored = [];
+    buildIndex().forEach(function (e) {
+      var title = e.title.toLowerCase(), rest = (e.keywords + " " + e.subtitle).toLowerCase(), score = 0;
+      for (var i = 0; i < terms.length; i++) {
+        var t = terms[i], s = 0;
+        if (title === q) s = 100;
+        else if (title.indexOf(t) === 0) s = 80;
+        else if ((" " + title).indexOf(" " + t) >= 0 || title.indexOf("-" + t) >= 0) s = 60;
+        else if (title.indexOf(t) >= 0) s = 40;
+        else if ((" " + rest).indexOf(" " + t) >= 0) s = 20;
+        else if (rest.indexOf(t) >= 0) s = 10;
+        if (!s) return;
+        score += s;
+      }
+      scored.push({ e: e, s: score });
+    });
+    scored.sort(function (a, b) {
+      return b.s - a.s || KIND_RANK[a.e.kind] - KIND_RANK[b.e.kind] || a.e.title.localeCompare(b.e.title);
+    });
+    return scored.slice(0, limit || 12).map(function (x) { return x.e; });
+  }
+
   /* ───────────── routes ───────────── */
+  /* Grammar (the hash after the page URL):
+       ""                       Finder at the root            #<folder>         Finder at a folder
+       #<folder>/<slug>         a project window, or a document in Preview when the folder is Documents
+       #<app>                   an app window                 #<app>/<path>     an app at a path:
+                                #photos/<album>, #browser/<page>, #terminal/run/<script>
+       #demo/<name>             an app demo's window
+     Targets ({kind, ...}) are the same places as objects: folder {id}, project {folder, slug},
+     doc {slug}, app {name, path}, demo {name}, album {id}, page {id}, script {name}. */
 
   function currentUrl() { return location.pathname + location.search + location.hash; }
+  function urlForHash(hash) { return location.pathname + location.search + (hash || ""); }
 
-  // folder id (+ slug) -> url; the root has no hash.
-  function urlFor(folderId, slug) {
-    if (!folderId || folderId === S.root.id) return location.pathname + location.search;
-    return location.pathname + location.search + "#" + folderId + (slug ? "/" + slug : "");
+  // Each entry the desktop pushes carries its position ({osn}), so popstate can tell back from forward.
+  function navIndex(state) { return state && typeof state.osn === "number" ? state.osn : 0; }
+
+  function pushHash(hash) {
+    var url = urlForHash(hash);
+    if (url !== currentUrl()) history.pushState({ osn: ++S.navN }, "", url);
+    S.lastHash = hash || "";
   }
 
-  function pushUrl(folderId, slug) {
-    var url = urlFor(folderId, slug);
-    if (url !== currentUrl()) history.pushState(null, "", url);
+  function replaceHash(hash) {
+    var url = urlForHash(hash);
+    if (url !== currentUrl()) history.replaceState({ osn: S.navN }, "", url);
+    S.lastHash = hash || "";
   }
 
-  function replaceUrl(folderId, slug) {
-    var url = urlFor(folderId, slug);
-    if (url !== currentUrl()) history.replaceState(null, "", url);
-  }
+  function folderHash(folderId) { return hashFor({ kind: "folder", id: folderId }); }
 
-  // location.hash -> {folder, slug, app, alias, recognised}. An unknown hash means the root at boot,
-  // but recognised is false so popstate can ignore it (in-page anchors such as the skip link).
-  function parseRoute() {
+  // "#..." -> target, or null when the hash is not a desktop route (the skip link, an anchor).
+  function parseHash(hash) {
+    if (!ensureData()) return null;
     var raw = "";
-    try { raw = decodeURIComponent(location.hash.replace(/^#/, "")); } catch (e) { raw = ""; }
+    try { raw = decodeURIComponent(String(hash == null ? "" : hash).replace(/^#/, "")); } catch (e) { return null; }
+    if (raw === "") return { kind: "folder", id: S.root.id };
     var parts = raw.split("/"), first = parts[0];
-    var route = { folder: S.root.id, slug: null, app: null, alias: false, recognised: raw === "" };
     var id = S.byId[first] ? first : S.aliases[first];
     if (id) {
-      route.folder = id;
-      route.recognised = true;
-      route.alias = !S.byId[first];
-      if (parts[1] && findEntry(id, parts[1])) route.slug = parts[1];
-    } else if (first && first !== "finder" && apps[first]) {
-      route.app = first;
-      route.recognised = true;
+      var alias = !S.byId[first], entry = parts[1] ? findEntry(id, parts[1]) : null;
+      if (!entry) return { kind: "folder", id: id, alias: alias };
+      return { kind: S.byId[id].type === "documents" ? "doc" : "project", folder: id, slug: entry.slug, alias: alias };
     }
-    return route;
+    if (first === "demo") return parts[1] && demoInfo(parts[1]) ? { kind: "demo", name: parts[1] } : null;
+    if (first !== "finder" && apps[first]) return { kind: "app", name: first, path: parts.slice(1).join("/") };
+    return null;
+  }
+
+  // target -> "#..." ("" for the root).
+  function hashFor(t) {
+    if (!t || !ensureData()) return "";
+    switch (t.kind) {
+      case "folder": return t.id && t.id !== S.root.id ? "#" + t.id : "";
+      case "project": return "#" + t.folder + "/" + t.slug;
+      case "doc": return docFolderId() ? "#" + (t.folder || docFolderId()) + "/" + t.slug : "";
+      case "album": return "#photos/" + t.id;
+      case "page": return "#browser/" + t.id;
+      case "script": return "#terminal/run/" + t.name;
+      case "demo": {
+        var d = demoInfo(t.name);
+        if (!d) return "";
+        return d.kind === "script" ? "#terminal/run/" + t.name : d.kind === "web" ? "#browser/" + (d.page || t.name) : "#demo/" + t.name;
+      }
+      case "app":
+        if (t.name === "finder") return "";
+        if (t.name === "preview" && t.path) return hashFor({ kind: "doc", slug: t.path });
+        return "#" + t.name + (t.path ? "/" + t.path : "");
+    }
+    return "";
+  }
+
+  // Reduce a target to the window that shows it: album/page/script become app paths, a demo
+  // becomes its script or page when it is one, Preview at a path becomes the document.
+  function normalize(t) {
+    if (!t) return null;
+    switch (t.kind) {
+      case "album": return { kind: "app", name: "photos", path: t.id };
+      case "page": return { kind: "app", name: "browser", path: t.id };
+      case "script": return { kind: "app", name: "terminal", path: "run/" + t.name };
+      case "doc": return { kind: "doc", folder: t.folder || docFolderId(), slug: t.slug };
+      case "demo": {
+        var d = demoInfo(t.name);
+        if (d && d.kind === "script") return normalize({ kind: "script", name: t.name });
+        if (d && d.kind === "web") return normalize({ kind: "page", id: d.page || t.name });
+        return t;
+      }
+      case "app":
+        if (t.name === "preview" && t.path) return { kind: "doc", folder: docFolderId(), slug: t.path };
+        return t;
+    }
+    return t;
+  }
+
+  // The window a route is shown in: {app, key}.
+  function windowKey(t) {
+    t = normalize(t);
+    if (!t) return null;
+    if (t.kind === "folder") return { app: "finder", key: "finder" };
+    if (t.kind === "project") return { app: "project", key: t.folder + "/" + t.slug };
+    if (t.kind === "doc") return { app: "preview", key: "preview" };
+    if (t.kind === "demo") return { app: "demo", key: t.name };
+    if (t.kind === "app") return { app: t.name, key: t.name };
+    return null;
   }
 
   // An alias hash (#side-projects/x) becomes its canonical one, so closing the project resets the URL.
-  function canonicalise(route) {
-    if (route.alias) history.replaceState(null, "", urlFor(route.folder, route.slug));
+  function canonicalise(t) {
+    if (t && t.alias) replaceHash(hashFor(t));
   }
 
   // Run fn without moving keyboard focus (boot and popstate are not the user opening a window).
@@ -194,23 +521,47 @@
     try { fn(); } finally { S.quiet = prev; }
   }
 
-  // Put the desktop in the state a route describes. Never changes the URL.
-  function applyRoute(route) {
-    openFinder(route.folder, false);
-    if (route.slug) openProjectWindow(route.folder, route.slug);
-    if (route.app) openApp(route.app);
+  // Put the desktop in the state a route describes. Never changes the URL. At boot the Finder
+  // always opens behind; on back/forward it only follows folder, project and document routes.
+  function applyRoute(target, boot) {
+    var t = normalize(target);
+    if (!t) return;
+    var folder = t.kind === "folder" ? t.id : (t.kind === "project" || t.kind === "doc") ? t.folder : null;
+    if (folder) openFinder(folder, false);
+    else if (boot) openFinder(S.root.id, false);
+    if (t.kind === "project") openProjectWindow(t.folder, t.slug);
+    else if (t.kind === "doc") openDoc(t.slug, false);
+    else if (t.kind === "app") openApp(t.name, { path: t.path || "", push: false });
+    else if (t.kind === "demo") openDemo(t.name, { push: false });
   }
 
-  function onPopState() {
+  // Back: close the window the URL is leaving (unless the new route shows the same window, e.g. the
+  // Browser going back a page), then show the new route. Forward only reopens. A hash typed into the
+  // address bar counts as a step forward.
+  function onPopState(e) {
     if (!S.live || !docEl.classList.contains("os-on")) return;
-    var route = parseRoute();
-    if (!route.recognised) return;          // a foreign hash (skip link, anchor): leave the desktop alone
-    canonicalise(route);
+    var st = e && e.state, back = false;
+    if (st && typeof st.osn === "number") { back = st.osn < S.navN; S.navN = st.osn; }
+    else { S.navN++; history.replaceState({ osn: S.navN }, "", currentUrl()); }   // a new entry: typed or a link
+    var t = parseHash(location.hash);
+    if (!t) return;                         // a foreign hash (skip link, anchor): leave the desktop alone
+    var leaving = S.lastHash;
+    canonicalise(t);
+    S.lastHash = location.hash;
     quietly(function () {
-      syncFinderHistory(route.folder);
-      if (!route.slug) closeRoutedProjects();
-      applyRoute(route);
+      if (t.kind === "folder") syncFinderHistory(t.id);
+      var from = back ? windowForRoute(leaving) : null, dest = windowKey(t);
+      if (from && !(dest && from.app === dest.app && from.key === dest.key)) closeWindow(from);
+      applyRoute(t, false);
     });
+  }
+
+  function windowForRoute(hash) {
+    for (var i = S.wins.length - 1; i >= 0; i--) {
+      var w = S.wins[i];
+      if (w.app !== "finder" && w.route != null && w.route === hash) return w;
+    }
+    return null;
   }
 
   // Browser back/forward to a folder next to the Finder's place in its own history: step there
@@ -226,9 +577,19 @@
     renderFinder();
   }
 
-  // Back button from a project's route to its folder: the routed project windows go away.
-  function closeRoutedProjects() {
-    S.wins.slice().forEach(function (w) { if (w.app === "project" && w.routed) closeWindow(w); });
+  // Open whatever a target names, from the UI or an app. Pushes its URL unless opts.push is false.
+  function openTarget(target, opts) {
+    if (!S.live) return null;
+    var t = normalize(target), push = !(opts && opts.push === false);
+    if (!t) return null;
+    switch (t.kind) {
+      case "folder": return openFinder(t.id, push);
+      case "project": return openProject(t.folder, t.slug, push);
+      case "doc": return openDoc(t.slug, push);
+      case "app": return openApp(t.name, { path: t.path || "", push: push });
+      case "demo": return openDemo(t.name, { push: push });
+    }
+    return null;
   }
 
   /* ───────────── window manager ───────────── */
@@ -249,11 +610,11 @@
     return top > size.h / 2 ? top - 8 : size.h;
   }
 
-  // Move a window, keeping its title bar on the desktop.
+  // Move a window, keeping all of it on the desktop.
   function place(rec, x, y) {
-    var size = sizeOrDefault(), w = rec.el.offsetWidth;
-    rec.el.style.left = clamp(x, KEEP - w, size.w - KEEP) + "px";
-    rec.el.style.top = clamp(y, 0, size.h - BAR_H) + "px";
+    var size = sizeOrDefault(), w = rec.el.offsetWidth, hgt = rec.el.offsetHeight;
+    rec.el.style.left = clamp(x, 0, Math.max(0, size.w - w)) + "px";
+    rec.el.style.top = clamp(y, 0, Math.max(0, size.h - hgt)) + "px";
   }
 
   function setSize(rec, w, hgt) {
@@ -283,7 +644,8 @@
     });
     var rec = {
       id: id, app: spec.app, key: spec.key, label: spec.label || spec.title, el: el, alive: true,
-      opener: document.activeElement, cleanup: null, minimized: false, zoomed: false, rect: null
+      opener: document.activeElement, cleanup: null, minimized: false, zoomed: false, rect: null,
+      route: null, path: "", onRoute: null, quietOpen: S.quiet
     };
     var bar = h("div", "os-titlebar");
     var title = h("h2", "os-window-title", spec.title, { id: id + "-title" });
@@ -291,9 +653,13 @@
     bar.appendChild(title);
     if (spec.tools) { rec.tools = h("div", "os-titlebar-tools"); bar.appendChild(rec.tools); }
     rec.titleEl = title;
-    rec.body = h("div", "os-window-body");
-    var grip = h("div", "os-resize");
-    el.appendChild(bar); el.appendChild(rec.body); el.appendChild(grip);
+    rec.body = h("div", "os-window-body" + (spec.flush ? " os-window-body--flush" : ""));
+    el.appendChild(bar); el.appendChild(rec.body);
+    EDGES.forEach(function (dir) {
+      var grip = h("div", "os-resize os-resize--" + dir, null, { "data-edge": dir, "aria-hidden": "true" });
+      grip.addEventListener("pointerdown", function (e) { startResize(rec, grip, dir, e); });
+      el.appendChild(grip);
+    });
 
     var dim = defaultSize(spec, size, startPosition(spec, size));
     el.style.width = dim.w + "px";
@@ -306,7 +672,6 @@
     if (el.offsetHeight > room) el.style.height = room + "px";
 
     bar.addEventListener("pointerdown", function (e) { startDrag(rec, bar, e); });
-    grip.addEventListener("pointerdown", function (e) { startResize(rec, grip, e); });
     bar.addEventListener("dblclick", function (e) { if (!e.target.closest("button, a")) toggleZoom(rec); });
     el.addEventListener("pointerdown", function () { raise(rec); }, true);
 
@@ -396,11 +761,19 @@
     S.wins.forEach(function (w) { w.el.classList.remove("is-active"); });
   }
 
+  // Closing the window the URL names puts the URL back on its folder (projects, documents) or on
+  // the Finder's folder, so a shared link never points at a closed window.
+  function fallbackHash(rec) {
+    if (rec.folder) return folderHash(rec.folder);
+    return S.finder && S.finder.rec.alive ? folderHash(S.finder.loc) : "";
+  }
+
   function closeWindow(rec) {
     if (!rec.alive) return;
     rec.alive = false;
     if (typeof rec.cleanup === "function") { try { rec.cleanup(); } catch (e) { console.error(e); } }
     if (rec.onClose) rec.onClose();
+    if (rec.app !== "finder" && rec.route != null && currentUrl() === urlForHash(rec.route)) replaceHash(fallbackHash(rec));
     var i = S.wins.indexOf(rec);
     if (i >= 0) S.wins.splice(i, 1);
     if (rec.el.parentNode) rec.el.parentNode.removeChild(rec.el);
@@ -481,14 +854,27 @@
     bar.addEventListener("pointercancel", end);
   }
 
-  function startResize(rec, grip, e) {
+  // Resize from any side or corner: the dragged edges move, the opposite ones stay put, and every
+  // edge stays on the desktop.
+  function startResize(rec, grip, dir, e) {
     if (e.button !== 0 || rec.zoomed) return;
     e.preventDefault();
     e.stopPropagation();
     raise(rec);
-    var z = screenZoom(), sx = e.clientX, sy = e.clientY, sw = rec.el.offsetWidth, sh = rec.el.offsetHeight;
+    var el = rec.el, z = screenZoom(), sx = e.clientX, sy = e.clientY;
+    var r0 = { l: el.offsetLeft, t: el.offsetTop, r: el.offsetLeft + el.offsetWidth, b: el.offsetTop + el.offsetHeight };
     grip.setPointerCapture(e.pointerId);
-    function move(ev) { setSize(rec, sw + (ev.clientX - sx) / z, sh + (ev.clientY - sy) / z); }
+    function move(ev) {
+      var size = sizeOrDefault(), dx = (ev.clientX - sx) / z, dy = (ev.clientY - sy) / z;
+      var minW = Math.min(MIN_W, size.w), minH = Math.min(MIN_H, size.h);
+      var l = r0.l, t = r0.t, r = r0.r, b = r0.b;
+      if (dir.indexOf("e") >= 0) r = clamp(r + dx, l + minW, size.w);
+      if (dir.indexOf("w") >= 0) l = clamp(l + dx, 0, r - minW);
+      if (dir.indexOf("s") >= 0) b = clamp(b + dy, t + minH, size.h);
+      if (dir.indexOf("n") >= 0) t = clamp(t + dy, 0, b - minH);
+      el.style.left = l + "px"; el.style.top = t + "px";
+      el.style.width = (r - l) + "px"; el.style.height = (b - t) + "px";
+    }
     function end(ev) {
       grip.removeEventListener("pointermove", move);
       grip.removeEventListener("pointerup", end);
@@ -524,39 +910,132 @@
     S.wins.forEach(function (rec) { if (!rec.minimized) fitWindow(rec); });
   }
 
-  // The context an app or a demo gets.
+  // The context an app or a demo gets (the phone view builds the same shape with host "phone").
   function makeCtx(rec, item) {
     return {
-      data: S.data, item: item,
+      host: "desktop",
+      data: S.data, item: item || null,
+      reduced: reduced(),
       win: {
         el: rec.el,
+        body: rec.body,
         close: function () { closeWindow(rec); },
-        setTitle: function (text) { rec.titleEl.textContent = text; rec.label = text; if (S.active === rec) S.appLabel.textContent = text; }
+        setTitle: function (text) { rec.titleEl.textContent = text; rec.label = text; if (S.active === rec) S.appLabel.textContent = text; },
+        isFront: function () { return S.active === rec; }
       },
-      open: openApp,
-      openProject: function (folderId, slug) { openProject(folderId, slug, true); }
+      open: function (name, opts) { return openApp(name, opts); },
+      openTarget: function (target, opts) { return openTarget(target, opts); },
+      openProject: function (folderId, slug) { openProject(folderId, slug, true); },
+      // Later route changes into this window (back/forward, a link while it is open): fn(path).
+      onRoute: function (fn) { rec.onRoute = typeof fn === "function" ? fn : null; },
+      // The window moved to a new path (a Browser page, a Photos album): record it in the URL.
+      setRoute: function (path, o) {
+        if (!rec.alive || rec.app === "demo" || rec.app === "project") return;
+        rec.path = path == null ? "" : String(path);
+        rec.route = hashFor({ kind: "app", name: rec.app, path: rec.path });
+        if (!S.quiet) (o && o.replace ? replaceHash : pushHash)(rec.route);
+      }
     };
   }
 
   /* ───────────── registered apps ───────────── */
 
-  // Open (or focus) a registered app. "finder" is built in. Returns the window record.
+  // Push a window's route unless this is a quiet route change or the caller said not to.
+  function maybePush(rec, opts) {
+    if (!S.quiet && !(opts && opts.push === false) && rec.route != null) pushHash(rec.route);
+  }
+
+  // Open (or focus) a registered app, optionally at a path. "finder" is built in. Returns the window record.
   function openApp(name, opts) {
     if (!S.live) return null;
-    if (name === "finder") return openFinder(opts && opts.folder, !!(opts && opts.push));
+    opts = opts || {};
+    if (name === "finder") return openFinder(opts.folder, !!opts.push);
     var def = apps[name];
     if (!def) return null;
+    var path = opts.path != null ? String(opts.path) : null;
     var rec = findWindow(name, name);
-    if (rec) { focusWindow(rec); return rec; }
-    rec = createWindow({ app: name, key: name, title: def.title || name, width: def.width || 520, height: def.height || 420 });
+    if (rec) {
+      if (path !== null && path !== rec.path) {
+        rec.path = path;
+        rec.route = hashFor({ kind: "app", name: name, path: path });
+        if (rec.onRoute) safe(rec.onRoute, path);
+      }
+      maybePush(rec, opts);
+      focusWindow(rec);
+      return rec;
+    }
+    rec = createWindow({ app: name, key: name, title: def.title || name, width: def.width || 520, height: def.height || 420,
+      flush: !!def.flush, tools: !!def.tools });
+    rec.path = path || "";
+    rec.route = hashFor({ kind: "app", name: name, path: rec.path });
+    if (name === "preview" && rec.path) rec.folder = docFolderId();
+    maybePush(rec, opts);
     try {
-      rec.cleanup = def.mount(rec.body, makeCtx(rec), opts);
+      rec.cleanup = def.mount(rec.body, makeCtx(rec), { path: rec.path, tools: rec.tools || null });
     } catch (err) {
       console.error("[os] app failed:", name, err);
       rec.body.appendChild(h("p", "os-app-error", "This app could not start."));
     }
     focusInside(rec);
     return rec;
+  }
+
+  // A document opens in Preview (registered by os-preview.js).
+  function openDoc(slug, push) {
+    var folder = docFolderId();
+    if (!S.live || !folder || !findEntry(folder, slug)) return null;
+    var rec = openApp("preview", { path: slug, push: push });
+    if (rec) rec.folder = folder;
+    return rec;
+  }
+
+  /* ───────────── demo windows ───────────── */
+
+  // An app demo in its own window, loaded on first open. Script and web demos go to the Terminal
+  // and the Browser instead. The title bar says it runs on sample data and links to the project.
+  function openDemo(name, opts) {
+    var info = demoInfo(name);
+    if (!S.live || !info) return null;
+    if (info.kind === "script" || info.kind === "web") return openTarget({ kind: "demo", name: name }, opts);
+    var rec = findWindow("demo", name);
+    if (rec) { maybePush(rec, opts); focusWindow(rec); return rec; }
+    rec = createWindow({ app: "demo", key: name, title: info.title, width: info.width || 640, height: info.height || 480, tools: true, flush: true });
+    rec.route = "#demo/" + name;
+    rec.el.classList.add("os-window--demo");
+    buildDemoTools(rec, info);
+    maybePush(rec, opts);
+    var host = h("div", "os-demo-host", null, { "data-osd-host": "desktop", "data-demo": name });
+    host.appendChild(h("p", "os-demo-loading", "Opening " + info.title + "…"));
+    rec.body.appendChild(host);
+    var entry = entryForKey(info.project);
+    loadDemo(name, function (def) {
+      if (!rec.alive) return;
+      clear(host);
+      if (!def || typeof def.mount !== "function") { host.appendChild(h("p", "os-app-error", "This demo could not start.")); return; }
+      try {
+        var cleanup = def.mount(host, makeCtx(rec, entry ? entry.item : null));
+        if (typeof cleanup === "function") rec.cleanup = cleanup;
+      } catch (err) {
+        console.error("[os] demo failed:", name, err);
+        host.appendChild(h("p", "os-app-error", "This demo could not start."));
+      }
+      // Move focus in only if the visitor opened it and is still on this window.
+      var a = document.activeElement;
+      if (!rec.quietOpen && S.active === rec && (a === rec.el || rec.el.contains(a) || a === document.body)) focusInside(rec);
+    });
+    focusInside(rec);
+    return rec;
+  }
+
+  function buildDemoTools(rec, info) {
+    var tools = rec.tools;
+    tools.appendChild(h("span", "os-demo-chip", "Sample data", { title: "A demo with made-up data. Nothing here is saved or sent." }));
+    var entry = entryForKey(info.project);
+    if (entry) {
+      var about = h("button", "os-demo-about", "About " + plain(entry.item.title), { type: "button" });
+      about.addEventListener("click", function () { openProject(entry.folderId, entry.slug, true); });
+      tools.appendChild(about);
+    }
   }
 
   function findWindow(app, key) {
@@ -587,28 +1066,46 @@
     return box;
   }
 
+  // A document: its thumbnail if it has one, else a page with a folded corner and its type (PDF).
+  function docIcon(entry) {
+    var box = h("span", "os-item-icon"), item = entry.item;
+    if (item.thumb && item.thumb.src) {
+      box.classList.add("os-item-icon--thumb");
+      box.appendChild(h("img", null, null, { src: item.thumb.src, alt: "", loading: "lazy" }));
+    } else {
+      var page = h("span", "os-icon-doc", null, { "data-type": item.kind || "pdf" });
+      page.appendChild(h("span", "os-icon-doc-label", (item.kind === "images" || item.kind === "image" ? "IMG" : "PDF")));
+      box.appendChild(page);
+    }
+    return box;
+  }
+
+  function docMeta(item) {
+    if (item.kind_label) return item.kind_label;
+    if (item.kind === "images") return plural((item.pages || []).length, "page");
+    if (item.kind === "image") return "Image";
+    return "PDF document";
+  }
+
   /* ───────────── project windows ───────────── */
 
   // Open a project from the UI or an app: updates the URL, then shows the window.
   function openProject(folderId, slug, push) {
     if (!S.live || !findEntry(folderId, slug)) return null;
-    if (push) pushUrl(folderId, slug);
-    return openProjectWindow(folderId, slug);
+    var rec = openProjectWindow(folderId, slug);
+    if (push && rec) pushHash(rec.route);
+    return rec;
   }
 
   function openProjectWindow(folderId, slug) {
     var entry = findEntry(folderId, slug);
     if (!entry) return null;
     var rec = findWindow("project", entry.key);
-    if (rec) { rec.routed = true; focusWindow(rec); return rec; }
-    rec = createWindow({ app: "project", key: entry.key, title: entry.item.title });
-    rec.routed = true;
+    if (rec) { focusWindow(rec); return rec; }
+    rec = createWindow({ app: "project", key: entry.key, title: plain(entry.item.title) });
     rec.entry = entry;
-    rec.route = urlFor(folderId, slug);
-    rec.onClose = function () {
-      // closing the project: put the URL back on its folder
-      if (rec.routed && currentUrl() === rec.route) replaceUrl(folderId);
-    };
+    rec.folder = folderId;
+    rec.route = hashFor({ kind: "project", folder: folderId, slug: entry.slug });
     rec.body.appendChild(buildProject(entry, rec));
     focusInside(rec);
     return rec;
@@ -625,10 +1122,12 @@
     return fig;
   }
 
+  // Window layout: head, "Try it" row, then either the structured `window:` fields from
+  // _data/projects.yml or (older items) the _details page body and one image, the inline demo, links.
   function buildProject(entry, rec) {
-    var item = entry.item, root = h("div", "os-project");
+    var item = entry.item, root = h("div", "os-project"), w = item.window || null;
     var detail = item.url && S.data.details && S.data.details[item.url];
-    var detailHtml = detail && detail.html ? detail.html : "";
+    var detailHtml = !w && detail && detail.html ? detail.html : "";
     var head = h("header", "os-project-head");
     head.appendChild(projectIcon(entry));
     var info = h("div");
@@ -651,18 +1150,104 @@
     }
     head.appendChild(info);
     root.appendChild(head);
-    if (item.text && !detailHtml) root.appendChild(h("p", "os-project-text", item.text));
+    var tryRow = tryItRow(entry);
+    if (tryRow) root.appendChild(tryRow);
+    if (w) buildWindowDetail(root, w, item);
+    else if (item.text && !detailHtml) root.appendChild(h("p", "os-project-text", item.text));
     if (detailHtml) {
       var box = h("div", "os-project-detail");
       box.innerHTML = detailHtml;              // site-owned html rendered from _details, not user data
       root.appendChild(box);
     }
-    var image = item.image && item.image.src ? item.image : detail && detail.image && detail.image.src ? detail.image : null;
-    if (image) root.appendChild(figureFor(image));
-    if (item.demo && demos[item.demo]) mountDemo(root, item, rec);
+    if (!(w && w.gallery && w.gallery.length)) {
+      var image = item.image && item.image.src ? item.image : detail && detail.image && detail.image.src ? detail.image : null;
+      if (image) root.appendChild(figureFor(image));
+    }
+    if (item.demo && demos[item.demo] && demos[item.demo].kind === "inline") mountDemo(root, item, rec);
     var links = projectLinks(item);
     if (links) root.appendChild(links);
     return root;
+  }
+
+  // Buttons for the demos and Browser pages that belong to this project.
+  function tryItRow(entry) {
+    var acts = [];
+    demoList().forEach(function (d) {
+      if (d.project !== entry.key) return;
+      var label = d.kind === "script" ? "Run in Terminal" : d.kind === "web" ? "Open in Browser" : "Open the demo";
+      acts.push({ label: label, target: { kind: "demo", name: d.name } });
+    });
+    listPages().forEach(function (p) {
+      if (p.project === entry.key && !(p.demo && demoInfo(p.demo))) acts.push({ label: p.button || "Open in Browser", target: { kind: "page", id: p.id } });
+    });
+    if (!acts.length) return null;
+    var row = h("div", "os-project-try");
+    var btns = h("div", "os-project-try-btns");
+    acts.forEach(function (a) {
+      var b = h("button", "os-button", a.label, { type: "button" });
+      b.addEventListener("click", function () { openTarget(a.target); });
+      btns.appendChild(b);
+    });
+    row.appendChild(btns);
+    row.appendChild(h("p", "os-project-try-note", "Runs here on made-up sample data. Nothing is saved or sent."));
+    return row;
+  }
+
+  // The structured project fields (all plain text): summary, figures, gallery, what / why / how, facts, note.
+  function buildWindowDetail(root, w, item) {
+    if (w.summary) root.appendChild(h("p", "os-project-lede", w.summary));
+    if (w.figures && w.figures.length) {
+      var stats = h("dl", "os-project-stats");
+      w.figures.forEach(function (f) {
+        var cell = h("div", "os-project-stat");
+        cell.appendChild(h("dt", null, f.key));
+        cell.appendChild(h("dd", null, f.value));
+        stats.appendChild(cell);
+      });
+      root.appendChild(stats);
+    }
+    if (w.gallery && w.gallery.length) root.appendChild(buildGallery(w.gallery, item));
+    [["What it does", w.what], ["Why I built it", w.why], ["How it works", w.how]].forEach(function (s) {
+      if (!s[1] || (Array.isArray(s[1]) && !s[1].length)) return;
+      var sec = h("section", "os-project-section");
+      sec.appendChild(h("h4", "os-project-h", s[0]));
+      if (Array.isArray(s[1])) {
+        var ul = h("ul", "os-project-bullets");
+        s[1].forEach(function (line) { ul.appendChild(h("li", null, line)); });
+        sec.appendChild(ul);
+      } else sec.appendChild(h("p", null, s[1]));
+      root.appendChild(sec);
+    });
+    if (w.facts && w.facts.length) {
+      var dl = h("dl", "os-project-facts");
+      w.facts.forEach(function (f) {
+        dl.appendChild(h("dt", null, f.key));
+        dl.appendChild(h("dd", null, f.value));
+      });
+      root.appendChild(dl);
+    }
+    if (w.note) root.appendChild(h("p", "os-project-note", w.note));
+  }
+
+  // A row of screenshots that scrolls sideways (arrow keys work once it has focus).
+  function buildGallery(list, item) {
+    var strip = h("div", "os-gallery", null, { role: "region", tabindex: "0", "aria-label": "Screenshots of " + plain(item.title) });
+    list.forEach(function (g) {
+      if (!g || !g.src) return;
+      var fig = h("figure", "os-gallery-item", null, { "data-frame": g.frame || "wide" });
+      var img = h("img", null, null, { src: g.src, alt: g.alt || "", loading: "lazy", decoding: "async" });
+      if (g.width) img.setAttribute("width", g.width);
+      if (g.height) img.setAttribute("height", g.height);
+      fig.appendChild(img);
+      if (g.caption) fig.appendChild(h("figcaption", null, g.caption));
+      strip.appendChild(fig);
+    });
+    strip.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      strip.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * strip.clientWidth * 0.8, behavior: reduced() ? "auto" : "smooth" });
+    });
+    return strip;
   }
 
   function mountDemo(root, item, rec) {
@@ -709,7 +1294,7 @@
     var f = S.finder;
     if (f && f.rec.alive) {
       if (folderId && id !== f.loc) finderGo(id, push);
-      else if (push) pushUrl(id);
+      else if (push) pushHash(folderHash(id));
       focusWindow(f.rec);
       return f.rec;
     }
@@ -719,7 +1304,7 @@
     buildFinderTools(f);
     rec.el.addEventListener("keydown", finderKey);
     renderFinder();
-    if (push) pushUrl(id);
+    if (push) pushHash(folderHash(id));
     focusInside(rec);
     return rec;
   }
@@ -739,7 +1324,7 @@
       f.navAt = Date.now();
       renderFinder();
     }
-    if (push) pushUrl(id);
+    if (push) pushHash(folderHash(id));
   }
 
   // Back (-1) or forward (+1) through the Finder's history.
@@ -750,7 +1335,7 @@
     f.loc = f.history[to];
     f.selected = null;
     f.navAt = Date.now();
-    pushUrl(f.loc);
+    pushHash(folderHash(f.loc));
     renderFinder();
   }
 
@@ -779,7 +1364,8 @@
     f.back.disabled = f.idx === 0;
     f.fwd.disabled = f.idx >= f.history.length - 1;
     clear(f.path);
-    var trail = f.loc === S.root.id ? [S.root.id] : [S.root.id, f.loc];
+    // Documents is a top-level location of its own; project folders sit under Coding Projects.
+    var trail = f.loc === S.root.id || isTopLevel(f.loc) ? [f.loc] : [S.root.id, f.loc];
     trail.forEach(function (id, i) {
       var b = h("button", "os-path-part", locName(id), { type: "button", "data-folder": id });
       if (i === trail.length - 1) b.setAttribute("aria-current", "page");
@@ -794,7 +1380,7 @@
   function currentRows() {
     var f = S.finder;
     if (f.loc === S.root.id) {
-      return S.folders.map(function (folder) {
+      return S.folders.filter(function (folder) { return !isTopLevel(folder.id); }).map(function (folder) {
         return {
           key: "folder:" + folder.id, kind: "folder", name: folder.name,
           meta: plural(folder.items.length, "item"),
@@ -804,7 +1390,19 @@
         };
       });
     }
-    return S.byId[f.loc].items.map(function (entry) {
+    var folder = S.byId[f.loc];
+    if (folder.type === "documents") {
+      return folder.items.map(function (entry) {
+        return {
+          key: entry.key, kind: "doc", name: entry.item.title,
+          meta: docMeta(entry.item),
+          detail: entry.item.description || "",
+          icon: function () { return docIcon(entry); },
+          open: function () { openDoc(entry.slug, true); }
+        };
+      });
+    }
+    return folder.items.map(function (entry) {
       return {
         key: entry.key, kind: "project", name: entry.item.title,
         meta: entry.item.status || entry.item.date || "",
@@ -850,14 +1448,19 @@
     (target || f.rec.el).focus({ preventScroll: true });
   }
 
+  // Top-level locations: Coding Projects (the root) and the Documents folder. Project folders
+  // (Apps, AI & automation, _Other) live inside Coding Projects and are not listed here.
+  function isTopLevel(id) { return !!S.byId[id] && S.byId[id].type === "documents"; }
+
   function buildSidebar(f) {
     var nav = h("nav", "os-sidebar", null, { "aria-label": "Locations" });
     nav.appendChild(h("p", "os-sidebar-heading", "Locations"));
-    [S.root].concat(S.folders).forEach(function (loc) {
+    var here = f.loc === S.root.id || isTopLevel(f.loc) ? f.loc : S.root.id;   // inside Apps, Coding Projects stays lit
+    [S.root].concat(S.folders.filter(function (folder) { return isTopLevel(folder.id); })).forEach(function (loc) {
       var b = h("button", "os-sidebar-item", null, { type: "button", "data-folder": loc.id });
       b.appendChild(h("span", "os-icon-folder-sm"));
       b.appendChild(document.createTextNode(loc.name));
-      if (loc.id === f.loc) b.setAttribute("aria-current", "page");
+      if (loc.id === here) b.setAttribute("aria-current", "page");
       b.addEventListener("click", function () { finderGo(loc.id, true); });
       nav.appendChild(b);
     });
@@ -1024,6 +1627,12 @@
     S.clockTimer = setTimeout(tickClock, 60000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50);
   }
 
+  // The site's favicon mark: a dark tile with an R and the red square.
+  var LOGO_SVG = '<svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true">' +
+    '<rect width="64" height="64" rx="12" fill="#121212"/>' +
+    '<text x="29" y="46" font-family="Helvetica,Arial,sans-serif" font-weight="700" font-size="38" fill="#f5f5f2" text-anchor="middle">R</text>' +
+    '<rect x="46" y="38" width="8" height="8" fill="#ff5a52"/></svg>';
+
   function menuButton(label, onClick) {
     var b = h("button", "os-menubar-item", label, { type: "button" });
     b.addEventListener("click", onClick);
@@ -1033,13 +1642,25 @@
   function buildMenubar() {
     var bar = h("div", "os-menubar");
     var left = h("div", "os-menubar-left");
+    // The active window's name is still tracked, but no longer shown: the bar reads logo, name, menus.
     S.appLabel = h("span", "os-menubar-app", "Finder");
+    var logo = h("span", "os-menubar-logo", null, { "aria-hidden": "true" });
+    logo.innerHTML = LOGO_SVG;                  // constant markup from this file, not data
+    left.appendChild(logo);
     left.appendChild(h("span", "os-menubar-brand", "Rohan Patel"));
-    left.appendChild(S.appLabel);
     left.appendChild(menuButton("Projects", function () { openFinder(S.root.id, true); }));
     S.menuLeft = left;
     addContactMenu();
     var right = h("div", "os-menubar-right");
+    // Spotlight: hidden until os-spotlight.js registers the overlay.
+    S.spotBtn = h("button", "os-menubar-item os-menubar-spot", null, {
+      type: "button", "aria-label": "Spotlight search", title: "Spotlight (Ctrl+Space)",
+      "aria-keyshortcuts": "Control+Space Meta+K Control+K", "aria-haspopup": "dialog"
+    });
+    S.spotBtn.innerHTML = ICON_SEARCH;           // constant markup from this file
+    S.spotBtn.hidden = !spotlight;
+    S.spotBtn.addEventListener("click", function () { toggleSpotlight(); });
+    right.appendChild(S.spotBtn);
     S.clock = h("span", "os-menubar-clock");
     right.appendChild(S.clock);
     bar.appendChild(left); bar.appendChild(right);
@@ -1086,6 +1707,15 @@
     return item;
   }
 
+  // Registered apps by def.order; without one an app's order is (registration index + 1) x 10,
+  // so Contact, Terminal, Photos are 10, 20, 30. Ties keep registration order.
+  function dockOrder() {
+    return appOrder.map(function (name, i) {
+      var o = apps[name].order;
+      return { name: name, i: i, o: typeof o === "number" ? o : (i + 1) * 10 };
+    }).sort(function (a, b) { return a.o - b.o || a.i - b.i; }).map(function (x) { return x.name; });
+  }
+
   // Finder, then registered apps marked dock:true, then GitHub.
   function buildDock() {
     if (!S.dock) return;
@@ -1093,7 +1723,7 @@
     var finder = dockItem("button", "finder", "Finder", ICON_FINDER);
     finder.addEventListener("click", function () { openApp("finder"); });
     S.dock.appendChild(finder);
-    appOrder.forEach(function (name) {
+    dockOrder().forEach(function (name) {
       var def = apps[name];
       if (!def.dock) return;
       var b = dockItem("button", name, def.title || name, def.icon || ICON_FINDER);
@@ -1155,10 +1785,30 @@
   // focus inside the desktop screen and while the OS is showing. A component that handles Esc itself
   // and stops it (the Photos viewer) never reaches here.
   function onKeyDown(e) {
-    if (!S.live || !docEl.classList.contains("os-on") || e.key !== "Escape" || e.defaultPrevented) return;
+    if (!S.live || !docEl.classList.contains("os-on") || e.defaultPrevented) return;
+    if (isSpotlightKey(e)) { e.preventDefault(); toggleSpotlight(); return; }
+    if (e.key !== "Escape") return;
     var a = S.active;
     if (a && a.app !== "finder" && S.screen.contains(e.target)) { e.preventDefault(); closeWindow(a); return; }
     if (docEl.classList.contains("os-expanded")) { e.preventDefault(); setExpanded(false); }
+  }
+
+  // Ctrl+Space (Cmd+Space belongs to macOS, so it rarely arrives) or Cmd/Ctrl+K, while focus is on
+  // the desktop or on the page itself (never in a field outside the desktop).
+  function isSpotlightKey(e) {
+    if (!spotlight || e.altKey || e.shiftKey) return false;
+    var mod = e.metaKey || e.ctrlKey;
+    if (!mod || !(e.key === " " || e.code === "Space" || e.key === "k" || e.key === "K")) return false;
+    var t = e.target;
+    if (S.screen.contains(t) || t === document.body || t === docEl) return true;
+    return !(t.closest && t.closest("input, textarea, select, [contenteditable]"));
+  }
+
+  function toggleSpotlight() {
+    if (!spotlight || !S.live) return;
+    if (typeof spotlight.toggle === "function") safe(spotlight.toggle);
+    else if (spotlight.isOpen && spotlight.isOpen()) safe(spotlight.close);
+    else safe(spotlight.open);
   }
 
   // Full view: the monitor fills the browser window (styles do the layout; this owns the state).
@@ -1254,11 +1904,8 @@
 
   function boot() {
     var screen = document.querySelector("[data-os-screen]");
-    var dataEl = document.getElementById("os-data");
-    if (!docEl.classList.contains("os-on") || !screen || !dataEl) return;
-    S.data = JSON.parse(dataEl.textContent);
+    if (!docEl.classList.contains("os-on") || !screen || !ensureData()) return;
     S.screen = screen;
-    indexData();
     clear(screen);
     screen.appendChild(buildMenubar());
     S.desktop = h("div", "os-desktop");
@@ -1282,9 +1929,12 @@
       b.addEventListener("click", function () { setExpanded(false); });
     });
     S.live = true;
-    var route = parseRoute();
+    var route = parseHash(location.hash) || { kind: "folder", id: S.root.id };   // an unknown hash shows the root
+    S.navN = navIndex(history.state);
+    if (!history.state || typeof history.state.osn !== "number") history.replaceState({ osn: S.navN }, "", currentUrl());
     canonicalise(route);
-    quietly(function () { applyRoute(route); });   // page load must not pull focus into the desktop
+    S.lastHash = location.hash;
+    quietly(function () { applyRoute(route, true); });   // page load must not pull focus into the desktop
     docEl.classList.add("os-live");
   }
 

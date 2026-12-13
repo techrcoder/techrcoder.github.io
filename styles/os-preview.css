@@ -1,0 +1,200 @@
+/* os-preview.css — owner: lane L2 preview (RohanOS one-pass build).
+   The Preview app (assets/js/os-preview.js). Uses the --os-* variables from styles/os.css. */
+
+html.os-on .os-preview {
+  --pv-canvas: #dcdce0;
+  --pv-page-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2), 0 2px 10px rgba(0, 0, 0, 0.18);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: var(--os-content);
+  color: var(--os-text);
+  font-family: var(--os-font);
+  font-size: 13px;
+}
+@media (prefers-color-scheme: dark) {
+  html.os-on .os-preview { --pv-canvas: #141415; --pv-page-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 2px 12px rgba(0, 0, 0, 0.6); }
+}
+html.os-on .os-preview [hidden] { display: none !important; }
+
+/* ---------- title bar tools ---------- */
+html.os-on .os-preview-tools { gap: 6px; }
+html.os-on .os-preview-spacer { flex: 1; min-width: 0; }
+html.os-on .os-preview-tools [hidden] { display: none !important; }
+html.os-on .os-preview-pageind { font: 500 12px/1 var(--os-font); color: var(--os-text-dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+html.os-on .os-preview-zoom { display: flex; gap: 1px; }
+html.os-on .os-preview-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 22px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: var(--os-text);
+  font: 500 12px/1 var(--os-font);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: default;
+}
+html.os-on .os-preview-btn:hover:not(:disabled) { background: var(--os-hover); }
+html.os-on .os-preview-btn:active:not(:disabled) { background: var(--os-sidebar-select); }
+html.os-on .os-preview-btn:disabled { opacity: 0.35; }
+html.os-on .os-preview-btn[aria-pressed="true"] { background: var(--os-sidebar-select); }
+html.os-on .os-preview-zoom .os-preview-btn:first-child,
+html.os-on .os-preview-zoom .os-preview-btn:last-child { font-size: 15px; padding: 0 6px; }
+
+/* ---------- sidebar ---------- */
+html.os-on .os-preview-side {
+  flex: 0 0 168px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 8px 12px;
+  background: var(--os-chrome);
+  border-right: 0.5px solid var(--os-chrome-line);
+}
+html.os-on .os-preview-side-h {
+  margin: 8px 6px 4px;
+  font: 600 11px/1.2 var(--os-font);
+  color: var(--os-text-dim);
+  letter-spacing: 0.02em;
+}
+html.os-on .os-preview-doclist { display: flex; flex-direction: column; gap: 1px; }
+html.os-on .os-preview-docbtn {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--os-text);
+  font: 13px/1.25 var(--os-font);
+  text-align: left;
+  cursor: default;
+}
+html.os-on .os-preview-docbtn:hover { background: var(--os-hover); }
+html.os-on .os-preview-docbtn[aria-current] { background: var(--os-sidebar-select); }
+html.os-on .os-preview-docicon { flex: none; display: inline-flex; width: 18px; }
+html.os-on .os-preview-docicon svg { width: 18px; height: 18px; }
+html.os-on .os-preview-doclabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+html.os-on .os-preview-thumbs { display: flex; flex-direction: column; gap: 10px; align-items: center; padding: 4px 0; }
+html.os-on .os-preview-thumb {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--os-text-dim);
+  cursor: default;
+}
+html.os-on .os-preview-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25), 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+html.os-on .os-preview-thumbnum { font: 500 11px/1 var(--os-font); }
+html.os-on .os-preview-thumb:hover { background: var(--os-hover); }
+html.os-on .os-preview-thumb[aria-current] { background: var(--os-select); color: var(--os-text); }
+
+/* ---------- main ---------- */
+html.os-on .os-preview-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; position: relative; }
+html.os-on .os-preview-frame { flex: 1; width: 100%; border: 0; background: #fff; }
+
+html.os-on .os-preview-scroll {
+  --pv-zoom: 1;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: var(--pv-canvas);
+  padding: 16px;
+}
+html.os-on .os-preview-scroll:focus-visible { outline-offset: -3px; }
+html.os-on .os-preview-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: calc(var(--pv-zoom) * 100%);
+  margin: 0 auto;
+}
+html.os-on .os-preview-page { margin: 0; background: #fff; box-shadow: var(--pv-page-shadow); }
+html.os-on .os-preview-page img { display: block; width: 100%; height: auto; }
+
+/* fallback card when the browser has no PDF viewer */
+html.os-on .os-preview-fallback { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--pv-canvas); overflow: auto; }
+html.os-on .os-preview-card {
+  max-width: 360px;
+  width: 100%;
+  padding: 28px 24px 24px;
+  border-radius: 14px;
+  background: var(--os-content);
+  box-shadow: 0 0 0 0.5px var(--os-chrome-line), 0 10px 30px rgba(0, 0, 0, 0.14);
+  text-align: center;
+}
+html.os-on .os-preview-cardicon { display: inline-flex; margin-bottom: 8px; }
+html.os-on .os-preview-cardtitle { margin: 0 0 6px; font: 600 17px/1.25 var(--os-font); }
+html.os-on .os-preview-carddesc { margin: 0 0 8px; color: var(--os-text); line-height: 1.45; }
+html.os-on .os-preview-cardhint { margin: 0 0 16px; color: var(--os-text-dim); font-size: 12px; }
+html.os-on .os-preview-cardbtns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+html.os-on .os-preview-cardbtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 7px;
+  border: 0.5px solid var(--os-button-line);
+  background: var(--os-button);
+  color: var(--os-text);
+  font: 500 13px/1.2 var(--os-font);
+  text-decoration: none;
+}
+html.os-on .os-preview-cardbtn:hover { filter: brightness(0.96); }
+html.os-on .os-preview-cardbtn--primary { background: var(--os-blue); border-color: transparent; color: #fff; }
+
+/* chooser */
+html.os-on .os-preview-chooser { flex: 1; overflow: auto; padding: 18px 20px 24px; }
+html.os-on .os-preview-chooser-h { margin: 0 0 12px; font: 600 20px/1.2 var(--os-font); }
+html.os-on .os-preview-note { margin: 0 0 12px; color: var(--os-text-dim); }
+html.os-on .os-preview-choices { display: flex; flex-direction: column; gap: 4px; }
+html.os-on .os-preview-choice {
+  appearance: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--os-text);
+  font: 13px/1.35 var(--os-font);
+  text-align: left;
+  cursor: default;
+}
+html.os-on .os-preview-choice:hover { background: var(--os-hover); }
+html.os-on .os-preview-choiceicon { flex: none; display: inline-flex; }
+html.os-on .os-preview-choicetext { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+html.os-on .os-preview-choicetitle { font-weight: 600; font-size: 14px; }
+html.os-on .os-preview-choicemeta { color: var(--os-text-dim); font-size: 12px; }
+html.os-on .os-preview-choicedesc { color: var(--os-text); }
+
+html.os-on .os-preview :where(button, a):focus-visible { outline: 3px solid var(--os-blue); outline-offset: 1px; }
+html.os-on .os-preview-tools :where(button, a):focus-visible { outline: 3px solid var(--os-blue); outline-offset: 1px; }
+html.os-on .os-preview-docbtn:focus-visible,
+html.os-on .os-preview-thumb:focus-visible,
+html.os-on .os-preview-choice:focus-visible { outline-offset: -2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html.os-on .os-preview *, html.os-on .os-preview-tools * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

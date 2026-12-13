@@ -96,9 +96,13 @@
   });
 
   /* =====================================================
-     Terminal
+     Terminal: a small shell over the site's data. Script demos run inside it through `io`
+     (contract: .claude/plans/rohanos-build.md, section 3.2).
      ===================================================== */
   var PROMPT = "rohan@projects ~ % ";
+  var TONES = { dim: "os-term-dim", ok: "os-term-ok", warn: "os-term-warn", err: "os-term-err", accent: "os-term-accent", label: "os-term-label" };
+  var COMMANDS = ["help", "ls", "open", "cat", "whoami", "run", "skills", "projects", "contact", "clear"];
+  var KIND_ORDER = ["project", "doc", "album", "app", "demo", "page", "folder"];
 
   function wrapText(text, width) {
     var words = String(text).split(/\s+/), lines = [], line = "";
@@ -110,16 +114,41 @@
     return lines;
   }
 
+  function pad(text, n) {
+    text = String(text);
+    while (text.length < n) text += " ";
+    return text;
+  }
+  function widest(list) {
+    return list.reduce(function (m, s) { return Math.max(m, String(s).length); }, 0);
+  }
+  function commonPrefix(list) {
+    var p = list[0];
+    list.forEach(function (s) { while (s.indexOf(p) !== 0) p = p.slice(0, -1); });
+    return p;
+  }
+
+  // The part of an index entry's target that a person would type.
+  function keyOf(entry) {
+    var t = entry.target || {};
+    if (t.kind === "app" || t.kind === "demo") return t.name;
+    if (t.kind === "folder" || t.kind === "album" || t.kind === "page") return t.id;
+    return t.slug;
+  }
+
   OS.register("terminal", {
     title: "Terminal",
     icon: ICON_TERMINAL,
     dock: true,
     width: 620,
     height: 400,
-    mount: function (body, ctx) {
+    mount: function (body, ctx, opts) {
       var data = ctx.data || {};
-      var timers = [];
+      var plain = OS.util.plain;
+      var noMotion = reduceMotion || !!ctx.reduced;
+      var timers = [];          // the typed intro and shell output
       var dead = false;
+      var cur = null;           // the running script: {ended, timers, stop, ask}
 
       var root = el("div", "os-term");
       var out = el("div", "os-term-out");
@@ -127,7 +156,8 @@
       out.setAttribute("aria-live", "off");
       var form = el("form", "os-term-form");
       form.hidden = true;
-      form.appendChild(el("span", "os-term-prompt", PROMPT));
+      var promptEl = el("span", "os-term-prompt", PROMPT);
+      form.appendChild(promptEl);
       var input = el("input", "os-term-input");
       input.type = "text";
       input.autocomplete = "off";
@@ -144,49 +174,28 @@
         timers.push(t);
       }
       function scroll() { body.scrollTop = body.scrollHeight; }
-      function print(text, cls) {
+      function print(text, tone) {
+        var cls = tone ? TONES[tone] || "" : "";
         var d = el("div", "os-term-line" + (cls ? " " + cls : ""), text);
         out.appendChild(d);
         scroll();
         return d;
       }
-      function printCmd(cmd) {
+      function printCmd(cmd, prefix) {
         var d = el("div", "os-term-line");
-        d.appendChild(el("span", "os-term-prompt", PROMPT));
+        d.appendChild(el("span", "os-term-prompt", prefix || PROMPT));
         d.appendChild(document.createTextNode(cmd));
         out.appendChild(d);
+        scroll();
       }
+      function norm(l) { return typeof l === "string" ? { text: l } : { text: l.text, tone: l.tone }; }
 
-      /* the lines a command prints: [{text, cls}] */
-      function skillLines() {
-        var res = [];
-        (data.skills || []).forEach(function (s, i) {
-          if (i) res.push({ text: "" });
-          res.push({ text: s.label, cls: "os-term-label" });
-          wrapText(s.text, 64).forEach(function (t) { res.push({ text: "  " + t }); });
-        });
-        return res;
-      }
-      function projectLines() {
-        var res = [];
-        (data.folders || []).forEach(function (f) {
-          res.push({ text: f.name + "/", cls: "os-term-label" });
-          (f.items || []).forEach(function (it) { res.push({ text: "  " + it.title + "  (" + slugify(it.title) + ")" }); });
-        });
-        return res;
-      }
-      function findFolder(slug) {
-        var folders = data.folders || [];
-        for (var i = 0; i < folders.length; i++) {
-          var items = folders[i].items || [];
-          for (var j = 0; j < items.length; j++) if (slugify(items[j].title) === slug) return { folder: folders[i], item: items[j] };
-        }
-        return null;
-      }
-
-      function emit(lines, done) {
-        if (reduceMotion) {
-          lines.forEach(function (l) { print(l.text, l.cls); });
+      // Print lines one after another (about 35 ms apart; at once for reduced motion).
+      // `sched(fn, ms)` is the timer that can be cancelled: the shell's or the script's.
+      function feed(list, done, sched) {
+        var lines = list.map(norm);
+        if (noMotion) {
+          lines.forEach(function (l) { print(l.text, l.tone); });
           if (done) done();
           return;
         }
@@ -194,41 +203,274 @@
         (function step() {
           if (i >= lines.length) { if (done) done(); return; }
           var l = lines[i++];
-          print(l.text, l.cls);
-          later(step, 60);
+          print(l.text, l.tone);
+          sched(step, 35);
         })();
       }
+      function emit(list, done) { feed(list, done, later); }
 
+      /* ---------- what the commands know ---------- */
+      function skillLines() {
+        var res = [];
+        (data.skills || []).forEach(function (s, i) {
+          if (i) res.push({ text: "" });
+          res.push({ text: s.label, tone: "label" });
+          wrapText(s.text, 64).forEach(function (t) { res.push({ text: "  " + t }); });
+        });
+        return res;
+      }
+      function projectFolders() {
+        return OS.folders().filter(function (f) { return f.id !== "documents"; });
+      }
+      function findFolder(arg) {
+        var a = slugify(arg), folders = OS.folders();
+        for (var i = 0; i < folders.length; i++) {
+          var f = folders[i];
+          if (f.id === a || slugify(f.name) === a || (f.aliases || []).indexOf(a) >= 0) return f;
+        }
+        return null;
+      }
+      function demoInfo(name) {
+        var a = slugify(name), list = OS.demoList();
+        for (var i = 0; i < list.length; i++) if (list[i].name === a) return list[i];
+        return null;
+      }
+      function slugList() {
+        var seen = {}, res = [];
+        OS.index().forEach(function (e) {
+          var k = String(keyOf(e) || "").toLowerCase();
+          if (k && !seen[k]) { seen[k] = 1; res.push(k); }
+        });
+        return res;
+      }
+      function resolve(arg) {
+        var a = String(arg).toLowerCase(), s = slugify(arg), hits = OS.index().filter(function (e) {
+          var k = String(keyOf(e) || "").toLowerCase();
+          return k === a || k === s;
+        });
+        hits.sort(function (x, y) { return KIND_ORDER.indexOf(x.kind) - KIND_ORDER.indexOf(y.kind); });
+        return hits[0] || OS.search(arg, 1)[0] || null;
+      }
+
+      function resumeLines() {
+        var r = data.resume || {}, res = [];
+        res.push({ text: plain(r.name || ""), tone: "label" });
+        res.push({ text: "" });
+        res.push({ text: "Experience", tone: "label" });
+        var wr = widest((r.roles || []).map(function (x) { return plain(x.range); })) + 2;
+        (r.roles || []).forEach(function (x) {
+          res.push({ text: plain(x.year) + "  " + pad(plain(x.range), wr) + plain(x.title) + ", " + plain(x.org) });
+        });
+        res.push({ text: "" });
+        res.push({ text: "Education", tone: "label" });
+        (r.education || []).forEach(function (x) {
+          res.push({ text: plain(x.date) + "  " + plain(x.title) + (x.degree ? ": " + plain(x.degree) : "") });
+        });
+        if (r.languages) {
+          res.push({ text: "" });
+          res.push({ text: "Languages", tone: "label" });
+          res.push({ text: plain(r.languages) });
+        }
+        res.push({ text: "" });
+        res.push({ text: "open resume  opens the PDF in Preview", tone: "dim" });
+        return res;
+      }
+      function whoamiLines() {
+        var r = data.resume || {}, edu = (r.education || [])[0], mail = "";
+        ((data.contact && data.contact.links) || []).forEach(function (l) { if (l.key === "email") mail = l.handle || ""; });
+        var res = [{ text: "rohan" }, { text: plain(r.name || "") }];
+        if (edu) res.push({ text: plain(edu.title) + (edu.degree ? ", " + plain(edu.degree) : "") });
+        if (mail) res.push({ text: mail });
+        return res;
+      }
+
+      function lsLines(arg) {
+        var res = [], rows;
+        if (!arg) {
+          OS.folders().forEach(function (f) { res.push({ text: plain(f.name) + "/", tone: "label" }); });
+          res.push({ text: "demos/", tone: "label" });
+          res.push({ text: "photos/", tone: "label" });
+          return res;
+        }
+        var a = slugify(arg);
+        if (a === "demos") {
+          var demos = OS.demoList(), w = widest(demos.map(function (d) { return d.name; })) + 2;
+          demos.forEach(function (d) { res.push({ text: pad(d.name, w) + pad(d.kind, 8) + (d.summary || "") }); });
+          return res;
+        }
+        if (a === "photos") {
+          var albums = (data.photos && data.photos.albums) || [], wa = widest(albums.map(function (x) { return x.id; })) + 2;
+          albums.forEach(function (x) {
+            var n = (x.items || []).length;
+            res.push({ text: pad(x.id, wa) + plain(x.name || x.id) + "  (" + n + " photo" + (n === 1 ? "" : "s") + ")" });
+          });
+          return res;
+        }
+        var folder = findFolder(arg);
+        if (!folder) return [{ text: "ls: " + arg + ": no such folder  (try: ls)", tone: "err" }];
+        rows = folder.items || [];
+        var wi = widest(rows.map(function (r) { return r.slug; })) + 2;
+        rows.forEach(function (r) { res.push({ text: pad(r.slug, wi) + plain(r.item.title) }); });
+        if (!rows.length) res.push({ text: "(empty)", tone: "dim" });
+        return res;
+      }
+
+      /* ---------- scripts ---------- */
+      function measureCols() {
+        var probe = el("span", "os-term-line", "0000000000");
+        probe.style.cssText = "position:absolute;visibility:hidden;white-space:pre";
+        out.appendChild(probe);
+        var cw = probe.getBoundingClientRect().width / 10;
+        out.removeChild(probe);
+        var cs = getComputedStyle(root), avail = root.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        return cw > 0 && avail > 0 ? Math.max(20, Math.floor(avail / cw)) : 72;
+      }
+
+      function setPrompt(text) { promptEl.textContent = text; }
+
+      function finishRun(run) {
+        if (run.ended) return;
+        run.ended = true;
+        run.timers.forEach(clearTimeout);
+        run.timers.length = 0;
+        run.ask = null;
+        if (cur === run) cur = null;
+        setPrompt(PROMPT);
+        if (!form.hidden && !dead && ctx.win.el.contains(document.activeElement)) input.focus({ preventScroll: true });
+      }
+
+      // Ctrl+C, a new run or closing the window: let the script clean up, then end the run.
+      function stopScript(showBreak) {
+        var run = cur;
+        if (!run || run.ended) return;
+        if (run.stop) { try { run.stop(); } catch (err) { console.error("[os] script stop", err); } }
+        if (showBreak) print("^C");
+        finishRun(run);
+      }
+
+      function makeIo(run) {
+        function sched(fn, ms) {
+          if (run.ended) return;
+          var t = setTimeout(function () { if (!run.ended && !dead) fn(); }, ms);
+          run.timers.push(t);
+        }
+        return {
+          cols: measureCols(),
+          reduced: noMotion,
+          host: "desktop",
+          print: function (text, tone) { if (!run.ended) print(text, tone); },
+          lines: function (list, done) {
+            if (run.ended) return;
+            feed(list, function () { if (!run.ended && done) done(); }, sched);
+          },
+          after: function (ms, fn) { sched(fn, ms); },
+          ask: function (question, cb) {
+            if (run.ended) return;
+            run.ask = cb;
+            setPrompt(String(question) + " ");
+            scroll();
+          },
+          end: function () { finishRun(run); }
+        };
+      }
+
+      // Run a script demo. `viaRoute` is true when the URL already says so (no history entry to add).
+      function runScript(name, args, viaRoute) {
+        stopScript(false);
+        var run = { ended: false, timers: [], stop: null, ask: null };
+        cur = run;
+        if (!viaRoute) ctx.setRoute("run/" + name);
+        OS.loadDemo(name, function (def) {
+          if (run.ended || dead) return;
+          if (!def || typeof def.run !== "function") {
+            print("run: " + name + ": could not start", "err");
+            finishRun(run);
+            return;
+          }
+          try {
+            var stop = def.run(makeIo(run), args || []);
+            if (typeof stop === "function") run.stop = stop;
+          } catch (err) {
+            console.error("[os] script", err);
+            print("run: " + name + ": stopped with an error", "err");
+            finishRun(run);
+          }
+        });
+      }
+
+      function cmdRun(rest) {
+        if (!rest.length) {
+          var scripts = OS.demoList().filter(function (d) { return d.kind === "script"; });
+          var w = widest(scripts.map(function (d) { return d.name; })) + 2, res = [];
+          scripts.forEach(function (d) { res.push({ text: pad(d.name, w) + (d.summary || "") }); });
+          res.push({ text: "App demos open with `open <name>`.", tone: "dim" });
+          emit(res);
+          return;
+        }
+        var info = demoInfo(rest[0]);
+        if (!info) { print("run: " + rest[0] + ": no such demo  (try: run)", "err"); return; }
+        if (info.kind !== "script") {
+          print("opening " + info.title + " demo...");
+          ctx.openTarget({ kind: "demo", name: info.name });
+          return;
+        }
+        runScript(info.name, rest.slice(1), false);
+      }
+
+      /* ---------- the shell ---------- */
       var history = [], histPos = 0;
 
-      function run(raw) {
+      function shell(raw) {
         var line = raw.trim();
         printCmd(raw);
         if (!line) return;
-        var parts = line.split(/\s+/), cmd = parts[0].toLowerCase(), arg = parts.slice(1).join(" ").toLowerCase();
+        var parts = line.split(/\s+/), cmd = parts[0].toLowerCase(), rest = parts.slice(1), arg = rest.join(" ");
         switch (cmd) {
           case "help":
             emit([
               { text: "help             show this list" },
+              { text: "ls [folder]      list folders, or what is inside one" },
+              { text: "open <name>      open a project, document, demo, app or album" },
+              { text: "cat resume       print the résumé here" },
+              { text: "whoami           who is at this keyboard" },
+              { text: "run [name]       list script demos, or run one" },
               { text: "skills           tech stack and tools" },
               { text: "projects         folders and project names" },
-              { text: "open <slug>      open a project window" },
               { text: "contact          open the Contact app" },
-              { text: "clear            clear the screen" }
+              { text: "clear            clear the screen" },
+              { text: "Tab completes names. Ctrl+C stops a running script.", tone: "dim" }
             ]);
             break;
           case "skills": emit(skillLines()); break;
-          case "projects": emit(projectLines()); break;
-          case "open": {
-            var hit = arg ? findFolder(slugify(arg)) : null;
-            if (!arg) print("usage: open <slug>  (try: projects)");
-            else if (!hit) print("no project named " + arg + "  (try: projects)");
-            else { print("opening " + hit.item.title + "..."); ctx.openProject(hit.folder.id, slugify(hit.item.title)); }
+          case "projects": {
+            var res = [];
+            projectFolders().forEach(function (f) {
+              res.push({ text: plain(f.name) + "/", tone: "label" });
+              (f.items || []).forEach(function (r) { res.push({ text: "  " + plain(r.item.title) + "  (" + r.slug + ")" }); });
+            });
+            emit(res);
             break;
           }
+          case "ls": emit(lsLines(arg)); break;
+          case "open": {
+            if (!arg) { print("usage: open <name>  (try: ls)"); break; }
+            var hit = resolve(arg);
+            if (!hit) print("no match for " + arg + "  (try: ls)", "err");
+            else { print("opening " + hit.title + "..."); ctx.openTarget(hit.target); }
+            break;
+          }
+          case "cat": {
+            var f = arg.toLowerCase();
+            if (!arg) print("usage: cat resume");
+            else if (f === "resume" || f === "resume.pdf") emit(resumeLines());
+            else print("cat: " + arg + ": not a text file  (try: open " + arg + ")", "err");
+            break;
+          }
+          case "whoami": emit(whoamiLines()); break;
+          case "run": cmdRun(rest); break;
           case "contact": print("opening Contact..."); ctx.open("contact"); break;
           case "clear": out.textContent = ""; break;
-          default: print("command not found: " + parts[0]);
+          default: print("command not found: " + parts[0], "err");
         }
         scroll();
       }
@@ -237,11 +479,56 @@
         e.preventDefault();
         var v = input.value;
         input.value = "";
-        if (v.trim()) { history.push(v); }
+        if (cur && !cur.ended) {
+          if (cur.ask) {
+            var cb = cur.ask;
+            printCmd(v, promptEl.textContent);
+            cur.ask = null;
+            setPrompt(PROMPT);
+            try { cb(v.trim()); } catch (err) { console.error("[os] script answer", err); print("(script error)", "err"); }
+          } else {
+            print("(running: Ctrl+C stops it)", "dim");
+          }
+          return;
+        }
+        if (v.trim()) history.push(v);
         histPos = history.length;
-        run(v);
+        shell(v);
       });
+
+      function complete() {
+        var v = input.value, m = /^(\s*)(\S*)$/.exec(v), parts, pool, word, head;
+        if (m) { head = m[1]; word = m[2].toLowerCase(); pool = COMMANDS; }
+        else {
+          parts = v.split(/\s+/);
+          if (parts.length !== 2) return false;
+          var c = parts[0].toLowerCase();
+          if (c === "open") pool = slugList();
+          else if (c === "ls") pool = slugList().concat(["demos", "photos"]);
+          else if (c === "run") pool = OS.demoList().map(function (d) { return d.name; });
+          else if (c === "cat") pool = ["resume"];
+          else return false;
+          head = parts[0] + " ";
+          word = parts[1].toLowerCase();
+        }
+        if (!word) return false;
+        var matches = pool.filter(function (s) { return s.indexOf(word) === 0; });
+        if (!matches.length) return false;
+        input.value = head + (matches.length === 1 ? matches[0] + (head.trim() ? "" : " ") : commonPrefix(matches));
+        return true;
+      }
+
       input.addEventListener("keydown", function (e) {
+        if (e.ctrlKey && !e.metaKey && !e.altKey && (e.key === "c" || e.key === "C")) {
+          if (cur && !cur.ended) { e.preventDefault(); stopScript(true); }
+          else if (!(input.selectionEnd > input.selectionStart)) {
+            e.preventDefault();
+            printCmd(input.value + "^C");
+            input.value = "";
+          }
+          return;
+        }
+        if (e.key === "Tab" && !e.shiftKey && !(cur && !cur.ended) && complete()) { e.preventDefault(); return; }
         if (e.key === "ArrowUp" && history.length) {
           e.preventDefault();
           histPos = Math.max(0, histPos - 1);
@@ -263,29 +550,50 @@
         scroll();
       }
 
-      /* intro: type "skills", print the stack, then show the live prompt */
-      var intro = el("div", "os-term-line");
-      intro.appendChild(el("span", "os-term-prompt", PROMPT));
-      var typed = document.createTextNode("");
-      intro.appendChild(typed);
-      out.appendChild(intro);
-      var all = skillLines();
-      all.push({ text: "" });
-      all.push({ text: 'Type "help" for commands.', cls: "os-term-dim" });
-      if (reduceMotion) {
-        typed.nodeValue = "skills";
-        emit(all);
+      function routeScript(path) {
+        var m = /^run\/(.+)$/.exec(path || "");
+        return m ? slugify(m[1]) : null;
+      }
+
+      ctx.onRoute(function (path) {
+        var name = routeScript(path);
+        if (!name) return;                          // "" does nothing
+        if (form.hidden) { timers.forEach(clearTimeout); timers.length = 0; ready(); }   // cut the intro short
+        print("run " + name, "dim");
+        runScript(name, [], true);
+      });
+
+      /* start: a script route runs at once; otherwise the intro types "skills" */
+      var startName = routeScript(opts && opts.path);
+      if (startName) {
+        print("run " + startName + '  (replay; type "help" for commands)', "dim");
         ready();
+        runScript(startName, [], true);
       } else {
-        var n = 0, word = "skills";
-        (function type() {
-          if (n < word.length) { typed.nodeValue = word.slice(0, ++n); later(type, 15); }
-          else later(function () { emit(all, ready); }, 150);
-        })();
+        var intro = el("div", "os-term-line");
+        intro.appendChild(el("span", "os-term-prompt", PROMPT));
+        var typed = document.createTextNode("");
+        intro.appendChild(typed);
+        out.appendChild(intro);
+        var all = skillLines();
+        all.push({ text: "" });
+        all.push({ text: 'Type "help" for commands.', tone: "dim" });
+        if (noMotion) {
+          typed.nodeValue = "skills";
+          emit(all);
+          ready();
+        } else {
+          var n = 0, word = "skills";
+          (function type() {
+            if (n < word.length) { typed.nodeValue = word.slice(0, ++n); later(type, 15); }
+            else later(function () { emit(all, ready); }, 150);
+          })();
+        }
       }
 
       return function () {
         dead = true;
+        stopScript(false);
         timers.forEach(clearTimeout);
         timers.length = 0;
       };
@@ -301,7 +609,7 @@
     dock: true,
     width: 720,
     height: 480,
-    mount: function (body, ctx) {
+    mount: function (body, ctx, opts) {
       var ph = (ctx.data && ctx.data.photos) || {};
       var albums = ph.albums || [];
       var albumIdx = 0;
@@ -319,7 +627,10 @@
       var albumBtns = albums.map(function (a, i) {
         var b = el("button", "os-photos-album", a.name || a.id || "Album");
         b.type = "button";
-        b.addEventListener("click", function () { openAlbum(i); });
+        b.addEventListener("click", function () {
+          if (i !== albumIdx && albums[i].id) ctx.setRoute(albums[i].id);   // push; the first open never does
+          openAlbum(i);
+        });
         side.appendChild(b);
         return b;
       });
@@ -423,7 +734,16 @@
         else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); list(); } // Esc steps back before it closes the window
       });
 
-      if (albums.length) openAlbum(0);
+      function albumIndex(id) {
+        for (var i = 0; i < albums.length; i++) if (albums[i].id === id) return i;
+        return 0;                                  // unknown or empty path: the first album
+      }
+      ctx.onRoute(function (id) {
+        var i = albumIndex(id);
+        if (albums.length && (i !== albumIdx || index >= 0)) openAlbum(i);
+      });
+
+      if (albums.length) openAlbum(albumIndex(opts && opts.path));
       else grid.appendChild(el("p", "os-photos-empty", "No photos yet."));
     }
   });

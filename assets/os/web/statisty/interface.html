@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Statisty Interface Tour</title>
+<link rel="stylesheet" href="showcase.css">
+<style>
+  .col { position: absolute; top: 96px; left: 72px; width: 360px; }
+  .col h1 { font-size: 40px; font-weight: 700; letter-spacing: -.6px; margin: 14px 0 10px; }
+  .col p.lead { font-size: 16.5px; line-height: 1.5; color: var(--muted); margin-bottom: 26px; }
+  .notes { list-style: none; border-top: 1px solid var(--line); }
+  .notes li { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; line-height: 1.45; color: var(--muted); }
+  .notes b { display: block; color: #f2f3f8; font-weight: 600; margin-bottom: 2px; }
+  .shots { position: absolute; top: 60px; left: 480px; right: 60px; bottom: 60px; display: flex; gap: 44px; align-items: flex-start; justify-content: center; }
+  .shot { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .shot .cap { font-size: 12.5px; font-weight: 600; letter-spacing: .4px; color: var(--faint); text-transform: uppercase; }
+  .num { font-size: 13px; font-weight: 700; color: var(--faint); letter-spacing: 1.5px; }
+
+  /* Cover */
+  .cover-text { position: absolute; left: 96px; top: 250px; width: 600px; }
+  .cover-text img { width: 128px; margin-bottom: 26px; }
+  .cover-text h1 { font-size: 84px; font-weight: 800; letter-spacing: -2.5px; line-height: 1; }
+  .cover-text h2 { font-size: 28px; font-weight: 500; color: var(--muted); margin: 14px 0 28px; letter-spacing: -.3px; }
+  .cover-text .heat-line { width: 140px; margin-bottom: 24px; }
+  .cover-text p { font-size: 15px; line-height: 1.55; color: var(--faint); max-width: 470px; }
+  .drop { position: absolute; top: 40px; width: 340px; }
+
+  /* Menu bar page */
+  .bigbar { position: absolute; left: 480px; right: 60px; top: 170px; height: 150px; border-radius: 22px;
+            background: rgba(12,14,24,.6); border: 1px solid rgba(255,255,255,.08);
+            display: flex; align-items: center; justify-content: center; gap: 56px; }
+  .bigbar img { height: 66px; display: block; }
+  .bigbar .clock { font-size: 34px; font-weight: 500; color: rgba(255,255,255,.55); margin-left: 10px; }
+  .legend { position: absolute; left: 480px; right: 60px; top: 360px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .legend .card { background: rgba(32,36,50,.55); border: 1px solid var(--line); padding: 22px 22px 20px; }
+  .legend h3 { font-size: 19px; font-weight: 650; margin: 14px 0 6px; }
+  .legend p { font-size: 14px; line-height: 1.5; color: var(--muted); }
+  .legend .chip { height: 34px; display: flex; align-items: center; }
+  .legend .chip img { height: 33px; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page">
+  <div class="menubar">
+    <span class="item on"><img src="assets/mb-compute-w.webp"></span>
+    <span class="item"><img src="assets/mb-memory-w.webp"></span>
+    <span class="item"><img src="assets/mb-power-w.webp"></span>
+    <span class="clock">Mon Nov 23&nbsp;&nbsp;5:43 PM</span>
+  </div>
+  <div class="cover-text">
+    <img src="assets/icon.webp">
+    <h1>Statisty</h1>
+    <h2>Interface tour</h2>
+    <div class="heat-line"></div>
+    <p>Every page of the current build, drawn by the running app with live readings from this Mac
+       (M1 Pro, Nov 23, 2026). The app rendered its own views off-screen, so only the glass behind
+       each panel is redrawn for print.</p>
+  </div>
+  <div class="drop glass" style="left: 1000px; top: 44px;"><img src="assets/1-compute.webp"></div>
+</section>
+
+<!-- 2. Menu bar -->
+<section class="page">
+  <div class="col">
+    <div class="num">01 · MENU BAR</div>
+    <h1>Three items</h1>
+    <p class="lead">Separate items you can arrange on their own. Each one opens the same panel on its own tab.</p>
+    <ul class="notes">
+      <li><b>Click</b>Opens the panel on that item's tab. Click again, press Esc, or click anywhere else to close it.</li>
+      <li><b>⌘-drag</b>Moves an item. macOS remembers where you put it.</li>
+      <li><b>Right-click</b>Quick menu: jump to a tab, or quit.</li>
+      <li><b>Quiet by design</b>Items stay monochrome and redraw only when a value really moves (or every 15 s).</li>
+    </ul>
+  </div>
+  <div class="bigbar">
+    <img src="assets/mb-compute-w.webp">
+    <img src="assets/mb-memory-w.webp">
+    <img src="assets/mb-power-w.webp">
+  </div>
+  <div class="legend">
+    <div class="card"><div class="chip"><img src="assets/mb-compute-w.webp"></div><h3>CPU &amp; GPU</h3><p>Total CPU load and GPU utilization. Opens the CPU &amp; GPU tab.</p></div>
+    <div class="card"><div class="chip"><img src="assets/mb-memory-w.webp"></div><h3>RAM</h3><p>Memory in use. Opens the Memory tab.</p></div>
+    <div class="card"><div class="chip"><img src="assets/mb-power-w.webp"></div><h3>Power</h3><p>CPU temperature, fan level (five bars, OFF when stopped) and battery. Opens the Power tab.</p></div>
+  </div>
+</section>
+
+<!-- 3. CPU & GPU -->
+<section class="page">
+  <div class="col">
+    <div class="num">02 · CPU &amp; GPU</div>
+    <h1>CPU &amp; GPU</h1>
+    <p class="lead">Matching rings for CPU and GPU, per-core bars, and a Top Apps card that opens the Processes page.</p>
+    <ul class="notes">
+      <li><b>Heat colors</b>Rings, graphs and core bars move from cool blue to soft coral as load rises.</li>
+      <li><b>Cores</b>Six performance cores as full-width columns, two efficiency cores as full-width bars.</li>
+      <li><b>History</b>Every graph switches between Live, 1 hour and 24 hours.</li>
+      <li><b>Processes</b>Pinned, Apps, then System &amp; Background. Sort by CPU, GPU or memory; opens on GPU.</li>
+      <li><b>Uptime</b>Shown in the Top Apps card header.</li>
+    </ul>
+  </div>
+  <div class="shots">
+    <div class="shot"><div class="glass" style="width: 340px"><img src="assets/1-compute.webp"></div><div class="cap">CPU &amp; GPU tab</div></div>
+    <div class="shot"><div class="glass" style="width: 340px"><img src="assets/2-processes.webp"></div><div class="cap">Processes</div></div>
+  </div>
+</section>
+
+<!-- 4. Memory -->
+<section class="page">
+  <div class="col">
+    <div class="num">03 · MEMORY</div>
+    <h1>Memory</h1>
+    <p class="lead">Usage breakdown up top, with pressure and swap given their own tiles because they tell you when the Mac is struggling.</p>
+    <ul class="notes">
+      <li><b>Breakdown</b>App, wired, compressed and cached, the same way Activity Monitor counts them.</li>
+      <li><b>Pressure &amp; swap</b>Big numbers with a colored meter and a plain-word status.</li>
+      <li><b>Top Apps by memory</b>Collapsed card; tap it for the full list with Chrome and Claude pinned by default.</li>
+    </ul>
+  </div>
+  <div class="shots">
+    <div class="shot"><div class="glass" style="width: 340px"><img src="assets/3-memory.webp"></div><div class="cap">Memory tab</div></div>
+    <div class="shot"><div class="glass" style="width: 340px"><img src="assets/4-memory-processes.webp"></div><div class="cap">Processes, sorted by memory</div></div>
+  </div>
+</section>
+
+<!-- 5. Power -->
+<section class="page">
+  <div class="col">
+    <div class="num">04 · POWER</div>
+    <h1>Power</h1>
+    <p class="lead">Battery, live power, adapter, thermals and fans on one tab, with Power Flow as a drill-in.</p>
+    <ul class="notes">
+      <li><b>Battery</b>Charge with a battery icon (bolt when charging, plug on hold, yellow at 20%, red at 10%), health, cycles, temperature and capacity.</li>
+      <li><b>Power</b>System watts split into CPU, GPU, display, Thunderbolt and other, with history.</li>
+      <li><b>Adapter</b>Draw against the rating, negotiated and live voltage and current.</li>
+      <li><b>Power Flow</b>Animated chart of watts in (adapter, battery) and out, from live SMC sensors, plus key readings.</li>
+    </ul>
+  </div>
+  <div class="shots" style="top: 34px; bottom: 34px">
+    <div class="shot"><div class="glass" style="width: 330px"><img src="assets/5-power.webp"></div><div class="cap">Power tab</div></div>
+    <div class="shot"><div class="glass" style="width: 340px"><img src="assets/6-flow.webp"></div><div class="cap">Power Flow</div></div>
+  </div>
+</section>
+
+<!-- 6. Fans -->
+<section class="page">
+  <div class="col">
+    <div class="num">05 · FANS</div>
+    <h1>Fans</h1>
+    <p class="lead">Live speeds for both fans and six modes. Opens from the Fans tile on the Power tab.</p>
+    <ul class="notes">
+      <li><b>Modes</b>Auto, Quiet, Balanced, Cool, Max and Manual (with a speed slider and curve preview).</li>
+      <li><b>Right now</b>The helper is installed and Cool is on: fans start ramping at 45° and reach full speed at 78°.</li>
+      <li><b>Safety</b>If Statisty stops checking in for 20 seconds, the helper hands every fan back to macOS.</li>
+    </ul>
+  </div>
+  <div class="shots">
+    <div class="shot"><div class="glass" style="width: 340px"><img src="assets/7-fans.webp"></div><div class="cap">Fans</div></div>
+  </div>
+</section>
+
+</body>
+</html>

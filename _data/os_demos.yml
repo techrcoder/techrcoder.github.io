@@ -1,0 +1,94 @@
+# RohanOS demo manifest (owner: engine / reviewer; lanes read it, never edit it).
+# Each demo is one lazy file, loaded the first time it is opened (assets/js/os.js, loadDemo):
+#   name      the id: routes (#demo/<name>, #terminal/run/<name>), OS.registerDemo(name, ...)
+#   title     shown on the window and in Spotlight (the demo file may override it)
+#   kind      app (its own window) | script (runs in Terminal) | web (a page in the Browser)
+#   project   "<folder>/<slug>" of its project window, which gets a "Try it" button
+#   src, css  the demo's files (script demos have no css); ?v= strings are bumped by the reviewer only
+#   width, height   the window's starting size (app demos)
+#   summary   one plain line on what the mock shows (Spotlight subtitle, Terminal `run`)
+# Rules for every demo: made-up sample data only, nothing saved, no network, no real people.
+- name: assisty
+  title: "Assisty"
+  kind: app
+  project: "apps/assisty"
+  src: "/assets/js/demos/assisty.js?v=20261213a"
+  css: "/styles/demos/assisty.css?v=20261213a"
+  width: 420
+  height: 820
+  summary: "The iPhone app's Today view, quick capture and assistant, on sample tasks."
+- name: read-rack
+  title: "Read-Rack"
+  kind: app
+  project: "apps/read-rack"
+  src: "/assets/js/demos/read-rack.js?v=20261213a"
+  css: "/styles/demos/read-rack.css?v=20261213a"
+  width: 420
+  height: 820
+  summary: "A sample reading list with progress and a reading timer."
+- name: texty
+  title: "Texty+"
+  kind: app
+  project: "apps/texty"
+  src: "/assets/js/demos/texty.js?v=20261213a"
+  css: "/styles/demos/texty.css?v=20261213a"
+  width: 820
+  height: 540
+  summary: "Label a small text dataset, split it, and train a tiny classifier in the page."
+- name: lintera
+  title: "Lintera"
+  kind: app
+  project: "apps/lintera"
+  src: "/assets/js/demos/lintera.js?v=20261213a"
+  css: "/styles/demos/lintera.css?v=20261213a"
+  width: 820
+  height: 560
+  summary: "A vague request becomes clarifying questions, then a refined prompt with a diff."
+- name: convicty
+  title: "Convicty"
+  kind: app
+  project: "apps/convicty"
+  src: "/assets/js/demos/convicty.js?v=20261213a"
+  css: "/styles/demos/convicty.css?v=20261213a"
+  width: 820
+  height: 560
+  summary: "Dated conviction notes on made-up tickers, with a timeline per ticker."
+- name: statisty
+  title: "Statisty"
+  kind: app
+  project: "apps/statisty"
+  src: "/assets/js/demos/statisty.js?v=20261213a"
+  css: "/styles/demos/statisty.css?v=20261213a"
+  width: 460
+  height: 700
+  summary: "The menu bar monitor's panel: CPU, GPU, memory and power on simulated readings."
+- name: notchy
+  title: "Notchy"
+  kind: app
+  project: "ai-automation/notchy"
+  src: "/assets/js/demos/notchy.js?v=20261213a"
+  css: "/styles/demos/notchy.css?v=20261213a"
+  width: 760
+  height: 460
+  summary: "The notch surface showing one thing at a time from a scripted sample day."
+- name: tracky
+  title: "Tracky"
+  kind: app
+  project: "ai-automation/tracky"
+  src: "/assets/js/demos/tracky.js?v=20261213a"
+  css: "/styles/demos/tracky.css?v=20261213a"
+  width: 480
+  height: 700
+  summary: "A sample day grouped into project blocks, with a short daily review."
+- name: macy
+  title: "Macy"
+  kind: script
+  project: "ai-automation/macy"
+  src: "/assets/js/demos/macy.js?v=20261213a"
+  summary: "A replayed MCP session: list the tools, call one, approve a side effect."
+- name: call-agent
+  title: "Call Agent"
+  kind: script
+  project: "apps/call-agent"
+  src: "/assets/js/demos/call-agent.js?v=20261213a"
+  summary: "The simulated-call mode: a scripted mock interview with live cue cards."

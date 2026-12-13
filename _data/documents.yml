@@ -1,0 +1,123 @@
+# RohanOS Documents folder (Finder > Documents; each item opens in Preview).
+# Owner: the Preview/Documents lane. Only files Rohan supplied or approved go here; employer and
+# club material stays at résumé level, images have EXIF/GPS stripped, other people's details redacted.
+#   title        shown in the Finder and Preview (plain text)
+#   slug         the route: /projects.html#documents/<slug> (choose once)
+#   kind         pdf | images (a set of page images) | image
+#   src          pdf or image: root-absolute path (spaces as %20)
+#   pages        images: [{src, width, height, alt}] in page order
+#   thumb        optional {src}: Finder icon; otherwise a PDF/IMG page icon
+#   date, description, kind_label (optional Finder meta, e.g. "PDF document"), source (where it came from)
+note: "My résumé, my CERN Beamline for Schools proposal, and the essays and investigations I wrote for the IB (International Baccalaureate) diploma."
+items:
+  - title: "Rohan Patel Resume"
+    slug: "resume"
+    kind: "pdf"
+    src: "/assets/documents/Rohan%20Patel%20Resume.pdf?v=20261110"
+    description: "My résumé as a PDF: experience, education and skills."
+    source: "assets/documents/Rohan Patel Resume.pdf (already on the site)"
+
+  - title: "CERN Beamline for Schools proposal"
+    slug: "cern-beamline-proposal"
+    kind: "pdf"
+    src: "/assets/documents/os/cern-beamline-proposal.pdf"
+    thumb: {src: "/assets/documents/os/cern-beamline-proposal-cover.webp"}
+    kind_label: "CERN Beamline for Schools proposal"
+    description: "“Exploring DLVO Theory and Electric Double Layer through Microplastics and the Environmental Applications Therein.” Asks whether bombarding PVC microplastic particles with an electron beam can change their surface charge, compress the electric double layer and so increase sedimentation, as DLVO theory predicts. Plans a 1 GeV/c electron beam on a water phantom holding PVC particles, with a halo counter, MNP17 magnet, MicroMegas and Cherenkov detectors and a lead crystal calorimeter to study the secondary beams."
+    source: "Rohan’s own work, approved for publishing 2026-12-12"
+
+  - title: "Extended Essay"
+    slug: "extended-essay"
+    kind: "pdf"
+    src: "/assets/documents/os/extended-essay.pdf"
+    thumb: {src: "/assets/documents/os/extended-essay-cover.webp"}
+    kind_label: "IB Extended Essay"
+    description: "“Exploring the Impact of Regional Terrain on Radio Signal Interference, and the Role Level of Development Plays on Information & Communication Technology Infrastructure.” Asks to what extent socio-economic factors can override the limits of terrain in determining regional ICT infrastructure, using case studies of the Kathiawar Peninsula, the Sierra Nevada and the Everglades. It combines wave-propagation physics with ArcGIS coverage maps, terrain ruggedness, GDP, HDI and a Mann-Whitney U test across 16 countries."
+    source: "Rohan’s own work, approved for publishing 2026-12-12"
+
+  - title: "TOK essay"
+    slug: "tok-essay"
+    kind: "pdf"
+    src: "/assets/documents/os/tok-essay.pdf"
+    thumb: {src: "/assets/documents/os/tok-essay-cover.webp"}
+    kind_label: "IB TOK essay"
+    description: "“Does acquiring knowledge destroy our sense of wonder? Discuss with reference to two areas of knowledge.” Asks whether acquiring knowledge destroys the knower's sense of wonder, answered through mathematics and the natural sciences. It argues the effect depends on whether new knowledge raises new mysteries and on how well the knowledge fits the knower's own values and interests."
+    source: "Rohan’s own work, approved for publishing 2026-12-12"
+
+  - title: "Physics IA"
+    slug: "physics-ia"
+    kind: "pdf"
+    src: "/assets/documents/os/physics-ia.pdf"
+    thumb: {src: "/assets/documents/os/physics-ia-cover.webp"}
+    date: "March 2025"
+    kind_label: "IB Physics IA"
+    description: "“Tension, Harmonic Frequencies, and the World of Music & Strings.” Asks how variations in tension and linear density affect the harmonic frequencies of standing waves on a fixed-length string, as a test of Mersenne's law. Uses a Melde vibrator and function generator on two strings, linearises velocity squared against tension, and compares inverse slopes with measured linear density."
+    source: "Rohan’s own work, approved for publishing 2026-12-12"
+
+  - title: "Chemistry IA"
+    slug: "chemistry-ia"
+    kind: "pdf"
+    src: "/assets/documents/os/chemistry-ia.pdf"
+    thumb: {src: "/assets/documents/os/chemistry-ia-cover.webp"}
+    date: "March 2025"
+    kind_label: "IB Chemistry IA"
+    description: "“pH and the Rate of Decomposition of Hydrogen Peroxide.” Asks how increasing the pH of a phosphate-buffered reaction environment affects the rate of manganese dioxide catalysed hydrogen peroxide decomposition, measured as oxygen volume against time. Tests five buffer pH values from 5.80 to 7.95 and derives initial rates from tangents to the averaged curves."
+    source: "Rohan’s own work, approved for publishing 2026-12-12"
+
+  - title: "Maths IA"
+    slug: "maths-ia"
+    kind: "pdf"
+    src: "/assets/documents/os/maths-ia.pdf"
+    thumb: {src: "/assets/documents/os/maths-ia-cover.webp"}
+    date: "May 2025"
+    kind_label: "IB Maths IA"
+    description: "“Mathematical Modelling & Optimization of Court Positioning for Maximizing Effective Coverage.” Asks where on a tennis court a player should stand, by distance from the net, to maximise the share of their half-court they can reach. Fits a fifth-degree velocity-time polynomial with the matrix method, builds a circular coverage model, subtracts out-of-bounds segments, and optimises the effective area with calculus."
+    source: "Rohan’s own work, approved for publishing 2026-12-12"
+
+  - title: "Economics IA portfolio"
+    slug: "economics-ia-portfolio"
+    kind: "pdf"
+    src: "/assets/documents/os/economics-ia-portfolio.pdf"
+    thumb: {src: "/assets/documents/os/economics-ia-portfolio-cover.webp"}
+    kind_label: "IB Economics IA portfolio"
+    description: "“Economics International Baccalaureate: Internal Assessment Commentary Portfolios.” A portfolio of three commentaries, each on a published news article: the EU Carbon Border Adjustment Mechanism (microeconomics), Japan's yen intervention (macroeconomics) and US tariffs on Canada and Mexico (global economics). Each commentary applies diagrams and theory, such as externalities, aggregate demand and supply, and tariff welfare effects, to its article."
+    source: "Rohan’s own work, approved for publishing 2026-12-12"
+
+  # ---------------------------------------------------------------------------------------------
+  # Templates for material Rohan will send. Uncomment one, fill the paths, delete this comment.
+  # Nothing here shows until it is uncommented. Rules: employer and club material at résumé level
+  # only; EXIF/GPS stripped; phone numbers, addresses, IDs and other people's details redacted; ask
+  # before showing other people's faces. Image sets: assets/documents/os/<slug>/page-<n>.webp
+  # (cwebp -metadata none).
+  # ---------------------------------------------------------------------------------------------
+
+
+  # TODO: college application essay, expected as a PDF (or page images).
+  # - title: "College application essay"
+  #   slug: "college-essay"
+  #   kind: "pdf"
+  #   src: "/assets/documents/os/college-essay.pdf"
+  #   kind_label: "PDF document"
+  #   description: ""
+  #   source: ""
+
+
+  # TODO: club deck (TVP), expected as a PDF or page images; slides only, no member details.
+  # - title: "TVP club deck: <topic>"
+  #   slug: "tvp-deck-<topic>"
+  #   kind: "images"
+  #   pages:
+  #     - {src: "/assets/documents/os/tvp-deck-<topic>/page-1.webp", width: 1920, height: 1080, alt: "Slide 1"}
+  #   kind_label: "Slides"
+  #   description: ""
+  #   source: ""
+
+  # TODO: RespoVision website material, expected as a screenshot set (the website itself, not internal material).
+  # - title: "RespoVision website"
+  #   slug: "respovision-website"
+  #   kind: "images"
+  #   pages:
+  #     - {src: "/assets/documents/os/respovision-website/page-1.webp", width: 1440, height: 3000, alt: "RespoVision home page"}
+  #   kind_label: "Website screenshots"
+  #   description: ""
+  #   source: ""

@@ -1,0 +1,127 @@
+/* demos/tracky.css — owner: lane L9 demos-suite. Styles for .osd-tracky only (shared primitives: styles/os-demos.css).
+   Loaded with demos/tracky.js on first open. Tracky's menu bar panel: cards on a light panel. */
+
+.osd-tracky {
+  --trk-card: rgba(0, 0, 0, 0.035);
+  --trk-track: rgba(0, 0, 0, 0.08);
+  --trk-ink: #1d1d1f;
+}
+@media (prefers-color-scheme: dark) {
+  .osd-tracky { --trk-card: rgba(255, 255, 255, 0.06); --trk-track: rgba(255, 255, 255, 0.12); --trk-ink: #f2f2f4; }
+}
+
+.osd-tracky .trk-stage {
+  align-items: start;
+  background: radial-gradient(100% 80% at 85% 0%, rgba(31, 159, 179, 0.16), transparent 60%),
+              radial-gradient(90% 70% at 0% 100%, rgba(139, 92, 246, 0.14), transparent 60%),
+              var(--osd-backdrop);
+}
+.osd-tracky .trk-panel { display: flex; flex-direction: column; gap: 10px; }
+@container osd (min-width: 720px) {
+  .osd-tracky .trk-panel { width: 404px; }
+  .osd-tracky .trk-stage { align-items: center; }
+}
+
+.osd-tracky .trk-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.osd-tracky .trk-day { font: 700 18px/1.2 var(--osd-font); }
+.osd-tracky .trk-sub { font-size: 11.5px; color: var(--osd-dim); }
+.osd-tracky .trk-tabs { display: flex; width: 100%; }
+.osd-tracky .trk-tab { flex: 1; font-weight: 500; }
+.osd-tracky .trk-view { display: flex; flex-direction: column; gap: 10px; }
+.osd-tracky .trk-view[hidden] { display: none; }
+
+.osd-tracky .trk-card { padding: 12px 14px; border-radius: 14px; background: var(--trk-card); }
+.osd-tracky .trk-card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.osd-tracky .trk-card-title { font: 600 13px/1.3 var(--osd-font); color: var(--osd-dim); }
+.osd-tracky .trk-card-aside { font: 600 12px/1.3 var(--osd-font); color: var(--osd-dim); font-variant-numeric: tabular-nums; }
+.osd-tracky .trk-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.osd-tracky .trk-dot--lg { width: 12px; height: 12px; }
+
+/* now */
+.osd-tracky .trk-now-top { display: flex; align-items: center; gap: 10px; }
+.osd-tracky .trk-now-name { font: 700 16px/1.2 var(--osd-font); flex: 1; min-width: 0; }
+.osd-tracky .trk-now-dur { font: 700 18px/1.2 var(--osd-font); font-variant-numeric: tabular-nums; }
+.osd-tracky .trk-now-app { margin-top: 4px; padding-left: 22px; font-size: 12px; color: var(--osd-dim); }
+
+/* ring and stats */
+.osd-tracky .trk-ringrow { display: flex; align-items: center; gap: 16px; }
+.osd-tracky .trk-ringbox { position: relative; width: 104px; height: 104px; flex: none; }
+.osd-tracky .trk-ring { width: 100%; height: 100%; }
+.osd-tracky .trk-ring-track { fill: none; stroke: var(--trk-track); stroke-width: 10; }
+.osd-tracky .trk-ring-arc { fill: none; stroke: var(--trk-ink); stroke-width: 10; stroke-linecap: round; transition: stroke-dasharray 500ms ease; }
+.osd-tracky .trk-ring-value { position: absolute; inset: 0; display: grid; place-items: center; font: 700 22px/1 var(--osd-font); font-variant-numeric: tabular-nums; }
+.osd-tracky .trk-stats { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+.osd-tracky .trk-stat { display: flex; justify-content: space-between; gap: 8px; }
+.osd-tracky .trk-stat dt { color: var(--osd-dim); min-width: 0; }
+.osd-tracky .trk-stat dd { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* timeline */
+.osd-tracky .trk-timeline { position: relative; margin-top: 14px; }
+.osd-tracky .trk-track { position: relative; height: 40px; border-bottom: 1px solid var(--trk-track); }
+.osd-tracky .trk-block-wrap { display: contents; }
+.osd-tracky .trk-block {
+  position: absolute;
+  bottom: 3px;
+  height: 30px;
+  min-width: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  transition: filter 120ms ease, transform 120ms ease;
+}
+.osd-tracky .trk-block--light { height: 18px; opacity: 0.85; }
+.osd-tracky .trk-block:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.osd-tracky .trk-block:focus-visible { outline: 2px solid var(--osd-accent); outline-offset: 2px; border-radius: 5px; z-index: 1; }
+.osd-tracky .trk-axis { position: relative; height: 18px; margin-top: 4px; }
+.osd-tracky .trk-axis-tick { position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--osd-dim); font-variant-numeric: tabular-nums; }
+.osd-tracky .trk-axis-tick:first-child { transform: none; }
+.osd-tracky .trk-axis-tick:last-child { transform: translateX(-100%); }
+.osd-tracky .trk-tip {
+  position: absolute;
+  bottom: 62px;
+  z-index: 3;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #1e1e20;
+  color: #fff;
+  font-size: 11.5px;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+.osd-tracky .trk-tip[hidden] { display: none; }
+.osd-tracky .trk-tip strong { font-weight: 700; font-size: 12.5px; color: #fff; }
+
+/* projects */
+.osd-tracky .trk-projbar { display: flex; gap: 3px; height: 10px; margin-bottom: 12px; }
+.osd-tracky .trk-projseg { border-radius: 5px; min-width: 4px; }
+.osd-tracky .trk-projlist { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+.osd-tracky .trk-proj { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.osd-tracky .trk-proj-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.osd-tracky .trk-proj-dur { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* review */
+.osd-tracky .trk-review-text { font-size: 14px; line-height: 1.55; }
+.osd-tracky .trk-figs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.osd-tracky .trk-fig { padding: 8px 10px; border-radius: 10px; background: var(--osd-bg); }
+.osd-tracky .trk-fig dt { font-size: 11px; color: var(--osd-dim); }
+.osd-tracky .trk-fig dd { font: 700 15px/1.3 var(--osd-font); font-variant-numeric: tabular-nums; }
+.osd-tracky .trk-foot { padding: 0 4px; font-size: 11.5px; color: var(--osd-dim); }
+
+.osd-tracky .trk-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@container osd (max-width: 400px) {
+  .osd-tracky .trk-stage { padding: 6px; }
+  .osd-tracky .trk-panel { padding: 10px; }
+  .osd-tracky .trk-ringrow { gap: 10px; }
+  .osd-tracky .trk-ringbox { width: 78px; height: 78px; }
+  .osd-tracky .trk-ring-value { font-size: 17px; }
+  .osd-tracky .trk-stat { font-size: 12px; }
+  .osd-tracky .trk-projlist { grid-template-columns: 1fr; }
+}
+[data-osd-host="phone"] .osd-tracky .trk-panel { max-height: none; min-height: 100%; }
+[data-osd-host="phone"] .osd-tracky .trk-stage { overflow: auto; }

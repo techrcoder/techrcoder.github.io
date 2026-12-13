@@ -1,0 +1,306 @@
+/* ============================================================
+   RohanOS demo primitives. Owner: engine (lanes use these classes, never edit this file;
+   each demo styles itself in styles/demos/<name>.css under its own root class .osd-<name>).
+
+   Scoped to .osd, not to html.os-on, so a demo looks the same in a desktop window
+   (data-osd-host="desktop") and in a phone sheet (data-osd-host="phone").
+
+     .osd                 the demo root: fills its host (a flex column), sets the variables
+     .osd-stage           centres a device or panel on a soft backdrop
+     .osd-phone           an iPhone frame (.osd-phone-screen inside; .osd-phone-status, .osd-phone-island,
+                          .osd-phone-home optional). On a real phone the frame drops away.
+     .osd-mac             a Mac app: .osd-sidebar + .osd-main (with .osd-toolbar); one column when narrow
+     .osd-panel           a menu bar panel (Statisty, Tracky)
+     .osd-btn (--primary, --quiet), .osd-field, .osd-chip, .osd-seg, .osd-list / .osd-row,
+     .osd-meter (a bar: --v from 0 to 1), .osd-muted, .osd-mono
+   A container query (osd) switches .osd-mac to one column under 560px.
+   ============================================================ */
+
+.osd {
+  --osd-font: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --osd-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --osd-text: #1d1d1f;
+  --osd-dim: #6e6e73;
+  --osd-bg: #ffffff;
+  --osd-surface: #f5f5f7;
+  --osd-sidebar: #f0f0f3;
+  --osd-line: rgba(0, 0, 0, 0.1);
+  --osd-hover: rgba(0, 0, 0, 0.05);
+  --osd-select: rgba(10, 132, 255, 0.16);
+  --osd-accent: #0a84ff;
+  --osd-good: #1f9d4d;
+  --osd-warn: #c27c00;
+  --osd-bad: #d92d20;
+  --osd-backdrop: linear-gradient(160deg, #eef1f6, #dfe5ee);
+
+  container: osd / inline-size;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--osd-bg);
+  color: var(--osd-text);
+  font: 13px/1.4 var(--osd-font);
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-color-scheme: dark) {
+  .osd {
+    --osd-text: #f2f2f4;
+    --osd-dim: #9d9da3;
+    --osd-bg: #1e1e1e;
+    --osd-surface: #2a2a2c;
+    --osd-sidebar: #262628;
+    --osd-line: rgba(255, 255, 255, 0.12);
+    --osd-hover: rgba(255, 255, 255, 0.07);
+    --osd-select: rgba(10, 132, 255, 0.3);
+    --osd-good: #4cd07d;
+    --osd-warn: #ffc24d;
+    --osd-bad: #ff6b60;
+    --osd-backdrop: linear-gradient(160deg, #2b2d33, #1b1c20);
+  }
+}
+
+/* Reset the site's element styles inside a demo (base.css styles bare h1-h4, p, a, ...) */
+.osd :where(h1, h2, h3, h4, h5, p, ul, ol, li, figure, dl, dd, blockquote) {
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+}
+.osd :where(ul, ol) { list-style: none; }
+.osd :where(a) { color: var(--osd-accent); text-decoration: none; }
+.osd :where(button, input, textarea, select) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  margin: 0;
+}
+.osd :where(button) { cursor: default; }
+.osd :where(img, svg) { display: block; max-width: 100%; }
+.osd :where(:focus-visible) { outline: 2px solid var(--osd-accent); outline-offset: 1px; border-radius: 6px; }
+.osd-muted { color: var(--osd-dim); }
+.osd-mono { font-family: var(--osd-mono); }
+
+/* ---------- Stage ---------- */
+.osd-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: var(--osd-backdrop);
+  overflow: hidden;
+}
+
+/* ---------- iPhone frame ---------- */
+.osd-phone {
+  position: relative;
+  height: min(100%, 780px);
+  aspect-ratio: 393 / 852;
+  max-width: 100%;
+  padding: 10px;
+  border-radius: 52px;
+  background: linear-gradient(160deg, #2c2c2e, #0d0d0f);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 18px 40px rgba(0, 0, 0, 0.35), 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.osd-phone-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 42px;
+  background: var(--osd-bg);
+  color: var(--osd-text);
+}
+.osd-phone-status {
+  flex: none;
+  height: 46px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 28px 6px 34px;
+  font: 600 14px/1 var(--osd-font);
+}
+.osd-phone-island {
+  position: absolute;
+  top: 11px;
+  left: 50%;
+  z-index: 5;
+  width: 32%;
+  height: 28px;
+  transform: translateX(-50%);
+  border-radius: 20px;
+  background: #000;
+}
+.osd-phone-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.osd-phone-home {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  z-index: 5;
+  width: 36%;
+  height: 5px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.75);
+  pointer-events: none;
+}
+@media (prefers-color-scheme: dark) { .osd-phone-home { background: rgba(255, 255, 255, 0.7); } }
+
+/* On a real phone the device frame, status bar and island drop away */
+[data-osd-host="phone"] .osd-stage { padding: 0; background: none; place-items: stretch; }
+[data-osd-host="phone"] .osd-phone { height: 100%; width: 100%; aspect-ratio: auto; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+[data-osd-host="phone"] .osd-phone-screen { border-radius: 0; }
+[data-osd-host="phone"] .osd-phone-status,
+[data-osd-host="phone"] .osd-phone-island,
+[data-osd-host="phone"] .osd-phone-home { display: none; }
+
+/* ---------- Mac app layout ---------- */
+.osd-mac {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+}
+.osd-sidebar {
+  min-height: 0;
+  overflow: auto;
+  padding: 10px 8px;
+  background: var(--osd-sidebar);
+  border-right: 1px solid var(--osd-line);
+}
+.osd-sidebar-heading { padding: 8px 8px 4px; font: 600 11px/1.4 var(--osd-font); color: var(--osd-dim); }
+.osd-side-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  text-align: left;
+}
+.osd-side-item:hover { background: var(--osd-hover); }
+.osd-side-item[aria-current="true"], .osd-side-item[aria-pressed="true"], .osd-side-item[aria-selected="true"] { background: var(--osd-select); }
+.osd-main { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.osd-toolbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--osd-line);
+}
+.osd-toolbar-title { font: 700 15px/1.2 var(--osd-font); margin-right: auto; }
+.osd-scroll { flex: 1; min-height: 0; overflow: auto; }
+@container osd (max-width: 560px) {
+  .osd-mac { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .osd-sidebar { display: flex; gap: 4px; overflow-x: auto; padding: 6px 8px; border-right: 0; border-bottom: 1px solid var(--osd-line); }
+  .osd-sidebar-heading { display: none; }
+  .osd-side-item { width: auto; flex: none; white-space: nowrap; }
+}
+
+/* ---------- Menu bar panel ---------- */
+.osd-panel {
+  width: min(100%, 380px);
+  max-height: 100%;
+  overflow: auto;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(250, 250, 252, 0.86);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  backdrop-filter: blur(24px) saturate(1.6);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 16px 40px rgba(0, 0, 0, 0.22);
+}
+@media (prefers-color-scheme: dark) { .osd-panel { background: rgba(40, 40, 44, 0.86); box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.14), 0 16px 40px rgba(0, 0, 0, 0.5); } }
+[data-osd-host="phone"] .osd-panel { width: 100%; border-radius: 0; box-shadow: none; }
+
+/* ---------- Controls ---------- */
+.osd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 4px 14px;
+  border: 0.5px solid var(--osd-line);
+  border-radius: 7px;
+  background: var(--osd-bg);
+  color: var(--osd-text);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+}
+.osd-btn:hover { filter: brightness(0.97); }
+.osd-btn:active { filter: brightness(0.92); }
+.osd-btn:disabled { opacity: 0.45; filter: none; }
+.osd-btn--primary { background: var(--osd-accent); border-color: transparent; color: #fff; }
+.osd-btn--quiet { background: none; border-color: transparent; box-shadow: none; color: var(--osd-accent); }
+.osd-field {
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid var(--osd-line);
+  border-radius: 8px;
+  background: var(--osd-bg);
+  color: var(--osd-text);
+}
+.osd-field:focus-visible { outline: 3px solid var(--osd-select); outline-offset: 0; border-color: var(--osd-accent); }
+textarea.osd-field { resize: vertical; line-height: 1.45; }
+.osd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--osd-surface);
+  color: var(--osd-dim);
+  font: 600 11px/1.6 var(--osd-font);
+  white-space: nowrap;
+}
+.osd-seg { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--osd-surface); }
+.osd-seg > button { padding: 3px 12px; border: 0; border-radius: 6px; background: none; color: var(--osd-text); }
+.osd-seg > button[aria-pressed="true"], .osd-seg > button[aria-selected="true"] { background: var(--osd-bg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
+.osd-list { display: flex; flex-direction: column; }
+.osd-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--osd-line);
+}
+.osd-row:last-child { border-bottom: 0; }
+.osd-meter {
+  --v: 0;
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--osd-surface);
+  overflow: hidden;
+}
+.osd-meter::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--v) * 100%);
+  border-radius: inherit;
+  background: var(--osd-accent);
+  transition: width 400ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .osd *, .osd *::before, .osd *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

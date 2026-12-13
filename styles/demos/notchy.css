@@ -1,0 +1,178 @@
+/* demos/notchy.css — owner: lane L9 demos-suite. Styles for .osd-notchy only (shared primitives: styles/os-demos.css).
+   Loaded with demos/notchy.js on first open. The top of a Mac screen with a black notch that
+   grows into a card and shrinks back; controls under it. */
+
+.osd-notchy {
+  --nty-bar: 30px;              /* menu bar height = resting notch height */
+  --nty-rest: 176px;            /* resting notch width */
+  --nty-spring: cubic-bezier(0.3, 1.32, 0.55, 1);
+  --nty-wall: radial-gradient(90% 70% at 20% 10%, #f3f7fd 0%, transparent 60%),
+              linear-gradient(180deg, #dfe8f5 0%, #b9cde6 60%, #a5bfdf 100%);
+}
+@media (prefers-color-scheme: dark) {
+  .osd-notchy {
+    --nty-wall: radial-gradient(90% 70% at 20% 10%, #2e3a4f 0%, transparent 60%),
+                linear-gradient(180deg, #1f2735 0%, #18202c 60%, #121822 100%);
+  }
+}
+
+.osd-notchy .nty-screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--nty-wall);
+}
+
+.osd-notchy .nty-menubar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: var(--nty-bar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  font: 500 13px/1 var(--osd-font);
+  white-space: nowrap;
+}
+@media (prefers-color-scheme: dark) { .osd-notchy .nty-menubar { background: rgba(20, 22, 28, 0.55); } }
+.osd-notchy .nty-mb-left { display: flex; gap: 16px; min-width: 0; overflow: hidden; }
+.osd-notchy .nty-mb-app { font-weight: 700; }
+.osd-notchy .nty-mb-right { font-variant-numeric: tabular-nums; }
+
+/* ---------- the notch ---------- */
+.osd-notchy .nty-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 2;
+  width: var(--nty-rest);
+  height: var(--nty-bar);
+  transform: translateX(-50%);
+  overflow: hidden;
+  border-radius: 0 0 12px 12px;
+  background: #000;
+  color: #fff;
+  transition: width 460ms var(--nty-spring), height 460ms var(--nty-spring), border-radius 300ms ease;
+}
+.osd-notchy .nty-notch.is-open { border-radius: 0 0 26px 26px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28); }
+.osd-notchy .nty-card {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: calc(var(--nty-bar) + 10px) 22px 18px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, visibility 0s linear 160ms;
+}
+.osd-notchy .nty-notch.is-open .nty-card { opacity: 1; visibility: visible; transition: opacity 220ms ease 140ms, visibility 0s; }
+.osd-notchy .nty-card-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.osd-notchy .nty-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.osd-notchy .nty-icon svg { width: 20px; height: 20px; }
+.osd-notchy .nty-icon--good { background: rgba(48, 209, 88, 0.2); color: #30d158; }
+.osd-notchy .nty-icon--bad { background: rgba(255, 69, 58, 0.2); color: #ff6961; }
+.osd-notchy .nty-icon--accent { background: rgba(10, 132, 255, 0.24); color: #64aaff; }
+.osd-notchy .nty-icon--warm { background: rgba(255, 159, 10, 0.22); color: #ffb340; }
+.osd-notchy .nty-icon--macy { background: rgba(191, 90, 242, 0.24); color: #d590ff; }
+.osd-notchy .nty-icon--muted { background: rgba(255, 255, 255, 0.12); color: #c7c7cc; }
+.osd-notchy .nty-card-title { font: 700 16px/1.25 var(--osd-font); min-width: 0; }
+.osd-notchy .nty-card-meta { margin-left: auto; padding-left: 8px; color: rgba(255, 255, 255, 0.55); font-size: 13px; white-space: nowrap; }
+.osd-notchy .nty-card-body { margin-top: 10px; color: rgba(255, 255, 255, 0.66); font-size: 14px; line-height: 1.4; }
+.osd-notchy .nty-countdown { margin-top: 6px; font: 700 34px/1.1 var(--osd-font); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
+.osd-notchy .nty-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.osd-notchy .nty-action {
+  min-height: 34px;
+  padding: 6px 18px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font: 600 14px/1 var(--osd-font);
+}
+.osd-notchy .nty-action:hover { background: rgba(255, 255, 255, 0.22); }
+.osd-notchy .nty-action--primary { background: #0a84ff; }
+.osd-notchy .nty-action--primary:hover { background: #2a94ff; }
+.osd-notchy .nty-action:focus-visible { outline: 2px solid #64aaff; outline-offset: 2px; border-radius: 999px; }
+
+/* the held-card count on the right wing during calls */
+.osd-notchy .nty-wing {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 4px;
+  border-radius: 7px;
+  background: #ff9f0a;
+  color: #000;
+  font: 700 9.5px/14px var(--osd-font);
+  text-align: center;
+}
+.osd-notchy .nty-wing:empty { display: none; }
+
+.osd-notchy .nty-desk {
+  position: absolute;
+  left: 50%;
+  bottom: 22%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--osd-dim);
+  font-size: 12.5px;
+  text-align: center;
+}
+@media (prefers-color-scheme: dark) { .osd-notchy .nty-desk { background: rgba(0, 0, 0, 0.3); } }
+.osd-notchy .nty-desk[hidden] { display: none; }
+
+/* ---------- controls ---------- */
+.osd-notchy .nty-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--osd-line);
+  background: var(--osd-surface);
+}
+.osd-notchy .nty-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.osd-notchy .nty-btn svg { width: 14px; height: 14px; }
+.osd-notchy .nty-calls[aria-pressed="true"] { background: #ff9f0a; border-color: transparent; color: #1d1d1f; }
+.osd-notchy .nty-status { flex: 1; min-width: 180px; color: var(--osd-dim); font-size: 12px; }
+
+/* full view: a bigger screen gets a slightly bigger notch */
+@container osd (min-width: 1100px) {
+  .osd-notchy { --nty-bar: 34px; --nty-rest: 200px; }
+  .osd-notchy .nty-card-title { font-size: 18px; }
+  .osd-notchy .nty-card-body { font-size: 15px; }
+}
+@container osd (max-width: 440px) {
+  .osd-notchy { --nty-rest: 120px; }
+  .osd-notchy .nty-mb-menu { display: none; }
+  .osd-notchy .nty-card { padding: calc(var(--nty-bar) + 8px) 14px 14px; }
+  .osd-notchy .nty-card-meta { display: none; }
+  .osd-notchy .nty-card-title { font-size: 14px; }
+  .osd-notchy .nty-card-body { font-size: 13px; }
+  .osd-notchy .nty-countdown { font-size: 28px; }
+  .osd-notchy .nty-foot { padding: 8px; }
+  .osd-notchy .nty-btn { padding: 4px 9px; }
+}
+
+.osd-notchy.nty-reduced .nty-notch,
+.osd-notchy.nty-reduced .nty-card { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .osd-notchy .nty-notch, .osd-notchy .nty-card { transition: none !important; }
+}

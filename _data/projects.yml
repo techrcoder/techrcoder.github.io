@@ -5,7 +5,7 @@
 # _data/experience.yml). A project without `band` is not drawn there.
 featured:
   url: "/detail-views/assisty.html"
-  status: "Beta Release"
+  status: "On TestFlight"
   status_color: "green"
   eyebrow: "Flagship build"
   title: "Assisty"
@@ -23,6 +23,39 @@ featured:
     width: 1024
     height: 1024
     alt: "Assisty app icon"
+  window:
+    summary: "An iPhone, iPad and Mac productivity app that learned from how people planned their days to suggest what to do next."
+    figures:
+      - {value: "1,000", key: "beta users"}
+      - {value: "85%", key: "crash rate cut"}
+      - {value: "12%", key: "lift in daily task completion"}
+    gallery:
+      - src: "/assets/images/os/projects/assisty-1.webp"
+        width: 415
+        height: 900
+        alt: "Assisty Today screen with a greeting, quick-add buttons and a short task list"
+        frame: phone
+        caption: "Today view with quick add."
+      - src: "/assets/images/os/projects/assisty-2.webp"
+        width: 415
+        height: 900
+        alt: "Assisty Work space listing All Tasks, Agenda, Today and Priority"
+        frame: phone
+        caption: "Spaces and task lists."
+      - src: "/assets/images/os/projects/assisty-3.webp"
+        width: 415
+        height: 900
+        alt: "Assisty voice capture turning a spoken reminder into a task"
+        frame: phone
+        caption: "Voice capture turns a sentence into a task."
+    what: "Assisty is a planner for tasks, projects and events. It suggests what to work on and adjusts those suggestions as it learns how a person uses their schedule."
+    how: "Built in SwiftUI. I tested several machine learning approaches for task prioritization, using natural language processing and regression to adjust suggestions from how people used their schedules."
+    facts:
+      - {key: "Platforms", value: "iPhone, iPad, Mac"}
+      - {key: "Stack", value: "Swift, Create ML, PyTorch"}
+      - {key: "Status", value: "Beta release"}
+      - {key: "Built", value: "Started 2022, beta 2024"}
+    note: "Figures are from the 2024 beta. Screenshots are simulator captures from February 2024."
 grid:
   - group: apps
     url: "/detail-views/read-rack.html"
@@ -43,29 +76,198 @@ grid:
     tags: ["iOS", "Vibe-Coded"]
     date: "May 2025"
     band: {start: "2025-05", end: "2025-05", slot: 1}
+    window:
+      summary: "A reading tracker for iPhone that I vibe-coded with ChatGPT and Cursor and took to the App Store."
+      gallery:
+        - src: "/assets/images/os/projects/read-rack-1.webp"
+          width: 415
+          height: 900
+          alt: "Read-Rack App Store screenshot of the My Library list"
+          frame: phone
+          caption: "App Store screenshot: the library."
+        - src: "/assets/images/os/projects/read-rack-2.webp"
+          width: 415
+          height: 900
+          alt: "Read-Rack App Store screenshot about building reading habits"
+          frame: phone
+          caption: "App Store screenshot: habits."
+        - src: "/assets/images/os/projects/read-rack-3.webp"
+          width: 415
+          height: 900
+          alt: "Read-Rack book detail with a reading progress chart over time"
+          frame: phone
+          caption: "Book detail with a progress chart."
+        - src: "/assets/images/os/projects/read-rack-4.webp"
+          width: 415
+          height: 900
+          alt: "Read-Rack library filtered to books being read"
+          frame: phone
+          caption: "Filter the library to what you are reading."
+      what: "You create reading lists, track progress book by book and set reading goals, and a built-in timer helps you stay focused during a session. Trends and past reading stats are in the app."
+      how: "SwiftUI and Core Data, written with ChatGPT and Cursor between May 3 and May 11, 2025, while my IB exams were running."
+      facts:
+        - {key: "Platforms", value: "iPhone"}
+        - {key: "Stack", value: "SwiftUI, Core Data"}
+        - {key: "Status", value: "Shipped on the App Store"}
+        - {key: "Built", value: "May 2025"}
   - group: apps
     title: "Texty+"
     text: "A dataset studio for Apple's Create ML. You label text, split it and train a preview text classifier right on the Mac. It is on the App Store, with a 3.0 rebuild underway."
     status: "Shipped"
     status_color: "green"
     tags: ["iOS", "macOS", "Create ML"]
+    icon:
+      src: "/assets/images/os/projects/texty-icon.webp"
+      width: 256
+      height: 256
+      alt: "Texty+ app icon"
+    window:
+      summary: "A dataset studio for Apple's Create ML: label text, split it and train a preview classifier on the Mac."
+      what: "You build a labeled text dataset in classes, split it for training and testing, and train a preview text classifier on the device."
+      how: "Native SwiftUI on Core Data and CloudKit, shared across iOS and macOS. Training uses Apple's Create ML text classifier."
+      facts:
+        - {key: "Platforms", value: "iOS, macOS"}
+        - {key: "Stack", value: "SwiftUI, Core Data, CloudKit, Create ML"}
+        - {key: "Status", value: "On the App Store"}
   - group: apps
     title: "Aritho"
     demo: "aritho"
     text: "A mental math trainer for banking recruiting, with timed daily reps on the multiplication, division and percentages that come up in interviews."
     tags: ["SwiftUI", "iPhone · iPad · Mac"]
+    icon:
+      src: "/assets/images/os/projects/aritho-icon.webp"
+      width: 256
+      height: 256
+      alt: "Aritho app icon"
+    window:
+      summary: "A mental math trainer for banking recruiting, built around timed daily reps."
+      gallery:
+        - src: "/assets/images/os/projects/aritho-1.webp"
+          width: 414
+          height: 900
+          alt: "Aritho drill setup screen with presets and question types"
+          frame: phone
+          caption: "Set up a drill from a preset."
+        - src: "/assets/images/os/projects/aritho-2.webp"
+          width: 414
+          height: 900
+          alt: "Aritho division drill showing 690 divided by 6 with a keypad"
+          frame: phone
+          caption: "A timed division question."
+        - src: "/assets/images/os/projects/aritho-3.webp"
+          width: 414
+          height: 900
+          alt: "Aritho percentage drill asking for a percent change"
+          frame: phone
+          caption: "Percent change from A to B."
+        - src: "/assets/images/os/projects/aritho-4.webp"
+          width: 414
+          height: 900
+          alt: "Aritho results screen with accuracy and median time per question"
+          frame: phone
+          caption: "Results by question type, with the slowest questions."
+      what: "You pick question types, difficulty and a timer, run the drill and see your accuracy, median time and slowest questions. Question types are addition, subtraction, multiplication, division, percentages and finance multiples, and presets start a drill in one tap."
+      why: "I wanted to get quicker at the multiplication, division and percentage arithmetic that comes up in banking interviews and on the desk, with three to five minute reps that are easy to start and measurable."
+      how: "SwiftUI and SwiftData with CloudKit sync, one codebase for iPhone, iPad and Mac. The iPhone uses a keypad and the Mac version works from the keyboard alone. The drill below is a small version with sample questions."
+      facts:
+        - {key: "Platforms", value: "iPhone, iPad, Mac"}
+        - {key: "Stack", value: "SwiftUI, SwiftData, CloudKit"}
+        - {key: "Status", value: "Personal project, not on the App Store"}
+        - {key: "Built", value: "2026"}
   - group: apps
     title: "Convicty"
     text: "A market conviction journal. It keeps dated notes on what I think the market is doing and why, with a timeline per ticker so I can see how a view held up."
     tags: ["SwiftUI", "Claude"]
+    window:
+      summary: "A journal for what I think the market is doing and why, reviewed over time."
+      what: "You capture dated notes with an optional stance, a conviction from 1 to 5, a time horizon and tickers. A timeline shows everything I thought about one ticker, in order. It is a conviction diary and deliberately not a position or trade log."
+      how: "SwiftUI, SwiftData and CloudKit on iPhone, iPad and Mac. One tap exports a JSON backup. Claude summaries run only when I ask, with a preview of exactly what is sent, and the API key sits in the Keychain."
+      facts:
+        - {key: "Platforms", value: "iPhone, iPad, Mac"}
+        - {key: "Stack", value: "SwiftUI, SwiftData, CloudKit, Claude"}
+        - {key: "Status", value: "Personal project, not on the App Store"}
+        - {key: "Built", value: "November 2026"}
+      note: "iCloud sync is written but switched off until I have run its test procedure."
   - group: apps
     title: "Call Agent"
     text: "A Mac copilot for calls. It transcribes on the Mac, shows short cues from my interview playbook while I talk, and drafts the summary and thank-you note afterward."
     tags: ["macOS", "Python"]
+    window:
+      summary: "A Mac copilot for calls that transcribes on the Mac and shows short cues while I talk."
+      what:
+        - "While I talk it shows lines from my own interview playbook, answers from my second brain when the playbook has nothing, and the promises made on the call."
+        - "Before a call I prep in a chat that searches my notes. Afterwards it drafts a summary and a thank-you note and proposes edits to my notes that I approve one by one."
+        - "Practice mode runs a spoken mock interview from the same playbook and scores each answer."
+      how: "An Electron app, a Python engine on the local machine and a Swift helper that captures audio, transcribes on-device and reads the calendar. The engine starts and supervises the helper. The demo here is a mock session with invented data."
+      facts:
+        - {key: "Platforms", value: "macOS"}
+        - {key: "Stack", value: "Electron, Python, Swift"}
+        - {key: "Status", value: "Personal project"}
+        - {key: "Built", value: "November to December 2026"}
   - group: apps
     title: "Lintera"
     text: "A Mac app that turns a vague request into a well-engineered prompt before it goes to an AI model."
     tags: ["macOS", "Prompting"]
+    icon:
+      src: "/assets/images/os/projects/lintera-icon.webp"
+      width: 256
+      height: 256
+      alt: "Lintera app icon"
+    window:
+      summary: "A Mac app that turns a vague request into a well-engineered prompt before it goes to an AI model."
+      what: "You paste a draft prompt. Lintera finds what is missing, such as unclear goals, missing context or an unspecified output format, asks clarifying questions in a generated form and outputs a concise refined prompt. A side-by-side diff compares the two."
+      how: "SwiftUI on macOS, using the OpenAI API with the key stored in the Keychain. Model, temperature and a second refinement pass are configurable. The demo here uses templated questions and makes no model call."
+      facts:
+        - {key: "Platforms", value: "macOS"}
+        - {key: "Stack", value: "SwiftUI, OpenAI API"}
+        - {key: "Status", value: "Local project"}
+        - {key: "Built", value: "October 2025 to November 2026"}
+  - group: apps
+    title: "Statisty"
+    text: "A menu bar system monitor for Apple Silicon Macs. It shows CPU, GPU, memory, power and fan readings, and a Power Flow diagram of where the watts go."
+    tags: ["macOS", "Menu Bar"]
+    icon:
+      src: "/assets/images/os/projects/statisty-icon.webp"
+      width: 256
+      height: 256
+      alt: "Statisty app icon"
+    window:
+      summary: "A lightweight menu bar system monitor for Apple Silicon Macs."
+      gallery:
+        - src: "/assets/images/os/projects/statisty-1.webp"
+          width: 421
+          height: 900
+          alt: "Statisty CPU and GPU panel with load rings, core bars and top apps"
+          frame: phone
+          caption: "CPU and GPU: rings, graphs and per-core bars."
+        - src: "/assets/images/os/projects/statisty-2.webp"
+          width: 370
+          height: 900
+          alt: "Statisty Power panel with battery, power breakdown, adapter and thermals"
+          frame: phone
+          caption: "Power: battery, adapter, thermals and fans."
+        - src: "/assets/images/os/projects/statisty-3.webp"
+          width: 497
+          height: 900
+          alt: "Statisty Power Flow Sankey diagram of watts in and out"
+          frame: phone
+          caption: "Power Flow: where every watt goes."
+        - src: "/assets/images/os/projects/statisty-4.webp"
+          width: 583
+          height: 900
+          alt: "Statisty Fans page with Auto, Quiet, Balanced, Cool, Max and Manual modes"
+          frame: phone
+          caption: "Fans: choose a mode or a curve."
+      what:
+        - "Separate menu bar items for CPU and GPU, memory, and power open one Liquid Glass panel with a tab for each. It covers CPU and GPU load, performance and efficiency core bars, memory pressure and swap, battery, adapter, thermals and fans."
+        - "Power Flow is an animated Sankey diagram of watts in and out. Fan control offers Auto, Quiet, Balanced, Cool, Max and Manual. Alerts turn a menu bar item orange or red when a limit holds."
+      why: "It started as a lean replacement for Stats."
+      how: "Plain Swift and SwiftUI with a small C layer, no dependencies and no Xcode project. Fan speeds need root, so a small helper sends them to the fans, and it hands them back to Auto if Statisty quits or stops responding."
+      facts:
+        - {key: "Platforms", value: "macOS 26, Apple Silicon"}
+        - {key: "Stack", value: "Swift, SwiftUI, C"}
+        - {key: "Status", value: "Local project"}
+        - {key: "Built", value: "November 2026"}
   - group: side
     status: "Live"
     status_color: "green"
@@ -77,6 +279,13 @@ grid:
       text: "Source"
       url: "https://github.com/techrcoder/techrcoder.github.io"
     delay: 1
+    window:
+      summary: "This site, designed and built by hand with no template."
+      what: "Each Journal entry is one file, and every page shares the same nav and design system."
+      how: "Jekyll on GitHub Pages. This desktop is part of it."
+      facts:
+        - {key: "Stack", value: "Jekyll, GitHub Pages"}
+        - {key: "Status", value: "Live"}
   - group: side
     status: "Research"
     status_color: "gold"
@@ -86,6 +295,13 @@ grid:
     date: "Jan–Apr 2024"
     band: {start: "2024-01", end: "2024-04", slot: 2, lanes: ["other"]}
     delay: 2
+    window:
+      summary: "A student proposal to CERN's Beamline for Schools competition that I led."
+      what: "I led a team of nine students. The proposal studied microplastics and their electric double layers using the T9 beamline electron beam."
+      facts:
+        - {key: "Role", value: "Team lead"}
+        - {key: "Field", value: "Physics"}
+        - {key: "Built", value: "January to April 2024"}
   - group: side
     status: "Prototype"
     status_color: "gold"
@@ -95,6 +311,14 @@ grid:
     date: "Jun 2022"
     band: {start: "2022-06", end: "2022-06", slot: 0}
     delay: 3
+    window:
+      summary: "An affordable bike-mounted power generator, built in a summer bioengineering course."
+      what: "A custom dynamo compartment, plus an energy-storage algorithm written in Python on a Raspberry Pi. It won the Most Impressive Engineering Award and a Design Visionary Certificate."
+      how: "Built during a Duke University summer bioengineering course."
+      facts:
+        - {key: "Stack", value: "Python, Raspberry Pi"}
+        - {key: "Status", value: "Prototype"}
+        - {key: "Built", value: "June 2022"}
 
 # AI & automation: one large section on the Projects page, and one row on Home's Building chapter.
 ai:
@@ -102,12 +326,71 @@ ai:
   parts:
     - title: "Second brain"
       text: "Notes, people, projects and decisions kept as files that Claude and ChatGPT both read, so either one starts with the context it needs."
+      window:
+        summary: "Notes, people, projects and decisions kept as plain files that Claude and ChatGPT both read."
+        what: "Either assistant starts a conversation with the context it needs about me and my work, instead of from zero."
+        how: "The notes are files, so any tool can read them. Macy gives Claude read-only access to them."
+        facts:
+          - {key: "Format", value: "Plain files"}
     - title: "Macy"
       text: "A local MCP server. One menu bar app gives every Claude surface typed, permission-aware access to my Mac and to my other apps."
+      window:
+        summary: "A local MCP server that gives every Claude surface typed, permission-aware access to my Mac."
+        figures:
+          - {value: "26", key: "built-in tools"}
+        what: "Claude Code, the Claude desktop app and the Claude iPhone app can reach files, apps, Calendar and Reminders, Notes, Shortcuts, the clipboard, one window at a time, my second brain (read only) and the tools of my other apps. Anything with a side effect asks first, as a card in Notchy. Only a mouse click approves it, and it denies itself after 60 seconds. Every call is audited."
+        how: "Plain Swift and SwiftUI with no dependencies, running as a menu bar app with no Dock icon. At idle it uses 0.00% CPU and 15 MB. The demo here replays a short mock session in Terminal."
+        facts:
+          - {key: "Platforms", value: "macOS"}
+          - {key: "Stack", value: "Swift, SwiftUI, MCP"}
+        note: "The tool count and idle figures are from the Macy README (installed build, screen locked, 90 seconds)."
     - title: "Notchy"
       text: "Notchy shows the one thing that needs me now in the Mac's notch, and nothing otherwise."
+      window:
+        summary: "The MacBook notch as one place for whatever needs me right now, and nothing otherwise."
+        figures:
+          - {value: "0.022%", key: "idle CPU"}
+          - {value: "12 MB", key: "idle memory"}
+        gallery:
+          - src: "/assets/images/os/projects/notchy-1.webp"
+            width: 758
+            height: 320
+            alt: "Notchy card reading Claude finished with an Open button"
+            frame: wide
+            caption: "Claude Code finished a session."
+          - src: "/assets/images/os/projects/notchy-2.webp"
+            width: 758
+            height: 320
+            alt: "Notchy card showing a focus timer with a Stop button"
+            frame: wide
+            caption: "A focus timer."
+          - src: "/assets/images/os/projects/notchy-3.webp"
+            width: 758
+            height: 320
+            alt: "Notchy card announcing a meeting in five minutes with a Join button"
+            frame: wide
+            caption: "The next meeting, with Join."
+          - src: "/assets/images/os/projects/notchy-4.webp"
+            width: 758
+            height: 320
+            alt: "Notchy card showing a failed build with Open log and Rebuild buttons"
+            frame: wide
+            caption: "A failed build."
+        what: "Notchy shows Claude Code sessions that finished or are waiting on me, build results, the next meeting with a Join button, a focus timer, finished downloads and Macy confirmations to approve or deny. When nothing is happening it draws nothing, and it goes quiet during calls, screen shares, presentations and Focus."
+        how: "Swift. Every app in my suite, every script and every Claude Code hook posts a card to it. The screenshots were rendered with sample data."
+        facts:
+          - {key: "Platforms", value: "macOS"}
+          - {key: "Stack", value: "Swift"}
+        note: "Measured on 2026-11-26 on a 14-inch M1 Pro, from the Notchy README."
     - title: "Tracky"
       text: "Tracky records what I work on and writes a short daily review."
+      window:
+        summary: "A menu bar app that records what I work on without me entering anything, and writes a short daily review."
+        what: "It records the frontmost app and window, browser hosts, idle time, calendar meetings, git commits, file edits and Claude Code sessions. It groups them into project blocks, shows a deep-work ring in the menu bar and writes a short daily analysis."
+        how: "Raw data stays on the Mac. The few items the rules cannot place are labelled by Claude Haiku through the Claude CLI behind a privacy guard. When that is not available, an on-device Apple model labels them and nothing leaves the Mac. Timing is the model for the interface."
+        facts:
+          - {key: "Platforms", value: "macOS"}
+          - {key: "Stack", value: "Swift, SwiftUI"}
     - title: "Eldridge"
       text: "At Eldridge Acre Partners I build agentic deal sourcing and pipeline tools, and I mapped more than 3,000 historical models for AI-assisted search."
       url: "/experience.html"
