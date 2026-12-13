@@ -1,14 +1,15 @@
 ---
-title: "Wrapping up IB &amp; Looking Ahead"
-meta_title: "Wrapping Up IB &amp; Looking Ahead"
-description: "Rohan Patel reflects on finishing the IB, preparing for USC, and what he's looking forward to at the intersection of AI, finance, and business."
-lastmod: "2026-07-13"
+title: "Finishing the International Baccalaureate"
+meta_title: "Finishing the International Baccalaureate"
+description: "Looking back on finishing the International Baccalaureate, learning to write, and choosing USC."
+lastmod: "2026-12-13"
 sort_date: "2025-05-22"
 datetime: "2025-05-22"
 card_date: "2025.05.22"
 display_date: "May 22, 2025"
+date_note: "Updated December 2026"
 card_title: "Finishing the International Baccalaureate"
-teaser: "Finishing IB exams in high school, and what I wanted from USC before I got there."
+teaser: "What the IB taught me about managing my time and writing, and what I wanted to try at USC."
 tags: ["School", "Personal"]
 card_image:
   src: "/photography-assets/airballoon1.jpeg"
@@ -20,42 +21,10 @@ reveal_delay: 1
 form: "notes"
 ---
 
-Final exams, new projects, and preparing for USC. Reflecting on my journey and future goals.
-{: .detail-subhead}
+When I handed in my last International Baccalaureate exam in May 2025, I was just glad to be done. The whole thing had felt like a two-year sprint, sometimes literally, with a Higher Level Physics textbook in one hand and a coffee in the other. I felt pushed to my limit. I had to get better at deciding what needed my attention first, what could wait, and when I just had to sit down and get the work done.
 
-As the last IB exam paper is handed in and my calculator finally takes a break, it feels surreal
-to think this chapter is closing. The IB wasn't just an academic journey. It was a test of
-stamina, focus, and self-belief. Whether it was sprinting between classes with an HL Physics
-textbook in one hand and a coffee in the other, or debating the definition of "knowledge" in
-TOK, I've grown in ways that I'm only just starting to recognize.
+I was pretty bad at writing when I started. In November 2024, after getting most of my first Theory of Knowledge draft done, I wrote in my journal that it was “very annoying to write.” The essay asked whether acquiring knowledge takes away our sense of wonder. I ended up arguing that learning how something works can give you a new question to chase. Getting to that argument took research, and writing it down made me work out exactly what I meant. That’s the part of the IB I’ve appreciated most in college. When I have a paper due at USC, I know how to start with a question, work through the research, and get to a point I can explain in my own words.
 
-With final grades behind me and university life on the horizon, I find myself thinking more
-about who I want to become, not just what I want to study. USC is a huge leap forward, and I'm
-excited not just about the sunshine and palm trees, but about the intellectual environment where
-technology, entrepreneurship, and human creativity intersect.
+By April, I was choosing between Georgia Tech and USC. I wanted to learn the technical skills that drew me to engineering, and I was curious about what I could do with them in business. That was what drew me to AI for Business. I wrote in my journal that I wanted to try some clubs, see what I could build with vibe coding, and make college my own.
 
-I'll be diving deep into artificial intelligence and its real-world applications, especially in
-business. That overlap between machine learning, human behavior, and economic decision-making
-feels like the future, and I want to be part of shaping it. My upcoming internship will give me
-a first-hand look into the financial world, where I hope to observe how data-driven models are
-influencing investment strategies and risk management.
-
-But honestly? What excites me most is the unknown. New people. New perspectives. New challenges
-that push me to rethink everything I thought I knew. I've always been curious, not just about
-systems and code, but about people, ideas, and the stories behind decisions. As I step into this
-next chapter, I hope to keep that curiosity alive. I want to ask better questions, not just find
-better answers.
-
-IB gave me structure, but now I'm ready for flexibility. The kind that lets me take a class on
-ethics in AI in the morning and pitch a startup idea in the afternoon. The kind that demands
-responsibility but rewards creativity.
-
-Looking ahead, I hope to merge the technical with the human. Whether it's building models that
-help people make smarter financial decisions or designing tools that expand accessibility, I
-want my work to matter. I want it to be useful, thoughtful, and built with intention.
-
-For now, though, I'm taking a moment to breathe, say thank you to the teachers and friends who
-kept me going, and get ready for what's next.
-
-**Here's to the next chapter. May it be filled with learning, growth, and a little bit of fun
-along the way.**
+I’m grateful to my family, friends, and teachers for getting me through those two years. By the time I put the calculator away, I had a pretty good idea of how hard I could work when I needed to. I was excited to get to USC and figure out for myself what I wanted to spend that time on.
