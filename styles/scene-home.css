@@ -793,9 +793,31 @@ html:not(.tour-on) .tour .tc--js .tc-file.is-active .tour-city-name::before {
     font-weight: 600;
   }
 
+  /* a jump that passed whole chapters lights their names, one after the other (scene-home.js flashPassed) */
+  html.tour-on .tour-index a.is-passed {
+    animation: tour-passed 800ms var(--ease) var(--pass-delay, 0ms) both;
+  }
+
+  /* ---- the corner hint: above the index strip, right; gone after a few stops or a key ---- */
+  html.tour-on .tour-hint {
+    display: block;
+    position: absolute;
+    right: var(--tour-pad);
+    bottom: calc(40px + var(--space-2) + var(--space-2));
+    z-index: 3;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 500ms var(--ease);
+  }
+
+  html.tour-on.tour-pinned .tour-hint.is-on {
+    opacity: 1;
+  }
+
   /* ---- chapters share the stage; one is current ---- */
   /* One text at a time, here and for the stops and city files below: whatever leaves is
-     gone in 220ms, and whatever arrives starts 240ms after it was called. */
+     gone in 250ms, and whatever arrives starts 280ms after it was called. */
   html.tour-on .tour-chapter {
     position: absolute;
     inset: 0;
@@ -1007,8 +1029,8 @@ html:not(.tour-on) .tour .tc--js .tc-file.is-active .tour-city-name::before {
   }
 
   /* ---- stops of a chapter share one cell; one is current ----
-     The outgoing one slides up, shrinks a little and fades (220ms); the incoming one
-     slides in from below 240ms later (380ms). Going back, the other way round. */
+     The outgoing one slides up, shrinks a little and fades (250ms); the incoming one
+     slides in from below 280ms later (440ms: STEP_MS in scene-home.js). Going back, the other way round. */
   html.tour-on .tour-steps {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -1034,7 +1056,7 @@ html:not(.tour-on) .tour .tc--js .tc-file.is-active .tour-city-name::before {
     pointer-events: none;
     transform: translateY(36px) scale(0.985);
     transform-origin: 50% 0;
-    transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+    transition: opacity 250ms var(--ease), transform 250ms var(--ease);
   }
 
   html.tour-on .tour-step.is-past,
@@ -1048,7 +1070,7 @@ html:not(.tour-on) .tour .tc--js .tc-file.is-active .tour-city-name::before {
   html.tour-on .tour .tc-file.is-active {
     opacity: 1;
     transform: none;
-    transition: opacity 340ms var(--ease) 240ms, transform 380ms var(--ease-out-expo) 240ms;
+    transition: opacity 400ms var(--ease) 280ms, transform 440ms var(--ease-out-expo) 280ms;
   }
 
   html.tour-on .tour-chapter.is-current .tour-step.is-current,
@@ -1363,3 +1385,17 @@ html:not(.tour-on) .tour .tc--js .tc-file.is-active .tour-city-name::before {
 html[data-reduce-motion] .tour-hikes { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
 html[data-reduce-motion] .tour-hikes-track { animation: none; }
 html[data-reduce-motion] .tour-hike[aria-hidden="true"] { display: none; }
+
+/* the hint lives only on the pinned stage */
+.tour-hint {
+  display: none;
+}
+
+@keyframes tour-passed {
+  0%, 100% { color: var(--paper-faint); }
+  30%, 55% { color: var(--paper); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.tour-on .tour-index a.is-passed { animation: none; }
+}

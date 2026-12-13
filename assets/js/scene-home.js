@@ -18,39 +18,48 @@
               on a stage that does not change.
             - Paging (the wheel, a trackpad, the keys). While the stage is pinned the script
               owns the wheel (preventDefault, from a listener that exists only in this layout)
-              and turns pages by intent, not by distance:
+              and turns pages by intent, not by distance, one stop per gesture, always:
                 a nudge (a trackpad gesture under COMMIT_PX, or a slow one under COMMIT_SLOW
                   of a pitch): no turn; the page gives a little (BAND) and eases back when the
                   gesture ends;
-                a deliberate gesture (a wheel notch, a short or medium swipe, Page Down, Space,
-                  an arrow): one stop;
-                a flick (FLICK2 / FLICK3 px per ms over its first 100ms, and far enough):
-                  2 or 3 stops. A run of several stops that enters another chapter ends on
-                  the first stop it reaches there, however hard the flick (the chapter-start
-                  rule: a chapter is never passed unseen, e.g. the end of Building always
-                  lands on Outdoors' first stop, never on Photography). The page never
-                  heads more than MAX_LEAD stops from the one on the stage, and the later
-                  notches of one fast spin of the wheel wait at a chapter's first stop until
-                  the stage is on it, like a flick (see lead()).
+                any deliberate gesture (a wheel notch, a swipe however fast, a hard spin of the
+                  wheel): exactly one stop the way it goes. Nothing about its speed or length
+                  adds a second one: a stop is never passed unseen.
               Wheel or trackpad: a notch is a big delta that starts a gesture (or repeats the
               last one exactly after a pause), a wheel in lines or pages, or a macOS notch;
-              a trackpad is a stream of varying deltas. Notches each turn one stop, but one
-              within NOTCH_LOCK of a turn the same way is the same notch (a fast train of
-              notches gives about one stop per two). Once a gesture has turned, the rest of it
-              (a trackpad's inertia) is spent; a delta that jumps up again out of a decayed
-              tail is a new swipe. A gesture the other way turns back at once, mid-glide.
-              The scroll position moves with a critically damped spring (OMEGA, about 550ms a
+              a trackpad is a stream of varying deltas. A gesture is everything up to a pause
+              of WHEEL_GAP (PAD_GAP for a trackpad stream, whose events can stall on a long
+              frame). Once it has turned, the rest of it (a trackpad's inertia, the later
+              notches of a spin) is spent; a notch within NOTCH_LOCK of a turn the same way is
+              the same notch. A delta that jumps up again out of a decayed tail is a new swipe; a
+              stream that resumes the same way within TAIL_MS of one that turned (inertia after a
+              stall longer than PAD_GAP) turns only once its deltas climb, as a new swipe's do.
+              Faster travel is by repeated gestures only: a new gesture during a move the same
+              way queues one more stop (never more than one), which goes once the stop on the
+              way has landed: its turn done, its text up for DWELL_MS, the glide LAND of the way
+              there (see landed(), request()). So every stop passed is shown and readable.
+              A gesture the other way turns back at once, mid-glide, and drops the queue.
+              Keys: Page Down / Up, Space (Shift+Space back) and the up / down arrows go one stop
+              per press (a held key at most one per 220ms, no queue: fast presses may head up
+              to MAX_LEAD stops ahead).
+              The scroll position moves with a critically damped spring (OMEGA, about 670ms a
               stop), written frame by frame with behavior "instant".
               Edges: a gesture that would scroll into the tour from above (below) is caught on
               the first (last) stop and its inertia spent there; from the first (last) stop a
               new gesture outward is the page's own scroll. Above and below, nothing changes.
               A scroll the script does not own (a tablet's touch, the scrollbar, find in page)
               is the page's own, then settles on a stop when it stops (see settle()).
+            - Jumps (the scrollbar, Home / End, the index, #anchors) may pass stops. One that
+              passes whole chapters lights their names in the index strip one after the other
+              for FLASH_MS (.is-passed, see flashPassed()), so the jump is legible.
+            - The corner hint (.tour-hint, "Scroll or use ↑ ↓", aria-hidden) shows on the
+              pinned stage until the reader has moved HINT_STOPS stops or pressed a paging key,
+              then is gone for the session (sessionStorage HINT_KEY). Never stacked.
             - Hand-overs are timed, not scrubbed: a turn starts as soon as the page heads for
               another stop and finishes on its own in STEP_MS (inside a chapter) or CHAPTER_MS
               (between two). Content never half-changes under the reader. A turn still young
-              (RETARGET_MS) is sent straight on when a flick turns out to run further; with
-              more stops queued the next turn starts part-way into the running one (CHAIN_*);
+              (RETARGET_MS) is sent straight on when keys ask for more; with more stops to go
+              (keys, jumps) the next turn starts part-way into the running one (CHAIN_*);
               a turn back the other way runs a chapter turn backward from where it is.
             - The figure leans with the scroll: a small yaw and loosening in proportion to
               the glide's speed (REACT_*), on top of the turn of a hand-over, gone again a few
@@ -114,15 +123,22 @@
   var HAND = 0.3;            // the hand-over zone between two stops, same unit
                              // (the first stop rests where the stage pins, the last where it lets go)
   var HYST = 0.08;           // of a pitch: how far past the middle of a zone before the page turns
-  var STEP_MS = 620;         // a turn inside a chapter (the CSS hand-over of the text is the same length)
+  var STEP_MS = 740;         // a turn inside a chapter (the CSS hand-over of the text is the same length)
   var CHAPTER_MS = 700;      // a turn between two chapters
-  var RETARGET_MS = 200;     // a turn this young can still be sent further (a flick's speed is known late)
-  var CHAIN_STEP = 0.55, CHAIN_CHAPTER = 0.8;   // with more stops to go, the next turn starts this far into
-                             // the running one (the CSS still keeps the texts apart: a stop leaves in 220ms
-                             // and the next arrives 240ms after it is called)
+  var STEP_TEXT_MS = 540;    // into a turn inside a chapter: the new text is up (CSS: in from 280ms, mostly there by here)
+  var CHAPTER_TEXT_MS = 220; // after GAP_TO of a chapter turn: the new chapter's text is up
+  var DWELL_MS = 250;        // a stop's text stays readable at least this long before a queued gesture moves on
+  var LAND = 0.8;            // and the glide to it is at least this far along
+  var RETARGET_MS = 200;     // a turn this young can still be sent further (keys pressed fast)
+  var CHAIN_STEP = 0.55, CHAIN_CHAPTER = 0.8;   // with more stops to go (keys, jumps), the next turn starts this
+                             // far into the running one (the CSS still keeps the texts apart: a stop leaves in
+                             // 250ms and the next arrives 280ms after it is called)
 
-  // Paging: how a wheel, a trackpad or a key becomes a number of stops (see the header).
+  // Paging: how a wheel, a trackpad or a key becomes a stop (see the header).
   var WHEEL_GAP = 100;       // ms with no wheel event: the gesture is over
+  var PAD_GAP = 240;         // the same for a trackpad stream (3+ varying deltas), which can stall a frame or two
+  var TAIL_MS = 700;         // a stream that resumes the same way this soon after one that turned may be its
+                             // inertia after a longer stall: it turns only once its deltas climb (a new swipe ramps up)
   var COMMIT_PX = 64;        // a quick trackpad gesture turns one page once it has run this far;
   var COMMIT_SLOW = 0.15;    // a slow one only once it has run this share of a pitch (a slight nudge stays)
   var QUICK = 2;             // px/ms over the last 100ms: a gesture this fast is quick
@@ -130,13 +146,12 @@
   var NOTCH_LOCK = 180;      // ms after a turn in which another notch is the same notch
   var REARM_MS = 320;        // a new swipe inside the inertia of the last turns no sooner than this
   var REARM_PX = 12, REARM_V = 1;   // and only once a delta reaches this, and it moves this fast (px/ms)
-  var FLICK_MS = 260;        // a gesture's speed is judged in its first this many ms
-  var FLICK2 = 4.5, FLICK3 = 7;              // px/ms: a flick this fast runs 2 or 3 stops
-  var FLICK2_PX = 300, FLICK3_PX = 600;      // and only once it has run this far
-  var MAX_LEAD = 3;          // the page never heads more than this many stops from the one on the stage
+  var MAX_LEAD = 3;          // keys: the page never heads more than this many stops from the one on the stage
   var BAND = 0.4, BAND_MAX = 36;              // a nudge too small to turn moves the page this much, then eases back
   var LINE_PX = 33;          // a wheel "line" (deltaMode 1), in px
-  var OMEGA = 14;            // the glide: a critically damped spring, 1/s (one stop in about 550ms)
+  var OMEGA = 11.5;          // the glide: a critically damped spring, 1/s (one stop in about 670ms)
+  var FLASH_MS = 800;        // a jump past whole chapters lights their names in the index this long
+  var HINT_KEY = "home-tour-hint", HINT_STOPS = 3;   // the corner hint: gone after this many stops or a key, per session
   var REACT_V = 6;           // stops per second of glide at which the figure leans all the way
   var REACT_YAW = 0.32, REACT_LOOSE = 0.15;  // the figure's lean at full speed: a yaw (radians) and a loosening
   var GAP_FROM = 0.18, GAP_TO = 0.72;   // the part of a chapter turn (0..1) with no chapter text
@@ -322,12 +337,17 @@
   var selfY = NaN;                       // the last scroll position the glide wrote (its scroll events are not the reader's)
   var G = null;                          // the wheel gesture going on (see onWheel)
   var gestureTimer = 0, lastCommitT = -1e9, lastCommitDir = 0, wheelOn = false;
+  var padEnd = null;                     // the last trackpad stream that turned or was spent: { dir, t }
   var frameT = 0, frameY = 0;            // the last frame's time and scroll position
   var react = 0;                         // the figure's lean, -1..1, from the scroll's speed
   var figBase = { yaw: 0, loose: 0 };    // the figure's yaw and loosening before the lean
   var lastY = 0, dir = 0;                // the page's last position and which way it last moved
   var origin = 0, moving = false;        // where a scroll started (in stops, from the track) and whether one is going on
   var lastT = 0;                         // the scroll position at the last frame
+  var queued = 0;                        // one more stop asked for by a wheel gesture during a move (-1, 0, 1)
+  var textAt = -1e9;                     // when the text of the stop being turned to is (or was) up
+  var hintEl = tour.querySelector(".tour-hint"), hintMoves = 0;
+  var hintGone = hintSeen();             // the corner hint was retired earlier this session
   var turn = null;                       // the running turn: { from, to, t0, dur, chapter, yaw0, yaw1, done }
   var yawRest = 0;                       // the figure's resting yaw; every chapter turn adds a full turn
   var drawn = { chapter: -1, shown: null, past: null, steps: {} };
@@ -602,6 +622,53 @@
   // The stop the page is heading for: the glide's goal, else the running turn's, else the stage's.
   function current() { return jumpTo >= 0 ? jumpTo : turn ? turn.to : shown; }
 
+  // When the text of turn t's destination is up: inside a chapter the CSS brings it in from
+  // the start; between chapters it is drawn at GAP_TO.
+  function textTime(t) {
+    return t.t0 + (t.chapter ? GAP_TO * t.dur + CHAPTER_TEXT_MS : STEP_TEXT_MS);
+  }
+
+  // A jump (the scrollbar, Home / End, an index link) that passes whole chapters lights their
+  // names in the index for a moment, one after the other, so the reader sees what went by.
+  var flashTimers = [];
+  function flashPassed(from, to) {
+    var lo = Math.min(stops[from].ci, stops[to].ci), hi = Math.max(stops[from].ci, stops[to].ci);
+    var seq = [];
+    for (var i = lo + 1; i < hi; i++) if (chapters[i].link) seq.push(chapters[i].link);
+    if (to < from) seq.reverse();
+    seq.forEach(function (a, k) {
+      a.classList.remove("is-passed");
+      void a.offsetWidth;                                    // restart the animation
+      a.style.setProperty("--pass-delay", (k * 90) + "ms");
+      a.classList.add("is-passed");
+      flashTimers.push(window.setTimeout(function () { a.classList.remove("is-passed"); }, FLASH_MS + k * 90));
+    });
+  }
+  function clearFlash() {
+    flashTimers.forEach(function (id) { window.clearTimeout(id); });
+    flashTimers = [];
+    chapters.forEach(function (ch) { if (ch.link) ch.link.classList.remove("is-passed"); });
+  }
+
+  // The corner hint ("Scroll or use ↑ ↓"): up on the pinned stage until the reader has moved
+  // HINT_STOPS stops or pressed a key, then gone for the rest of the session.
+  function hintSeen() { try { return window.sessionStorage.getItem(HINT_KEY) === "1"; } catch (e) { return false; } }
+  function showHint(on) {
+    if (!hintEl) return;
+    setClass(hintEl, "is-on", on && !hintGone);
+  }
+  function retireHint() {
+    if (hintGone) return;
+    hintGone = true;
+    showHint(false);
+    try { window.sessionStorage.setItem(HINT_KEY, "1"); } catch (e) { /* private mode: this page only */ }
+  }
+  function countMove(n) {
+    if (hintGone) return;
+    hintMoves += n;
+    if (hintMoves >= HINT_STOPS) retireHint();
+  }
+
   function startTurn(to) {
     var from = shown;
     var chapterTurn = stops[from].ci !== stops[to].ci;
@@ -611,6 +678,8 @@
       yaw0: yawRest, yaw1: yawRest + (chapterTurn ? (to > from ? TAU : -TAU) : 0)
     };
     yawRest = turn.yaw1;
+    textAt = textTime(turn);
+    if (Math.abs(to - from) > 1) flashPassed(from, to);
     drawSteps(to);
     aimGlobe(to);
     if (!chapterTurn) {
@@ -638,6 +707,7 @@
         turn = { from: b, to: a, t0: now() - (1 - u) * turn.dur, dur: turn.dur, chapter: turn.chapter, fade: turn.fade,
           yaw0: turn.yaw1, yaw1: turn.yaw0 };
         yawRest = turn.yaw1;
+        textAt = textTime(turn);
         drawSteps(a);
         aimGlobe(a);
         if (turn.chapter) drawChapters(stops[a].ci, false, Math.min(stops[a].ci, stops[b].ci));
@@ -662,8 +732,9 @@
     if (fresh) dt = 1 / 60;
     frameT = t;
     if (drive.on) stepDrive(dt);
-    var r = tour.getBoundingClientRect();
-    setClass(docEl, "tour-pinned", r.top <= L.top + 1 && r.bottom >= L.top + L.pinH - 1);
+    var r = tour.getBoundingClientRect(), pinned = r.top <= L.top + 1 && r.bottom >= L.top + L.pinH - 1;
+    setClass(docEl, "tour-pinned", pinned);
+    showHint(pinned);
 
     // The figure's lean follows the scroll's speed, in stops per second, eased (~90ms).
     var y = window.pageYOffset || 0;
@@ -685,6 +756,7 @@
       if (turn.chapter || turn.fade) drawFigure(turn.to, u);
       var more = want !== turn.to && !(fast && jumpTo < 0);
       if (u >= 1 || (more && u >= (turn.chapter || turn.fade ? CHAIN_CHAPTER : CHAIN_STEP))) {
+        countMove(Math.abs(turn.to - turn.from));
         shown = turn.to;
         turn = null;
         drawText(shown);
@@ -692,8 +764,34 @@
         if (want !== shown && !(fast && jumpTo < 0)) startTurn(want);
       }
     }
+    // One more stop asked for during the move: it goes once this stop has landed and been read.
+    if (queued && landed()) {
+      var q = queued;
+      queued = 0;
+      glideTo(current() + q);
+    }
     if (!(turn && turn.chapter)) leanFigure();
-    if (!rafId && (drive.on || turn || want !== shown || react)) rafId = window.requestAnimationFrame(frame);
+    if (!rafId && (drive.on || turn || want !== shown || react || queued)) rafId = window.requestAnimationFrame(frame);
+  }
+
+  // The stop the page is heading for is on the stage, its text has been up DWELL_MS, and the
+  // glide to it is LAND of the way there: a queued stop may go now.
+  function landed() {
+    var cur = current();
+    if (turn || shown !== cur || now() - textAt < DWELL_MS) return false;
+    return !drive.on || Math.abs(drive.y - scrollYOf(cur)) <= (1 - LAND) * L.pitch;
+  }
+
+  // A wheel or trackpad gesture asks for one stop the way it goes. Nothing moving: it goes now.
+  // During a move the same way it is queued (one at most) until the move has landed; the other
+  // way it turns back at once.
+  function request(d) {
+    var cur = current();
+    var heading = jumpTo >= 0 && jumpTo !== shown ? (jumpTo > shown ? 1 : -1) : turn ? (turn.to > turn.from ? 1 : -1) : 0;
+    if (heading && d !== heading) { queued = 0; glideTo(cur + d); return; }
+    if (landed()) { queued = 0; glideTo(cur + d); return; }
+    queued = d;
+    kick();
   }
 
   function kick() {
@@ -704,6 +802,8 @@
   function place(s) {
     if (turn && turn.chapter) yawRest = turn.yaw1;
     turn = null;
+    queued = 0;
+    textAt = -1e9;
     shown = want = clamp(s, 0, stops.length - 1);
     aimGlobe(shown);
     drawText(shown);
@@ -825,7 +925,7 @@
 
   // A new wheel gesture: is it the tour's to turn, or the page's own scroll?
   function beginGesture(target, d, t, rearm) {
-    var g = { dir: d, own: false, spent: false, locked: false, inner: false, rearm: rearm, rebased: false, from: 0, sum: 0, n: 0, steps: 0, base: 0,
+    var g = { dir: d, own: false, spent: false, locked: false, inner: false, rearm: rearm, pad: 0, tail: false, rose: false, from: 0, sum: 0, n: 0, steps: 0, base: 0,
       t0: t, tLast: t, prev: 0, peak: 0, low: 0, vmax: 0, hist: [] };
     G = g;
     if (scrollsInside(target, d)) { g.inner = true; return; }
@@ -838,37 +938,17 @@
     g.base = cur;
   }
 
-  // Turn k stops from where the gesture started. A run of several stops ends on the first
-  // stop it reaches in another chapter (the chapter-start rule, see the header).
-  function commit(g, k, own) {
-    g.steps = k;
+  // The gesture turns its one stop (now, or queued behind the move going on); the rest of it is spent.
+  function commit(g) {
+    g.steps = 1;
     lastCommitT = g.tLast;
     lastCommitDir = g.dir;
-    var s = g.base;
-    for (var i = 0; i < k; i++) {
-      var nx = s + g.dir;
-      if (nx < 0 || nx >= stops.length) break;
-      var cross = stops[nx].ci !== stops[s].ci;
-      s = nx;
-      if (cross) break;
-    }
-    glideTo(lead(s, own));
+    request(g.dir);
   }
 
-  // Where the wheel or a key may send the page, asked for s: at most MAX_LEAD stops from the
-  // stop on the stage. The extras of one gesture (the further stops of a flick, the later
-  // notches of one spin of the wheel: own false) also go no further than the next chapter's
-  // first stop (going back, the previous chapter's last) until the stage is on it: without
-  // that, a spin whose notches come faster than the turns could carry the page across a whole
-  // chapter that never showed. A gesture of its own (a notch, a swipe, a key) is one stop,
-  // always. Jumps (the index, the ticks, the globe) go anywhere.
-  function lead(s, own) {
-    s = clamp(s, shown - MAX_LEAD, shown + MAX_LEAD);
-    if (own) return s;
-    var ci = stops[shown].ci, nx = chapters[ci + 1], pv = chapters[ci - 1];
-    if (nx && s > nx.first) s = nx.first;
-    if (pv && s < pv.first + pv.steps.length - 1) s = pv.first + pv.steps.length - 1;
-    return s;
+  // Where a key may send the page, asked for s: at most MAX_LEAD stops from the stop on the stage.
+  function lead(s) {
+    return clamp(s, shown - MAX_LEAD, shown + MAX_LEAD);
   }
 
   // px per ms over the gesture's last 100ms
@@ -888,18 +968,27 @@
     if (!dy || Math.abs(dx) > Math.abs(dy)) return;
     var t = e.timeStamp || now(), d = dy > 0 ? 1 : -1, a = Math.abs(dy);
     var gap = G ? t - G.tLast : Infinity;
-    var fresh = !G || gap > WHEEL_GAP || d !== G.dir;
+    // A trackpad stream may stall for a long frame (a chapter turn, a globe waking): its next
+    // delta, however big, is still the same gesture as long as it comes within PAD_GAP.
+    var fresh = !G || gap > (G.pad >= 3 ? PAD_GAP : WHEEL_GAP) || d !== G.dir;
     // A notch: a wheel in lines or pages, a macOS notch, or a big pixel delta that starts a
     // gesture or repeats the last one exactly after a pause (a trackpad's deltas vary, also
     // when the browser merges several of them into one late event).
+    // A stream resuming the same way soon after a trackpad stream that turned may be its inertia
+    // after a long stall (TAIL_MS): its first big delta is no notch, and it turns only once it climbs.
+    var tail = fresh && e.deltaMode === 0 && !macNotch(a) && padEnd && padEnd.dir === d && t - padEnd.t < TAIL_MS;
     var notch = e.deltaMode !== 0 || macNotch(a) ||
-      (a >= NOTCH_PX && (fresh || (gap > 40 && Math.abs(a - G.prev) < 0.5)));
+      (a >= NOTCH_PX && ((fresh && !tail) || (!fresh && gap > 40 && Math.abs(a - G.prev) < 0.5)));
     // A trackpad's inertia decays; a delta that climbs back to twice the lowest since the peak
     // (a new swipe ramping up, which can start small) is a new swipe.
     var rearm = !!(G && G.own && G.steps && !notch && d === G.dir && gap <= WHEEL_GAP &&
       G.low < G.peak * 0.5 && a >= Math.max(REARM_PX, G.low * 2 + 4));
-    if (fresh || rearm) beginGesture(e.target, d, t, rearm);
+    if (fresh || rearm) {
+      beginGesture(e.target, d, t, rearm);
+      G.tail = !!tail;
+    }
     var g = G;
+    if (g.tail && g.n && a > g.prev * 1.25 + 2) g.rose = true;    // climbing: a new swipe, not a stalled tail
     g.n++;
     g.sum += a;
     g.tLast = t;
@@ -908,7 +997,8 @@
     g.hist.push(t, a);
     g.vmax = Math.max(g.vmax, speedOf(g, t));
     window.clearTimeout(gestureTimer);
-    gestureTimer = window.setTimeout(endGesture, WHEEL_GAP);
+    if (!notch) g.pad++;
+    gestureTimer = window.setTimeout(endGesture, g.pad >= 3 ? PAD_GAP : WHEEL_GAP);
 
     if (!g.own) {
       // The page's own scroll. If it would run into the tour, or has (the browser animates a
@@ -928,31 +1018,18 @@
     e.preventDefault();
     g.prev = a;
     if (g.spent) return;                                      // the inertia of a turn already made
+    if (g.steps) return;                                      // one stop per gesture: the rest of it is spent
     if (notch) {
-      // one stop per notch, from wherever the page is heading; a notch right after a turn
-      // the same way (NOTCH_LOCK) is the same notch. A later notch of a gesture that has
-      // turned already starts from a new base: one stop, no flick on top of it (a flick from
-      // there could pass the chapter the first turn just entered).
-      if (t - lastCommitT >= NOTCH_LOCK || d !== lastCommitDir) {
-        if (g.steps) g.rebased = true;
-        g.base = current();
-        commit(g, 1, !g.rebased);
-      } else if (!g.steps) {
-        g.locked = true;
-      }
-    } else if (!g.steps) {
-      if (enough(g, t)) {
-        // a new swipe out of the last one's inertia: only once it moves like a swipe (a burst of
-        // merged tail events is slow) and not too soon after the last turn
-        if (!g.rearm || (g.vmax >= REARM_V && t - lastCommitT >= REARM_MS)) commit(g, 1, true);
-      } else if (!g.rearm) {
-        glideTo(g.base, d * Math.min(BAND_MAX, g.sum * BAND));   // gives a little, eases back at the end
-      }
-    }
-    if (g.steps && !g.rebased && t - g.t0 < FLICK_MS) {
-      var v = speedOf(g, t);
-      var k = v >= FLICK3 && g.sum >= FLICK3_PX ? 3 : v >= FLICK2 && g.sum >= FLICK2_PX ? 2 : 1;
-      if (k > g.steps) commit(g, k);
+      // the first notch turns the stop; a notch right after a turn the same way (NOTCH_LOCK,
+      // also across a short pause) is the same notch
+      if (t - lastCommitT >= NOTCH_LOCK || d !== lastCommitDir) commit(g);
+      else g.locked = true;
+    } else if (enough(g, t) && (!g.tail || g.rose)) {
+      // a new swipe out of the last one's inertia: only once it moves like a swipe (a burst of
+      // merged tail events is slow) and not too soon after the last turn
+      if (!g.rearm || (g.vmax >= REARM_V && t - lastCommitT >= REARM_MS)) commit(g);
+    } else if (!g.rearm && !g.tail && !queued && landed()) {
+      glideTo(g.base, d * Math.min(BAND_MAX, g.sum * BAND));   // gives a little, eases back at the end
     }
   }
 
@@ -967,9 +1044,11 @@
   function endGesture() {
     var g = G;
     G = null;
+    if (g && g.own && g.pad >= 3 && (g.steps || g.spent || g.tail)) padEnd = { dir: g.dir, t: g.tLast };
+    else if (g) padEnd = null;
     if (!g || !g.own || g.spent || g.steps || g.locked || mode !== "pinned") return;
-    if ((g.n === 1 && g.sum >= 4 && !g.rearm) || (g.rearm && g.vmax >= REARM_V && enough(g, g.tLast))) commit(g, 1, true);
-    else glideTo(current());
+    if ((g.n === 1 && g.sum >= 4 && !g.rearm && !g.tail) || (g.rearm && g.vmax >= REARM_V && enough(g, g.tLast))) commit(g);
+    else if (!queued && landed()) glideTo(current());
   }
 
   // Page Down, Space, the arrows: one stop each (a held key at most one per 220ms). Into the
@@ -995,16 +1074,19 @@
     var cur = current();
     if ((d < 0 && cur === 0) || (d > 0 && cur === stops.length - 1)) return;
     e.preventDefault();
+    retireHint();
     if (e.repeat && now() - lastCommitT < 220) return;
     lastCommitT = now();
     lastCommitDir = d;
-    glideTo(lead(cur + d, true));
+    queued = 0;
+    glideTo(lead(cur + d));
   }
 
   // A touch screen in the pinned layout (a tablet) scrolls natively; a touch, or a press on the
   // page or its scrollbar, stops any glide.
   function onTouch() {
     G = null;
+    queued = 0;
     if (drive.on) stopDrive();
   }
 
@@ -1031,6 +1113,7 @@
   // Go to stop s: a glide (only the destination is drawn on the way), or at once.
   function goStop(s, instant) {
     if (mode !== "pinned" || s < 0 || s >= stops.length) return;
+    queued = 0;
     if (!instant) { glideTo(s); return; }
     drive.on = false;
     drive.v = 0;
@@ -1126,9 +1209,12 @@
     jumpTo = -1;
     drive.on = false;
     G = null;
+    queued = 0;
     react = 0;
     selfY = NaN;
     shown = want = 0;
+    clearFlash();
+    showHint(false);
     if (fig) { fig.destroy(); fig = null; }
     globes.forEach(function (g, i) {
       if (g.api) { g.api.destroy(); g.api = null; }
@@ -1352,7 +1438,7 @@
     mode: function () { return mode; },
     state: function () {
       return { shown: shown, want: want, turning: !!turn, turnTo: turn ? turn.to : -1, jump: jumpTo,
-        gliding: drive.on, react: react, stops: stops.length, top: topY(), bottom: bottomY(),
+        gliding: drive.on, queued: queued, react: react, stops: stops.length, top: topY(), bottom: bottomY(),
         chapter: stops[shown] ? chapters[stops[shown].ci].id : null, step: stops[shown] ? stops[shown].si : -1,
         pitch: L.pitch, pinned: docEl.classList.contains("tour-pinned") };
     },
