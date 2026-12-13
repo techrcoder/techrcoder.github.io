@@ -1,0 +1,98 @@
+{%- comment -%}
+  Timeline band: one span (DESIGN.md, "Experience timeline band"). Called by xp-band.html
+  only, once per entry that has `band`, in order of `band.start`.
+  Usage: {% include xp-band-span.html entry=r kind="roles" %}
+  kind: roles | leadership | education | project.
+
+  Appends the span's <li> to its lane's buffer (xb_buf_finance, xb_buf_tech, xb_buf_other)
+  and, for a finance role that also has a tech tag, a hollow echo over the same months to
+  the Tech lane's buffer (xb_touch_tech). Roles, leadership and education link to their row
+  or card on this page; a project links out to its detail view, or to the Projects page.
+  The role marked Current gets `is-rest`: it is the one lit while nothing else is.
+
+  The hidden .xp-span-name is the link's name and the text the readout shows. The visible
+  label is `band.label` on a role and the title on a Tech project; the third lane has none.
+  Label placement is worked out here for the narrowest desktop plot (668px at a 900px
+  window, 7.7px a character), so nothing overlaps without JavaScript:
+    Finance, in time order: on the line above the bar, unless the last label above would
+    run into it; then on the line below.
+    Tech: slot 1 and up above the bars, slot 0 below.
+    A label that would run past the right edge is right-aligned to its bar's end.
+    A bar that starts on a year line gets `is-on-year`: its label sits 5px in, clear of the line.
+{%- endcomment -%}
+{%- capture xb_void -%}{%- include xp-band-calc.html entry=include.entry kind=include.kind -%}{%- endcapture -%}
+{%- assign xb_e = include.entry -%}
+
+{%- capture xb_name -%}
+  {%- if include.kind == "roles" -%}{{ xb_e.year }} · {{ xb_e.range }} · {{ xb_e.org }} · {{ xb_e.title }}
+  {%- elsif include.kind == "leadership" -%}{{ xb_e.date }} · {{ xb_e.org }} · {{ xb_e.title }}
+  {%- elsif include.kind == "education" -%}{{ xb_e.date }} · {{ xb_e.title }}
+  {%- else -%}{{ xb_e.date }} · {{ xb_e.title }} <span aria-hidden="true">↗</span>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if include.kind == "project" -%}
+  {%- assign xb_href = xb_e.url | default: "/projects.html" -%}
+{%- else -%}
+  {%- assign xb_href = "#" | append: xb_ref -%}
+{%- endif -%}
+
+{%- assign xb_label = xb.label -%}
+{%- if include.kind == "project" -%}{%- assign xb_label = xb_e.title -%}{%- endif -%}
+{%- if xb_lane == "other" -%}{%- assign xb_label = nil -%}{%- endif -%}
+
+{%- assign xb_line = "" -%}
+{%- assign xb_align = "" -%}
+{%- assign xb_on_year = xb_a | plus: xb_om | minus: 1 | modulo: 12 -%}
+{%- if xb_label -%}
+  {%- assign xb_chars = xb_label | size -%}
+  {%- assign xb_line = "top" -%}
+  {%- if xb_lane == "finance" -%}
+    {%- assign xb_gap = xb_a | minus: xb_fin_top_a | times: 6680 -%}
+    {%- assign xb_need = xb_fin_top_chars | times: 77 | plus: 110 | times: xb_n -%}
+    {%- if xb_gap < xb_need -%}
+      {%- assign xb_line = "bottom" -%}
+    {%- else -%}
+      {%- assign xb_fin_top_a = xb_a -%}
+      {%- assign xb_fin_top_chars = xb_chars -%}
+    {%- endif -%}
+  {%- elsif xb_slot == 0 -%}
+    {%- assign xb_line = "bottom" -%}
+  {%- endif -%}
+  {%- assign xb_width = xb_chars | times: 77 | times: xb_n -%}
+  {%- assign xb_room = xb_n | minus: xb_a | times: 6680 -%}
+  {%- if xb_width > xb_room -%}{%- assign xb_align = "end" -%}{%- endif -%}
+{%- endif -%}
+
+{%- assign xb_rest = false -%}
+{%- if include.kind == "roles" and xb_e.status == "Current" and xb_now_current == false -%}{%- assign xb_rest = true -%}{%- endif -%}
+
+{%- capture xb_item %}
+        <li><a class="xp-span{% if xb_open_start %} is-open-start{% endif %}{% if xb_open_end %} is-open-end{% endif %}{% if xb_on_year == 0 %} is-on-year{% endif %}{% if xb_rest %} is-rest{% endif %}" href="{{ xb_href }}" data-ref="{{ xb_ref }}"{% if include.kind == "project" %} data-kind="project"{% endif %}{% if xb_line != "" %} data-line="{{ xb_line }}"{% endif %}{% if xb_align != "" %} data-align="{{ xb_align }}"{% endif %} style="--a:{{ xb_a }};--b:{{ xb_b }};--slot:{{ xb_slot }}">
+          <span class="xp-span-bar">{% if xb_soft_a > 0 %}<i class="xp-soft" style="--m:{{ xb_soft_a }}"></i>{% endif %}{% if xb_solid > 0 %}<i style="--m:{{ xb_solid }}"></i>{% endif %}{% if xb_soft_b > 0 %}<i class="xp-soft" style="--m:{{ xb_soft_b }}"></i>{% endif %}</span>{% if xb_label %}
+          <span class="xp-span-label" aria-hidden="true">{{ xb_label }}</span>{% endif %}
+          <span class="xp-sr xp-span-name">{{ xb_name }}</span>{% if xb_touch == "tech" %} <span class="xp-sr">Also Tech.</span>{% endif %}</a></li>
+{%- endcapture -%}
+{%- if xb_lane == "finance" -%}{%- assign xb_buf_finance = xb_buf_finance | append: xb_item -%}
+{%- elsif xb_lane == "tech" -%}{%- assign xb_buf_tech = xb_buf_tech | append: xb_item -%}
+{%- else -%}{%- assign xb_buf_other = xb_buf_other | append: xb_item -%}
+{%- endif -%}
+
+{%- if xb_touch == "tech" -%}
+  {%- capture xb_item %}
+      <span class="xp-touch{% if xb_open_end %} is-open-end{% endif %}{% if xb_rest %} is-rest{% endif %}" aria-hidden="true" data-ref="{{ xb_ref }}" style="--a:{{ xb_a }};--b:{{ xb_b }}"></span>
+  {%- endcapture -%}
+  {%- assign xb_touch_tech = xb_touch_tech | append: xb_item -%}
+{%- endif -%}
+
+{%- comment -%} The readout's resting text: the role marked Current, else the latest role. {%- endcomment -%}
+{%- if include.kind == "roles" -%}
+  {%- if xb_e.status == "Current" or xb_now_current == false -%}
+    {%- assign xb_now_ref = xb_ref -%}
+    {%- assign xb_now_name = xb_name -%}
+    {%- assign xb_now_lane = xb_lane -%}
+    {%- assign xb_now_a = xb_a -%}
+    {%- assign xb_now_b = xb_b -%}
+    {%- if xb_e.status == "Current" -%}{%- assign xb_now_current = true -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}

@@ -1,0 +1,87 @@
+# The form library of the 3D figure (assets/js/figure.js builds each form from its slug).
+# label: the name in the Playground picker and caption. href / link: where the Playground
+# caption points for that form. Order is the Playground picker order and must match the
+# library order in figure.js (new forms go at the end of both).
+# An entry can name its form with `form: <slug>` (journal files, _data/now.yml,
+# _data/timeline.yml); templates render it as data-form="<slug>" for a scene to read.
+# Where figures may appear: DESIGN.md, "3D scenes".
+- slug: chart
+  label: "Candlestick chart"
+  href: "/experience.html"
+  link: "Experience"
+- slug: capstack
+  label: "Capital structure"
+  href: "/detail-views/bank-of-ireland.html"
+  link: "Bank of Ireland"
+- slug: gauge
+  label: "Risk distribution"
+  href: "/detail-views/capstone.html"
+  link: "Capstone"
+- slug: buildings
+  label: "Buildings"
+  href: "/experience.html#eldridge-acre"
+  link: "Eldridge Acre Partners"
+- slug: phone
+  label: "Phone, one app"
+  href: "/projects.html"
+  link: "Projects"
+- slug: chat
+  label: "Assistant chat"
+  href: "/detail-views/assisty.html"
+  link: "Assisty"
+- slug: books
+  label: "Bookshelf"
+  href: "/detail-views/read-rack.html"
+  link: "Read-Rack"
+- slug: beamline
+  label: "Beamline"
+  href: "/projects.html"
+  link: "CERN Beamline for Schools"
+- slug: dynamo
+  label: "Bike dynamo"
+  href: "/projects.html"
+  link: "RotoPower"
+- slug: grid
+  label: "Type grid"
+  href: "/projects.html"
+  link: "This Website"
+- slug: camera
+  label: "Camera"
+  href: "/photography.html"
+  link: "Photography"
+- slug: eiffel
+  label: "Eiffel Tower"
+  href: "/photography.html#paris-photo-walk"
+  link: "Thanksgiving Week in Paris"
+- slug: globe
+  label: "Globe, three cities"
+  href: "/index.html#previously"
+  link: "Previously"
+- slug: notes
+  label: "Notebook"
+  href: "/journal.html"
+  link: "Journal"
+- slug: mountain
+  label: "Mountain camp"
+  href: "/index.html"
+  link: "Home"
+- slug: pct
+  label: "Pacific Crest Trail"
+  href: "/index.html#tour-outdoors"
+  link: "Outdoors"
+- slug: trips
+  label: "Photo trips"
+  href: "/photography.html"
+  link: "Photography"
+- slug: eap-site
+  label: "Building the site"
+  href: "/experience.html#eldridge-acre"
+  link: "Eldridge Acre Partners"
+- slug: usc-horse
+  label: "Traveler and rider"
+  href: "/journal.html"
+  link: "Journal"
+- slug: pct-west
+  label: "California in relief"
+  href: "/index.html#tour-outdoors"
+  link: "Outdoors"

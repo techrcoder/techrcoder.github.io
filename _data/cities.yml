@@ -1,0 +1,22 @@
+# The three cities on the globe (assets/js/globe.js, _includes/globe-stage.html).
+# slug: used in markup (data-city) and by Globe selectCity(slug). tz: IANA zone for the clock.
+# Order: the order he lived in them (Paris, Los Angeles, New York); the globe's buttons, arrow keys
+# and the Home tour follow it.
+# school (optional) is matched exactly against education titles in _data/experience.yml.
+- slug: "paris"
+  name: "Paris"
+  tz: "Europe/Paris"
+  lat: 48.86
+  lon: 2.35
+  school: "École Jeannine Manuel"
+- slug: "los-angeles"
+  name: "Los Angeles"
+  tz: "America/Los_Angeles"
+  lat: 34.05
+  lon: -118.24
+  school: "University of Southern California"
+- slug: "new-york"
+  name: "New York"
+  tz: "America/New_York"
+  lat: 40.71
+  lon: -74.01

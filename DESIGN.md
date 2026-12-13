@@ -1,12 +1,17 @@
-# Design System — "Signal & Ledger"
+# Design System — "Zurich"
 
-A market-terminal × editorial visual system. It signals both sides of Rohan's profile at once:
-the **finance track** (hedge fund / VC / PE / IB exposure — Capstone, Bank of Ireland LAF, TVP, TIS)
-and the **AI/builder track** (AI for Business, Assisty, Read-Rack, LLM tooling).
+International Style, promoted from the theme lab in December 2026. It signals both sides of
+Rohan's profile at once: the **finance track** (Capstone, Bank of Ireland LAF, TVP, TIS) and the
+**AI/builder track** (AI for Business, Assisty, Read-Rack, LLM tooling), with as little decoration
+as possible so a banker skimming on a phone reads the facts first.
 
-The metaphor: a premium financial publication typeset on a trading terminal.
-Editorial serif headlines and monospace market-data accents on an ink-dark or warm paper canvas.
+The look: near-black or near-white paper, black (or off-white) type, one red accent, a grotesque
+for headlines, square corners, flat surfaces and hairline rules. Monospace data labels stay.
 The palette follows the visitor's device setting through `prefers-color-scheme`.
+
+The previous system, **Signal & Ledger** (warm ink and paper, market green and gold, Fraunces
+serif, rounded corners, a faint chart grid), is kept in the theme lab as
+`styles/themes/signal-ledger.css`, along with the old structure every other lab theme was drawn on.
 
 ---
 
@@ -19,34 +24,40 @@ The palette follows the visitor's device setting through `prefers-color-scheme`.
 
 ## Core Tokens (`styles/tokens.css` is the single source of truth)
 
+The token names predate Zurich and were kept so no module had to change: `--green` now holds
+the ink color and `--gold` the red.
+
 | Role | Token | Value | Notes |
 |---|---|---|---|
-| Canvas | `--ink-0` | `#080b0c` | page background + faint chart-grid texture |
-| Band | `--ink-1` | `#0d1214` | ticker, footer, alternate sections |
-| Surface | `--ink-2` | `#11171b` | cards |
-| Elevated | `--ink-3` | `#19212a` | card hover |
-| Text | `--paper` | `#ede6d8` | warm ivory — never pure white |
-| Muted | `--paper-dim` | `#b1ac9f` | body text |
-| Faint | `--paper-faint` | `#969184` | mono micro-labels |
-| Accent | `--green` | `#34d399` | market green: up-ticks, links, live states, active nav |
-| Accent 2 | `--gold` | `#d9a441` | editorial gold: `<em>` serif italics, pull-quote rule |
-| Desks | `--desk-fin` / `-build` / `-paris` / `-notes` | `#3fd39a` / `#86a9f5` / `#f0906d` / `#e2b24f` | one color per kind of work, each with `-soft` (9%) and `-border` (35%) variants |
-| Page accent | `--accent` | `var(--green)` | set per page by `body[data-page]`; see Desks |
-| Hairlines | `--hairline` / `--hairline-strong` | 10% / 24% ivory | all borders |
+| Canvas | `--ink-0` | `#121212` | page background, no grid (`--canvas-grid` is transparent) |
+| Band | `--ink-1` | `#181818` | ticker, footer, alternate sections |
+| Surface | `--ink-2` | `#1c1c1c` | cards |
+| Elevated | `--ink-3` | `#262626` | card hover |
+| Text | `--paper` | `#f5f5f2` | off-white, never pure white |
+| Muted | `--paper-dim` | `#c2c2bf` | body text |
+| Faint | `--paper-faint` | `#a3a3a0` | mono micro-labels |
+| Ink | `--green` | `#f5f5f2` | links, live states, CURRENT chips (ink on paper) |
+| Red | `--gold` / `--red` | `#ff5a52` | the one accent: `<em>`, hover, live points in the 3D figures |
+| Desks | `--desk-fin` / `-build` / `-paris` / `-notes` | `#3ccf8e` / `#7aa2ff` / `#ff5a52` / `#e0b040` | one color per kind of work, each with `-soft` (9%) and `-border` (35%) variants |
+| Page accent | `--accent` | `var(--red)` | red on Home and Experience, set per page by `body[data-page]`; see Desks |
+| Hairlines | `--hairline` / `--hairline-strong` | 12% / 50% | all borders |
+| Shape | `--radius-*`, `--shadow-*` | `0`, `none` | square corners, flat surfaces |
 
-The table shows the dark palette. The light palette keeps the same token roles on warm paper
-(canvas `#f6f2e8`, surface `#fffcf5`, text `#17211f`, green `#00664a`; desks `#00664a` / `#1e4f9c` /
-`#a3401f` / `#7d5408`). Photo caption colors are shared across both modes. Every text token and
-desk color is at least 4.5:1 on canvas and surface in both modes; check with
-`python3 .claude/scripts/contrast.py` after touching `tokens.css`.
+The table shows the dark palette. The light palette keeps the same roles on near-white paper
+(canvas `#fafaf8`, surface `#fdfdfb`, text and ink `#111111`, red `#d0021b`; desks `#00754a` /
+`#0047bb` / `#d0021b` / `#8a5a00`). Photo caption colors are shared across both modes. Every text
+token and desk color is at least 4.5:1 on canvas and surface in both modes; check with
+`python3 .claude/scripts/contrast.py` after touching `tokens.css`, and
+`python3 .claude/scripts/theme_contrast.py` for the lab themes on top of it.
 
 **Typography**
-- Display: **Fraunces** (variable, optical sizing) — all h1/h2/h3, footer name, stat values, detail-view body prose
-- Body/UI: **Inter**
+- Display: **Inter Tight**, bold (700) and tight (-0.03em) — all h1/h2/h3, footer name, stat values
+- Body/UI: **Inter** — also the long-form reading column on detail views and articles
 - Data: **IBM Plex Mono** — every label, date, tag, nav link, ticker item, status chip (uppercase + `--tracking-mono`)
-- `<em>` renders as gold Fraunces italic — the signature emphasis. Use on 1–2 words max per headline.
+- No italics anywhere. `<em>` is emphasis by color: upright, in the red. Use on 1–2 words max.
 
-**Fonts load via `style.css` @imports** (rsms Inter + Google Fonts Fraunces/IBM Plex Mono).
+**Fonts:** Inter loads from `style.css` (rsms @import); Inter Tight and IBM Plex Mono load from
+`_includes/head.html` (one Google Fonts link, with preconnects).
 
 ---
 
@@ -55,17 +66,258 @@ desk color is at least 4.5:1 on canvas and surface in both modes; check with
 - **Ticker** — thin marquee strip at the very top of every page; mono uppercase "positions"
   (`.ticker > .ticker-track > .ticker-item`, ▲ in `.up`). JS duplicates the track for a seamless loop;
   paused on hover; disabled under `prefers-reduced-motion`. Same items on every page.
-- **Section head** — `.section-head`: mono green index (`01 —`), serif title, right-aligned mono note,
-  hairline rule. Section names carry the motif: Current Positions / Track Record / The Lab / Field Notes / The Ledger.
-- **Cards** — `.card`: ink-2 surface, hairline border, hover lift + green corner crop-marks + `.card-arrow` ↗.
+- **Section head** — `.section-head`: mono index in the page accent (`01 /`), grotesque title,
+  right-aligned mono note, and a solid 2px rule in the text color underneath. Section names carry the motif: Current Positions / Track Record / The Lab / Field Notes / The Ledger.
+- **Cards** — `.card`: ink-2 surface, hairline border, square corners, no shadow; hover lift + corner crop-marks + `.card-arrow` ↗.
 - **Status chips** — `.now-card-meta .status` (CURRENT) and similar mono chips (IN PROGRESS, SHIPPED, BETA LIVE).
 - **Stat row** — `.stat-row`/`.stat`: serif figures + mono keys with hairline separators.
-- **Pull quote** — `.pull-quote`: gold left rule, italic Fraunces, mono cite.
-- **Footer** — italic serif name, mono links with ↗, colophon, and the `· · · END OF TAPE · · ·` line.
+- **Pull quote** — `.pull-quote`: red left rule, upright display face, mono cite.
+- **Footer** — display-face name, mono links with ↗ (the contacts, then Playground), colophon, and the `· · · END OF TAPE · · ·` line.
 - **Reveal** — `.reveal` (+ `.reveal-delay-1/2/3`) scroll-in via `assets/js/site.js`. Elements already
   in view at load show at once with no fade; the rest fade in (400ms, 8px rise) as they scroll into
   view, and a 1.2s timer reveals anything still hidden. Detail-view heads and bodies are not
   revealed. No-JS and reduced-motion safe (content always visible without JS).
+
+## 3D scenes (`assets/js/figure.js`, `assets/js/globe.js`, `styles/figure.css`, `styles/globe.css`)
+
+A figure is one object made of a few thousand dots that holds one form at a time and morphs
+between forms with real spring physics. It is there to augment a section, never to be the
+page: large, beside the content, arriving and leaving with the scroll, absent everywhere else.
+
+**Where figures are allowed**
+
+| Place | What |
+|---|---|
+| Home tour | below the hero and Current Positions: figures beside the chapters of the tour, and the real globe in two places: Cities (the Three cities globe) and Photography's Trip Rolls stop (the photo trips globe, pinned layout only). The figure dissolves into a globe and back. |
+| Photography head | the camera, in the space to the right of the page head text |
+| Journal | one figure that follows the entry in focus (`form:` on the entry) |
+| Playground | every form at full size, and the globe (`/playground.html`, linked from the footer, not in the nav) |
+
+**Never**: a figure on Experience, on Projects, detail views or articles, as a floating panel,
+chip or popover, or following the reader on every page.
+
+Experience has no figure. On a desktop window it has its own 3D timeline (`assets/js/xp-3d.js`,
+see "Experience: the 3D timeline" below); everywhere else the timeline band, a 2D chart with
+its own script (`assets/js/band.js`). Neither uses `figure.js`, `scenes:`, `data-figure` or
+`data-form`.
+
+**Rules for every scene**
+
+- The page works without it. With no JavaScript, under `prefers-reduced-motion: reduce` or with
+  `html[data-reduce-motion]`, the page is a normal static layout: a still frame at most, no
+  scroll-driven motion, no snapping, nothing hidden.
+- Phones (640px and under): a figure never covers text. Either a compact figure in the flow,
+  above or between content, or none. Vertical swipes on a canvas scroll the page.
+- Whatever a figure says is also real text on the page. Every canvas has an `aria-label`.
+- Tokens only. The engine reads its colors from the tokens and re-reads them when the theme
+  or mode changes, so every lab theme applies.
+
+**Loading.** Only pages that list it in front matter get any of it:
+
+```yaml
+scenes: ["figure"]            # styles/figure.css + assets/js/figure.js (window.Figure) + assets/js/forms/*.js
+scenes: ["figure", "globe"]   # also styles/globe.css + assets/js/globe.js (window.Globe)
+scripts: ["/assets/js/my-scene.js?v=20261211a"]   # the page's own scene script, loaded after them
+```
+
+`_includes/head.html` adds the stylesheets and `_includes/scripts.html` the scripts, all with
+`defer`. Nothing is built until a stage comes within half a screen of the viewport, and
+nothing animates unless its canvas is on screen in a visible tab. Device pixel ratio is capped
+at 2; phones and coarse pointers get fewer points.
+
+**Figure markup and API.** A canvas sized by the page's CSS inside a `.figure-stage`
+(`styles/figure.css` hides the canvas until the script has mounted it):
+
+```html
+<div class="figure-stage">
+  <canvas class="figure-canvas" data-figure="camera" aria-label="Camera, a 3D figure of dots"></canvas>
+</div>
+```
+
+A `canvas[data-figure]` mounts itself (`data-figure-static` for no drag, `data-figure-manual`
+when a scene script mounts it, `data-figure-points`, `data-figure-look`, `data-figure-gather`).
+A scene script drives it through the controller:
+
+```js
+var fig = Figure.mount(canvas, { form: "phone", scroll: false });   // or Figure.get(canvas)
+fig.setForm("mountain");              // morph, with one full turn; { instant: true } to switch at once
+fig.setYaw(progress * Math.PI);       // scroll-driven turn, an offset from the resting view
+fig.burst(0.6);                       // 0..1: loosen the cloud and hold it; burst(0) gathers it
+fig.setView({ scale: 0.5, x: 0.3 });  // size and place inside the canvas, eased
+fig.setInteractive(false);            // drag, throw and pointer push off
+fig.stop(); fig.start(); fig.destroy();
+```
+
+The full list of options, methods (`getForm`, `setPitch`, `turnBy`, `spin`, `puff`, `scatter`,
+`setPoints`, `measure`, `isRunning`, `isReduced`) and events (`figure:form`, `figure:run`) is at
+the top of `assets/js/figure.js`. Resize, pixel ratio, theme colors, reduced motion and
+pausing offscreen are the engine's job, not the scene's. Several figures can share a page.
+
+**Forms** (`_data/forms.yml`, same order as the library in `figure.js`): candlestick chart,
+capital structure, risk distribution, buildings, phone, assistant chat, bookshelf, beamline,
+bike dynamo, type grid, camera, Eiffel Tower, globe of three cities, notebook, mountain camp,
+Pacific Crest Trail, photo trips globe, and three more registered by `assets/js/forms/*.js`
+(one file each, listed after the library): the Eldridge Acre building site (`eap-site`),
+a Trojan rider on a horse (`usc-horse`) and California in raised relief (`pct-west`, which reads
+`assets/data/pct-elev.js`, NOAA ETOPO1, on Home and the Playground).
+Each has a little life of its own: particle bunches, a turning page, a writing pen, falling
+draws, a cascade of cash, a hiker on a switchback trail and a flickering campfire. A Journal
+entry, Now card or Previously entry names its form with `form: <slug>`; templates render it as
+`data-form` for a scene to read. A new form is a builder in `figure.js`, an entry at the end
+of its library, and an entry at the end of `_data/forms.yml` (which adds it to the Playground).
+
+**How a figure turns.** One rule for every form but the globes: a turntable. The form stands
+on its own ground (its builder's +y is up; `bake` only orients it) and the camera orbits it.
+A horizontal drag, a throw or the arrow keys turn it about that up axis, without limit. A
+vertical drag raises or lowers the camera inside the form's elevation range, `view: { rest,
+min, max }` in degrees above the ground, never below it, and it eases back to rest when let
+go. The angle follows the scale of the thing: low for the rider and horse (15) and the Eiffel
+Tower (12), about 20 to 25 for objects and data forms, 35 for the city blocks, 45 for the maps.
+The globes (`turntable: false`) tilt freely as before. Pointer push (dots giving way under the
+pointer) is per form, `push` 0..1: off for the true-to-life models (rider, buildings, maps,
+mountain, camera, phone, notebook, books), a little for the abstract data forms, more for the
+globes. A form with `occluders` (boxes in its own coordinates) is drawn solid: the dots and
+lines behind them are hidden and their faces filled in a shade of the background, as the
+Eldridge site and the buildings are.
+
+**Globe.** The spinnable Three cities globe: `{% include globe-stage.html %}` inside a root with
+`data-globe` renders the stage and one button per city from `_data/cities.yml`; it mounts
+itself. `Globe.mount(root, { onSelect: function (slug, city) {} })` returns a controller with
+`selectCity(slug)`, `getCity()`, `spin()`, `setInteractive()`, `start()`, `stop()`, `destroy()`;
+the root also fires `globe:select`. Elements with class `tc-stop` and `data-city` (inside the
+root, or passed as `stops`) drive it by scroll. The include takes another list of places
+(`places=site.data.trips` for the photo trips globe), and `Globe.mount` takes `arcs: false`,
+`clocks: false` and a fixed `view: { lat, lon }`; a place can hide or move its label. Details
+at the top of `assets/js/globe.js`.
+
+## Experience: the 3D timeline (`assets/js/xp-3d.js`, `styles/xp-3d.css`)
+
+The desktop view of the track record: the roles section becomes a road through time that the
+page's scroll drives, newest first. It replaces the band and the list only where there is room
+for it; the band and the list (next section) are the compact view and the page's content for
+everyone else.
+
+- **When.** Window 1100 x 680 and up, a fine pointer, motion allowed (no
+  `prefers-reduced-motion`, no `html[data-reduce-motion]`), no forced colors, every card fits
+  the stage, and the reader has not chosen "List view" this session. Phones, tablets, narrower
+  or shorter windows, reduced motion, no JavaScript and print get exactly the band and the
+  list. The script keeps checking as the window or the settings change, and puts the reader on
+  the same entry when the view switches.
+- **Markup.** `<template id="x3-template">` at the end of `experience.html` holds the stage and
+  one `<article>` card per entry with `band` (roles, leadership, education and the dated
+  projects), newest start first, each with an `h3`. Dates, lanes and slots come from the band's
+  machine fields through `xp-band-calc.html`; every string is the page's own. The script clones
+  it into `.x3-slot` and sets `html.x3-on`, which hides the band, the roles, Leadership and
+  Education (they stay in the page) and renumbers Skills to 02 (`data-x3-index`). An inline
+  script sets `html.x3-pre` before first paint so the slot holds its room and nothing jumps;
+  it gives the page back by itself if `xp-3d.js` never runs.
+- **The road.** One canvas (pixel ratio capped at 2): a road receding to a vanishing point
+  high in the stage, drawn in the band's dot style. Three lanes, left to right: Finance (red,
+  round dots), Tech (ink, square dots, two tracks), Leadership · Education (grey, four thin
+  tracks). Every entry is a run of dots on its lane from its start to its end, soft months at a
+  third of the ink, a finance role's Tech echo as hollow squares, a run to the present with
+  three ticks at "now". Depth is time, but stops are evenly spaced: each card stands one
+  `GAP` behind the last, and months are spread between the cards' start months. A line crosses
+  the road at every January, with the year beyond it in the display face on the left edge
+  (2026 nearest at the start); month ticks run along both edges, and a faint field of dots on
+  the ground on both sides gives the space its depth. Everything fades with distance.
+- **Cards.** Real HTML, placed with `translate3d` + `scale` from the same projection, hinged on
+  the edge nearest the road, on alternating sides (even stops left), tops at one height, with a
+  stake down to the road and a tie across to the card's lane at its date. Farther cards are
+  smaller, turned slightly toward the camera (`rotateY`, at most 9 degrees) and veiled in the
+  page colour; they stay opaque so they hide what is behind them. The card in focus shows
+  everything (date, location, title, status chip, org with its logo, the print figure,
+  description or stats, tags, the link to its detail view); the others show date, title and
+  org. At rest the focused card is at scale 1 on whole pixels with no tilt, so its text is
+  never resampled. Hover lifts a far card a little; a click takes the camera to it.
+- **Camera and paging.** The page scrolls a tall track under a sticky stage; the camera stands
+  where the scroll is, one stop per `PITCH` of the stage height. Paging copies the Home tour:
+  a nudge gives a little and eases back, a notch, swipe, arrow, Page Up/Down or Space moves one
+  stop, a flick two or three, glides take about 550ms, and the first and last stops catch a
+  gesture coming in and let the next one out. Tab and Shift+Tab go card to card and move the
+  camera; past either end they leave as usual. A `#hash` of an entry opens on its stop.
+- **Around it.** HUD: "01 / Timeline", the year in view, "02 / 18", and the lane key with the
+  focused lane lit. Along the bottom the band in small (three lanes, a tick per year, the
+  marker is the camera; a click jumps to the nearest entry). An `aria-live` line names the
+  entry in focus once the camera rests. Pointer parallax moves the distance up to 24px and
+  never the focus depth. "List view" in the page head (`aria-pressed`, sessionStorage
+  `xp-view`) switches to the band and the list and back.
+- **Cost.** One rAF loop that runs only while something changes; cards get transform and
+  opacity only; nothing is drawn while the stage is off screen. Colours and fonts come from the
+  tokens and are read again when the theme or mode changes, so every lab theme applies.
+- **Words.** Its only new string is "List view". "Timeline" and the lane names are the band's;
+  everything on the cards is existing data.
+
+## Experience timeline band (`_includes/xp-band.html`, `styles/band.css`, `assets/js/band.js`)
+
+The compact view of the track record (phones, tablets, narrow or short windows, reduced motion,
+no JavaScript, print, and "List view" on a desktop), and not a figure: a chart between the page
+head and the roles. Time runs left to right from `band.origin` in `_data/experience.yml` (January
+2022) to the month of the build. Every dated entry is one bar in one of three lanes. The bars
+are meant to read as solid shapes from across the room, not as a faint strip.
+
+| Lane | Look (desktop bar height) | What goes there |
+|---|---|---|
+| Finance | solid red, 20px | roles whose first desk tag is `fin` |
+| Tech | solid ink, 16px, two rows | roles whose first desk tag is `build`, and dated projects |
+| Leadership · Education | thin grey (`--paper-dim`), 8px, four rows | every leadership and education entry, and anything with `lanes: ["other"]` |
+
+Lanes differ by position, name and weight, never by colour alone. Red is only ever a finance
+role: nothing else is drawn on the Finance lane. A finance role that also has a tech tag
+(Bank of Ireland 2025, Eldridge Acre) gets an echo on the Tech lane: a hollow, lighter box over
+exactly the same months, which lights with its role. Months whose source is not exact are drawn
+lighter (`soft_start`, `soft_end`): the same bar at about a third of its ink, never hatched or
+broken up. A bar that runs to the present has no end cap and three ticks in the gutter.
+
+- **Data.** Each entry carries one machine line, `band: {start, end, slot, ...}`, under its
+  visible date in `_data/experience.yml` or `_data/projects.yml` (fields at the top of
+  `experience.yml`). `label` is the only field that prints: the start of the role's `org`.
+  An entry without `band` is not drawn. Two bars in one lane and `slot` must not overlap.
+- **Static first.** The band is server-rendered links (`xp-band-calc.html` works out the two
+  integers, `xp-band-span.html` one bar, `xp-strip.html` the small strip on a row). Without
+  JavaScript every bar jumps to its row or card, which gets an outline (`:target`), and
+  projects link out. No `.reveal` on the band. Change a bar height in `band.css` and the
+  static band and the canvas both follow: the canvas reads the rendered boxes.
+- **Rest.** With nothing hovered the current role (the role with `status: Current`) is the
+  lit one: `is-rest` on its bar and echo, its months marked through all lanes, its name in
+  the readout. This is in the markup, so it holds without JavaScript.
+- **Linking.** `data-ref` on a bar joins `data-band` on a row or card. Hover, focus, a touch
+  pick or the role crossing the middle of the window lights one entry, and three things then
+  agree: the bar (and its echo), the wash over its months with a foot in the lane's colour,
+  and its row or card in the same wash. Arrow keys, Home and End move between bars.
+- **Readout.** The caption of the lit bar, one size up from the labels at 1100px and wider.
+  It starts under the bar's first month, or ends under its last where that fits better
+  (`data-align`); a name too long for either runs full width on a second line, which is
+  always kept free so the band never changes height.
+- **Canvas.** Above 640px with motion allowed, `band.js` draws the bars as dots on a 4px
+  pitch, each on a spring in y only (x is a date). Round for Finance and the third lane,
+  square for Tech, a hollow ring for an echo. At most 6,000 dots, pixel ratio capped at 2.
+  - Entrance, once, when the band is first on screen: the baselines run out, then the bars
+    rise from them left to right through time, lane after lane, in about 900ms. An inline
+    script in `xp-band.html` hides the static bars for that moment (`.is-waiting`) so they
+    do not flash first; they come back by themselves if `band.js` never runs.
+  - The lit bar rises 6px (`--xb-lift`; the resting current role 4px, `--xb-rest`) and
+    leaves a faint row of dots where it stood. Bars near it ripple once.
+  - Dots near the pointer rise toward it, up to 6px.
+  - Nothing with text is tilted, scaled or blurred. The label above a lit bar moves up with
+    it by the same whole pixels; that is the only transform on text.
+  - It sleeps when nothing moves and stops off screen. No canvas under
+    `prefers-reduced-motion`, `html[data-reduce-motion]`, forced colors or print: the static
+    band with instant linking is the whole thing there.
+- **Sizes.** 900px and wider: lane names in a column as wide as the rows' date column (144px),
+  so the plot's left edge lines up with the rule beside the dates below; labels by the bars,
+  6px above them or 3px under the baseline. The band is about 300px tall and the first role
+  still starts on the first screen at 1280x800. Below 900px a compact band with a key row and
+  no labels (bars 14, 10 and 6px); on phones (640px and under) each row and card repeats the
+  axis on its top edge with its own months marked, and the readout has room for three lines
+  (four at 380px and under) so its text is never cut. Print gets the compact band in outline.
+- **Page head.** From 1000px the lead sits beside the title (rules at the end of `band.css`),
+  so the band and the first role both start on the first screen of a laptop.
+- **Loading.** Front matter on `experience.html` only: `styles` lists `band.css` and
+  `xp-3d.css`, `scripts` lists `band.js` and `xp-3d.js`. Tokens only; colours are re-read when the
+  theme or mode changes.
+- **Words.** The band adds no copy. Its only strings are existing data, the `label` values and
+  "Finance", "Tech", "Leadership · Education", "Timeline", "Skip timeline", "Also Tech.".
 
 ## Desks
 
@@ -86,10 +338,10 @@ Anywhere `data-desk` is set, `--desk`, `--desk-soft` and `--desk-border` are ava
 - **Journal** rows (`.feed-article`) get the same left rule and a desk-colored date; the homepage
   Journal preview and Previously rows get a 6px dot before the date (Previously uses `desk:` in
   `_data/timeline.yml`).
-- **Page accent**: `<body data-page>` comes from the page's `nav`. `--accent` is green on home and
-  experience, build blue on projects, paris coral on photography, notes gold on journal. It colors only
+- **Page accent**: `<body data-page>` comes from the page's `nav`. `--accent` is red on home and
+  experience, build blue on projects, paris red on photography, notes gold on journal. It colors only
   section index numbers, the active nav link and underline, card crop-marks, the page-head label and
-  the feed hover title. CURRENT chips (solid green fill), the ▲ tick and live states always stay green.
+  the feed hover title. CURRENT chips (solid ink fill), the ▲ tick and live states use `--green`, the ink.
 - **Result column** (Experience): an optional `print: {value, key}` on a role in `_data/experience.yml`
   adds a figure in the desk color. At 900px and wider it is a third grid column; below that it is an inline
   chip under the role title. Use only numbers already in the role's description.
@@ -99,6 +351,8 @@ Anywhere `data-desk` is set, `--desk`, `--desk-soft` and `--desk-border` are ava
 One CSS file per page area, imported by `style.css`:
 `hero.css` `now.css` `links.css` (home) · `experience.css` · `projects.css` · `photography.css` ·
 `feed.css` (journal) · `detail-views.css` (dossier template shared by detail views + journal articles).
+Loaded by one page through front matter `styles` instead: the scene sheets, `band.css` (the
+Experience timeline band) and `xp-3d.css` (the Experience 3D timeline).
 
 The **homepage** uses a solid canvas and a slightly rotated portrait card. Its Journal section
 links to existing entries using the same dates and titles as the Journal index.
@@ -131,8 +385,8 @@ Rohan's direction, July 2026 — these override any visual instinct:
 
 - Both palettes share the same typography and layout. Use tokens for colors in page modules.
 - Mono labels are always uppercase with `--tracking-mono`; dates in mono.
-- Hover affordance on link-cards = lift + green ↗. Active nav = page accent + underline.
-- Detail-view/article body text is serif (Fraunces); everything else Inter.
+- Hover affordance on link-cards = lift + ↗. Active nav = page accent + underline.
+- Headlines in Inter Tight; detail-view/article body and everything else in Inter. No italics.
 - No emoji in page content. No pure white, no pure black.
 - Finance motifs stay *tasteful*: chips, indices, ticks — never gimmicky charts for their own sake.
 - Every page carries ticker + nav + footer identically (shared Jekyll includes in `_includes/`; asset paths are root-absolute).
@@ -147,7 +401,7 @@ Rohan's direction, July 2026 — these override any visual instinct:
 > **If it's an event or reflection → Journal ("The Ledger").**
 
 - Home: hero + max-3 Current Positions + "Previously" track-record strip + connect
-- Experience: recruiter-facing track record (timeline), education, skills
+- Experience: recruiter-facing track record (the 3D timeline on desktop, the band and list elsewhere), education, skills
 - Projects: featured Assisty + project grid with status chips
 - Photography: jigsaw gallery ("Field Notes")
 - Journal: dated ledger rows, most recent first

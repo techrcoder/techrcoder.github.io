@@ -1,66 +1,70 @@
 /* ============================================================
-   DESIGN TOKENS — "Signal & Ledger"
-   Market-terminal × editorial system.
-   Ink and paper palettes with market-green and gold accents.
+   DESIGN TOKENS: "Zurich"
+   International Style: near-black or near-white paper, one red
+   accent, a grotesque for headlines, sharp corners, no shadows.
+   Token names are the ones the site has always used, so "green"
+   now holds the ink color and "gold" the red emphasis.
    Single source of truth: every module reads from here.
+   The previous palette, Signal & Ledger, lives on in the theme
+   lab (styles/themes/signal-ledger.css).
    ============================================================ */
 
 :root {
   color-scheme: dark;
 
   /* ---- Ink scale (backgrounds, darkest → lightest) ---- */
-  --ink-0: #080b0c;            /* page canvas */
-  --ink-1: #0d1214;            /* alternate section band */
-  --ink-2: #11171b;            /* card / surface */
-  --ink-3: #19212a;            /* elevated / hover surface */
+  --ink-0: #121212;
+  --ink-1: #181818;
+  --ink-2: #1c1c1c;
+  --ink-3: #262626;
 
-  /* ---- Paper scale (type, warm ivory) ---- */
-  --paper: #ede6d8;            /* primary text */
-  --paper-dim: #b1ac9f;        /* secondary text */
-  --paper-faint: #969184;      /* meta / faint labels */
+  /* ---- Paper scale (type: off-white on dark, near-black on light) ---- */
+  --paper: #f5f5f2;
+  --paper-dim: #c2c2bf;
+  --paper-faint: #a3a3a0;
 
   /* ---- Hairlines ---- */
-  --hairline: rgba(237, 230, 216, 0.10);
-  --hairline-strong: rgba(237, 230, 216, 0.24);
+  --hairline: rgba(245, 245, 242, 0.12);
+  --hairline-strong: rgba(245, 245, 242, 0.5);
 
-  /* ---- Accents ---- */
-  --green: #34d399;            /* market green — ticks, links, live states */
-  --green-bright: #4ef0b2;     /* hover green */
-  --green-soft: rgba(52, 211, 153, 0.10);
-  --green-border: rgba(52, 211, 153, 0.35);
+  /* ---- Accents: "green" is the ink (links, live states, active nav), "gold" and "red" the one red ---- */
+  --green: #f5f5f2;
+  --green-bright: #ff5a52;
+  --green-soft: rgba(245, 245, 242, 0.08);
+  --green-border: rgba(245, 245, 242, 0.5);
 
-  --gold: #d9a441;             /* editorial gold — italic emphasis, rules */
-  --gold-soft: rgba(217, 164, 65, 0.12);
+  --gold: #ff5a52;
+  --gold-soft: rgba(255, 90, 82, 0.12);
 
-  --red: #f87171;              /* used sparingly (down-ticks, humor) */
+  --red: #ff5a52;
 
   /* ---- Desks: one color per kind of work (see DESIGN.md "Desks") ---- */
-  --desk-fin: #3fd39a;
-  --desk-fin-soft: rgba(63, 211, 154, 0.09);
-  --desk-fin-border: rgba(63, 211, 154, 0.35);
-  --desk-build: #86a9f5;
-  --desk-build-soft: rgba(134, 169, 245, 0.09);
-  --desk-build-border: rgba(134, 169, 245, 0.35);
-  --desk-paris: #f0906d;
-  --desk-paris-soft: rgba(240, 144, 109, 0.09);
-  --desk-paris-border: rgba(240, 144, 109, 0.35);
-  --desk-notes: #e2b24f;
-  --desk-notes-soft: rgba(226, 178, 79, 0.09);
-  --desk-notes-border: rgba(226, 178, 79, 0.35);
+  --desk-fin: #3ccf8e;
+  --desk-fin-soft: rgba(60, 207, 142, 0.09);
+  --desk-fin-border: rgba(60, 207, 142, 0.35);
+  --desk-build: #7aa2ff;
+  --desk-build-soft: rgba(122, 162, 255, 0.09);
+  --desk-build-border: rgba(122, 162, 255, 0.35);
+  --desk-paris: #ff5a52;
+  --desk-paris-soft: rgba(255, 90, 82, 0.09);
+  --desk-paris-border: rgba(255, 90, 82, 0.35);
+  --desk-notes: #e0b040;
+  --desk-notes-soft: rgba(224, 176, 64, 0.09);
+  --desk-notes-border: rgba(224, 176, 64, 0.35);
 
-  /* Page accent: set per page by body[data-page] below. */
-  --accent: var(--green);
+  /* Page accent: red on Home and Experience; set per page by body[data-page] below. */
+  --accent: var(--red);
 
   /* ---- Component colors ---- */
-  --canvas-grid: rgba(237, 230, 216, 0.025);
-  --nav-glass: rgba(8, 11, 12, 0.82);
-  --green-wash: rgba(52, 211, 153, 0.07);
-  --green-spark: rgba(52, 211, 153, 0.35);
-  --green-indicator: rgba(52, 211, 153, 0.7);
-  --gold-wash: rgba(217, 164, 65, 0.06);
-  --gold-border: rgba(217, 164, 65, 0.4);
-  --button-primary-hover: #fff8e9;
-  --shadow-button: 0 6px 30px rgba(237, 230, 216, 0.18);
+  --canvas-grid: transparent;
+  --nav-glass: rgba(18, 18, 18, 0.82);
+  --green-wash: rgba(245, 245, 242, 0.07);
+  --green-spark: rgba(245, 245, 242, 0.35);
+  --green-indicator: rgba(245, 245, 242, 0.7);
+  --gold-wash: rgba(255, 90, 82, 0.06);
+  --gold-border: rgba(255, 90, 82, 0.4);
+  --button-primary-hover: #ff5a52;
+  --shadow-button: none;
 
   /* Photo captions sit over images in both modes. */
   /* Company logo tiles on Experience stay light in both modes. */
@@ -71,7 +75,7 @@
   --photo-caption-border: rgba(237, 230, 216, 0.24);
 
   /* ---- Typography ---- */
-  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-display: "Inter Tight", "Inter", "Helvetica Neue", system-ui, sans-serif;
   --font-sans: "Inter", "Helvetica Neue", system-ui, -apple-system, sans-serif;
   --font-mono: "IBM Plex Mono", "SF Mono", "Menlo", monospace;
 
@@ -101,15 +105,15 @@
   --space-8: 4.5rem;
   --space-9: 7rem;
 
-  /* ---- Radius (sharp, editorial) ---- */
-  --radius-sm: 3px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
+  /* ---- Radius: square corners ---- */
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
 
-  /* ---- Shadows (glows on dark) ---- */
-  --shadow-card: 0 1px 0 rgba(237, 230, 216, 0.04) inset, 0 12px 40px rgba(0, 0, 0, 0.45);
-  --shadow-lift: 0 18px 50px rgba(0, 0, 0, 0.6);
-  --glow-green: 0 0 24px rgba(52, 211, 153, 0.18);
+  /* ---- Shadows: none, flat surfaces and hairlines ---- */
+  --shadow-card: none;
+  --shadow-lift: none;
+  --glow-green: none;
 
   /* ---- Layout ---- */
   --container-narrow: 760px;
@@ -129,46 +133,44 @@
 @media (prefers-color-scheme: light) {
   :root {
     color-scheme: light;
-    --ink-0: #f6f2e8;
-    --ink-1: #ece6d9;
-    --ink-2: #fffcf5;
-    --ink-3: #efe9db;
-    --paper: #17211f;
-    --paper-dim: #43504a;
-    --paper-faint: #55594f;
-    --hairline: rgba(23, 33, 31, 0.16);
-    --hairline-strong: rgba(23, 33, 31, 0.33);
-    --green: #00664a;
-    --green-bright: #004d37;
-    --green-soft: rgba(0, 102, 74, 0.09);
-    --green-border: rgba(0, 102, 74, 0.4);
-    --gold: #81580f;
-    --gold-soft: rgba(129, 88, 15, 0.1);
-    --red: #a73232;
-    --desk-fin: #00664a;
-    --desk-fin-soft: rgba(0, 102, 74, 0.09);
-    --desk-fin-border: rgba(0, 102, 74, 0.35);
-    --desk-build: #1e4f9c;
-    --desk-build-soft: rgba(30, 79, 156, 0.09);
-    --desk-build-border: rgba(30, 79, 156, 0.35);
-    --desk-paris: #a3401f;
-    --desk-paris-soft: rgba(163, 64, 31, 0.09);
-    --desk-paris-border: rgba(163, 64, 31, 0.35);
-    --desk-notes: #7d5408;
-    --desk-notes-soft: rgba(125, 84, 8, 0.09);
-    --desk-notes-border: rgba(125, 84, 8, 0.35);
-    --canvas-grid: rgba(23, 33, 31, 0.035);
-    --nav-glass: rgba(246, 242, 232, 0.89);
-    --green-wash: rgba(0, 102, 74, 0.075);
-    --green-spark: rgba(0, 102, 74, 0.2);
-    --green-indicator: rgba(0, 102, 74, 0.35);
-    --gold-wash: rgba(129, 88, 15, 0.08);
-    --gold-border: rgba(129, 88, 15, 0.38);
-    --button-primary-hover: #104d3b;
-    --shadow-button: 0 6px 20px rgba(23, 33, 31, 0.16);
-    --shadow-card: 0 1px 0 rgba(255, 252, 245, 0.55) inset, 0 12px 32px rgba(23, 33, 31, 0.12);
-    --shadow-lift: 0 18px 42px rgba(23, 33, 31, 0.18);
-    --glow-green: 0 0 24px rgba(0, 102, 74, 0.14);
+    --ink-0: #fafaf8;
+    --ink-1: #f0f0ed;
+    --ink-2: #fdfdfb;
+    --ink-3: #f2f2ef;
+    --paper: #111111;
+    --paper-dim: #3d3d3d;
+    --paper-faint: #575757;
+    --hairline: rgba(17, 17, 17, 0.14);
+    --hairline-strong: rgba(17, 17, 17, 0.6);
+    --green: #111111;
+    --green-bright: #d0021b;
+    --green-soft: rgba(17, 17, 17, 0.06);
+    --green-border: rgba(17, 17, 17, 0.6);
+    --gold: #d0021b;
+    --gold-soft: rgba(208, 2, 27, 0.1);
+    --red: #d0021b;
+    --desk-fin: #00754a;
+    --desk-fin-soft: rgba(0, 117, 74, 0.09);
+    --desk-fin-border: rgba(0, 117, 74, 0.35);
+    --desk-build: #0047bb;
+    --desk-build-soft: rgba(0, 71, 187, 0.09);
+    --desk-build-border: rgba(0, 71, 187, 0.35);
+    --desk-paris: #d0021b;
+    --desk-paris-soft: rgba(208, 2, 27, 0.09);
+    --desk-paris-border: rgba(208, 2, 27, 0.35);
+    --desk-notes: #8a5a00;
+    --desk-notes-soft: rgba(138, 90, 0, 0.09);
+    --desk-notes-border: rgba(138, 90, 0, 0.35);
+    --canvas-grid: transparent;
+    --nav-glass: rgba(250, 250, 248, 0.89);
+    --green-wash: rgba(17, 17, 17, 0.075);
+    --green-spark: rgba(17, 17, 17, 0.2);
+    --green-indicator: rgba(17, 17, 17, 0.35);
+    --gold-wash: rgba(208, 2, 27, 0.08);
+    --gold-border: rgba(208, 2, 27, 0.38);
+    --button-primary-hover: #d0021b;
+    --shadow-button: none;
+    --glow-green: none;
   }
 }
 

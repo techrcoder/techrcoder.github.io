@@ -1,7 +1,9 @@
 # Homepage "Current Positions" cards (max 3). Numbering (01 / 03) is automatic.
+# form (optional) = the 3D figure that stands for the card (slugs in _data/forms.yml); rendered as data-form.
 - href: "/experience.html#eldridge-acre"
   eyebrow: "Working"
   title: "Investment &amp; AI at Eldridge Acre Partners"
+  form: "eap-site"
   text: "I work part-time on the investment and AI teams at a real estate investment and lending firm in Los Angeles. I build the deal sourcing and pipeline tools, and I mapped more than 3,000 past underwriting models so the team can search them with AI."
   tags:
     - text: "Finance"
@@ -11,6 +13,7 @@
 - href: "/experience.html#education"
   eyebrow: "Studying"
   title: "AI for Business at USC"
+  form: "usc-horse"
   text: "Sophomore in the Marshall &amp; Viterbi joint degree. Outside class, I'm Director of Technology at Trojan Venture Partners and part of the Trojan Investing Society Leaders Program."
   tags: ["Education", "Finance", "AI"]
   date: "AUG 2025–PRESENT · LA"
@@ -18,6 +21,7 @@
 - href: "/experience.html#trojan-finance-academy"
   eyebrow: "Recruiting"
   title: "Investment Banking"
+  form: "capstack"
   text: "At Bank of Ireland, I liked figuring out how a business could support an acquisition and what could go wrong. I'm recruiting for investment banking through Trojan Finance Academy, Marshall's program for the top 60 USC students pursuing banking, as a Class of 2029 Kilmer and Coleman Scholar."
   tags:
     - text: "Finance"

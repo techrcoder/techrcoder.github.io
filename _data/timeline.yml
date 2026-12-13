@@ -1,12 +1,14 @@
 # Homepage "Previously" list, newest first. kind: expand = expandable entry, link = plain link row.
 # desk: the desk of the entry's first tag (fin, build, paris, notes), for the dot before the date.
 # photos: ids from photos.yml (paris roll).
+# form (optional): the 3D figure that stands for the entry (slugs in _data/forms.yml); rendered as data-form.
 - kind: "expand"
   desk: "paris"
   year: "2026"
   range: "Nov 27"
   loc: "Paris"
   title: "Thanksgiving Week in Paris"
+  form: "camera"
   org: "18 street photographs from the 16th arrondissement"
   photos: ["man-with-trolley", "arc-autumn-leaves", "fleurus-fiat", "le-dome"]
   links:
@@ -18,6 +20,7 @@
   range: "Jun–Aug"
   loc: "New York"
   title: "Summer Analyst"
+  form: "gauge"
   org: "Capstone Investment Advisors"
   desc: "I wrote Python checks that monitored eight portfolio and counterparty risk metrics daily, and helped turn a multi-day month-end reconciliation into an automated daily check."
   links:
@@ -34,6 +37,7 @@
 - kind: "link"
   desk: "fin"
   url: "/detail-views/bank-of-ireland.html"
+  form: "capstack"
   year: "2025"
   range: "Jun–Jul"
   loc: "Paris"
@@ -45,6 +49,7 @@
   range: "May"
   loc: "TestFlight"
   title: "Built Assisty"
+  form: "chat"
   org: "A SwiftUI productivity app that reached 1,000 beta users"
   desc: "I built Assisty to adapt its task suggestions to a person’s schedule across iPhone, iPad, and Mac. The May 11 TestFlight build refined what users saw the first time they opened the app and after an update."
   links:

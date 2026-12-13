@@ -9,6 +9,7 @@
         {% assign c = site.data.contact | where: "key", key | first %}
         <a href="{{ c.url }}"{% if c.external %} target="_blank" rel="noopener"{% endif %}>{{ c.name }}</a>
         {% endfor %}
+        <a href="/playground.html">Playground</a>
       </div>
     </div>
     <div class="footer-colophon">

@@ -4,7 +4,31 @@ nav: "journal"
 title: "Journal"
 description: "The Ledger: dated notes, reflections, and updates from Rohan Patel: internships, apps shipped, and what he's reading, most recent first."
 lastmod: "2026-12-04"
+scenes: ["figure"]
+styles: ["/styles/scene-journal.css?v=20261212e"]
+scripts: ["/assets/js/scene-journal.js?v=20261212e"]
 ---
+{% comment %}
+  The Journal scene (styles/scene-journal.css, assets/js/scene-journal.js; DESIGN.md, "3D scenes").
+  One figure: small in the corner of the page head, then large and pinned beside the list,
+  taking the form of the entry in focus (`form:` on the entry, "notes" when it has none).
+  Without the script the stage is empty and the page is the plain list.
+  The inline script turns the scene's layout on before first paint, so nothing shifts when
+  the scene script starts, and turns it off again if that script never arrived.
+{% endcomment %}
+{% assign notes_form = site.data.forms | where: "slug", "notes" | first %}
+    <script>
+      (function (root) {
+        /* Phones, tablets, windows under 1024px and touch screens get the plain list, no figure. */
+        if (!window.matchMedia || !window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)").matches) return;
+        root.classList.add("jscene-on");
+        window.addEventListener("load", function () {
+          if (!window.JournalScene) root.classList.remove("jscene-on");
+        });
+      })(document.documentElement);
+    </script>
+
+    <div class="jscene" data-journal-scene>
 
     <!-- ═══════════════ PAGE HEAD ═══════════════ -->
     <header class="page-head container">
@@ -15,6 +39,16 @@ lastmod: "2026-12-04"
       </p>
     </header>
 
+    <!-- ═══════════════ FIGURE ═══════════════ -->
+    <div class="jscene-stage figure-stage">
+      <div class="jscene-pin">
+        <canvas class="figure-canvas jscene-canvas" data-figure="notes" data-figure-manual
+          data-form-label="{{ notes_form.label }}"
+          aria-label="{{ notes_form.label }}, a 3D figure of dots"></canvas>
+        <p class="jscene-now mono-label" aria-live="polite" aria-atomic="true"></p>
+      </div>
+    </div>
+
     <!-- ═══════════════ FEED ═══════════════ -->
     {% include journal-entries.html %}
     <section class="feed-section container">
@@ -24,7 +58,9 @@ lastmod: "2026-12-04"
         {% assign href = e.link %}{% if e.collection == "journal" %}{% assign href = e.url %}{% endif %}
         {% assign img = e.card_image %}
         {% assign first_tag = e.tags | first %}{% include desk.html tag=first_tag %}
-        {% if href %}<a href="{{ href }}" class="feed-article reveal{% if e.reveal_delay %} reveal-delay-{{ e.reveal_delay }}{% endif %}"{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>{% else %}<article class="feed-article reveal"{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>{% endif %}
+        {% assign form_slug = e.form | default: "notes" %}{% assign form_def = site.data.forms | where: "slug", form_slug | first %}
+        {% capture scene_attrs %}{% if desk_name %} data-desk="{{ desk_name }}"{% endif %} data-form="{{ form_slug }}"{% if form_def %} data-form-label="{{ form_def.label }}"{% endif %}{% endcapture %}
+        {% if href %}<a href="{{ href }}" class="feed-article reveal{% if e.reveal_delay %} reveal-delay-{{ e.reveal_delay }}{% endif %}"{{ scene_attrs }}>{% else %}<article class="feed-article reveal"{{ scene_attrs }}>{% endif %}
           <div class="feed-article-media{% if img.icon %} feed-article-media--icon{% endif %}">
             <img loading="lazy" decoding="async" width="{{ img.width }}" height="{{ img.height }}" src="{{ img.src }}"
               alt="{{ img.alt }}" class="feed-article-img{% if img.icon %} feed-article-img--icon{% endif %}"{% if img.style %}
@@ -46,3 +82,4 @@ lastmod: "2026-12-04"
       </div>
     </section>
 
+    </div>

@@ -3,7 +3,9 @@ layout: "default"
 nav: "experience"
 title: "Experience"
 description: "Rohan Patel's experience at Eldridge Acre Partners, Capstone Investment Advisors, and Bank of Ireland, plus USC leadership and education."
-lastmod: "2026-12-04"
+lastmod: "2026-12-11"
+styles: ["/styles/band.css?v=20261211e", "/styles/xp-3d.css?v=20261212c"]
+scripts: ["/assets/js/band.js?v=20261211e", "/assets/js/xp-3d.js?v=20261212d"]
 ---
 
     <!-- ═══════════════ PAGE HEAD ═══════════════ -->
@@ -14,6 +16,7 @@ lastmod: "2026-12-04"
           <h1>Experience</h1>
           <a href="{{ site.resume_url }}" target="_blank" rel="noopener"
             class="btn btn-secondary xp-resume-link">Resume <span aria-hidden="true">↗</span></a>
+          <button type="button" class="btn btn-secondary xp-resume-link x3-toggle" aria-pressed="false" hidden>List view</button>
         </div>
         <p class="page-lead">
           At Eldridge Acre Partners, I build tools for sourcing real estate deals and using AI to
@@ -23,8 +26,27 @@ lastmod: "2026-12-04"
       </header>
     </div>
 
+    <!-- ═══════════════ TIMELINE BAND ═══════════════ -->
+    {% comment %}
+      The timeline band (DESIGN.md, "Experience timeline band"): every dated entry on one
+      axis, in three lanes. Static links without JavaScript; assets/js/band.js links it both
+      ways with the rows and cards below (data-ref on a bar joins data-band on a row).
+    {% endcomment %}
+    <div class="container-wide">{% include xp-band.html %}</div>
+
+    <!-- ═══════════════ 3D TIMELINE (desktop) ═══════════════ -->
+    {% comment %}
+      DESIGN.md, "Experience: the 3D timeline". On a desktop window with motion allowed,
+      assets/js/xp-3d.js fills this slot with the stage in <template id="x3-template"> at the
+      end of the page, and hides the band, the roles, Leadership and Education (all still in
+      the page for everyone else). The inline script reserves the slot before first paint so
+      nothing jumps; it gives the page back by itself if xp-3d.js never runs.
+    {% endcomment %}
+    <div class="x3-slot"></div>
+    <script>(function(d){try{var m=window.matchMedia,s=null;try{s=sessionStorage.getItem("xp-view")}catch(e){}if(m&&m("(min-width: 1100px) and (min-height: 680px) and (pointer: fine)").matches&&!m("(prefers-reduced-motion: reduce)").matches&&!m("(forced-colors: active)").matches&&!d.hasAttribute("data-reduce-motion")&&s!=="list"){d.classList.add("x3-pre");setTimeout(function(){if(!d.classList.contains("x3-on"))d.classList.remove("x3-pre")},4000)}}catch(e){}})(document.documentElement)</script>
+
     <!-- ═══════════════ FINANCE & PROFESSIONAL ═══════════════ -->
-    <section class="xp-section xp-section--first">
+    <section class="xp-section xp-section--first" id="roles">
       <div class="container-wide">
         <header class="section-head reveal">
           <span class="section-index">01</span>
@@ -35,8 +57,9 @@ lastmod: "2026-12-04"
         <div class="xp-timeline">
 
           {% for r in site.data.experience.roles %}
-          {% assign first_tag = r.tags | first %}{% include desk.html tag=first_tag %}
-          {% if r.url %}<a href="{{ r.url }}" class="xp-row reveal{% if r.print %} xp-row--print{% endif %}"{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>{% else %}<div class="xp-row reveal{% if r.print %} xp-row--print{% endif %}"{% if r.id %} id="{{ r.id }}"{% endif %}{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>{% endif %}
+          {% assign first_tag = r.tags | first %}{% include desk.html tag=first_tag %}{% assign xp_ref = r.id | default: r.band.id %}
+          {% if r.url %}<a href="{{ r.url }}" class="xp-row reveal{% if r.print %} xp-row--print{% endif %}"{% if xp_ref %} id="{{ xp_ref }}"{% endif %}{% if r.band %} data-band="{{ xp_ref }}"{% endif %}{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>{% else %}<div class="xp-row reveal{% if r.print %} xp-row--print{% endif %}"{% if xp_ref %} id="{{ xp_ref }}"{% endif %}{% if r.band %} data-band="{{ xp_ref }}" tabindex="-1"{% endif %}{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>{% endif %}
+            {% include xp-strip.html entry=r kind="roles" %}
             <div class="xp-row-date">
               <span class="xp-row-year">{{ r.year }}</span>
               <span class="xp-row-range">{{ r.range }}</span>
@@ -75,7 +98,7 @@ lastmod: "2026-12-04"
     </section>
 
     <!-- ═══════════════ CAMPUS LEADERSHIP ═══════════════ -->
-    <section class="xp-section">
+    <section class="xp-section xp-section--leadership">
       <div class="container-wide">
         <header class="section-head reveal">
           <span class="section-index">02</span>
@@ -85,8 +108,9 @@ lastmod: "2026-12-04"
 
         <div class="xp-leadership-grid">
 
-          {% for l in site.data.experience.leadership %}
-          <div class="card xp-leadership-card reveal{% if l.delay %} reveal-delay-{{ l.delay }}{% endif %}"{% if l.id %} id="{{ l.id }}"{% endif %}>
+          {% for l in site.data.experience.leadership %}{% assign xp_ref = l.id | default: l.band.id %}
+          <div class="card xp-leadership-card reveal{% if l.delay %} reveal-delay-{{ l.delay }}{% endif %}"{% if xp_ref %} id="{{ xp_ref }}"{% endif %}{% if l.band %} data-band="{{ xp_ref }}" tabindex="-1"{% endif %}>
+            {% include xp-strip.html entry=l kind="leadership" %}
             <span class="mono-label xp-leadership-date">{{ l.date }}</span>
             <h3>{{ l.title }}</h3>
             <p class="xp-leadership-org">{{ l.org }}</p>
@@ -111,8 +135,9 @@ lastmod: "2026-12-04"
 
         <div class="xp-edu-grid">
 
-          {% for e in site.data.experience.education %}
-          <article class="card xp-edu-card reveal{% if e.delay %} reveal-delay-{{ e.delay }}{% endif %}">
+          {% for e in site.data.experience.education %}{% assign xp_ref = e.id | default: e.band.id %}
+          <article class="card xp-edu-card reveal{% if e.delay %} reveal-delay-{{ e.delay }}{% endif %}"{% if xp_ref %} id="{{ xp_ref }}"{% endif %}{% if e.band %} data-band="{{ xp_ref }}" tabindex="-1"{% endif %}>
+            {% include xp-strip.html entry=e kind="education" %}
             <span class="mono-label xp-edu-date">{{ e.date }}</span>
             <h3>{{ e.title }}</h3>
             <p class="xp-edu-degree">{{ e.degree }}</p>
@@ -140,7 +165,7 @@ lastmod: "2026-12-04"
     <section class="xp-section">
       <div class="container-wide">
         <header class="section-head reveal">
-          <span class="section-index">04</span>
+          <span class="section-index" data-x3-index="02">04</span>
           <h2 class="section-title">Skills &amp; Toolkit</h2>
           <span class="section-note">Finance × AI × Engineering</span>
         </header>
@@ -169,3 +194,102 @@ lastmod: "2026-12-04"
       </div>
     </div>
 
+
+{%- comment -%}
+  The 3D timeline's stage (DESIGN.md, "Experience: the 3D timeline"). Inert until
+  assets/js/xp-3d.js clones it into .x3-slot. Every entry with `band` (roles, leadership,
+  education, the dated projects): the current role first (status "Current"), then the rest
+  newest start first; one card each, one stop each. The numbers come from xp-band-calc.html,
+  the same as the band's. The strings are the page's own.
+{%- endcomment -%}
+{%- assign x3_keys = "" | split: "" -%}
+{%- for x3_x in site.data.experience.roles -%}{%- if x3_x.band -%}{%- assign x3_rank = 0 -%}{%- if x3_x.status == "Current" -%}{%- assign x3_rank = 1 -%}{%- endif -%}{%- capture x3_k -%}{{ x3_rank }}|{{ x3_x.band.start }}|roles|{{ forloop.index0 }}{%- endcapture -%}{%- assign x3_keys = x3_keys | push: x3_k -%}{%- endif -%}{%- endfor -%}
+{%- for x3_x in site.data.experience.leadership -%}{%- if x3_x.band -%}{%- capture x3_k -%}0|{{ x3_x.band.start }}|leadership|{{ forloop.index0 }}{%- endcapture -%}{%- assign x3_keys = x3_keys | push: x3_k -%}{%- endif -%}{%- endfor -%}
+{%- for x3_x in site.data.experience.education -%}{%- if x3_x.band -%}{%- capture x3_k -%}0|{{ x3_x.band.start }}|education|{{ forloop.index0 }}{%- endcapture -%}{%- assign x3_keys = x3_keys | push: x3_k -%}{%- endif -%}{%- endfor -%}
+{%- for x3_x in site.data.projects.grid -%}{%- if x3_x.band -%}{%- capture x3_k -%}0|{{ x3_x.band.start }}|grid|{{ forloop.index0 }}{%- endcapture -%}{%- assign x3_keys = x3_keys | push: x3_k -%}{%- endif -%}{%- endfor -%}
+{%- if site.data.projects.featured.band -%}{%- capture x3_k -%}0|{{ site.data.projects.featured.band.start }}|featured|0{%- endcapture -%}{%- assign x3_keys = x3_keys | push: x3_k -%}{%- endif -%}
+{%- assign x3_keys = x3_keys | sort | reverse -%}
+{%- assign x3_total = x3_keys | size -%}
+<template id="x3-template">
+  <section class="x3" aria-label="Timeline" data-origin="{{ site.data.experience.band.origin }}" data-now="{{ site.time | date: '%Y-%m' }}">
+    <div class="x3-pin">
+      <canvas class="x3-road" aria-hidden="true"></canvas>
+      <div class="x3-world">
+{%- for x3_key in x3_keys -%}
+  {%- assign x3_kp = x3_key | split: "|" -%}
+  {%- assign x3_src = x3_kp[2] -%}
+  {%- assign x3_i = x3_kp[3] | plus: 0 -%}
+  {%- assign x3_kind = x3_src -%}
+  {%- if x3_src == "featured" -%}{%- assign x3_e = site.data.projects.featured -%}{%- assign x3_kind = "project" -%}
+  {%- elsif x3_src == "grid" -%}{%- assign x3_e = site.data.projects.grid[x3_i] -%}{%- assign x3_kind = "project" -%}
+  {%- else -%}{%- assign x3_e = site.data.experience[x3_src][x3_i] -%}{%- endif -%}
+  {%- capture x3_void -%}{%- include xp-band-calc.html entry=x3_e kind=x3_kind -%}{%- endcapture -%}
+  {%- assign x3_b = x3_e.band -%}
+  {%- assign x3_href = "" -%}
+  {%- if x3_e.url -%}{%- assign x3_href = x3_e.url -%}{%- elsif x3_kind == "project" -%}{%- assign x3_href = "/projects.html" -%}{%- endif -%}
+  {%- capture x3_date -%}{%- if x3_kind == "roles" -%}{{ x3_e.year }} · {{ x3_e.range }}{%- else -%}{{ x3_e.date }}{%- endif -%}{%- endcapture -%}
+  {%- capture x3_name -%}
+    {%- if x3_kind == "roles" -%}{{ x3_e.year }} · {{ x3_e.range }} · {{ x3_e.org }} · {{ x3_e.title }}
+    {%- elsif x3_kind == "leadership" -%}{{ x3_e.date }} · {{ x3_e.org }} · {{ x3_e.title }}
+    {%- else -%}{{ x3_e.date }} · {{ x3_e.title }}
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- assign x3_first_tag = x3_e.tags | first -%}{%- include desk.html tag=x3_first_tag -%}
+        <article class="x3-card" data-stop="{{ forloop.index0 }}" data-ref="{{ xb_ref }}" data-kind="{{ x3_kind }}" data-lane="{{ xb_lane }}"{% if xb_touch != "" %} data-touch="{{ xb_touch }}"{% endif %} data-start="{{ x3_b.start }}" data-end="{{ x3_b.end }}" data-slot="{{ xb_slot }}" data-soft-a="{{ x3_b.soft_start | default: 0 }}" data-soft-b="{{ x3_b.soft_end | default: 0 }}" data-name="{{ x3_name | strip_html | strip | replace: "&amp;", "&" | escape }}"{% if desk_name %} data-desk="{{ desk_name }}"{% endif %} aria-labelledby="x3-t{{ forloop.index }}"{% if x3_href == "" %} tabindex="0"{% endif %}>
+          <div class="x3-head">
+            <p class="x3-meta"><span class="x3-no" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span><span class="x3-date">{{ x3_date }}</span>{% if x3_e.loc %}<span class="x3-loc x3-fade">{{ x3_e.loc }}</span>{% endif %}</p>
+            <div class="x3-title-row">
+              <h3 class="x3-title" id="x3-t{{ forloop.index }}">{% if x3_href != "" %}<a class="x3-link" href="{{ x3_href }}">{{ x3_e.title }}<span class="x3-arrow" aria-hidden="true"> ↗</span></a>{% else %}{{ x3_e.title }}{% endif %}</h3>
+              {%- if x3_e.status %}<span class="xp-status xp-status--{{ x3_e.status | slugify }} x3-fade">{{ x3_e.status }}</span>{% endif %}
+            </div>
+            {%- if x3_kind == "roles" %}
+            <p class="x3-org">{% if x3_e.logo %}<span class="xp-row-mark xp-row-mark--logo" aria-hidden="true"><img src="{{ x3_e.logo }}" alt="" width="32" height="32" loading="lazy" decoding="async" /></span>{% else %}<span class="xp-row-mark" aria-hidden="true">{{ x3_e.mark }}</span>{% endif %}<span>{{ x3_e.org }}</span></p>
+            {%- elsif x3_kind == "leadership" %}
+            <p class="x3-org"><span>{{ x3_e.org }}</span></p>
+            {%- elsif x3_kind == "education" %}
+            <p class="x3-org"><span>{{ x3_e.degree }}</span></p>
+            {%- elsif x3_e.stack %}
+            <p class="x3-org"><span>{{ x3_e.stack }}</span></p>
+            {%- endif %}
+          </div>
+          <div class="x3-more">
+            {%- if x3_e.print %}
+            <p class="x3-print"><span class="xp-row-print-value">{{ x3_e.print.value }}</span> <span class="xp-row-print-key">{{ x3_e.print.key }}</span></p>
+            {%- endif %}
+            {%- if x3_kind == "roles" %}
+            <p class="x3-desc">{{ x3_e.desc }}</p>
+            {%- elsif x3_kind == "leadership" %}
+            <p class="x3-desc">{{ x3_e.text }}</p>
+            {%- elsif x3_kind == "education" %}
+            {%- if x3_e.blurb %}
+            <p class="x3-desc">{{ x3_e.blurb }}</p>
+            {%- endif %}
+            <div class="stat-row x3-stats">
+              {%- for s in x3_e.stats %}
+              <div class="stat"><span class="stat-value">{{ s.value }}</span><span class="stat-key">{{ s.key }}</span></div>
+              {%- endfor %}
+            </div>
+            {%- else %}
+            <p class="x3-desc">{{ x3_e.text }}</p>
+            {%- endif %}
+            {%- if x3_e.tags %}
+            <div class="x3-tags">{% include tags.html tags=x3_e.tags %}</div>
+            {%- endif %}
+          </div>
+        </article>
+{%- endfor %}
+      </div>
+      <div class="x3-hud">
+        <p class="x3-label mono-label"><span class="x3-index">01</span> / Timeline</p>
+        <p class="x3-now" aria-hidden="true"><span class="x3-year"></span><span class="x3-count"><span class="x3-count-at">01</span> / {% if x3_total < 10 %}0{% endif %}{{ x3_total }}</span></p>
+      </div>
+      <div class="x3-key" aria-hidden="true">
+        <span class="x3-key-item" data-lane="finance"><i class="x3-swatch"></i>Finance</span>
+        <span class="x3-key-item" data-lane="tech"><i class="x3-swatch"></i>Tech</span>
+        <span class="x3-key-item" data-lane="other"><i class="x3-swatch"></i>Leadership · Education</span>
+      </div>
+      <div class="x3-strip" aria-hidden="true"></div>
+      <p class="xp-sr x3-live" aria-live="polite"></p>
+    </div>
+  </section>
+</template>

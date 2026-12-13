@@ -16,6 +16,7 @@ card_image:
   width: 1708
   height: 1800
 arrow_hidden: true
+form: "globe"
 ---
 
 In June 2026, I started as a Summer Analyst at Capstone Investment Advisors, a multi-strategy

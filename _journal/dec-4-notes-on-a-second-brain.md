@@ -19,6 +19,7 @@ arrow_hidden: true
 link_list:
   - text: "Explore my projects ↗"
     url: "/projects.html"
+form: "notes"
 ---
 
 This fall I've been building AI tools around my own work, and the part I care about most is a

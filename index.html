@@ -5,7 +5,10 @@ home: true
 title: "Rohan Patel"
 description: "Rohan Patel studies AI for Business at USC and works on the Investment &amp; AI teams at Eldridge Acre Partners. Explore his experience, software projects, photography, and journal."
 jsonld: "person"
-lastmod: "2026-12-04"
+lastmod: "2026-12-12"
+scenes: ["figure", "globe"]
+styles: ["/styles/scene-home.css?v=20261212r"]
+scripts: ["/assets/data/pct-elev.js", "/assets/js/scene-home.js?v=20261212r"]
 ---
 
     <!-- ═══════════════ HERO ═══════════════ -->
@@ -20,12 +23,10 @@ lastmod: "2026-12-04"
             <h1>Rohan Patel<span class="dot">.</span></h1>
             <p class="hero-tagline">B.S. AI for Business · USC Marshall × Viterbi · '29</p>
             <p class="hero-lead">
-              I study <strong>AI for Business</strong> at USC and work part-time on the
-              <strong>Investment &amp; AI teams at Eldridge Acre Partners</strong>. I previously
-              interned at Capstone in New York, on risk monitoring, and at Bank of Ireland in Paris, on
-              leveraged buyout financings, and at both I wrote Python tools that sped up the analyst
-              work. I'm recruiting for investment banking. I also build iOS apps and shoot street
-              photography, and I love to hike, backpack, ski, and play basketball.
+              I work part-time on the <strong>Investment &amp; AI teams at Eldridge Acre Partners</strong>.
+              Before that I interned at Capstone in New York and Bank of Ireland in Paris, and wrote
+              Python tools for the analysts at both. I'm recruiting for investment banking. Outside
+              work I build iOS apps, shoot street photography, hike, ski and play basketball.
             </p>
             <div class="hero-cta">
               <a href="/experience.html" class="btn btn-primary">View Experience</a>
@@ -55,167 +56,28 @@ lastmod: "2026-12-04"
           {% for s in site.data.stats %}
           {% if s.href %}<a class="stat" href="{{ s.href }}">{% else %}<div class="stat">{% endif %}
             <span class="stat-value">{{ s.value }}</span>
-            <span class="stat-key">{{ s.key }}</span>
+            <span class="stat-key">{{ s.key }}</span>{% if s.note %}
+            <span class="stat-note">{{ s.note }}</span>{% endif %}
           {% if s.href %}</a>{% else %}</div>{% endif %}
           {% endfor %}
         </div>
       </div>
     </section>
 
-    <!-- ═══════════════ CURRENT POSITIONS (Now) ═══════════════ -->
-    <section class="now-section">
-      <div class="container-wide">
-        <header class="section-head reveal">
-          <span class="section-index">01</span>
-          <h2 class="section-title">Current Positions</h2>
-          <span class="section-note">Fall 2026</span>
-        </header>
-
-        <div class="now-grid">
-
-          {% for n in site.data.now %}
-          <a href="{{ n.href }}" class="card now-card reveal{% if n.delay %} reveal-delay-{{ n.delay }}{% endif %}">
-            <div class="now-card-meta">
-              <span class="pos">0{{ forloop.index }} / 0{{ forloop.length }}</span>
-              <span class="status">Current</span>
-            </div>
-            <span class="now-card-eyebrow">{{ n.eyebrow }}</span>
-            <h3>{{ n.title }}</h3>
-            <p>
-              {{ n.text }}
-            </p>
-            <div class="now-card-tags">
-              {% include tags.html tags=n.tags %}
-            </div>
-            <div class="now-card-footer">
-              <span class="now-card-date">{{ n.date }}</span>
-              <span class="card-arrow">↗</span>
-            </div>
-          </a>
-          {% endfor %}
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════ JOURNAL ═══════════════ -->
-    <section class="journal-preview" aria-labelledby="home-journal-title">
-      <div class="container-wide">
-        <header class="section-head reveal">
-          <span class="section-index">02</span>
-          <h2 class="section-title" id="home-journal-title">Journal</h2>
-          <a href="journal.html" class="section-note">View all entries <span aria-hidden="true">↗</span></a>
-        </header>
-
-        {% include journal-entries.html %}
-        {% assign shown = 0 %}
-        <div class="reveal">
-          {% for e in journal_entries %}
-          {% assign href = e.link %}{% if e.collection == "journal" %}{% assign href = e.url %}{% endif %}
-          {% if href and shown < 2 %}
-          {% assign shown = shown | plus: 1 %}
-          {% assign first_tag = e.tags | first %}{% include desk.html tag=first_tag %}
-          <a href="{{ href }}" class="journal-preview-row"{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>
-            <time class="mono-label" datetime="{{ e.datetime }}">{{ e.card_date }}</time>
-            <div>
-              <h3>{{ e.card_title | default: e.title }}</h3>
-              <p>{{ e.teaser }}</p>
-            </div>
-            <span class="card-arrow" aria-hidden="true">↗</span>
-          </a>
-          {% endif %}
-          {% endfor %}
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════════ PREVIOUSLY (track record preview) ═══════════════ -->
-    <section class="prev-section" id="previously">
-      <div class="container-wide">
-        <header class="section-head reveal">
-          <span class="section-index">03</span>
-          <h2 class="section-title">Previously</h2>
-          <span class="section-note">Work &amp; life</span>
-        </header>
-
-        <div class="xp-timeline reveal">
-          {% assign paris = site.data.photos.paris %}
-
-          {% for e in site.data.timeline %}
-          {% if e.kind == "expand" %}
-          <details class="prev-entry">
-            <summary class="xp-row"{% if e.desk %} data-desk="{{ e.desk }}"{% endif %}>
-              <span class="xp-row-date">
-                <span class="xp-row-year">{{ e.year }}</span>
-                <span class="xp-row-range">{{ e.range }}</span>
-                <span class="xp-row-loc">{{ e.loc }}</span>
-              </span>
-              <span class="xp-row-body">
-                <span class="xp-row-head prev-title">{{ e.title }}</span>
-                <span class="xp-row-org">{{ e.org }}</span>
-              </span>
-              <span class="card-arrow prev-toggle" aria-hidden="true"></span>
-            </summary>
-            <div class="prev-panel{% if e.image %} prev-panel--app{% endif %}">
-              {% if e.image %}<div>{% endif %}
-              {% if e.photos %}
-              <div class="prev-photos">
-                {% for id in e.photos %}
-                {% assign p = paris | where: "id", id | first %}
-                <a href="/photography.html#paris-photo-{{ p.id }}">
-                  <img src="/photography-assets/gallery/{{ p.stem }}-480.webp{% if p.bust %}?v={{ site.data.photos.bust_version }}{% endif %}" width="480" height="{{ p.height | times: 480 | divided_by: p.width }}"
-                    loading="lazy" decoding="async" alt="{{ p.alt }}">
-                </a>
-                {% endfor %}
-              </div>
-              {% endif %}
-              {% if e.desc %}
-              <p class="xp-row-desc">
-                {{ e.desc }}
-              </p>
-              {% endif %}
-              <div class="prev-links">
-                {% for l in e.links %}
-                <a href="{{ l.url }}">{{ l.text }} <span aria-hidden="true">↗</span></a>
-                {% endfor %}
-              </div>
-              {% if e.image %}</div>
-              <img class="prev-app-image" src="{{ e.image.src }}" width="{{ e.image.width }}" height="{{ e.image.height }}"
-                loading="lazy" decoding="async" alt="{{ e.image.alt }}">{% endif %}
-            </div>
-          </details>
-          {% else %}
-          <a href="{{ e.url }}" class="xp-row"{% if e.desk %} data-desk="{{ e.desk }}"{% endif %}>
-            <div class="xp-row-date">
-              <span class="xp-row-year">{{ e.year }}</span>
-              <span class="xp-row-range">{{ e.range }}</span>
-              <span class="xp-row-loc">{{ e.loc }}</span>
-            </div>
-            <div class="xp-row-body">
-              <div class="xp-row-head">
-                <h3>{{ e.title }}</h3>
-              </div>
-              <p class="xp-row-org">{{ e.org }}</p>
-            </div>
-            <span class="card-arrow">↗</span>
-          </a>
-          {% endif %}
-          {% endfor %}
-
-        </div>
-
-        <div class="prev-more reveal">
-          <a href="experience.html" class="btn btn-ghost">Full track record ↗</a>
-        </div>
-      </div>
-    </section>
+    {% comment %}
+      The tour: Cities, Now, Building, Outdoors, Photography and Journal as one include. It
+      carries what the Current Positions, Journal and Previously sections showed here before.
+      Stacked sections by default; a pinned stage with a large figure where there is room and
+      motion is allowed (styles/scene-home.css, assets/js/scene-home.js).
+    {% endcomment %}
+    {% include home-tour.html %}
 
     <!-- ═══════════════ CONNECT ═══════════════ -->
     <section class="links">
       <div class="container-wide">
         <div class="links-inner reveal">
           <div class="links-copy">
-            <p class="mono-label" style="color: var(--green); margin-bottom: var(--space-3);">04 / Open a line</p>
+            <p class="mono-label" style="color: var(--green); margin-bottom: var(--space-3);">07 / Open a line</p>
             <h2>Get in touch.</h2>
             <p>
               Email is the fastest way to reach me, and LinkedIn works too. Ask me about Paris, the apps

@@ -1,3 +1,16 @@
 <script defer src="/assets/js/site.js?v={{ site.style_version }}"></script>
+{% comment %}
+  3D scenes (DESIGN.md, "3D scenes"). A page opts in with front matter, and only then:
+    scenes: ["figure"]            assets/js/figure.js (window.Figure) + assets/js/forms/*.js
+                                  (eap-site, usc-horse, pct-west) + styles/figure.css
+    scenes: ["figure", "globe"]   also assets/js/globe.js (window.Globe) + styles/globe.css
+  Both load before the page's own `scripts`, so a scene script can use them right away.
+{% endcomment %}
+{% if page.scenes contains "figure" %}<script defer src="/assets/js/figure.js?v={{ site.style_version }}"></script>
+<script defer src="/assets/js/forms/eap-site.js?v={{ site.style_version }}"></script>
+<script defer src="/assets/js/forms/usc-horse.js?v={{ site.style_version }}"></script>
+<script defer src="/assets/js/forms/pct-west.js?v={{ site.style_version }}"></script>
+{% endif %}{% if page.scenes contains "globe" %}<script defer src="/assets/js/globe.js?v={{ site.style_version }}"></script>
+{% endif %}
 {% for script in page.scripts %}<script defer src="{{ script }}"></script>
 {% endfor %}

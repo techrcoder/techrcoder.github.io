@@ -12,4 +12,5 @@ card_image:
   width: 1268
   height: 1800
   style: "object-fit: cover; object-position: 50% 100%"
+form: "books"
 ---

@@ -1,0 +1,11 @@
+{%- comment -%}
+  Timeline band: the small strip on the top edge of a row or card (DESIGN.md, "Experience
+  timeline band"). Phones only (styles/band.css): the band's axis repeated at the same
+  width, with this entry's months marked in its lane's style. Decoration, adds no height.
+  Usage, as the first child of the row or card: {% include xp-strip.html entry=r kind="roles" %}
+  Prints nothing for an entry without `band`. Leaves `desk_name` as it was.
+{%- endcomment -%}
+{%- if include.entry.band -%}
+{%- capture xb_void -%}{%- include xp-band-calc.html entry=include.entry kind=include.kind -%}{%- endcapture -%}
+<span class="xp-strip" aria-hidden="true" data-lane="{{ xb_lane }}" style="--n:{{ xb_n }};--a:{{ xb_a }};--b:{{ xb_b }}"></span>
+{%- endif -%}

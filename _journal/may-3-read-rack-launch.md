@@ -29,6 +29,7 @@ cta:
   icon_alt: "Read-Rack app icon"
   title: "Download Read-Rack"
   text: "Available on the App Store, designed for iPhone."
+form: "books"
 ---
 
 Read-Rack is now on the App Store. It's a reading tracker for iPhone: you build reading lists, log

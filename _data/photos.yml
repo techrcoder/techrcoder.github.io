@@ -184,6 +184,396 @@ paris:
     height: 640
     sizes: "wide"
     alt: "The Arc de Triomphe appears at the end of a busy avenue framed by golden autumn trees."
+vietnam:
+  - stem: "vietnam-pagoda-above-clouds"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1080
+    sizes: "tile"
+    alt: "A hilltop temple complex with a tall tiered pagoda and brown tiled roofs above a sea of white cloud, with green ridges and a deep blue sky."
+  - stem: "vietnam-river-sunset-boats"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1920
+    sizes: "tile"
+    alt: "An orange sun low over limestone hills behind a riverside village, with small rowing boats carrying passengers in orange life jackets and a sun reflection on the water."
+  - stem: "vietnam-bay-sunrise"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1920
+    sizes: "tile"
+    alt: "Sunrise over a calm bay with dark limestone cliffs, a moored multi-deck boat at left and the sun reflected in the water."
+  - stem: "vietnam-limestone-overlook"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1920
+    sizes: "tile"
+    alt: "Sharp jagged grey limestone rock in the foreground looking over hazy green mountains and a winding river."
+  - stem: "vietnam-mountaintop-gate"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1080
+    sizes: "tile"
+    alt: "A grey stone gate with carved inscriptions at a mountaintop beside a green ridge, white clouds below and a deep blue sky above."
+  - stem: "vietnam-hazy-valley"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1080
+    sizes: "tile"
+    alt: "A hazy valley with a small group of buildings among trees, limestone peaks in the distance and the sun above, seen through foliage."
+  - stem: "vietnam-mountain-path"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1920
+    sizes: "tile"
+    alt: "A stone path with a weathered wall leading down a wooded mountainside, with two visitors walking and a hazy cliff behind."
+vienna:
+  - stem: "vienna-church-reflection"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A floodlit domed church with two tall carved columns, mirrored in a still pool of water at night."
+  - stem: "vienna-bosna-kiosk"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "Close view of a street food kiosk with lit signs reading Wurstel and Bosna, a vendor in a straw hat and customers in the foreground."
+  - stem: "vienna-pink-neon-corner"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A curved corner building at night with a long pink neon shop sign, a green traffic light and a white car passing in the foreground."
+  - stem: "vienna-statue-and-opera"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A bronze equestrian statue on a stone plinth beside a lit opera house at night, with a few people walking in the square."
+  - stem: "vienna-street-of-signs"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A night street lined with hanging shop signs for a barber, ice cream and a bar, people drinking at an outdoor table, and road signs and car lights beyond."
+  - stem: "vienna-rain-ponchos"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "Two people in pink rain ponchos walk away along a covered restaurant terrace past flower boxes, under a dark blue evening sky."
+  - stem: "vienna-green-neon-sign"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "Close-up of a green neon coffee shop sign on the curved corner of a building at night, with an old stone facade at left."
+  - stem: "vienna-opera-from-above"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "Elevated view of a lit stone opera house with a green roof, a cream building at left and cars on the street below at night."
+  - stem: "vienna-tram-crossing"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A crowd waits at a crossing in front of a yellow-lit corner hotel building at night, with a red and white tram stopped beside them."
+  - stem: "vienna-teal-junction"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A wide road junction at night with teal traffic lights, cars with red tail lights and a large pale building behind."
+  - stem: "vienna-lamp-and-hedge"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A paved path with glowing street lamps beside a clipped hedge and a pale building, wet after rain at night."
+  - stem: "vienna-crane-at-dusk"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A wet street at dusk with a construction crane over old apartment buildings, a restaurant sign and a few pedestrians."
+provence:
+  - stem: "provence-0481"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A stone arch bridge with a small waterfall under it, flower-lined railing above, houses and a steep limestone cliff behind."
+  - stem: "provence-0620"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "Curving rows of lavender sweeping up a slope toward two trees under a cloudy sky."
+  - stem: "provence-0475"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A narrow stream running between old houses beneath rock cliffs, with a green metal staircase and lamps on the right."
+  - stem: "provence-0455"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "An ochre building with grey shutters above an old stone fountain, a pigeon on the fountain, a street running off behind."
+  - stem: "provence-0472"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A narrow cobbled lane between stone buildings with a limestone crag rising at the end."
+  - stem: "provence-0465"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "Terracotta rooftops and a yellow building with green shutters and a painted faience workshop sign, trees on the hill behind."
+  - stem: "provence-0457"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A sunlit square seen under a plane tree, with a fountain, cafe tables and a pedestrian in a green top."
+amalfi:
+  - stem: "amalfi-0066"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "Rock arch of the Faraglioni off Capri seen from a boat, with a small motorboat passing through the opening."
+  - stem: "amalfi-5373"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1080
+    sizes: "tile"
+    alt: "Pastel houses stacked up a steep green hillside above a deep blue sea, with a few small boats and wispy clouds in a clear sky."
+  - stem: "amalfi-5208"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1920
+    sizes: "tile"
+    alt: "Looking down a long rocky bay from a grassy cliff edge, with a hillside town on the far shore and small boats on blue water under soft cloud."
+  - stem: "amalfi-0046"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 960
+    sizes: "tile"
+    alt: "Table on a wooden-railed terrace with a painted ceramic jug, glass of red wine and garlic bread."
+  - stem: "amalfi-5419"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1080
+    sizes: "tile"
+    alt: "A hillside town of cream, peach and yellow buildings climbing toward a mountain ridge, with a domed church and palm trees in front."
+  - stem: "amalfi-5175"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1920
+    sizes: "tile"
+    alt: "A sheer wooded cliff with a small house on its summit, terraced slopes with red-roofed cottages below, and the hazy sea beyond."
+  - stem: "amalfi-5309"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1920
+    sizes: "tile"
+    alt: "A tall pale limestone cliff face folding into a cave at the waterline, with small boats waiting on teal water."
+  - stem: "amalfi-0019"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 960
+    sizes: "tile"
+    alt: "Hazy view over a bay and cliffside town on the Amalfi coast, framed by a tree at upper left."
+  - stem: "amalfi-5371"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1080
+    sizes: "tile"
+    alt: "Dense clusters of colorful houses on a steep slope below grey cliffs, with a pine tree on the right and a crane among the rooftops."
+  - stem: "amalfi-5264"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1080
+    sizes: "tile"
+    alt: "A rugged rocky island rising from dark choppy sea under a heavy grey sky, with a longer headland behind it."
+  - stem: "amalfi-0052"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 960
+    sizes: "tile"
+    alt: "Stone building under a cliff overhang with a timber pergola beside a dirt path, sea and headland behind."
+  - stem: "amalfi-5412"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1920
+    sizes: "tile"
+    alt: "A narrow paved lane under a wooden pergola draped in vines, with dappled shadows, posters on the wall and a few people walking away from the camera."
+  - stem: "amalfi-0045"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 960
+    sizes: "tile"
+    alt: "Steep coastal cliffs and headlands over the sea, with a rock face at right."
+  - stem: "amalfi-5213"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1080
+    sizes: "tile"
+    alt: "A long steep coastline with a green scrubby slope in the foreground, a white boat wake on the deep blue sea and a small islet offshore, under a cloudy sky."
+  - stem: "amalfi-0001"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "Ochre building with balconies below a rocky hilltop, taken through a car window."
+  - stem: "amalfi-0050"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 960
+    sizes: "tile"
+    alt: "Small green lizard on a whitewashed stone ledge by a weathered wooden post, blue sea behind."
+  - stem: "amalfi-5217"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 1920
+    sizes: "tile"
+    alt: "Toasted bread slices topped with herbs and oil on a round wooden board, on a weathered wooden table with a blue sea view behind."
+easterneurope:
+  - stem: "easterneurope-0436"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "Elevated view of the Danube in Budapest with the Chain Bridge and the Parliament dome in the distance, framed by bare branches."
+  - stem: "easterneurope-0392"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A green copper-topped clock tower rising above a red tiled roof and pale facade in Bratislava, under broken clouds."
+  - stem: "easterneurope-0360"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A cyclist crosses a rainbow-striped crosswalk in front of a yellow corner building in Vienna."
+  - stem: "easterneurope-0431"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "An orange and cream tram passes in front of a twin-towered church with a bridge at right in Budapest."
+  - stem: "easterneurope-0410"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "The Belvedere palace across a reflecting pond with a diagonal strip of red tulips, under heavy clouds."
+  - stem: "easterneurope-0361"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A treble clef made of orange flowers on a lawn in front of a Mozart monument in Vienna."
+  - stem: "easterneurope-0443"
+    classes: "jigsaw-wide"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 960
+    sizes: "tile"
+    alt: "View over Budapest rooftops and a church spire toward the Danube and distant bridges."
+  - stem: "easterneurope-0419"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A stone arched passage between courtyard buildings in Budapest with a lone walker in the distance."
+  - stem: "easterneurope-0373"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A white horse-drawn carriage beneath an ornate arched gateway with a sculpted statue in Vienna."
+  - stem: "easterneurope-0391"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A red tram on cobbled tracks in a Bratislava street with pedestrians."
+  - stem: "easterneurope-0393"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A sunlit pedestrian street lined with pastel buildings and flags in Bratislava old town."
+  - stem: "easterneurope-0386"
+    classes: "jigsaw-tall"
+    widths: [480, 960, 1440]
+    width: 1440
+    height: 2160
+    sizes: "tile"
+    alt: "A cream and peach ornate corner building with a balcony and gabled roof in Bratislava."
 archive:
   - classes: "jigsaw-tall jigsaw-wide"
     stem: "eiffel-tower-at-night"
@@ -235,6 +625,7 @@ archive:
     height: 1080
     sizes: "archive_wide"
     alt: "Oeschinensee lake and mountain hut, Kandersteg, Switzerland"
+    caption: "Kandersteg, Switzerland"
     style: "object-fit: cover; object-position: 50% 0%;"
   - stem: "lake-at-evening"
     widths: [480, 960]
@@ -242,6 +633,7 @@ archive:
     height: 640
     sizes: "tile"
     alt: "Lake and mountains lit by evening sun"
+    caption: "Lake Como, Italy"
     style: "object-fit: cover; object-position: 90% 70%"
   - classes: "jigsaw-tall jigsaw-wide"
     stem: "desert-dunes-at-sunset"
@@ -250,6 +642,7 @@ archive:
     height: 810
     sizes: "archive_wide"
     alt: "Figure walking across desert dunes at sunset"
+    caption: "Erg Chebbi, Morocco"
     style: "object-fit: cover; object-position: 90% 70%;"
   - stem: "venice-grand-canal"
     widths: [480, 960]

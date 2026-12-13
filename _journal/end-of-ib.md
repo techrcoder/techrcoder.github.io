@@ -17,6 +17,7 @@ card_image:
   height: 1800
   style: "object-fit: cover;"
 reveal_delay: 1
+form: "notes"
 ---
 
 Final exams, new projects, and preparing for USC. Reflecting on my journey and future goals.

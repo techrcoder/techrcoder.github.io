@@ -1,0 +1,76 @@
+{%- comment -%}
+  Timeline band: the numbers for one entry (DESIGN.md, "Experience timeline band").
+  Usage: {% include xp-band-calc.html entry=r kind="roles" %}
+  kind: roles | leadership | education | project.
+
+  Months count from `band.origin` in _data/experience.yml, and the axis ends at the month
+  of the build (site.time). Sets:
+    xb_n            months on the axis
+    xb_a, xb_b      first month (0-based) and the month after the last one, clamped to 0..xb_n
+    xb_open_start   true when the entry starts before the axis
+    xb_open_end     true when it runs to "present" or past the build month
+    xb_soft_a, xb_soft_b, xb_solid   soft (lighter) months at each end and the solid months between
+    xb_slot         row inside the lane
+    xb_lane         finance | tech | other
+    xb_touch        "tech" for a finance role that also has a tech tag, else ""
+    xb_ref          the anchor: the entry's `id`, else `band.id`, else its slugified title
+  Lanes: `band.lanes` wins. Otherwise roles and projects read their tags through desk.html
+  (fin = finance, build = tech): the first hit is the lane, no hit is "other". Leadership
+  and education are always "other". A finance entry with a later tech hit gets the touch
+  (its echo on the Tech lane). Nothing ever echoes onto Finance: red is a finance role only.
+  `desk_name` is put back as it was, so callers can keep using it.
+{%- endcomment -%}
+{%- assign xb = include.entry.band -%}
+{%- assign xb_o = site.data.experience.band.origin | split: "-" -%}
+{%- assign xb_oy = xb_o[0] | plus: 0 -%}
+{%- assign xb_om = xb_o[1] | plus: 0 -%}
+{%- assign xb_ny = site.time | date: "%Y" | minus: xb_oy -%}
+{%- assign xb_nm = site.time | date: "%m" | plus: 0 -%}
+{%- assign xb_n = xb_ny | times: 12 | plus: xb_nm | minus: xb_om | plus: 1 -%}
+
+{%- assign xb_p = xb.start | split: "-" -%}
+{%- assign xb_a_raw = xb_p[0] | minus: xb_oy | times: 12 | plus: xb_p[1] | minus: xb_om -%}
+{%- assign xb_a = xb_a_raw | at_least: 0 | at_most: xb_n -%}
+{%- assign xb_open_start = false -%}
+{%- if xb_a_raw < 0 -%}{%- assign xb_open_start = true -%}{%- endif -%}
+
+{%- assign xb_open_end = false -%}
+{%- if xb.end == "present" -%}
+  {%- assign xb_b_raw = xb_n -%}
+  {%- assign xb_open_end = true -%}
+{%- else -%}
+  {%- assign xb_p = xb.end | split: "-" -%}
+  {%- assign xb_b_raw = xb_p[0] | minus: xb_oy | times: 12 | plus: xb_p[1] | minus: xb_om | plus: 1 -%}
+  {%- if xb_b_raw > xb_n -%}{%- assign xb_open_end = true -%}{%- endif -%}
+{%- endif -%}
+{%- assign xb_b = xb_b_raw | at_least: xb_a | at_most: xb_n -%}
+
+{%- assign xb_soft_a = xb.soft_start | default: 0 | plus: xb_a_raw | minus: xb_a | at_least: 0 -%}
+{%- assign xb_soft_b = xb.soft_end | default: 0 | minus: xb_b_raw | plus: xb_b | at_least: 0 -%}
+{%- assign xb_solid = xb_b | minus: xb_a | minus: xb_soft_a | minus: xb_soft_b | at_least: 0 -%}
+{%- assign xb_slot = xb.slot | default: 0 -%}
+
+{%- assign xb_lane = "" -%}
+{%- assign xb_touch = "" -%}
+{%- if xb.lanes -%}
+  {%- assign xb_lane = xb.lanes[0] -%}
+  {%- if xb.lanes[1] -%}{%- assign xb_touch = xb.lanes[1] -%}{%- endif -%}
+{%- elsif include.kind == "roles" or include.kind == "project" -%}
+  {%- assign xb_keep_desk = desk_name -%}
+  {%- for xb_tag in include.entry.tags -%}
+    {%- include desk.html tag=xb_tag -%}
+    {%- assign xb_hit = "" -%}
+    {%- if desk_name == "fin" -%}{%- assign xb_hit = "finance" -%}{%- elsif desk_name == "build" -%}{%- assign xb_hit = "tech" -%}{%- endif -%}
+    {%- if xb_hit != "" -%}
+      {%- if xb_lane == "" -%}{%- assign xb_lane = xb_hit -%}
+      {%- elsif xb_touch == "" and xb_hit != xb_lane -%}{%- assign xb_touch = xb_hit -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- assign desk_name = xb_keep_desk -%}
+{%- endif -%}
+{%- if xb_lane == "" -%}{%- assign xb_lane = "other" -%}{%- endif -%}
+{%- unless xb_lane == "finance" and xb_touch == "tech" -%}{%- assign xb_touch = "" -%}{%- endunless -%}
+
+{%- assign xb_ref = include.entry.id | default: xb.id -%}
+{%- unless xb_ref -%}{%- assign xb_ref = include.entry.title | slugify -%}{%- endunless -%}

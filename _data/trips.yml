@@ -1,0 +1,125 @@
+# The places of the photo trips, pinned on the Home tour's trips globe (Photography, the
+# "Trip Rolls" stop: _includes/home-tour.html, _includes/globe-stage.html, assets/js/globe.js).
+# The same places as the "trips" dot form in assets/js/figure.js, which stands in for this globe
+# while it dissolves in and out.
+# slug: used in markup (data-city). label: the text drawn beside the pin ("" for a pin with no
+# label of its own). side (optional): "left" or "right" of the pin. lift (optional): px above the
+# pin head (default 14). Side and lift keep the close European labels apart.
+- slug: "paris"
+  name: "Paris"
+  lat: 48.86
+  lon: 2.35
+  label: "PARIS"
+  side: "left"
+  lift: 20
+- slug: "provence"
+  name: "Provence"
+  lat: 43.83
+  lon: 5.04
+  label: "PROVENCE"
+  side: "left"
+- slug: "vienna"
+  name: "Vienna"
+  lat: 48.21
+  lon: 16.37
+  label: "VIENNA"
+  side: "right"
+  lift: 22
+- slug: "bratislava"
+  name: "Bratislava"
+  lat: 48.15
+  lon: 17.11
+  label: ""
+- slug: "budapest"
+  name: "Budapest"
+  lat: 47.50
+  lon: 19.04
+  label: ""
+- slug: "amalfi"
+  name: "Amalfi"
+  lat: 40.63
+  lon: 14.60
+  label: "AMALFI"
+  side: "right"
+  lift: -14
+- slug: "vietnam"
+  name: "Ha Long Bay, Vietnam"
+  lat: 20.95
+  lon: 107.05
+  label: "VIETNAM"
+  side: "right"
+- slug: "turkey"
+  name: "Istanbul, Turkey"
+  lat: 41.01
+  lon: 28.98
+  label: "TURKEY"
+  side: "right"
+- slug: "cairo"
+  name: "Cairo, Egypt"
+  lat: 30.04
+  lon: 31.24
+  label: "CAIRO"
+  side: "right"
+  lift: -14
+- slug: "morocco"
+  name: "Marrakech, Morocco"
+  lat: 31.63
+  lon: -7.99
+  label: "MOROCCO"
+  side: "left"
+- slug: "doha"
+  name: "Doha, Qatar"
+  lat: 25.29
+  lon: 51.53
+  label: "DOHA"
+  side: "right"
+- slug: "mumbai"
+  name: "Mumbai"
+  lat: 19.08
+  lon: 72.88
+  label: "MUMBAI"
+  side: "right"
+- slug: "thailand"
+  name: "Bangkok, Thailand"
+  lat: 13.75
+  lon: 100.50
+  label: "THAILAND"
+  side: "left"
+  lift: -14
+- slug: "los-angeles"
+  name: "Los Angeles"
+  lat: 34.05
+  lon: -118.24
+  label: "LOS ANGELES"
+  side: "left"
+- slug: "new-york"
+  name: "New York"
+  lat: 40.71
+  lon: -74.00
+  label: "NEW YORK"
+  side: "right"
+- slug: "miami"
+  name: "Miami"
+  lat: 25.76
+  lon: -80.19
+  label: "MIAMI"
+  side: "left"
+- slug: "turks-caicos"
+  name: "Turks &amp; Caicos"
+  lat: 21.69
+  lon: -71.80
+  label: "TURKS &amp; CAICOS"
+  side: "right"
+- slug: "belize"
+  name: "Belize"
+  lat: 17.50
+  lon: -88.20
+  label: "BELIZE"
+  side: "left"
+- slug: "costa-rica"
+  name: "Costa Rica"
+  lat: 9.93
+  lon: -84.08
+  label: "COSTA RICA"
+  side: "left"
+  lift: -14

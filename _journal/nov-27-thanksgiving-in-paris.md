@@ -16,6 +16,7 @@ card_image:
   width: 480
   height: 320
 arrow_hidden: true
+form: "eiffel"
 ---
 
 I took my Canon T2i on a walk through Paris’s 16th arrondissement during Thanksgiving week. The

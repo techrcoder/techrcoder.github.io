@@ -1,0 +1,466 @@
+{% comment %}
+  HOME TOUR (index.html, after the hero and the stat row). Six chapters of existing content:
+  Cities, Now, Building, Outdoors, Photography, Journal. One copy of the markup, two layouts.
+
+  STACKED (the default: no JavaScript, reduced motion, phones, narrow or short windows):
+  ordinary sections one after the other, each with a compact figure above its content, every
+  stop of every chapter shown. With scripts on, the chapter marked data-tour-lead (Now) is
+  moved to the front of the stacked layout and the chapter numbers follow (arrange() in
+  scene-home.js).
+
+  PINNED (styles/scene-home.css under html.tour-on, driven by assets/js/scene-home.js): the
+  tour is a tall scroll track with a sticky full-height stage, turned like pages. Every stop
+  (a city, a position, a step of Building or Photography, a one-stop chapter) is a resting
+  point; one shows at a time beside a large figure that re-forms per stop.
+
+  Every word comes from _data (timeline, experience, now, projects, photos, cities, forms,
+  stats) and the Journal files. Short labels added here: the six names in the chapter index,
+  the headings "Three cities", "Building", "Outdoors", "Apps" and "AI &amp; automation",
+  "Studied" before a city's school, "Local time", "All Rolls", "Trip Rolls", "View the roll",
+  the city rows' short dates and the row "App Developer · Self-employed" (Rohan's words, dated
+  like Assisty's "Started 2022 · Beta 2024" in _data/projects.yml), and on the PCT stop the
+  line "About 38% of the Pacific Crest Trail's 2,650 miles" and the route's three place labels.
+  The trip rolls' titles and dates are the Photography page's (photography.html).
+
+  Where each entry of _data/timeline.yml goes:
+    photos      -> Photography
+    a role      -> its title (as the timeline words it) under the city that lists it in rows_* below
+    the rest    -> not on the tour ("Built Assisty" is under Building, Apps)
+  Markup contract for the script: [data-tour] > .tour-pin > .tour-chapter[data-chapter][data-side]
+  with .tour-head, .tour-copy, and stops: .tc-file (Cities) or [data-step] (the rest), each with
+  data-form (its figure) and data-step-label (its name in the chapter's stop indicator). A
+  chapter may hold a real globe ([data-globe] root): every stop of Cities shows it, and a
+  [data-step] with data-step-globe shows it in place of the figure (Photography's Trip Rolls).
+{% endcomment %}
+{% assign cities = site.data.cities %}
+{% assign roles = site.data.experience.roles %}
+{% assign timeline = site.data.timeline %}
+{% assign forms = site.data.forms %}
+{% assign paris_roll = site.data.photos.paris %}
+{% comment %} The order he lived in them: school in Paris, USC in Los Angeles, a summer in New York. {% endcomment %}
+{% assign city_path = "paris,los-angeles,new-york" | split: "," %}
+{% comment %}
+  Each city's list, newest first: one row per job, its title, its firm and a short date (never
+  more than one line). Format per row: who | date. who is a role's id or band id in
+  _data/experience.yml, or "assisty" for the app work (links to the Assisty detail view).
+  One row can stand for two stints of one job (Bank of Ireland, the summers of 2023 and 2025).
+{% endcomment %}
+{% assign rows_paris = "bank-of-ireland-2025|2023, 2025;respo-vision|2024–2025;assisty|2022–2024" | split: ";" %}
+{% assign rows_la = "eldridge-acre|2026;altheros-capital|2025" | split: ";" %}
+{% assign rows_ny = "capstone|2026" | split: ";" %}
+{% assign chapter_ids = "cities,now,building,outdoors,photography,journal" | split: "," %}
+{% assign chapter_names = "Cities,Now,Building,Outdoors,Photography,Journal" | split: "," %}
+
+    <!-- ═══════════════ TOUR ═══════════════ -->
+    <script>
+      /* Before first paint: reserve the figures' space, and lay the tour out as a pinned stage
+         where it will be one, so nothing jumps when scene-home.js starts. Undone if it never does. */
+      (function (w, h) {
+        if (!w.matchMedia || !h.classList) return;
+        h.classList.add("tour-js");
+        if (!h.hasAttribute("data-reduce-motion") &&
+          w.matchMedia("(min-width: 1024px) and (min-height: 620px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+          h.classList.add("tour-on");
+        }
+        w.addEventListener("load", function () {
+          if (!h.classList.contains("tour-live")) h.classList.remove("tour-js", "tour-on");
+        });
+      })(window, document.documentElement);
+    </script>
+    <div class="tour" id="tour" data-tour>
+      <div class="tour-pin">
+        <div class="tour-plate" aria-hidden="true"></div>
+
+        <nav class="tour-index" aria-label="Chapters">
+          <ol class="container-wide">
+            {% for id in chapter_ids %}
+            <li><a href="#tour-{{ id }}" data-tour-link="{{ id }}"><span class="tour-index-n" aria-hidden="true">0{{ forloop.index }}</span>{{ chapter_names[forloop.index0] }}</a></li>
+            {% endfor %}
+          </ol>
+        </nav>
+
+        <div class="tour-figure figure-stage">
+          <canvas class="figure-canvas tour-canvas" data-figure="globe" data-figure-manual tabindex="0"
+            aria-label="3D figure of dots"></canvas>
+        </div>
+
+        <!-- ═══════════════ 01 CITIES ═══════════════ -->
+        {% assign fm = forms | where: "slug", "globe" | first %}
+        <section class="tour-chapter tour-chapter--cities is-current" id="tour-cities" data-chapter="cities" data-side="left"
+          data-form-label="{{ fm.label }}" aria-labelledby="tour-cities-title">
+          <span class="tour-anchor" id="previously"></span>
+          <div class="container-wide tour-inner">
+            <header class="section-head tour-head">
+              <span class="section-index">01</span>
+              <h2 class="section-title" id="tour-cities-title" tabindex="-1">Three cities</h2>
+              <span class="section-note">Work &amp; life</span>
+            </header>
+
+            <div class="tc tour-tc" data-globe data-globe-manual data-first-city="{{ city_path | first }}">
+              {% include globe-stage.html id="tour-tc" controls="tour-city-" note="The list beside it gives the same information as text." %}
+
+              <div class="tc-body tour-copy">
+                <div class="tc-files">
+                  {% for slug in city_path %}
+                  {% assign c = cities | where: "slug", slug | first %}
+                  <article class="tc-file{% if forloop.first %} is-active{% endif %}" id="tour-city-{{ c.slug }}" data-city="{{ c.slug }}" data-step-label="{{ c.name }}">
+                    <header class="tc-file-head tour-city-head">
+                      <h3 class="tour-city-name">{{ c.name }}</h3>
+                      <p class="mono-label tour-city-time">Local time <span class="tc-file-time" data-tc-time="{{ c.tz }}" data-tc-day></span></p>
+                    </header>
+                    {% case c.slug %}{% when "paris" %}{% assign rows = rows_paris %}{% when "los-angeles" %}{% assign rows = rows_la %}{% when "new-york" %}{% assign rows = rows_ny %}{% else %}{% assign rows = "" | split: "" %}{% endcase %}
+                    <ul class="tc-items tour-xp">
+                      {% for row in rows %}
+                      {% assign rp = row | split: "|" %}
+                      {% assign who = rp[0] %}
+                      {% if who == "assisty" %}
+                      <li class="tour-xp-row">
+                        <h4 class="tour-xp-title"><a href="{{ site.data.projects.featured.url }}">App Developer</a></h4>
+                        <span class="tour-xp-date">{{ rp[1] }}</span>
+                        <p class="tour-xp-org">Self-employed</p>
+                      </li>
+                      {% else %}
+                      {% assign r = nil %}
+                      {% for x in roles %}{% if x.id == who or x.band.id == who %}{% assign r = x %}{% break %}{% endif %}{% endfor %}
+                      {% if r %}
+                      {% assign te = timeline | where: "org", r.org | where: "year", r.year | first %}
+                      {% assign href = r.url | default: te.url %}
+                      {% if href == nil or href == "" %}{% assign anchor = r.id | default: r.band.id %}{% assign href = "/experience.html#" | append: anchor %}{% endif %}
+                      <li class="tour-xp-row">
+                        <h4 class="tour-xp-title"><a href="{{ href }}">{{ te.title | default: r.title }}</a>{% if r.status %} <span class="xp-status xp-status--current tour-status">{{ r.status }}</span>{% endif %}</h4>
+                        <span class="tour-xp-date">{{ rp[1] }}</span>
+                        <p class="tour-xp-org">{{ r.org }}{% if te.loc and te.loc != c.name %}{% assign te_city = cities | where: "name", te.loc %}{% if te_city.size == 0 %} <span class="tour-xp-where">{{ te.loc }}</span>{% endif %}{% endif %}</p>
+                      </li>
+                      {% endif %}
+                      {% endif %}
+                      {% endfor %}
+                    </ul>
+                    {% comment %} School: one quiet line under the work, no grades (the résumé has them). {% endcomment %}
+                    {% if c.school %}{% assign ed = site.data.experience.education | where: "title", c.school | first %}{% if ed %}
+                    <p class="tour-studied"><span class="tour-studied-label">Studied</span> <a href="/experience.html#education">{{ ed.title }}</a><span class="tour-studied-degree">{{ ed.degree }}</span></p>
+                    {% endif %}{% endif %}
+                  </article>
+                  {% endfor %}
+                </div>
+
+                <p class="prev-links tour-more"><a href="experience.html">Full track record <span aria-hidden="true">↗</span></a></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 02 NOW ═══════════════ -->
+        {% assign now_first = site.data.now | first %}
+        {% assign band_form = now_first.form | default: "chart" %}
+        {% assign fm = forms | where: "slug", band_form | first %}
+        <section class="tour-chapter" id="tour-now" data-chapter="now" data-side="right" data-tour-lead aria-labelledby="tour-now-title">
+          <div class="container-wide tour-inner">
+            <header class="section-head tour-head">
+              <span class="section-index">02</span>
+              <h2 class="section-title" id="tour-now-title" tabindex="-1">Current Positions</h2>
+              <span class="section-note">Fall 2026</span>
+            </header>
+            <div class="tour-band figure-stage">
+              <canvas class="figure-canvas" data-figure="{{ band_form }}" data-figure-manual data-tour-band tabindex="0"
+                aria-label="{{ fm.label }}, a 3D figure of dots"></canvas>
+            </div>
+            <div class="tour-copy">
+              <div class="now-grid tour-steps">
+                {% for n in site.data.now %}
+                {% assign step_form = n.form | default: "chart" %}
+                {% assign fm = forms | where: "slug", step_form | first %}
+                <div class="tour-step{% if forloop.first %} is-current{% endif %}" data-step data-form="{{ step_form }}" data-form-label="{{ fm.label }}" data-step-label="{{ n.eyebrow }}">
+                  <a href="{{ n.href }}" class="card now-card">
+                    <div class="now-card-meta">
+                      <span class="pos">0{{ forloop.index }} / 0{{ forloop.length }}</span>
+                      <span class="status">Current</span>
+                    </div>
+                    <span class="now-card-eyebrow">{{ n.eyebrow }}</span>
+                    <h3>{{ n.title }}</h3>
+                    <p>
+                      {{ n.text }}
+                    </p>
+                    <div class="now-card-tags">
+                      {% include tags.html tags=n.tags %}
+                    </div>
+                    <div class="now-card-footer">
+                      <span class="now-card-date">{{ n.date }}</span>
+                      <span class="card-arrow">↗</span>
+                    </div>
+                  </a>
+                </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 03 BUILDING ═══════════════ -->
+        {% assign f = site.data.projects.featured %}
+        {% assign fm = forms | where: "slug", "phone" | first %}
+        {% assign fm_auto = forms | where: "slug", "chat" | first %}
+        <section class="tour-chapter" id="tour-building" data-chapter="building" data-side="left" aria-labelledby="tour-building-title">
+          <div class="container-wide tour-inner">
+            <header class="section-head tour-head">
+              <span class="section-index">03</span>
+              <h2 class="section-title" id="tour-building-title" tabindex="-1">Building</h2>
+              <a href="/projects.html" class="section-note">See Projects <span aria-hidden="true">↗</span></a>
+            </header>
+            <div class="tour-band figure-stage">
+              <canvas class="figure-canvas" data-figure="phone" data-figure-manual data-tour-band tabindex="0"
+                aria-label="{{ fm.label }}, a 3D figure of dots"></canvas>
+            </div>
+            <div class="tour-copy">
+              <div class="tour-steps tour-projects">
+
+                {% comment %}
+                  Two stops, Apps and AI & automation, each with its own figure. On the pinned stage
+                  both stay on screen: the current one open, the other folded to one line (its head
+                  and .tour-fold-peek) that says there is more. Stacked, both are open. Words from
+                  _data/projects.yml; the detail lives on the Projects page.
+                {% endcomment %}
+                {% assign apps = site.data.projects.grid | where: "group", "apps" %}
+                {% assign ai = site.data.projects.ai %}
+                <div class="tour-step tour-fold is-current" data-step data-form="phone" data-form-label="{{ fm.label }}" data-step-label="Apps">
+                  <h3 class="tour-step-title tour-fold-head"><button type="button" class="tour-fold-btn">Apps</button>
+                    <span class="tour-fold-peek">{{ f.title }}{% for p in apps %} · {{ p.title }}{% endfor %}</span></h3>
+                  <div class="tour-fold-body"><div>
+                    <p class="tour-app-text">Apps for iPhone, iPad and Mac.</p>
+                    <ul class="tour-auto">
+                      <li class="tour-auto-item">
+                        <p class="tour-auto-meta"><a href="{{ f.url }}">{{ f.title }}</a></p>
+                        <p class="tour-auto-text">{{ f.stack }}</p>
+                      </li>
+                      {% for p in apps %}
+                      <li class="tour-auto-item">
+                        <p class="tour-auto-meta">{% if p.url %}<a href="{{ p.url }}">{{ p.title }}</a>{% else %}<a href="/projects.html#apps">{{ p.title }}</a>{% endif %}</p>
+                        <p class="tour-auto-text">{% for t in p.tags %}{{ t.text | default: t }}{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+                      </li>
+                      {% endfor %}
+                    </ul>
+                  </div></div>
+                </div>
+
+                <div class="tour-step tour-fold" data-step data-form="{{ fm_auto.slug }}" data-form-label="{{ fm_auto.label }}" data-step-label="AI &amp; automation">
+                  <h3 class="tour-step-title tour-fold-head"><button type="button" class="tour-fold-btn">AI &amp; automation</button>
+                    <span class="tour-fold-peek">{% for part in ai.parts %}{{ part.home | default: part.title }}{% unless forloop.last %} · {% endunless %}{% endfor %}</span></h3>
+                  <div class="tour-fold-body"><div>
+                    <p class="tour-app-text">{{ ai.intro }}</p>
+                    <ul class="tour-auto">
+                      {% for part in ai.parts %}
+                      <li class="tour-auto-item">
+                        <p class="tour-auto-meta"><a href="{{ part.url | default: '/projects.html#ai-automation' }}">{{ part.title }}</a></p>
+                        <p class="tour-auto-text">{{ part.text }}</p>
+                      </li>
+                      {% endfor %}
+                    </ul>
+                  </div></div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 04 OUTDOORS ═══════════════ -->
+        {% assign scout = site.data.experience.leadership | where: "title", "Eagle Scout" | first %}
+        {% assign outdoor_frames = "oeschinensee,lake-at-evening,desert-dunes-at-sunset" | split: "," %}
+        {% assign fm = forms | where: "slug", "mountain" | first %}
+        <section class="tour-chapter" id="tour-outdoors" data-chapter="outdoors" data-side="right" aria-labelledby="tour-outdoors-title">
+          <div class="container-wide tour-inner">
+            <header class="section-head tour-head">
+              <span class="section-index">04</span>
+              <h2 class="section-title" id="tour-outdoors-title" tabindex="-1">Outdoors</h2>
+              <a href="/photography.html" class="section-note">From the Archive <span aria-hidden="true">↗</span></a>
+            </header>
+            <div class="tour-band figure-stage">
+              <canvas class="figure-canvas" data-figure="mountain" data-figure-manual data-tour-band tabindex="0"
+                aria-label="{{ fm.label }}, a 3D figure of dots"></canvas>
+            </div>
+            <div class="tour-copy">
+              <div class="tour-steps">
+                <div class="tour-step is-current" data-step data-form="mountain" data-form-label="{{ fm.label }}" data-step-label="Eagle Scout">
+                  {% if scout %}
+                  <article class="tour-entry" data-desk="{{ site.data.desks.personal }}">
+                    <p class="mono-label tour-entry-meta">{{ scout.date }}</p>
+                    {% assign scout_ref = scout.id | default: scout.band.id %}
+                    <h3><a href="/experience.html{% if scout_ref %}#{{ scout_ref }}{% endif %}">{{ scout.title }} <span class="tour-arrow" aria-hidden="true">↗</span></a></h3>
+                    <p class="xp-leadership-org">{{ scout.org }}</p>
+                    <p>
+                      {{ scout.text }}
+                    </p>
+                  </article>
+                  {% endif %}
+                  <div class="tour-frames">
+                    {% for stem in outdoor_frames %}
+                    {% assign ph = site.data.photos.archive | where: "stem", stem | first %}
+                    {% if ph %}
+                    <figure class="tour-frame">
+                      <a href="/photography.html">
+                        <img src="/photography-assets/gallery/{{ ph.stem }}-480.webp{% if ph.bust %}?v={{ site.data.photos.bust_version }}{% endif %}"
+                          width="480" height="{{ ph.height | times: 480 | divided_by: ph.width }}" loading="lazy" decoding="async" alt="{{ ph.alt }}">
+                      </a>
+                      <figcaption aria-hidden="true">{{ ph.caption | default: ph.alt }}</figcaption>
+                    </figure>
+                    {% endif %}
+                    {% endfor %}
+                  </div>
+                </div>
+
+                {% comment %}
+                  The PCT: the miles from the stat row (_data/stats.yml) set against the trail's
+                  length, and a route bar from the Mexican border to the Canadian one with the first
+                  38% filled (1,000 of 2,650 miles; mile 1,000 is near Sonora Pass). Its figure is the
+                  trail ("pct-west" in assets/js/figure-forms.js); the script falls back to the mountain if it is missing.
+                {% endcomment %}
+                {% assign miles = site.data.stats | where: "key", "Miles hiked" | first %}
+                {% assign fm_pct = forms | where: "slug", "pct-west" | first %}
+                <div class="tour-step" data-step data-form="pct-west" data-form-label="{{ fm_pct.label | default: 'Pacific Crest Trail' }}" data-step-label="The PCT">
+                  <article class="tour-entry tour-pct" data-desk="{{ site.data.desks.personal }}">
+                    <p class="mono-label tour-entry-meta">{{ miles.key | default: "Miles hiked" }}</p>
+                    <h3 class="tour-pct-value">{{ miles.value | default: "1,000+" }}</h3>
+                    <p class="tour-pct-line">About 38% of the Pacific Crest Trail’s 2,650 miles</p>
+                    <div class="tour-pct-route" style="--at: 38%">
+                      <p class="mono-label tour-pct-mark"><span>Mile 1,000 · Sonora Pass</span></p>
+                      <div class="tour-pct-bar" aria-hidden="true"><span class="tour-pct-fill"></span></div>
+                      <p class="mono-label tour-pct-ends"><span>Campo, Mexico</span><span>Manning Park, Canada</span></p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 05 PHOTOGRAPHY ═══════════════ -->
+        {% assign fm = forms | where: "slug", "camera" | first %}
+        {% assign fm_rolls = forms | where: "slug", "trips" | first %}
+        {% comment %}
+  The second stop: two trip rolls from the Photography page, a row each (its first four
+  frames), with the roll's title and "date · N Frames" label as that page shows them. Its
+  figure (data-step-globe) is the real globe of the photo trips, pinned at the places of
+  _data/trips.yml, with the place names as a line of text under the rolls. In the pinned
+  layout the shared figure morphs into the "trips" dot form and dissolves into that globe;
+  stacked, the chapter keeps its camera band and the globe is not shown.
+  Format per roll: key in _data/photos.yml | title | date.
+{% endcomment %}
+        {% assign trip_rolls = "vietnam|Vietnam|Dec 2024;vienna|Vienna at Night|Apr 2023" | split: ";" %}
+        <section class="tour-chapter" id="tour-photography" data-chapter="photography" data-side="left" aria-labelledby="tour-photography-title">
+          <div class="container-wide tour-inner">
+            <header class="section-head tour-head">
+              <span class="section-index">05</span>
+              <h2 class="section-title" id="tour-photography-title" tabindex="-1">Photography</h2>
+              <a href="/photography.html" class="section-note">All Rolls <span aria-hidden="true">↗</span></a>
+            </header>
+            <div class="tour-band figure-stage">
+              <canvas class="figure-canvas" data-figure="camera" data-figure-manual data-tour-band tabindex="0"
+                aria-label="{{ fm.label }}, a 3D figure of dots"></canvas>
+            </div>
+            <div class="tour-trips" data-globe data-globe-manual data-first-city="vietnam" data-view="28,20" data-spin="0.12" data-arcs="false" data-clocks="false">
+              {% include globe-stage.html id="tour-trips" places=site.data.trips group="places" hint="Drag to spin"
+                picture="Dotted globe with a pin at each place of the photo trips." note="The place names are listed as text beside it." %}
+            </div>
+            <div class="tour-copy">
+              <div class="tour-steps">
+                {% for e in timeline %}{% if e.photos %}
+                <div class="tour-step{% if forloop.first %} is-current{% endif %}" data-step data-form="camera" data-form-label="{{ fm.label }}" data-step-label="{{ e.title }}">
+                  <article class="tour-entry"{% if e.desk %} data-desk="{{ e.desk }}"{% endif %}>
+                    <p class="mono-label tour-entry-meta">{{ e.year }} · {{ e.range }} · {{ e.loc }}</p>
+                    <h3>{{ e.title }}</h3>
+                    <p class="xp-row-org">{{ e.org }}</p>
+                    <div class="prev-photos">
+                      {% for id in e.photos %}
+                      {% assign p = paris_roll | where: "id", id | first %}
+                      {% if p %}
+                      <a href="/photography.html#paris-photo-{{ p.id }}">
+                        <img src="/photography-assets/gallery/{{ p.stem }}-480.webp{% if p.bust %}?v={{ site.data.photos.bust_version }}{% endif %}" width="480" height="{{ p.height | times: 480 | divided_by: p.width }}"
+                          loading="lazy" decoding="async" alt="{{ p.alt }}">
+                      </a>
+                      {% endif %}
+                      {% endfor %}
+                    </div>
+                    {% if e.desc %}
+                    <p class="tour-item-desc">{{ e.desc }}</p>
+                    {% endif %}
+                    <div class="prev-links">
+                      {% for l in e.links %}
+                      <a href="{{ l.url }}">{{ l.text }} <span aria-hidden="true">↗</span></a>
+                      {% endfor %}
+                    </div>
+                  </article>
+                </div>
+                {% endif %}{% endfor %}
+
+                <div class="tour-step" data-step data-step-globe data-form="{{ fm_rolls.slug }}" data-form-label="{{ fm_rolls.label }}" data-step-label="Trip Rolls">
+                  <div class="tour-rolls">
+                    {% for r in trip_rolls %}
+                    {% assign rp = r | split: "|" %}
+                    {% assign roll_key = rp[0] %}
+                    {% assign roll = site.data.photos[roll_key] %}
+                    <article class="tour-entry tour-roll" data-desk="{{ site.data.desks.photography }}">
+                      <div class="tour-roll-head">
+                        <h3>{{ rp[1] }}</h3>
+                        <p class="mono-label tour-entry-meta">{{ rp[2] }} · {{ roll.size }} Frames</p>
+                      </div>
+                      <div class="prev-photos">
+                        {% for p in roll limit: 4 %}
+                        <a href="/photography.html#{{ roll_key }}-photo-walk">
+                          <img src="/photography-assets/gallery/{{ p.stem }}-480.webp{% if p.bust %}?v={{ site.data.photos.bust_version }}{% endif %}" width="480" height="{{ p.height | times: 480 | divided_by: p.width }}"
+                            loading="lazy" decoding="async" alt="{{ p.alt }}">
+                        </a>
+                        {% endfor %}
+                      </div>
+                      <div class="prev-links">
+                        <a href="/photography.html#{{ roll_key }}-photo-walk">View the roll <span aria-hidden="true">↗</span></a>
+                      </div>
+                    </article>
+                    {% endfor %}
+                  </div>
+                  <p class="mono-label tour-trip-places">{% for t in site.data.trips %}<span>{{ t.name }}</span>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══════════════ 06 JOURNAL ═══════════════ -->
+        {% assign fm = forms | where: "slug", "notes" | first %}
+        <section class="tour-chapter journal-preview" id="tour-journal" data-chapter="journal" data-side="right" aria-labelledby="home-journal-title">
+          <div class="container-wide tour-inner">
+            <header class="section-head tour-head">
+              <span class="section-index">06</span>
+              <h2 class="section-title" id="home-journal-title" tabindex="-1">Journal</h2>
+              <a href="journal.html" class="section-note">View all entries <span aria-hidden="true">↗</span></a>
+            </header>
+            <div class="tour-band figure-stage">
+              <canvas class="figure-canvas" data-figure="notes" data-figure-manual data-tour-band tabindex="0"
+                aria-label="{{ fm.label }}, a 3D figure of dots"></canvas>
+            </div>
+            <div class="tour-copy">
+              <div class="tour-steps">
+                <div class="tour-step is-current" data-step data-form="notes" data-form-label="{{ fm.label }}" data-step-label="Journal">
+                  {% include journal-entries.html %}
+                  {% assign shown = 0 %}
+                  {% for e in journal_entries %}
+                  {% assign href = e.link %}{% if e.collection == "journal" %}{% assign href = e.url %}{% endif %}
+                  {% if href and shown < 4 %}
+                  {% assign shown = shown | plus: 1 %}
+                  {% assign first_tag = e.tags | first %}{% include desk.html tag=first_tag %}
+                  <a href="{{ href }}" class="journal-preview-row"{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>
+                    <time class="mono-label" datetime="{{ e.datetime }}">{{ e.card_date }}</time>
+                    <div>
+                      <h3>{{ e.card_title | default: e.title }}</h3>
+                      <p>{{ e.teaser }}</p>
+                    </div>
+                    <span class="card-arrow" aria-hidden="true">↗</span>
+                  </a>
+                  {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>

@@ -18,7 +18,8 @@
 
   {% if page.photo_viewer %}{% include photo-viewer.html %}{% endif %}
 
-  {% include footer.html %}
+  {% include footer.html %}{% if site.theme_lab %}
+  {% include lab-picker.html %}{% endif %}
 
 </body>
 

@@ -1,0 +1,95 @@
+{%- comment -%}
+  Experience timeline band (DESIGN.md, "Experience timeline band"; styles/band.css;
+  assets/js/band.js). Time runs left to right from `band.origin` in _data/experience.yml to
+  the month of the build. Three lanes: Finance, Tech, Leadership and Education.
+
+  Everything here is static HTML: each bar is a link, placed by two integers (--a, --b,
+  months from the origin) and a row (--slot). It is complete without JavaScript. band.js
+  adds the linking with the list below (data-ref here joins data-band there), the readout
+  and, on wider screens with motion allowed, a canvas of dots over the plot. The one inline
+  script only hides the static bars where that canvas is about to build them in
+  (.is-waiting in band.css), so they do not flash first.
+
+  At rest the current role is the lit one: its bar has `is-rest`, .xp-band-lit marks its
+  months and the readout sits under them. The readout's side is worked out here for the
+  narrowest desktop plot (668px, 7.7px a character at 11px): it starts under the bar's
+  first month if the text fits from there, else it ends under the last month when that
+  side has more room. band.js measures the real text and can also run it full width.
+
+  Sources: roles, leadership and education in _data/experience.yml, and the projects in
+  _data/projects.yml, each only if it has `band`. The numbers come from xp-band-calc.html,
+  the markup of one span from xp-band-span.html.
+{%- endcomment -%}
+{%- assign xb_buf_finance = "" -%}
+{%- assign xb_buf_tech = "" -%}
+{%- assign xb_buf_other = "" -%}
+{%- assign xb_touch_tech = "" -%}
+{%- assign xb_fin_top_a = -1000 -%}
+{%- assign xb_fin_top_chars = 0 -%}
+{%- assign xb_now_ref = "" -%}
+{%- assign xb_now_current = false -%}
+
+{%- comment -%} One sortable key per entry, "start|source|index", so the spans come out in time order. {%- endcomment -%}
+{%- assign xb_keys = "" | split: "" -%}
+{%- for xb_x in site.data.experience.roles -%}{%- if xb_x.band -%}{%- capture xb_key -%}{{ xb_x.band.start }}|roles|{{ forloop.index0 }}{%- endcapture -%}{%- assign xb_keys = xb_keys | push: xb_key -%}{%- endif -%}{%- endfor -%}
+{%- for xb_x in site.data.experience.leadership -%}{%- if xb_x.band -%}{%- capture xb_key -%}{{ xb_x.band.start }}|leadership|{{ forloop.index0 }}{%- endcapture -%}{%- assign xb_keys = xb_keys | push: xb_key -%}{%- endif -%}{%- endfor -%}
+{%- for xb_x in site.data.experience.education -%}{%- if xb_x.band -%}{%- capture xb_key -%}{{ xb_x.band.start }}|education|{{ forloop.index0 }}{%- endcapture -%}{%- assign xb_keys = xb_keys | push: xb_key -%}{%- endif -%}{%- endfor -%}
+{%- for xb_x in site.data.projects.grid -%}{%- if xb_x.band -%}{%- capture xb_key -%}{{ xb_x.band.start }}|grid|{{ forloop.index0 }}{%- endcapture -%}{%- assign xb_keys = xb_keys | push: xb_key -%}{%- endif -%}{%- endfor -%}
+{%- if site.data.projects.featured.band -%}{%- capture xb_key -%}{{ site.data.projects.featured.band.start }}|featured|0{%- endcapture -%}{%- assign xb_keys = xb_keys | push: xb_key -%}{%- endif -%}
+{%- assign xb_keys = xb_keys | sort -%}
+
+{%- for xb_key in xb_keys -%}
+  {%- assign xb_kp = xb_key | split: "|" -%}
+  {%- assign xb_src = xb_kp[1] -%}
+  {%- assign xb_i = xb_kp[2] | plus: 0 -%}
+  {%- if xb_src == "featured" -%}
+    {%- assign xb_entry = site.data.projects.featured -%}
+    {%- include xp-band-span.html entry=xb_entry kind="project" -%}
+  {%- elsif xb_src == "grid" -%}
+    {%- assign xb_entry = site.data.projects.grid[xb_i] -%}
+    {%- include xp-band-span.html entry=xb_entry kind="project" -%}
+  {%- else -%}
+    {%- assign xb_entry = site.data.experience[xb_src][xb_i] -%}
+    {%- include xp-band-span.html entry=xb_entry kind=xb_src -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign xb_now_chars = xb_now_name | strip_html | replace: "&amp;", "&" | strip | size -%}
+{%- assign xb_now_need = xb_now_chars | times: 77 | plus: 280 | times: xb_n -%}
+{%- assign xb_now_room_a = xb_n | minus: xb_now_a | times: 6680 -%}
+{%- assign xb_now_room_b = xb_now_b | times: 6680 -%}
+{%- assign xb_now_align = "start" -%}
+{%- if xb_now_room_a < xb_now_need and xb_now_room_b > xb_now_room_a -%}{%- assign xb_now_align = "end" -%}{%- endif -%}
+{%- assign xb_years = xb_n | minus: 1 | plus: xb_om | minus: 1 | divided_by: 12 %}
+<a class="skip-link" href="#roles">Skip timeline</a>
+<nav class="xp-band" aria-label="Timeline" style="--n:{{ xb_n }}">
+  <div class="xp-band-key" aria-hidden="true">
+    <span class="xp-lane-name" data-lane="finance"><i class="xp-swatch"></i><span>Finance</span></span>
+    <span class="xp-lane-name" data-lane="tech"><i class="xp-swatch"></i><span>Tech</span></span>
+    <span class="xp-lane-name" data-lane="other"><i class="xp-swatch"></i><span><span>Leadership</span><span class="xp-key-dot"> · </span><span>Education</span></span></span>
+  </div>
+  <div class="xp-band-plot">
+    <div class="xp-band-axis" aria-hidden="true">
+      {%- for xb_x in (0..xb_years) -%}
+      {%- assign xb_m = xb_x | times: 12 | minus: xb_om | plus: 1 -%}
+      {%- if xb_m >= 0 and xb_m < xb_n %}
+      <span class="xp-band-year" style="--a:{{ xb_m }}">{{ xb_oy | plus: xb_x }}</span>
+      {%- endif -%}
+      {%- endfor %}
+    </div>
+    <div class="xp-lane" data-lane="finance">
+      <ol aria-label="Finance">{{ xb_buf_finance }}
+      </ol>
+    </div>
+    <div class="xp-lane" data-lane="tech">
+      <ol aria-label="Tech">{{ xb_buf_tech }}
+      </ol>{{ xb_touch_tech }}
+    </div>
+    <div class="xp-lane" data-lane="other">
+      <ol aria-label="Leadership · Education">{{ xb_buf_other }}
+      </ol>
+    </div>
+    <span class="xp-band-lit" aria-hidden="true" data-lane="{{ xb_now_lane }}" style="--a:{{ xb_now_a }};--b:{{ xb_now_b }}"></span>
+  </div>
+  <a class="xp-band-readout" href="#{{ xb_now_ref }}" data-lane="{{ xb_now_lane }}" data-align="{{ xb_now_align }}" style="--a:{{ xb_now_a }};--b:{{ xb_now_b }}" aria-hidden="true" tabindex="-1"><span class="xp-band-readout-text">{{ xb_now_name }}</span></a>
+</nav>
+<script>(function(b){try{var m=window.matchMedia;if(b&&m("(min-width: 641px)").matches&&!m("(prefers-reduced-motion: reduce)").matches&&!m("(forced-colors: active)").matches&&!document.documentElement.hasAttribute("data-reduce-motion"))b.classList.add("is-waiting")}catch(e){}})(document.currentScript.previousElementSibling)</script>

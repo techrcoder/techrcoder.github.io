@@ -1,0 +1,97 @@
+/* ============================================================
+   PHOTOGRAPHY SCENE: the camera beside the page head.
+   Loaded only by photography.html (front matter `styles`),
+   after styles/figure.css. Driven by
+   assets/js/scene-photography.js. See DESIGN.md, "3D scenes".
+
+   <div class="container-wide photo-head">
+     <header class="page-head">…</header>
+     <div class="figure-stage photo-stage" data-photo-scene>
+       <canvas class="figure-canvas" …></canvas>
+     </div>
+   </div>
+
+   Wide screens: the stage is the empty band to the right of
+   the head text. The camera's top is level with the label and
+   its middle with the title and lead, so the nav keeps the
+   same air above the camera as above the text. It is taken out
+   of the flow, so the head and the gallery sit where they
+   always did, and it never reaches the nav, the text or the
+   gallery.
+   760px and under: a compact stage in the flow, under the lead,
+   with the same space above the camera as below it.
+
+   No frame, no caption: the camera sits directly on the page.
+   Nothing here moves on its own: the script turns, parts and
+   fades the figure with the scroll (opacity only).
+   ============================================================ */
+
+.photo-head {
+  position: relative;
+}
+
+/* ---- Compact: in the flow, tucked into the head's bottom padding ---- */
+.photo-stage {
+  height: 184px;
+  max-width: 46ch;                               /* the head's own measure */
+  margin-top: calc(-1 * var(--space-6));
+  margin-bottom: calc(-1 * var(--space-4));      /* into the gallery's top padding */
+}
+
+/* Without JavaScript there is no camera: no reserved gap either. */
+@media (scripting: none) {
+  .photo-stage {
+    display: none;
+  }
+}
+
+/* The script could not start the figure. */
+.photo-stage.is-off {
+  display: none;
+}
+
+/* Scrolled away: fully faded, so also out of the pointer's way. */
+.photo-stage.is-gone {
+  visibility: hidden;
+}
+
+/* Dots that reach the top or bottom of the band fade out instead of being cut off. */
+.photo-stage .figure-canvas {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14px, #000 calc(100% - 14px), transparent 100%);
+}
+
+/* The focus ring goes on the stage, where the fade above does not thin it. A camera that
+   has keyboard focus is never faded: the ring, and what it is around, stay visible. */
+@supports selector(:has(*)) {
+  .photo-stage .figure-canvas:focus-visible {
+    outline: none;
+  }
+
+  .photo-stage:has(.figure-canvas:focus-visible) {
+    outline: 2px solid var(--paper);
+    outline-offset: -4px;
+    opacity: 1 !important;                       /* over the script's inline opacity */
+  }
+}
+
+/* ---- Wide: the band to the right of the head text ---- */
+@media (min-width: 761px) {
+  .photo-stage {
+    position: absolute;
+    top: calc(var(--space-7) + var(--space-2));  /* the camera's top comes level with the label, clear of the nav */
+    bottom: 0;
+    left: calc(var(--gutter) + 46ch + var(--space-6));
+    right: var(--gutter);
+    height: auto;
+    max-width: none;
+    margin-block: 0;
+  }
+}
+
+/* SMALL SCREENS AND TOUCH: no camera, and no gap held for it. */
+@media (max-width: 1023px), (pointer: coarse) {
+  .photo-stage {
+    display: none !important;
+  }
+}

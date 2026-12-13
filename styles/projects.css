@@ -185,7 +185,7 @@
 /* typographic cards (no image) get a touch more breathing room */
 .project-card--type .project-card-body {
   padding: var(--space-6) var(--space-5) var(--space-5);
-  min-height: 280px;
+  min-height: 0;
 }
 
 .project-card-meta {
@@ -295,5 +295,61 @@
 
   .project-card--type .project-card-body {
     min-height: 0;
+  }
+}
+
+/* ------------------------------------------------------------
+   GROUPS — Apps, AI & automation, Side projects
+   ------------------------------------------------------------ */
+.projects-group > .section-head {
+  margin-bottom: 0;
+}
+
+/* AI & automation: an intro line, then one row per part */
+.projects-ai {
+  padding-block: 0 var(--space-8);
+}
+
+.projects-ai-intro {
+  max-width: 60ch;
+  margin-block: var(--space-5);
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.projects-ai-parts {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.projects-ai-part {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.projects-ai-part h3 {
+  font-size: 1.15rem;
+  line-height: var(--lh-tight);
+}
+
+.projects-ai-part p {
+  max-width: 64ch;
+  color: var(--paper-dim);
+  line-height: 1.65;
+}
+
+.projects-group.projects-grid-section > .section-head {
+  margin-bottom: var(--space-5);
+}
+
+@media (max-width: 640px) {
+  .projects-ai-part {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
   }
 }

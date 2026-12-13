@@ -11,4 +11,5 @@ card_image:
   alt: "Grand Palais and Les Invalides, Paris"
   width: 1198
   height: 1800
+form: "capstack"
 ---

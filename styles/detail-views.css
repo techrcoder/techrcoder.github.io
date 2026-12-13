@@ -123,10 +123,10 @@
 }
 
 /* ------------------------------------------------------------
-   BODY — long-form serif reading column
+   BODY — long-form reading column, set in the body sans
    ------------------------------------------------------------ */
 .detail-body {
-  font-family: var(--font-display);
+  font-family: var(--font-sans);
   font-size: 1.08rem;
   line-height: 1.7;
   color: var(--paper-dim);

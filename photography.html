@@ -5,24 +5,36 @@ photo_viewer: true
 title: "Photography"
 description: "Photography by Rohan Patel: a quieter side, captured in Paris, Switzerland, Venice, and at home, between exams and travel."
 lastmod: "2026-12-04"
-scripts: ["/assets/js/gallery-viewer.js"]
+scenes: ["figure"]
+styles: ["/styles/scene-photography.css?v=20261212c"]
+scripts: ["/assets/js/gallery-viewer.js", "/assets/js/photo-rolls.js?v=20261212a", "/assets/js/scene-photography.js?v=20261211a"]
 ---
 
     <!-- ═══════════════ PAGE HEAD ═══════════════ -->
-    <div class="container-wide">
+    {% comment %}
+      The camera (DESIGN.md, "3D scenes"): a dotted 3D figure in the empty space beside the head
+      text, compact and in the flow under the lead on narrow screens. It leaves as the reader
+      scrolls into the gallery. Sized by styles/scene-photography.css, driven by
+      assets/js/scene-photography.js. Without JavaScript the canvas stays hidden.
+    {% endcomment %}
+    <div class="container-wide photo-head">
       <header class="page-head reveal">
         <p class="mono-label">04 / Field Notes</p>
         <h1>Photography</h1>
         <p class="page-lead">A quieter side: Paris, Switzerland, Venice, and home, captured between exams and
           travel. Open a frame from my Thanksgiving walk through the 16th arrondissement, shot on a Canon T2i, to view it full size.</p>
       </header>
+      <div class="figure-stage photo-stage" data-photo-scene>
+        <canvas class="figure-canvas" data-figure="camera" data-figure-manual tabindex="0"
+          aria-label="Camera, a 3D figure of dots"></canvas>
+      </div>
     </div>
 
     <!-- ═══════════════ GALLERY ═══════════════ -->
     <section class="photography-section">
       <div class="container-wide">
 
-        <section class="photo-roll" id="paris-photo-walk" aria-labelledby="paris-roll-title">
+        <section class="photo-roll" data-collapsible id="paris-photo-walk" aria-labelledby="paris-roll-title">
           <header class="gallery-meta reveal">
             <h2 id="paris-roll-title">Thanksgiving Week in Paris</h2>
             <span class="mono-label">Nov 27, 2026 · {{ site.data.photos.paris.size }} Frames</span>
@@ -48,6 +60,22 @@ scripts: ["/assets/js/gallery-viewer.js"]
           </div>
         </section>
 
+{% assign offset = site.data.photos.paris.size %}
+{% include photo-roll.html key="provence" title="Provence" date="Jul 2025" offset=offset %}
+{% assign offset = offset | plus: site.data.photos.provence.size %}
+
+{% include photo-roll.html key="vietnam" title="Vietnam" date="Dec 2024" offset=offset %}
+{% assign offset = offset | plus: site.data.photos.vietnam.size %}
+
+{% include photo-roll.html key="easterneurope" title="Budapest, Bratislava &amp; Vienna" date="Apr 2023" offset=offset %}
+{% assign offset = offset | plus: site.data.photos.easterneurope.size %}
+
+{% include photo-roll.html key="vienna" title="Vienna at Night" date="Apr 2023" offset=offset %}
+{% assign offset = offset | plus: site.data.photos.vienna.size %}
+
+{% include photo-roll.html key="amalfi" title="Amalfi Coast &amp; Capri" date="May 2022" offset=offset %}
+{% assign offset = offset | plus: site.data.photos.amalfi.size %}
+
         <section class="photo-roll" aria-labelledby="photo-archive-title">
           <header class="gallery-meta reveal">
             <h2 id="photo-archive-title">From the Archive</h2>
@@ -57,7 +85,7 @@ scripts: ["/assets/js/gallery-viewer.js"]
           <div class="jigsaw-gallery">
             {% for p in site.data.photos.archive %}
             {% assign q = "" %}{% if p.bust %}{% assign q = "?v=" | append: site.data.photos.bust_version %}{% endif %}
-            {% assign fig = forloop.index | plus: site.data.photos.paris.size %}
+            {% assign fig = forloop.index | plus: offset %}
             <figure class="jigsaw-item{% if p.classes %} {{ p.classes }}{% endif %}">
                 <img {% if p.priority %}fetchpriority="high"{% else %}loading="lazy" decoding="async"{% endif %} width="{{ p.width }}" height="{{ p.height }}"
                   src="/photography-assets/gallery/{{ p.stem }}-{{ p.widths | last }}.webp{{ q }}"

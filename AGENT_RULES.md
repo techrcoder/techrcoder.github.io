@@ -30,6 +30,7 @@ Open http://localhost:4173. `bundle exec jekyll build` writes the site to `_site
 | Homepage stat row | `_data/stats.yml` |
 | Homepage "Previously" list (each entry carries a `desk`: fin, build, paris or notes) | `_data/timeline.yml` |
 | Experience page: roles, leadership, education, skills, languages (a role may carry `print: {value, key}`, a figure taken from its description) | `_data/experience.yml` |
+| Experience timeline band (the chart above the roles): where each entry sits | a `band: {start, end, slot, ...}` line under the entry's visible date in `_data/experience.yml`, or in `_data/projects.yml` for a dated project (fields at the top of `experience.yml`; see `DESIGN.md`, "Experience timeline band") |
 | Which desk color a tag gets | `_data/desks.yml` (keyed by the slugified tag; unlisted tags render neutral) |
 | Projects page: featured project and project grid | `_data/projects.yml` |
 | Photography page: Thanksgiving roll and archive | `_data/photos.yml` (originals and WebP sizes stay in `photography-assets/`) |
@@ -37,6 +38,8 @@ Open http://localhost:4173. `bundle exec jekyll build` writes the site to `_site
 | Journal cards that have no article page (link to a detail view, or no link) | one file each in `_journal_cards/` |
 | Detail views | one file each in `_details/` |
 | Ticker | `_data/ticker.yml` |
+| 3D figure: the forms, their labels and Playground links | `_data/forms.yml`; a Journal entry, Now card or Previously entry names its form with `form: <slug>` (see `DESIGN.md`, "3D scenes": Home tour, Photography head and Journal only, never Experience, which has the timeline band instead) |
+| The three cities on the globe | `_data/cities.yml` |
 | Email / LinkedIn / GitHub / Instagram | `_data/contact.yml` (the footer layout is `_includes/footer.html`) |
 | Navigation | `_includes/nav.html` (the only copy) |
 | Résumé link, stylesheet cache-bust version, default share image | `_config.yml` |
@@ -70,6 +73,7 @@ card_image:                            # thumbnail on the card, never blank
   width: 786
   height: 494
 status: {text: "Shipped", kind: "live"}  # optional chip (kind: live or closed)
+form: "notes"                          # optional: the 3D figure shown for this entry in the Journal scene (_data/forms.yml)
 cta: {...}                             # optional callout card, see _journal/may-3-read-rack-launch.md
 link_list: [...]                       # optional tag-link row, see _journal/dec-4-notes-on-a-second-brain.md
 ---
@@ -141,6 +145,13 @@ When Rohan says something like "I started my internship at X" or "I just shipped
 2. Update the hero bio in `index.html` if the top-line description changes (e.g. new internship title, new semester)
 3. Never auto-update the resume PDF — flag it to Rohan instead
 
+**Experience timeline band.** The Experience page has no 3D figure. It has the timeline band: a 2D chart with its own script (`assets/js/band.js`), no `figure.js`, `scenes:`, `data-figure` or `data-form`. Each role, leadership entry, education entry and dated project is drawn from its `band:` line, so:
+
+- A new or changed date means changing the `band` line with it (`start` and `end` as `"YYYY-MM"`, `end: "present"` for a current entry). The dates are facts: take them from Rohan, the résumé or existing copy, and mark months the source does not pin down with `soft_start` / `soft_end` instead of guessing.
+- A new entry needs a free `slot` in its lane (two bars in one lane and slot must not overlap). A new role also needs `label`, the start of its `org`, and a `band.id` if it has no `id`. Never add a top-level `id` for the band: other templates switch links on it.
+- When a role ends, replace `end: "present"` with its last month.
+- The band adds no copy. Do not put new words in it.
+
 ---
 
 ## Now Section Rules
@@ -191,7 +202,7 @@ Sort Previously (`_data/timeline.yml`) by the event date or the end of a complet
 - Keep new image filenames lowercase with hyphens: `bank-of-ireland-paris.jpg`
 - Every page uses the `default` layout, which loads `/style.css` and `/assets/js/site.js`; ticker, nav and footer come from `_includes/` so they are identical on every page. Change the nav once in `_includes/nav.html`
 - Link with root-absolute paths (`/style.css`, `/assets/...`), never `../`
-- Design tokens only — never hardcode colors; see `DESIGN.md` for the "Signal & Ledger" system
+- Design tokens only — never hardcode colors; see `DESIGN.md` for the "Zurich" system
 
 ---
 

@@ -18,9 +18,15 @@
 <meta name="twitter:description" content="{{ page.description }}" />
 <meta name="twitter:image" content="{{ site.url }}{{ share_image }}" />
 <link rel="icon"
-  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23060809'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='36' fill='%2334d399' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E" />
-<link rel="stylesheet" type="text/css" href="/style.css?v={{ site.style_version }}" />
-{% for sheet in page.styles %}<link rel="stylesheet" type="text/css" href="{{ sheet }}" />
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23121212'/%3E%3Ctext x='29' y='46' font-family='Helvetica,Arial,sans-serif' font-weight='700' font-size='38' fill='%23f5f5f2' text-anchor='middle'%3ER%3C/text%3E%3Crect x='46' y='38' width='8' height='8' fill='%23ff5a52'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" />
+<link rel="stylesheet" type="text/css" href="/style.css?v={{ site.style_version }}" />{% if site.theme_lab %}
+{% include lab-head.html %}{% endif %}
+{% if page.scenes contains "figure" %}<link rel="stylesheet" type="text/css" href="/styles/figure.css?v={{ site.style_version }}" />
+{% endif %}{% if page.scenes contains "globe" %}<link rel="stylesheet" type="text/css" href="/styles/globe.css?v={{ site.style_version }}" />
+{% endif %}{% for sheet in page.styles %}<link rel="stylesheet" type="text/css" href="{{ sheet }}" />
 {% endfor %}
 {% include scripts.html %}
 {% if page.jsonld == "person" %}{% include jsonld-person.html %}{% endif %}

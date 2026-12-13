@@ -1,0 +1,1303 @@
+/* ============================================================
+   HOME TOUR (index.html): _includes/home-tour.html, driven by
+   assets/js/scene-home.js. Loaded only on the homepage (front
+   matter `styles`), after figure.css and globe.css.
+
+   One copy of the markup, two layouts:
+
+   STACKED  the default. Chapters are ordinary sections in the
+            page container, each with a compact figure in a band
+            between its heading and its content. This is what
+            shows with no JavaScript (then without the bands),
+            under reduced motion, on phones, and in any window
+            too narrow or too short for the stage.
+   PINNED   html.tour-on, at 900px wide and 620px tall or more.
+            The tour is a tall scroll track (its height set by
+            the script: a run per stop); .tour-pin sticks under
+            the nav and fills the window. One stop shows at a
+            time beside one large figure (.tour-figure, a canvas
+            the size of the stage) that the script moves from
+            side to side and re-forms per stop.
+
+   Classes on <html>: tour-js (the inline script ran: reserve the
+   figures' space), tour-on (pinned layout), tour-live (the scene
+   script is driving), tour-pinned (the stage is pinned right now).
+   Tokens only.
+   ============================================================ */
+
+.tour {
+  --tour-pad: clamp(1.5rem, 5vw, 5.5rem);
+  position: relative;
+}
+
+.tour-plate,
+.tour-figure {
+  display: none;
+}
+
+.tour-anchor {
+  display: block;
+}
+
+/* ------------------------------------------------------------
+   CHAPTER INDEX: six jump links. A wrapping row when stacked,
+   a strip along the bottom of the stage when pinned.
+   ------------------------------------------------------------ */
+.tour-index ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  gap: 0 var(--space-5);
+  padding-top: var(--space-6);
+}
+
+.tour-index a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--paper-dim);
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.tour-index-n {
+  color: var(--accent);
+}
+
+.tour-index a:hover,
+.tour-index a:focus-visible {
+  color: var(--paper);
+}
+
+/* ------------------------------------------------------------
+   CHAPTERS, stacked
+   ------------------------------------------------------------ */
+.tour-chapter {
+  padding-block: var(--space-8) 0;
+}
+
+.tour-pin > section:first-of-type {
+  padding-top: var(--space-6);     /* the first chapter, whichever leads, sits closer to the index */
+}
+
+.tour-head .section-title:focus {
+  outline: none;                 /* focused by the script after a jump; the heading itself is the cue */
+}
+
+.tour a.section-note {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.tour a.section-note:hover {
+  color: var(--green-bright);
+}
+
+.tour-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.72em;
+  color: var(--green);
+}
+
+/* the figure of a stacked chapter: space is held as soon as scripts are known to run */
+.tour-band {
+  display: none;
+  height: clamp(200px, 32vh, 300px);
+  margin-bottom: var(--space-5);
+}
+
+html.tour-js .tour-band {
+  display: block;
+}
+
+/* stacked: the stops of a chapter one under the other (Now and Building have grids of their own) */
+html:not(.tour-on) .tour-steps:not(.now-grid):not(.tour-projects) > .tour-step + .tour-step {
+  margin-top: var(--space-7);
+}
+
+.tour-step > .now-card {
+  height: 100%;
+}
+
+/* ---- Cities: the globe and one file per city ---- */
+html:not(.tour-js) .tour .tc {
+  display: block;                /* no script, no globe: the three files read as a plain list */
+}
+
+html:not(.tour-js) .tour .tc-stage-col,
+html:not(.tour-js) .tour .tour-city-time {
+  display: none;                 /* and no clock to fill in after "Local time" */
+}
+
+/* Photography's trips globe and the line of its place names: only beside the pinned stage.
+   Stacked (and with no script) the chapter keeps its camera band, like every chapter but Cities. */
+.tour-trips,
+.tour-trip-places {
+  display: none;
+}
+
+/* no boxed city buttons: the stop indicator, the arrow keys on the globe and its pins switch city */
+.tour .tc-cities {
+  display: none;
+}
+
+/* one column (the globe above the lists): the first city's name stands clear of the rule over it */
+@media (max-width: 899px) {
+  html.tour-js .tour .tc-body {
+    padding-top: var(--space-5);
+  }
+}
+
+/* the city in large type, its local time small beside it */
+.tour .tour-city-head {
+  justify-content: flex-start;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding-bottom: var(--space-3);
+}
+
+.tour .tour-city-name {
+  font-size: clamp(2.2rem, 3.4vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.tour-city-time {
+  color: var(--paper-faint);
+}
+
+.tour-status {
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.62rem;
+  vertical-align: 0.18em;
+}
+
+.tour-item-desc {
+  max-width: 60ch;
+  margin-top: var(--space-2);
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--paper-dim);
+}
+
+/* a city's jobs, a row each: the title with a short date on its right (one line, never
+   wrapped), the firm under the title */
+.tour-xp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--hairline);
+}
+
+.tour-xp-title {
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--paper);
+}
+
+.tour-xp-title a {
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.tour-xp-title a:hover,
+.tour-xp-title a:focus-visible {
+  color: var(--gold);
+}
+
+.tour-xp-title .tour-status {
+  margin-left: 0;                /* the space before it is enough, and leaves no indent when it wraps */
+}
+
+.tour-xp-date {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: var(--tracking-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--paper-faint);
+}
+
+.tour-xp-org {
+  grid-column: 1;
+  margin-top: 0.15rem;
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--paper-dim);
+}
+
+.tour-xp-where {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--paper-faint);
+}
+
+/* the school: one quiet line under the work */
+.tour-studied {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--hairline);
+  font-size: var(--fs-small);
+  line-height: 1.5;
+  color: var(--paper-dim);
+}
+
+.tour-studied-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--paper-faint);
+}
+
+.tour-studied a {
+  color: var(--paper);
+  font-weight: 600;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.tour-studied a:hover,
+.tour-studied a:focus-visible {
+  color: var(--gold);
+}
+
+.tour-more {
+  justify-content: flex-end;
+}
+
+/* Stacked (phones, narrow or short windows, reduced motion): all three files, one under the
+   other. The globe still turns to a city on a pin or an arrow key; a square marks its file. */
+html:not(.tour-on) .tour .tc--js .tc-file {
+  grid-area: auto;
+  visibility: visible;
+  opacity: 1;
+}
+
+html:not(.tour-on) .tour .tc--js .tc-file + .tc-file {
+  margin-top: var(--space-7);
+}
+
+html:not(.tour-on) .tour .tc--js .tc-file.is-active .tour-city-name::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.6rem;
+  background: var(--accent);
+  vertical-align: 0.3em;
+}
+
+/* ---- Building ---- */
+.tour-projects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+/* the name of a stop inside a chapter: "Apps", "AI & automation" */
+.tour-step-title {
+  font-size: 1.45rem;
+  margin-bottom: var(--space-4);
+}
+
+.tour-proj-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.tour-apps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.tour-app {
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline-strong);
+}
+
+.tour-app h4 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin-bottom: var(--space-2);
+}
+
+.tour-app-text {
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--paper-dim);
+}
+
+.tour-entry h3 a,
+.tour-app h4 a,
+.tour-list-title,
+.tour-auto-meta a {
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.tour-entry h3 a:hover,
+.tour-app h4 a:hover,
+.tour-list-title:hover,
+.tour-auto-meta a:hover {
+  color: var(--gold);
+}
+
+.tour-proj-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  color: var(--paper-faint);
+}
+
+/* the other projects, a line each */
+.tour-list {
+  margin-top: var(--space-6);
+  border-top: 1px solid var(--hairline);
+}
+
+.tour-list-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tour-list-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--paper);
+}
+
+.tour-list-date {
+  color: var(--paper-faint);
+}
+
+.tour-list-source {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.tour-list-source:hover {
+  color: var(--green-bright);
+}
+
+/* AI & automation: what he automated, one line of record each */
+.tour-auto {
+  border-top: 1px solid var(--hairline);
+}
+
+.tour-auto-item {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: var(--space-1) var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.tour-auto-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.45;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+}
+
+.tour-auto-meta a {
+  color: var(--desk, var(--paper));
+  font-weight: 600;
+}
+
+.tour-auto-text {
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--paper-dim);
+}
+
+.tour-auto-text .tc-print {
+  margin: 0.2rem 0 0 0.2rem;
+  vertical-align: middle;
+}
+
+.tour .tour-entry[data-desk] .tour-entry-meta::before {
+  content: "";
+  display: inline-block;
+  inline-size: 6px;
+  block-size: 6px;
+  margin-inline-end: 0.5rem;
+  border-radius: 50%;
+  background: var(--desk);
+  vertical-align: middle;
+}
+
+/* ---- Outdoors and Photography ---- */
+.tour-entry-meta {
+  margin-bottom: var(--space-2);
+}
+
+.tour-entry h3 {
+  font-size: 1.45rem;
+  margin-bottom: var(--space-1);
+}
+
+.tour-entry > p:not([class]) {
+  max-width: 62ch;
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+.tour-entry > p:not([class]) {
+  margin-top: var(--space-3);
+}
+
+.tour-entry .prev-photos {
+  margin-top: var(--space-4);
+}
+
+.tour-frames {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  max-width: 52rem;
+  margin-top: var(--space-5);
+}
+
+.tour-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--ink-3);
+}
+
+/* Photography's second stop: a row per trip roll, its title and "date · N Frames" on one line */
+.tour-rolls {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.tour-roll-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.tour-roll-head h3 {
+  margin-bottom: 0;
+}
+
+.tour-roll-head .tour-entry-meta {
+  margin-bottom: 0;
+}
+
+.tour-entry.tour-roll .prev-photos {
+  margin-top: var(--space-3);
+}
+
+.tour-roll .prev-links {
+  margin-top: var(--space-2);
+}
+
+/* Outdoors' second stop, the PCT: the miles, the trail's length, and a route bar from the
+   Mexican border to the Canadian one, filled up to mile 1,000 (--at, set in the markup) */
+.tour-entry .tour-pct-value {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tour-pct-line {
+  margin-top: var(--space-3);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--paper-dim);
+}
+
+.tour-pct-route {
+  max-width: 30rem;
+  margin-top: var(--space-6);
+}
+
+.tour-pct-mark {
+  position: relative;
+  height: 1.9rem;
+  color: var(--paper);
+}
+
+.tour-pct-mark span {
+  position: absolute;
+  left: var(--at);
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* a short rule from the label down to the marker */
+.tour-pct-mark::after {
+  content: "";
+  position: absolute;
+  left: var(--at);
+  bottom: 0;
+  width: 1px;
+  height: 0.55rem;
+  background: var(--paper-faint);
+}
+
+.tour-pct-bar {
+  position: relative;
+  height: 3px;
+  margin-top: 0.3rem;
+  background: var(--hairline-strong);
+}
+
+.tour-pct-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--at);
+  background: var(--accent);
+}
+
+.tour-pct-bar::after {
+  content: "";
+  position: absolute;
+  left: var(--at);
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  transform: translate(-50%, -50%);
+}
+
+.tour-pct-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: var(--space-3);
+  color: var(--paper-faint);
+}
+
+.tour-frame figcaption {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--paper-faint);
+  overflow-wrap: anywhere;
+}
+
+/* ---- Stacked, phones ---- */
+@media (max-width: 640px) {
+  .tour-index ol {
+    gap: 0 var(--space-4);
+    padding-top: var(--space-5);
+  }
+
+  .tour-chapter {
+    padding-top: var(--space-7);
+  }
+
+  .tour-pin > section:first-of-type {
+    padding-top: var(--space-5);
+  }
+
+  .tour-head {
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .tour-band {
+    height: clamp(150px, 24vh, 210px);
+    margin-bottom: var(--space-4);
+  }
+
+  /* the globe a little more compact than on the Playground: the lists are what a phone reader came for */
+  .tour .tc-stage {
+    height: clamp(260px, 38vh, 320px);
+    height: clamp(260px, 38svh, 320px);
+  }
+
+  .tour-apps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tour-auto-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tour-auto-meta {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+  }
+
+  .tour-frames {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tour-frames .tour-frame:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .tour-frames .tour-frame:first-child img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* ============================================================
+   PINNED: a tall track with a sticky stage
+   ============================================================ */
+@media screen and (min-width: 900px) and (min-height: 620px) {
+  /* The scroll length: a run per stop, set by the script from the stage's height. This is
+     only the first guess, before it runs (thirteen stops, under a window each). */
+  html.tour-on .tour {
+    height: 1150vh;
+    margin-top: var(--space-8);    /* the stat row closes the hero; the band is its own section */
+  }
+
+  html.tour-on .tour-pin {
+    position: sticky;
+    top: var(--tour-top, 58px);
+    height: calc(100vh - var(--tour-top, 58px));
+    height: calc(100svh - var(--tour-top, 58px));
+    overflow: hidden;
+    overflow: clip;                /* clips like hidden, but can never be scrolled by a focus or a jump */
+  }
+
+  /* the band behind the stage: full width, from the first chapter to the last */
+  html.tour-on .tour-plate {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: var(--ink-1);
+    border-block: 1px solid var(--hairline);
+  }
+
+  /* opacity is set by the script, frame by frame through a chapter turn */
+  html.tour-on .tour-figure {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 160ms linear;
+  }
+
+  /* ---- index: a strip along the bottom; its rule fills a share per stop ---- */
+  html.tour-on .tour-index {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 3;
+  }
+
+  html.tour-on .tour-index ol {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-3);
+    max-width: none;
+    padding: 0 var(--tour-pad) var(--space-2);
+  }
+
+  html.tour-on .tour-index a {
+    position: relative;
+    display: block;
+    min-height: 0;
+    height: 40px;
+    padding-top: 0.7rem;
+    line-height: 1.4;
+    color: var(--paper-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  html.tour-on .tour-index-n {
+    margin-right: 0.5rem;
+  }
+
+  html.tour-on .tour-index a::before,
+  html.tour-on .tour-index a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: var(--hairline);
+  }
+
+  html.tour-on .tour-index a::after {
+    background: var(--paper);
+    transform: scaleX(var(--p, 0));
+    transform-origin: 0 50%;
+    transition: transform 560ms var(--ease-out-expo);
+  }
+
+  html.tour-on .tour-index a:hover,
+  html.tour-on .tour-index a:focus-visible,
+  html.tour-on .tour-index a[aria-current] {
+    color: var(--paper);
+  }
+
+  /* the chapter on the stage, a half step bolder */
+  html.tour-on .tour-index a[aria-current] {
+    font-weight: 600;
+  }
+
+  /* ---- chapters share the stage; one is current ---- */
+  /* One text at a time, here and for the stops and city files below: whatever leaves is
+     gone in 220ms, and whatever arrives starts 240ms after it was called. */
+  html.tour-on .tour-chapter {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms var(--ease);
+  }
+
+  html.tour-on .tour-pin > section:first-of-type {
+    padding: 0;
+  }
+
+  html.tour-on .tour-chapter.is-current {
+    opacity: 1;
+    transition: opacity 300ms var(--ease);
+  }
+
+  html.tour-on .tour-anchor {
+    position: absolute;
+  }
+
+  html.tour-on .tour-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: clamp(2rem, 5vw, 5rem);
+    align-content: center;
+    max-width: none;
+    height: 100%;
+    padding: var(--space-5) var(--tour-pad) calc(40px + var(--space-5));
+  }
+
+  /* text on the side the figure is not: data-side names the figure's side */
+  html.tour-on .tour-head,
+  html.tour-on .tour-copy {
+    grid-column: 2;
+    justify-self: center;
+    width: 100%;
+    max-width: 36rem;
+    transform: translateY(16px);
+    transition: transform 480ms var(--ease-out-expo);
+  }
+
+  html.tour-on [data-side="right"] .tour-head,
+  html.tour-on [data-side="right"] .tour-copy {
+    grid-column: 1;
+  }
+
+  html.tour-on .tour-chapter.is-past .tour-head,
+  html.tour-on .tour-chapter.is-past .tour-copy {
+    transform: translateY(-16px);
+  }
+
+  html.tour-on .tour-chapter.is-current .tour-head,
+  html.tour-on .tour-chapter.is-current .tour-copy {
+    transform: none;
+    pointer-events: auto;
+  }
+
+  /* Beside the globe the two rows can be taller than the heading and the text (the globe
+     spans both): the heading keeps to the bottom of its row and the text to the top of
+     its own, so the rule under the title never drifts away from it. */
+  html.tour-on .tour-head {
+    grid-row: 1;
+    align-self: end;
+    margin-bottom: var(--space-4);
+  }
+
+  /* Never taller than the stage: if a reader opens a long entry on a short window, the
+     column scrolls inside. At rest nothing overflows (the script checks, and falls back
+     to the stacked layout if it would). The 6px keep focus rings and card corners unclipped. */
+  html.tour-on .tour-copy {
+    grid-row: 2;
+    align-self: start;
+    width: calc(100% + 12px);
+    max-width: calc(36rem + 12px);
+    max-height: calc(var(--tour-pin-h, 100vh - 58px) - 9.75rem);   /* stage minus padding, heading and index */
+    margin: -6px;
+    padding: 6px;
+    overflow-y: auto;
+  }
+
+  html.tour-on .tour-band {
+    display: none;
+  }
+
+  /* ---- the stop indicator: "01 / 03" and a tick per stop (buttons, built by the script) ---- */
+  .tour-pager {
+    display: none;
+  }
+
+  html.tour-on .tour-pager {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: -0.25rem;
+    margin-bottom: var(--space-3);
+  }
+
+  html.tour-on .tour-pager-n {
+    min-width: 4.6em;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    font-weight: 600;
+    letter-spacing: var(--tracking-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--paper);
+  }
+
+  html.tour-on .tour-pager-ticks {
+    display: flex;
+    gap: 0.4rem;
+  }
+
+  /* a 24px target around a short rule */
+  html.tour-on .tour-pager-tick {
+    position: relative;
+    width: 2.25rem;
+    height: 24px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  html.tour-on .tour-pager-tick::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 3px;
+    margin-top: -1.5px;
+    background: var(--hairline-strong);
+    transition: background var(--dur-med) var(--ease);
+  }
+
+  html.tour-on .tour-pager-tick:hover::before {
+    background: var(--paper-faint);
+  }
+
+  html.tour-on .tour-pager-tick.is-on::before {
+    background: var(--accent);
+  }
+
+  /* Cities: a small landmark standing on each tick (Paris, Los Angeles, New York), centred on it and
+     in the tick's own color; the current tick runs a little wider, its landmark a little larger,
+     both at dusk like the banner on Rohan's LinkedIn. The ticks sit on the "01 / 03" baseline. */
+  html.tour-on .tour-pager.has-icons {
+    align-items: baseline;
+    margin-top: 1.25rem;
+  }
+
+  html.tour-on .has-icons .tour-pager-ticks {
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+
+  html.tour-on .has-icons .tour-pager-tick {
+    width: 2.75rem;
+    height: 1.25rem;
+    transition: width var(--dur-med) var(--ease);
+  }
+
+  html.tour-on .has-icons .tour-pager-tick.is-on {
+    width: 3.2rem;                   /* about 16% wider than the others */
+  }
+
+  html.tour-on .has-icons .tour-pager-tick::before {
+    top: auto;
+    bottom: 0;                       /* the tick's bottom edge on the text baseline */
+    margin-top: 0;
+  }
+
+  html.tour-on .tour-pager-icon {
+    position: absolute;
+    left: 50%;
+    bottom: 3px;                     /* standing on the tick */
+    height: 17px;                    /* width set per landmark by the script, from its shape */
+    fill: var(--hairline-strong);
+    transform: translateX(-50%) scale(1);
+    transform-origin: 50% 100%;
+    transition: fill var(--dur-med) var(--ease), transform var(--dur-med) var(--ease);
+  }
+
+  html.tour-on .tour-pager-tick:hover .tour-pager-icon {
+    fill: var(--paper-faint);
+  }
+
+  html.tour-on .tour-pager-tick.is-on .tour-pager-icon {
+    fill: url(#tour-dusk);
+    transform: translateX(-50%) scale(1.2);
+  }
+
+  html.tour-on .has-icons .tour-pager-tick.is-on::before {
+    background: linear-gradient(90deg, #7f6fae, #b47aa6 55%, #e0849a);
+  }
+
+  html.tour-on .tour-pager-tick:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* the card carries its own "01 / 03": the indicator above says it once */
+  html.tour-on .now-card-meta .pos {
+    visibility: hidden;
+  }
+
+  /* ---- stops of a chapter share one cell; one is current ----
+     The outgoing one slides up, shrinks a little and fades (220ms); the incoming one
+     slides in from below 240ms later (380ms). Going back, the other way round. */
+  html.tour-on .tour-steps {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  /* A stop waiting below sits a few px low. Clip that here, so it never makes the column
+     scrollable; the 6px keep focus rings and the card lift inside the clip. */
+  html.tour-on .tour-steps,
+  html.tour-on .tour .tc-files {
+    margin: -6px;
+    padding: 6px;
+    overflow: clip;
+  }
+
+  html.tour-on .tour-step,
+  html.tour-on .tour .tc-file {
+    grid-area: 1 / 1;
+    align-self: start;
+    margin-top: 0;
+    visibility: visible;
+    opacity: 0;                    /* opacity only: a link in a stop that is not up can still take focus, and brings it up */
+    pointer-events: none;
+    transform: translateY(36px) scale(0.985);
+    transform-origin: 50% 0;
+    transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+  }
+
+  html.tour-on .tour-step.is-past,
+  html.tour-on .tour .tc-file.is-past {
+    transform: translateY(-36px) scale(0.97);
+  }
+
+  /* (the chapter's own opacity hides a current stop while its chapter is not up, so a
+     chapter arrives with its stop in place, all at once) */
+  html.tour-on .tour-step.is-current,
+  html.tour-on .tour .tc-file.is-active {
+    opacity: 1;
+    transform: none;
+    transition: opacity 340ms var(--ease) 240ms, transform 380ms var(--ease-out-expo) 240ms;
+  }
+
+  html.tour-on .tour-chapter.is-current .tour-step.is-current,
+  html.tour-on .tour-chapter.is-current .tc-file.is-active {
+    pointer-events: auto;
+  }
+
+  html.tour-on .now-card {
+    min-height: 0;
+    padding-top: var(--space-5);
+  }
+
+  html.tour-on .now-card-meta {
+    margin-bottom: var(--space-4);
+  }
+
+  /* ---- Cities and Photography's trip stop: the real globe takes the figure's side ---- */
+  html.tour-on .tour-tc,
+  html.tour-on .tour-trips {
+    display: contents;
+  }
+
+  html.tour-on .tour .tc-stage-col {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: center;
+    pointer-events: none;
+    transition: opacity 160ms linear;
+  }
+
+  html.tour-on [data-side="right"] .tc-stage-col {
+    grid-column: 2;
+  }
+
+  /* the trips globe's places as text (the pins of the canvas, said once) */
+  html.tour-on .tour-trip-places {
+    display: block;
+    margin: var(--space-4) 0 0;
+    color: var(--paper-faint);
+  }
+
+  html.tour-on .tour-trip-places span {
+    white-space: nowrap;
+  }
+
+  html.tour-on .tour-chapter.is-current .tc-stage-col {
+    pointer-events: auto;
+  }
+
+  html.tour-on .tour .tc-stage {
+    height: clamp(340px, 62vh, 620px);
+  }
+
+  /* parked while another chapter shows: a globe with no size draws nothing */
+  html.tour-on .tour-chapter.is-parked .tc-stage {
+    display: none;
+  }
+
+  html.tour-on .tour .tc-files {
+    display: grid;
+  }
+
+  html.tour-on .tour .journal-preview-row {
+    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+    padding-block: var(--space-3);
+  }
+
+  html.tour-on .tour-list {
+    margin-top: var(--space-5);
+  }
+}
+
+/* a short window: tighter headings and rows, so the stage still holds every stop */
+@media screen and (min-width: 900px) and (min-height: 620px) and (max-height: 760px) {
+  html.tour-on .tour-inner {
+    padding-top: var(--space-4);
+  }
+
+  html.tour-on .tour-head {
+    margin-bottom: var(--space-3);
+  }
+
+  html.tour-on .tour-head .section-title {
+    font-size: 1.55rem;
+  }
+
+  html.tour-on .tour-pager {
+    margin-bottom: var(--space-2);
+  }
+
+  html.tour-on .tour-inner {
+    padding-bottom: calc(40px + var(--space-3));
+  }
+
+  html.tour-on .tour-copy {
+    max-height: calc(var(--tour-pin-h, 100vh - 58px) - 8rem);
+  }
+
+  html.tour-on .tour .tc-stage {
+    height: clamp(320px, 58vh, 620px);
+  }
+
+  html.tour-on .tour .tour-city-name {
+    font-size: 2.3rem;
+  }
+
+  html.tour-on .tour-xp-row {
+    padding-block: var(--space-2);
+  }
+
+  html.tour-on .tour-step-title {
+    font-size: 1.25rem;
+    margin-bottom: var(--space-3);
+  }
+
+  html.tour-on .tour-auto-item {
+    padding-block: var(--space-2);
+  }
+
+  html.tour-on .tour .journal-preview-row {
+    padding-block: var(--space-2);
+  }
+
+  html.tour-on .tour .journal-preview-row p {
+    margin-top: 0;
+  }
+}
+
+/* the narrowest stage: six labels still fit their sixth of the strip ("05 Photography" is the longest) */
+@media screen and (min-width: 900px) and (max-width: 1039px) and (min-height: 620px) {
+  html.tour-on .tour-index a {
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+  }
+
+  html.tour-on .tour-index-n {
+    margin-right: 0.35rem;
+  }
+}
+
+/* a tall window has room for the four Paris frames two by two (the trip rolls stay a row each) */
+@media screen and (min-width: 900px) and (min-height: 900px) {
+  html.tour-on .tour-entry:not(.tour-roll) .prev-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 30rem;
+  }
+}
+
+/* ---- Building: two folding stops (Apps, AI & automation) ----
+   Stacked, both are open and the peek line is hidden. On the pinned stage both stay in view:
+   the current stop opens, the other folds to its head plus a one-line peek. */
+.tour-fold-btn {
+  all: unset;
+  cursor: default;
+  white-space: nowrap;
+}
+
+.tour-fold-peek {
+  display: none;
+}
+
+@media (min-width: 900px) and (min-height: 620px) {
+  html.tour-on .tour-projects .tour-step {
+    grid-area: auto;
+    opacity: 1;
+    transform: none;
+    pointer-events: none;
+    transition: none;
+  }
+
+  html.tour-on .tour-chapter.is-current .tour-projects .tour-step {
+    pointer-events: auto;
+  }
+
+  html.tour-on .tour-projects {
+    grid-template-rows: auto;
+    align-content: start;
+  }
+
+  html.tour-on .tour-fold + .tour-fold {
+    border-top: 1px solid var(--hairline);
+    padding-top: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  html.tour-on .tour-fold-head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+  }
+
+  html.tour-on .tour-fold:not(.is-current) .tour-fold-head {
+    margin-bottom: 0;
+    font-size: 1rem;
+    color: var(--paper-faint);
+  }
+
+  html.tour-on .tour-fold:not(.is-current) .tour-fold-btn {
+    cursor: pointer;
+  }
+
+  html.tour-on .tour-fold:not(.is-current) .tour-fold-peek {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-family: var(--font-mono);
+    font-size: var(--fs-meta);
+    letter-spacing: 0.06em;
+    font-weight: 400;
+  }
+
+  html.tour-on .tour-fold-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 420ms var(--ease-out-expo), opacity 220ms var(--ease);
+  }
+
+  html.tour-on .tour-fold.is-current .tour-fold-body {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 420ms var(--ease-out-expo), opacity 340ms var(--ease) 120ms;
+  }
+
+  html.tour-on .tour-fold-body > div {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+/* ============================================================
+   SMALL SCREENS AND TOUCH: no 3D. Phones, tablets, windows under 1024px and coarse pointers
+   get the plain stacked sections: no figure bands, no globe, no gaps where they were.
+   (The pinned stage is not started here either: see mqPin in scene-home.js.)
+   ============================================================ */
+@media (max-width: 1023px), (pointer: coarse) {
+  html.tour-js .tour-band,
+  html.tour-js .tour .tc-stage-col,
+  html.tour-js .tour .tour-figure,
+  html.tour-js .tour .tour-trips {
+    display: none;
+  }
+
+  html.tour-js .tour .tc {
+    display: block;
+  }
+
+  html.tour-js .tour .tc-body {
+    padding-top: 0;
+  }
+}

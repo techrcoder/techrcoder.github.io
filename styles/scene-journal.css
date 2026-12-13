@@ -1,0 +1,303 @@
+/* ============================================================
+   JOURNAL SCENE: one figure beside the ledger (journal.html,
+   assets/js/scene-journal.js, on top of styles/figure.css).
+   See DESIGN.md, "3D scenes".
+
+   <div class="jscene" data-journal-scene>
+     <header class="page-head container">…</header>
+     <div class="jscene-stage figure-stage">
+       <div class="jscene-pin">
+         <canvas class="figure-canvas jscene-canvas"></canvas>
+         <p class="jscene-now mono-label" aria-live="polite"></p>
+       </div>
+     </div>
+     <section class="feed-section container">…</section>
+   </div>
+
+   Three layouts, all decided here in CSS:
+   1. No script (no html.jscene-on): the stage is not there, the
+      page is the plain list.
+   2. Compact (phones, tablets, and any width under reduced
+      motion): a small figure in the top right corner of the page
+      head, in space the head reserves for it, so it never sits
+      on text. It scrolls away with the head.
+   3. Pinned (1080px and wider, motion allowed): the list on the
+      left, a tall stage on the right with the figure pinned in
+      it. The script brings the figure out of the head's corner,
+      marks the entry in focus and lets the figure come apart
+      after the last entry. The page scrolls freely: no snapping.
+   html.jscene-on is set by an inline script in journal.html
+   before first paint, so none of this shifts the page later.
+   ============================================================ */
+
+.jscene-stage {
+  display: none;
+}
+
+/* In every layout the head stands on the list's left edge, at the usual measure
+   (.page-head.container alone would center a 46ch column over a wider list). */
+.jscene {
+  max-width: var(--container);
+  margin-inline: auto;
+}
+
+.jscene > .page-head {
+  max-width: none;
+}
+
+.jscene > .page-head > * {
+  max-width: 46ch;
+}
+
+/* An entry reached with the keyboard comes to rest clear of the pinned nav and of the
+   window's bottom edge, so its focus ring is whole. */
+.jscene .feed-article {
+  scroll-margin-block: calc(var(--jscene-nav, 4.25rem) + var(--space-5)) var(--space-6);
+}
+
+@media screen {
+
+  /* ------------------------------------------------------------
+     2. COMPACT: the figure in the corner of the page head
+     ------------------------------------------------------------ */
+  html.jscene-on .jscene {
+    --jfig: clamp(112px, 40vw, 160px);   /* side of the compact figure */
+    --jlift: 40px;                       /* how far it rises above the label line */
+    position: relative;
+  }
+
+  html.jscene-on .jscene > .page-head {
+    display: flow-root;                  /* holds the float below */
+  }
+
+  /* The corner the figure stands in. Label and title wrap beside it, never under it. */
+  html.jscene-on .jscene > .page-head::before {
+    content: "";
+    float: right;
+    width: var(--jfig);
+    height: calc(var(--jfig) - var(--jlift));
+    margin-left: var(--space-4);
+  }
+
+  html.jscene-on .jscene > .page-head > .page-lead {
+    clear: right;                        /* on a phone the lead starts below the figure */
+  }
+
+  html.jscene-on .jscene-stage {
+    display: block;
+    position: absolute;
+    top: calc(var(--space-8) - var(--jlift));
+    right: var(--gutter);
+    width: var(--jfig);
+    height: var(--jfig);
+  }
+
+  .jscene-pin {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .jscene-now {
+    display: none;
+  }
+
+  /* A very narrow screen has no room beside the title: no figure. */
+  @media (max-width: 339px) {
+    html.jscene-on .jscene-stage,
+    html.jscene-on .jscene > .page-head::before {
+      display: none;
+    }
+  }
+
+  /* Past phone width there is room for the lead beside the figure (its lines shorten
+     around the reserved corner), so nothing pushes it down and leaves a gap under the title. */
+  @media (min-width: 641px) {
+    html.jscene-on .jscene {
+      --jfig: 180px;
+    }
+
+    html.jscene-on .jscene > .page-head > .page-lead {
+      clear: none;
+    }
+  }
+}
+
+/* ------------------------------------------------------------
+   3. PINNED: list left, stage right
+   The same condition is in scene-journal.js (WIDE_QUERY plus the
+   reduced-motion checks); change both together.
+   ------------------------------------------------------------ */
+@media screen and (min-width: 1080px) and (prefers-reduced-motion: no-preference) {
+
+  html.jscene-on:not([data-reduce-motion]) .jscene {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    /* rows bleed one gutter past the list; the rest is air before the stage */
+    column-gap: calc(var(--gutter) + var(--space-5));
+    max-width: var(--container-wide);
+    padding-inline: var(--gutter);
+  }
+
+  html.jscene-on:not([data-reduce-motion]) .jscene > .page-head {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    padding-inline: 0;
+  }
+
+  html.jscene-on:not([data-reduce-motion]) .jscene > .page-head::before {
+    content: none;
+  }
+
+  html.jscene-on:not([data-reduce-motion]) .jscene > .feed-section {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: none;
+    margin: 0;
+    padding-inline: 0;
+    /* Room under the list, so the stage is still pinned when the last entry is in the
+       center, and the figure has somewhere to come apart. It replaces the footer's own
+       top margin (below). */
+    padding-bottom: max(var(--space-9), calc((100vh - var(--jscene-nav, 3.5rem)) / 2 - 7rem));
+  }
+
+  html.jscene-on:not([data-reduce-motion]) main + .site-footer {
+    margin-top: 0;
+  }
+
+  html.jscene-on:not([data-reduce-motion]) .jscene-stage {
+    position: relative;
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    top: auto;
+    right: auto;
+    width: auto;
+    height: auto;
+  }
+
+  /* Pinned under the nav for as long as the list lasts. --jscene-nav is the nav's
+     height, measured by the script. */
+  html.jscene-on:not([data-reduce-motion]) .jscene-pin {
+    position: sticky;
+    top: var(--jscene-nav, 3.5rem);
+    height: calc(100vh - var(--jscene-nav, 3.5rem));
+    height: calc(100svh - var(--jscene-nav, 3.5rem));   /* a tablet's toolbars never resize the canvas */
+  }
+
+  /* The entry in focus, named under the figure: its date, then its title. The script
+     sets `top`, the same place for every entry, clear of the tallest form. */
+  html.jscene-on:not([data-reduce-motion]) .jscene-now {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--space-5);
+    padding-inline: var(--space-5);
+    text-align: center;
+    line-height: var(--lh-snug);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease);
+  }
+
+  html.jscene-on:not([data-reduce-motion]) .jscene-now.is-on {
+    opacity: 1;
+    transition-duration: var(--dur-med);
+  }
+
+  /* The figure is coming apart after the last entry: its caption goes first. */
+  html.jscene-on:not([data-reduce-motion]) .jscene.is-leaving .jscene-now {
+    opacity: 0;
+    transition-duration: var(--dur-fast);
+  }
+
+  .jscene-now-date,
+  .jscene-now-title {
+    display: block;
+  }
+
+  .jscene-now-date {
+    color: var(--accent);
+    margin-bottom: var(--space-1);
+  }
+
+  .jscene-now-title {
+    text-wrap: balance;
+  }
+
+  /* ---- Entries: more air, and the one in the center in focus ----
+     Focus is a matter of ink, not of size: every row keeps its place on the grid. In the
+     rows out of focus the picture, the title and the summary step back, the two texts only
+     as far as still reads easily (4.5:1 or better in light and dark). The date and the
+     tags keep their ink: a ledger is scanned by date, and their desk colors have no
+     contrast to spare. Hover and keyboard focus bring a row back in full. The row's own
+     opacity and transform stay with the scroll reveal (.reveal). */
+  html.jscene-on:not([data-reduce-motion]) .jscene .feed-article {
+    padding-block: clamp(2.5rem, 7vh, 4.5rem);
+  }
+
+  /* Once the reveal has run, the row also eases its desk rule and its hover ground. */
+  html.jscene-on:not([data-reduce-motion]) .jscene .feed-article:is(.is-visible, :not(.reveal)) {
+    transition:
+      opacity var(--dur-reveal) var(--ease-out-expo),
+      transform var(--dur-reveal) var(--ease-out-expo),
+      box-shadow var(--dur-med) var(--ease),
+      background var(--dur-med) var(--ease),
+      border-color var(--dur-med) var(--ease);
+    transition-delay: 0s;
+  }
+
+  html.jscene-on:not([data-reduce-motion]) .jscene .feed-article :is(.feed-article-media, p) {
+    transition: opacity var(--dur-med) var(--ease);
+  }
+
+  html.jscene-on:not([data-reduce-motion]) .jscene .feed-article h3 {
+    transition:
+      opacity var(--dur-med) var(--ease),
+      color var(--dur-fast) var(--ease);
+  }
+
+  html.jscene-on:not([data-reduce-motion]) .jscene.is-focusing .feed-article:not(.is-focus, :hover, :focus-visible) .feed-article-media {
+    opacity: 0.6;
+  }
+
+  html.jscene-on:not([data-reduce-motion]) .jscene.is-focusing .feed-article:not(.is-focus, :hover, :focus-visible) h3 {
+    opacity: 0.62;
+  }
+
+  html.jscene-on:not([data-reduce-motion]) .jscene.is-focusing .feed-article:not(.is-focus, :hover, :focus-visible) p {
+    opacity: 0.72;
+  }
+
+  /* The desk rule on the row's left edge steps back with it. */
+  html.jscene-on:not([data-reduce-motion]) .jscene.is-focusing .feed-article[data-desk]:not(.is-focus, :hover, :focus-visible) {
+    box-shadow: inset 3px 0 0 color-mix(in srgb, var(--desk) 40%, transparent);
+  }
+}
+
+/* Narrower pinned layouts: the smaller thumbnail, so the text keeps its width. */
+@media screen and (min-width: 1080px) and (max-width: 1279px) and (prefers-reduced-motion: no-preference) {
+  html.jscene-on:not([data-reduce-motion]) .jscene .feed-article {
+    gap: var(--space-5);
+  }
+
+  html.jscene-on:not([data-reduce-motion]) .jscene .feed-article-media {
+    flex-basis: 116px;
+    width: 116px;
+    height: 84px;
+  }
+}
+
+/* SMALL SCREENS AND TOUCH: no figure, no corner kept for it (a desktop window shrunk after load). */
+@media (max-width: 1023px), (pointer: coarse) {
+  .jscene-stage,
+  .jscene-pin {
+    display: none !important;
+  }
+
+  html.jscene-on .jscene > .page-head::before {
+    display: none;
+  }
+}

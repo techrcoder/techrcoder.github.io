@@ -7,7 +7,7 @@ url: "https://techrcoder.github.io"
 theme: null
 
 # Shared values used by the layouts and pages.
-style_version: "20261210b"
+style_version: "20261212g"
 resume_url: "/assets/documents/Rohan%20Patel%20Resume.pdf?v=20261110"
 default_og_image: "/assets/images/rohan_Headshot4.jpg"
 
@@ -59,3 +59,9 @@ exclude:
   - vendor
   - .vscode
   - scripts
+  # Theme lab files: only the lab overlay (_config.lab.yml) builds them.
+  - styles/themes
+  # Build outputs: never watch them, so two dev servers cannot trigger each other.
+  - _site
+  - _site-lab
+  - .jekyll-cache

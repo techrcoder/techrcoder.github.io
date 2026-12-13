@@ -1,0 +1,56 @@
+/* ============================================================
+   FIGURE: the base of every 3D stage (assets/js/figure.js).
+   Loaded only on pages whose front matter lists it:
+   scenes: ["figure"]. See DESIGN.md, "3D scenes".
+
+   <div class="figure-stage">            sized and placed by the page's own CSS
+     <canvas class="figure-canvas" data-figure="camera" aria-label="..."></canvas>
+   </div>
+
+   The stage is empty until the script has mounted the canvas
+   (.is-live), so without JavaScript the page lays out as plain
+   text. Colors are drawn from the tokens by the script.
+   ============================================================ */
+
+.figure-stage {
+  position: relative;
+}
+
+.figure-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y pinch-zoom;        /* vertical swipes scroll the page; sideways drags turn the figure */
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* No script, or the script could not start: no empty box. */
+.figure-stage:not(.is-live) .figure-canvas {
+  display: none;
+}
+
+/* A figure the reader cannot turn lets clicks and text selection through. */
+.figure-canvas:not(.is-interactive) {
+  pointer-events: none;
+}
+
+.figure-canvas.is-interactive {
+  cursor: grab;
+}
+
+.figure-canvas.is-interactive.is-dragging {
+  cursor: grabbing;
+}
+
+.figure-canvas:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -4px;
+}
+
+@media print {
+  .figure-stage {
+    display: none;
+  }
+}

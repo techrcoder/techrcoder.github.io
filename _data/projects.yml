@@ -1,4 +1,8 @@
-# Projects page. Index labels (PRJ / 01) and the "N entries" note are automatic.
+# Projects page, in three groups: Apps (featured + grid entries with group: apps),
+# AI & automation (the `ai` block), Side projects (grid entries with group: side).
+# Index labels (PRJ / 01) and the "N entries" notes are automatic. Status is optional.
+# band = the project's span on the Experience timeline band (fields at the top of
+# _data/experience.yml). A project without `band` is not drawn there.
 featured:
   url: "/detail-views/assisty.html"
   status: "Beta Release"
@@ -8,6 +12,7 @@ featured:
   text: "An ML-powered organization and productivity app for iPhone, iPad, and Mac. Built in SwiftUI, it combined natural-language processing and regression to learn how users planned their days. The beta reached 1,000 users. Iterations cut the crash rate by 85% and lifted daily task completion by 12%."
   stack: "Swift · Create ML · PyTorch"
   date: "Started 2022 · Beta 2024"
+  band: {start: "2022-01", end: "2024-12", soft_start: 12, soft_end: 12, slot: 1, lanes: ["tech"]}
   image:
     src: "/assets/images/Assisty-ss.png"
     width: 1179
@@ -19,7 +24,8 @@ featured:
     height: 1024
     alt: "Assisty app icon"
 grid:
-  - url: "/detail-views/read-rack.html"
+  - group: apps
+    url: "/detail-views/read-rack.html"
     image:
       src: "/assets/images/ReadRack-ss.jpg"
       width: 1284
@@ -29,9 +35,39 @@ grid:
     status_color: "green"
     title: "Read-Rack"
     text: "An entirely vibe-coded reading-list and progress tracker for iOS, built with ChatGPT and Cursor in May 2025: idea to App Store in eight days."
+    icon:
+      src: "/assets/images/ReadRackIcon.png"
+      width: 512
+      height: 512
+      alt: "Read-Rack app icon"
     tags: ["iOS", "Vibe-Coded"]
     date: "May 2025"
-  - status: "Live"
+    band: {start: "2025-05", end: "2025-05", slot: 1}
+  - group: apps
+    title: "Texty+"
+    text: "A dataset studio for Apple's Create ML. You label text, split it and train a preview text classifier right on the Mac. It is on the App Store, with a 3.0 rebuild underway."
+    status: "Shipped"
+    status_color: "green"
+    tags: ["iOS", "macOS", "Create ML"]
+  - group: apps
+    title: "Aritho"
+    demo: "aritho"
+    text: "A mental math trainer for banking recruiting, with timed daily reps on the multiplication, division and percentages that come up in interviews."
+    tags: ["SwiftUI", "iPhone · iPad · Mac"]
+  - group: apps
+    title: "Convicty"
+    text: "A market conviction journal. It keeps dated notes on what I think the market is doing and why, with a timeline per ticker so I can see how a view held up."
+    tags: ["SwiftUI", "Claude"]
+  - group: apps
+    title: "Call Agent"
+    text: "A Mac copilot for calls. It transcribes on the Mac, shows short cues from my interview playbook while I talk, and drafts the summary and thank-you note afterward."
+    tags: ["macOS", "Python"]
+  - group: apps
+    title: "Lintera"
+    text: "A Mac app that turns a vague request into a well-engineered prompt before it goes to an AI model."
+    tags: ["macOS", "Prompting"]
+  - group: side
+    status: "Live"
     status_color: "green"
     title: "This Website"
     text: "Designed and built by hand, with no template. It runs on Jekyll and GitHub Pages, so each Journal entry is one file and every page shares the same nav and design system."
@@ -41,17 +77,40 @@ grid:
       text: "Source"
       url: "https://github.com/techrcoder/techrcoder.github.io"
     delay: 1
-  - status: "Research"
+  - group: side
+    status: "Research"
     status_color: "gold"
     title: "CERN Beamline for Schools"
     text: "Led a team of nine students on a proposal to CERN's Beamline for Schools competition, studying microplastics and their electric double layers on the T9 beamline electron beam."
     tags: ["Physics", "Team Lead"]
     date: "Jan–Apr 2024"
+    band: {start: "2024-01", end: "2024-04", slot: 2, lanes: ["other"]}
     delay: 2
-  - status: "Prototype"
+  - group: side
+    status: "Prototype"
     status_color: "gold"
     title: "RotoPower"
     text: "Built during a Duke University summer bioengineering course: an affordable bike-mounted power generator with a custom dynamo compartment and an energy-storage algorithm written in Python on a Raspberry Pi. Won the Most Impressive Engineering Award and a Design Visionary Certificate."
     tags: ["Python", "Raspberry Pi"]
     date: "Jun 2022"
+    band: {start: "2022-06", end: "2022-06", slot: 0}
     delay: 3
+
+# AI & automation: one large section on the Projects page, and one row on Home's Building chapter.
+ai:
+  intro: "This started as a way to give Claude and ChatGPT the context to actually help me, and it grew into the biggest thing I have built."
+  parts:
+    - title: "Second brain"
+      text: "Notes, people, projects and decisions kept as files that Claude and ChatGPT both read, so either one starts with the context it needs."
+    - title: "Macy"
+      text: "A local MCP server. One menu bar app gives every Claude surface typed, permission-aware access to my Mac and to my other apps."
+    - title: "Notchy"
+      text: "Notchy shows the one thing that needs me now in the Mac's notch, and nothing otherwise."
+    - title: "Tracky"
+      text: "Tracky records what I work on and writes a short daily review."
+    - title: "Eldridge"
+      text: "At Eldridge Acre Partners I build agentic deal sourcing and pipeline tools, and I mapped more than 3,000 historical models for AI-assisted search."
+      url: "/experience.html"
+    - title: "Capstone"
+      text: "At Capstone I built Python checks for eight risk metrics and turned a multi-day month-end reconciliation into an automated daily check."
+      url: "/detail-views/capstone.html"

@@ -1,0 +1,300 @@
+/* Mini OS apps: Contact, Terminal, Photos, Aritho demo. Scoped to OS mode. */
+
+html.os-on {
+  --osa-font: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --osa-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --osa-text: #1d1d1f;
+  --osa-dim: #6e6e73;
+  --osa-surface: #f5f5f7;
+  --osa-line: rgba(0, 0, 0, 0.1);
+  --osa-accent: #0a64e8;
+  --osa-good: #1f9d4d;
+  --osa-bad: #d92d20;
+}
+@media (prefers-color-scheme: dark) {
+  html.os-on {
+    --osa-text: #f5f5f7;
+    --osa-dim: #a1a1a6;
+    --osa-surface: #2a2a2e;
+    --osa-line: rgba(255, 255, 255, 0.14);
+    --osa-accent: #4c93ff;
+    --osa-good: #4cd07d;
+    --osa-bad: #ff6b60;
+  }
+}
+
+/* ---------- Contact ---------- */
+html.os-on .os-contact {
+  font-family: var(--osa-font);
+  color: var(--osa-text);
+  padding: 22px 22px 24px;
+}
+html.os-on .os-contact-heading {
+  margin: 0 0 6px;
+  font-family: var(--osa-font);
+  color: var(--osa-text);
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+html.os-on .os-contact-text {
+  margin: 0 0 18px;
+  color: var(--osa-dim);
+  font-size: 14px;
+  line-height: 1.45;
+}
+html.os-on .os-contact-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+html.os-on .os-contact-tile {
+  --tile: #5b6472;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--tile);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+html.os-on .os-contact-tile[data-key="email"] { --tile: #2f7bf0; }
+html.os-on .os-contact-tile[data-key="linkedin"] { --tile: #0a78b5; }
+html.os-on .os-contact-tile[data-key="github"] { --tile: #3b3f47; }
+html.os-on .os-contact-tile[data-key="instagram"] { --tile: #d6409f; background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af); }
+html.os-on .os-contact-tile:hover { transform: translateY(-1px); filter: brightness(1.07); }
+html.os-on .os-contact-tile:focus-visible { outline: 2px solid var(--osa-accent); outline-offset: 2px; }
+html.os-on .os-contact-tile .os-icon-glyph {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+html.os-on .os-contact-tile .os-icon-glyph svg { width: 26px; height: 26px; }
+html.os-on .os-contact-label { display: flex; flex-direction: column; min-width: 0; }
+html.os-on .os-contact-name { font-size: 15px; font-weight: 600; }
+html.os-on .os-contact-handle {
+  font-size: 12px;
+  opacity: 0.85;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Terminal (always dark) ---------- */
+html.os-on .os-term {
+  box-sizing: border-box;
+  min-height: 100%;
+  padding: 12px 14px 16px;
+  background: #16171a;
+  color: #e6e6e6;
+  font-family: var(--osa-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: text;
+}
+html.os-on .os-term-line { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.5em; }
+html.os-on .os-term-prompt { color: #6ee787; white-space: pre; }
+html.os-on .os-term-label { color: #79b8ff; font-weight: 600; }
+html.os-on .os-term-dim { color: #8b8f98; }
+html.os-on .os-term-form { display: flex; margin: 0; }
+html.os-on .os-term-form[hidden] { display: none; }
+html.os-on .os-term-input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  caret-color: #6ee787;
+  outline: none;
+  border-radius: 3px;
+}
+html.os-on .os-term-input:focus-visible { outline: 1px solid rgba(110, 231, 135, 0.6); outline-offset: 2px; }
+
+/* ---------- Photos ---------- */
+html.os-on .os-photos {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  height: 100%;
+  min-height: 0;
+  font-family: var(--osa-font);
+  color: var(--osa-text);
+  outline: none;
+}
+html.os-on .os-photos-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 8px;
+  background: var(--osa-surface);
+  border-right: 1px solid var(--osa-line);
+  overflow-y: auto;
+}
+html.os-on .os-photos-side-heading {
+  margin: 0 0 4px;
+  padding: 0 8px;
+  font: 600 11px/1.6 var(--osa-font);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--osa-dim);
+}
+html.os-on .os-photos-side-spacer { flex: 1; }
+html.os-on .os-photos-album {
+  appearance: none;
+  width: 100%;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--osa-text);
+  font: 400 13px/1.3 var(--osa-font);
+  text-align: left;
+  cursor: default;
+}
+html.os-on .os-photos-album:hover { background: rgba(128, 128, 128, 0.14); }
+html.os-on .os-photos-album[aria-current="true"] { background: rgba(10, 100, 232, 0.16); color: var(--osa-accent); font-weight: 600; }
+html.os-on .os-photos-album:focus-visible,
+html.os-on .os-photos-more:focus-visible,
+html.os-on .os-photos-btn:focus-visible { outline: 2px solid var(--osa-accent); outline-offset: 2px; }
+html.os-on .os-photos-more {
+  padding: 5px 8px;
+  color: var(--osa-accent);
+  font-size: 13px;
+  text-decoration: none;
+}
+html.os-on .os-photos-more:hover { text-decoration: underline; }
+html.os-on .os-photos-main { min-width: 0; min-height: 0; padding: 14px; overflow-y: auto; }
+html.os-on .os-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 8px;
+}
+html.os-on .os-photos-grid[hidden],
+html.os-on .os-photos-viewer[hidden],
+html.os-on .os-photos-caption[hidden] { display: none; }
+html.os-on .os-photos-thumb {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--osa-surface);
+  cursor: pointer;
+}
+html.os-on .os-photos-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+html.os-on .os-photos-thumb:hover img { transform: scale(1.04); }
+html.os-on .os-photos-thumb:focus-visible { outline: 2px solid var(--osa-accent); outline-offset: 2px; }
+html.os-on .os-photos-btn {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--osa-line);
+  border-radius: 8px;
+  background: var(--osa-surface);
+  color: var(--osa-text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+html.os-on .os-photos-btn:hover { background: var(--osa-accent); border-color: var(--osa-accent); color: #fff; }
+html.os-on .os-photos-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+html.os-on .os-photos-spacer { flex: 1; }
+html.os-on .os-photos-count { font-size: 12px; color: var(--osa-dim); font-variant-numeric: tabular-nums; }
+html.os-on .os-photos-stage {
+  display: grid;
+  place-items: center;
+  background: var(--osa-surface);
+  border-radius: 10px;
+  padding: 8px;
+}
+html.os-on .os-photos-big {
+  display: block;
+  max-width: 100%;
+  max-height: 340px;
+  border-radius: 6px;
+  object-fit: contain;
+}
+html.os-on .os-photos-caption { margin: 10px 2px 0; color: var(--osa-text); font-size: 14px; line-height: 1.4; }
+html.os-on .os-photos-empty { color: var(--osa-dim); font-size: 14px; }
+
+/* ---------- Aritho demo ---------- */
+html.os-on .os-aritho {
+  box-sizing: border-box;
+  font-family: var(--osa-font);
+  color: var(--osa-text);
+  background: var(--osa-surface);
+  border: 1px solid var(--osa-line);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+html.os-on .os-aritho-title { margin: 0 0 6px; color: var(--osa-text); font-size: 18px; font-weight: 650; }
+html.os-on .os-aritho-hint { margin: 0 0 14px; color: var(--osa-dim); font-size: 13px; line-height: 1.45; }
+html.os-on .os-aritho-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--osa-dim);
+  font-variant-numeric: tabular-nums;
+}
+html.os-on .os-aritho-q {
+  margin: 14px 0;
+  color: var(--osa-text);
+  font-size: 30px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+html.os-on .os-aritho-form { display: flex; justify-content: center; gap: 8px; margin: 0; }
+html.os-on .os-aritho-input {
+  width: 9em;
+  padding: 8px 10px;
+  border: 1px solid var(--osa-line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--osa-text);
+  font: inherit;
+  font-size: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+html.os-on .os-aritho-input:focus-visible { outline: 2px solid var(--osa-accent); outline-offset: 1px; border-radius: 8px; }
+html.os-on .os-aritho-btn {
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--osa-accent);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+html.os-on .os-aritho-btn:hover { filter: brightness(1.1); }
+html.os-on .os-aritho-btn:focus-visible { outline: 2px solid var(--osa-text); outline-offset: 2px; }
+html.os-on .os-aritho-fb { color: var(--osa-text); min-height: 1.4em; margin: 12px 0 0; font-size: 14px; font-weight: 600; }
+html.os-on .os-aritho-fb[data-state="right"] { color: var(--osa-good); }
+html.os-on .os-aritho-fb[data-state="wrong"] { color: var(--osa-bad); }
+
+@media (prefers-reduced-motion: reduce) {
+  html.os-on .os-contact-tile,
+  html.os-on .os-photos-thumb img { transition: none; }
+}

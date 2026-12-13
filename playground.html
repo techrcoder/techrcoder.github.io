@@ -1,0 +1,151 @@
+---
+layout: "default"
+title: "Playground"
+description: "Playground: one dotted figure in twenty forms from Rohan Patel's work, and a globe of Los Angeles, Paris and New York."
+lastmod: "2026-12-12"
+scenes: ["figure", "globe"]
+styles: ["/styles/playground.css?v=20261211a"]
+scripts: ["/assets/data/pct-elev.js", "/assets/js/playground.js?v=20261211a"]
+---
+{% comment %}
+  Every form of the figure at full size (assets/js/figure.js, with the picker wired by
+  assets/js/playground.js on [data-playground]) and the Three cities globe
+  (assets/js/globe.js, on [data-globe]). Not in the main nav: the footer links here.
+  Every label comes from _data (forms.yml, cities.yml, experience.yml, timeline.yml,
+  photos.yml); the canvases only draw.
+{% endcomment %}
+{% assign cities = site.data.cities %}
+{% assign roles = site.data.experience.roles %}
+
+    <!-- ═══════════════ PAGE HEAD ═══════════════ -->
+    <div class="container-wide">
+      <header class="page-head">
+        <p class="mono-label">{{ site.data.forms.size }} forms · {{ cities.size }} cities</p>
+        <h1>Playground</h1>
+      </header>
+    </div>
+
+    <!-- ═══════════════ ONE OBJECT, MANY FORMS ═══════════════ -->
+    <section class="pg-section" aria-labelledby="pg-forms-title">
+      <div class="container-wide">
+        <header class="section-head">
+          <span class="section-index">01</span>
+          <h2 class="section-title" id="pg-forms-title">One object, many forms</h2>
+          <span class="section-note">{{ site.data.forms.size }} forms</span>
+        </header>
+
+        <div class="pg" data-playground>
+          <div class="pg-stage">
+            <canvas class="pg-canvas" tabindex="0" role="application"
+              aria-label="3D figure of dots" aria-describedby="pg-help"></canvas>
+            <p class="pg-help mono-label" id="pg-help">
+              <span>Drag to turn</span><span>Throw to spin</span><span class="pg-help-keys">Arrow keys</span>
+            </p>
+            <div class="pg-hud">
+              {% for f in site.data.forms %}
+              <p class="pg-caption" data-pg-caption="{{ f.slug }}" data-name="{{ f.label }}"{% unless forloop.first %} hidden{% endunless %}>
+                <span class="pg-caption-index">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }} / {{ forloop.length }}</span>
+                <span class="pg-caption-name">{{ f.label }}</span>
+                <a href="{{ f.href }}">{{ f.link }} <span aria-hidden="true">↗</span></a>
+              </p>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="pg-picker" role="group" aria-label="Forms">
+            {% for f in site.data.forms %}<button type="button" class="pg-form" data-pg-form="{{ f.slug }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ f.label }}</button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ THREE CITIES ═══════════════ -->
+    <section class="pg-section" aria-labelledby="pg-cities-title">
+      <div class="container-wide">
+        <header class="section-head">
+          <span class="section-index">02</span>
+          <h2 class="section-title" id="pg-cities-title">Three cities</h2>
+          <span class="section-note">{% for c in cities %}{{ c.name }}{% unless forloop.last %} · {% endunless %}{% endfor %}</span>
+        </header>
+
+        <div class="tc" id="tc" data-globe>
+          <!-- ═══════════════ GLOBE ═══════════════ -->
+          {% include globe-stage.html controls="tc-city-" %}
+
+          <div class="tc-body">
+
+            <!-- ═══════════════ CITY PANEL ═══════════════ -->
+            <section class="tc-panel" id="tc-panel" aria-label="What happened in each city">
+              <div class="tc-files">
+                {% for c in cities %}
+                <article class="tc-file" id="tc-city-{{ c.slug }}" data-city="{{ c.slug }}">
+                  <header class="tc-file-head">
+                    <h3>{{ c.name }}</h3>
+                    <p class="mono-label">Local time <span class="tc-file-time" data-tc-time="{{ c.tz }}" data-tc-day></span></p>
+                  </header>
+                  <ul class="tc-items">
+                    {% for r in roles %}{% if r.loc == c.name %}
+                    {% assign first_tag = r.tags | first %}{% include desk.html tag=first_tag %}
+                    <li class="tc-item"{% if desk_name %} data-desk="{{ desk_name }}"{% endif %}>
+                      <p class="tc-item-meta"><span class="tc-item-kind">Role</span><span>{{ r.year }} · {{ r.range }}</span></p>
+                      <div class="tc-item-body">
+                        <h4><a href="{% if r.url %}{{ r.url }}{% elsif r.id %}/experience.html#{{ r.id }}{% else %}/experience.html{% endif %}">{{ r.title }}</a></h4>
+                        <p class="tc-item-org">{{ r.org }}</p>
+                        {% if r.print %}<p class="tc-print"><span class="tc-print-value">{{ r.print.value }}</span> <span class="tc-print-key">{{ r.print.key }}</span></p>{% endif %}
+                      </div>
+                    </li>
+                    {% endif %}{% endfor %}
+                    {% if c.school %}{% for ed in site.data.experience.education %}{% if ed.title == c.school %}
+                    <li class="tc-item" data-desk="{{ site.data.desks.education }}">
+                      <p class="tc-item-meta"><span class="tc-item-kind">Education</span><span>{{ ed.date }}</span></p>
+                      <div class="tc-item-body">
+                        <h4><a href="/experience.html#education">{{ ed.title }}</a></h4>
+                        <p class="tc-item-org">{{ ed.degree }}</p>
+                        {% for s in ed.stats %}<p class="tc-print"><span class="tc-print-value">{{ s.value }}</span> <span class="tc-print-key">{{ s.key }}</span></p>{% endfor %}
+                      </div>
+                    </li>
+                    {% endif %}{% endfor %}{% endif %}
+                    {% for l in site.data.experience.leadership %}{% if l.org contains c.name %}
+                    <li class="tc-item" data-desk="{{ site.data.desks.personal }}">
+                      <p class="tc-item-meta"><span class="tc-item-kind">Leadership</span><span>{{ l.date }}</span></p>
+                      <div class="tc-item-body">
+                        <h4><a href="/experience.html{% if l.id %}#{{ l.id }}{% endif %}">{{ l.title }}</a></h4>
+                        <p class="tc-item-org">{{ l.org }}</p>
+                      </div>
+                    </li>
+                    {% endif %}{% endfor %}
+                    {% for e in site.data.timeline %}{% if e.loc == c.name and e.kind == "expand" %}
+                    {% assign same_role = roles | where: "loc", c.name | where: "org", e.org %}
+                    {% if same_role.size == 0 %}
+                    <li class="tc-item"{% if e.desk %} data-desk="{{ e.desk }}"{% endif %}>
+                      <p class="tc-item-meta"><span class="tc-item-kind">{% if e.photos %}Photographs{% else %}Also{% endif %}</span><span>{{ e.year }} · {{ e.range }}</span></p>
+                      <div class="tc-item-body">
+                        <h4>{% assign first_link = e.links | first %}{% if first_link %}<a href="{{ first_link.url }}">{{ e.title }}</a>{% else %}{{ e.title }}{% endif %}</h4>
+                        <p class="tc-item-org">{{ e.org }}</p>
+                        {% if e.photos %}
+                        <div class="tc-thumbs">
+                          {% for id in e.photos %}
+                          {% assign ph = site.data.photos.paris | where: "id", id | first %}
+                          {% if ph %}
+                          <a href="/photography.html#paris-photo-{{ ph.id }}">
+                            <img src="/photography-assets/gallery/{{ ph.stem }}-480.webp{% if ph.bust %}?v={{ site.data.photos.bust_version }}{% endif %}"
+                              width="480" height="{{ ph.height | times: 480 | divided_by: ph.width }}" loading="lazy" decoding="async" alt="{{ ph.alt }}">
+                          </a>
+                          {% endif %}
+                          {% endfor %}
+                        </div>
+                        {% endif %}
+                      </div>
+                    </li>
+                    {% endif %}
+                    {% endif %}{% endfor %}
+                  </ul>
+                </article>
+                {% endfor %}
+              </div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+    </section>

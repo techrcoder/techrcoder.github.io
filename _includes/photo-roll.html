@@ -1,0 +1,26 @@
+{% comment %}
+  One trip roll on the Photography page (one row by default, "Show all" expands it; see
+  assets/js/photo-rolls.js). Params: key (list in _data/photos.yml), title, date, offset
+  (frames shown before this roll, for the running "Fig. NN" captions).
+{% endcomment %}
+{% assign roll = site.data.photos[include.key] %}
+        <section class="photo-roll" data-collapsible id="{{ include.key }}-photo-walk" aria-labelledby="{{ include.key }}-roll-title">
+          <header class="gallery-meta reveal">
+            <h2 id="{{ include.key }}-roll-title">{{ include.title }}</h2>
+            <span class="mono-label">{{ include.date }} · {{ roll.size }} Frames</span>
+          </header>
+
+          <div class="jigsaw-gallery">
+            {% for p in roll %}
+            {% assign fig = forloop.index | plus: include.offset %}
+            <figure class="jigsaw-item{% if p.classes %} {{ p.classes }}{% endif %}">
+                <img loading="lazy" decoding="async" width="{{ p.width }}" height="{{ p.height }}"
+                  src="/photography-assets/gallery/{{ p.stem }}-{{ p.widths | last }}.webp"
+                  srcset="{% for w in p.widths %}/photography-assets/gallery/{{ p.stem }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}"
+                  sizes="{{ site.data.photos.sizes[p.sizes] }}"
+                  alt="{{ p.alt }}">
+              <figcaption class="jigsaw-caption">Fig. {% if fig < 10 %}0{% endif %}{{ fig }}</figcaption>
+            </figure>
+            {% endfor %}
+          </div>
+        </section>

@@ -1,0 +1,855 @@
+/* ============================================================
+   EXPERIENCE TIMELINE BAND
+   Loaded only by experience.html (front matter `styles`).
+   Markup: _includes/xp-band.html, xp-band-span.html, xp-strip.html.
+   Script: assets/js/band.js. See DESIGN.md, "Experience timeline band".
+
+   <nav class="xp-band" style="--n:60">            months on the axis
+     <div class="xp-band-key">…</div>              lane names with swatches
+     <div class="xp-band-plot">
+       <div class="xp-band-axis">…</div>           year numerals and gridlines
+       <div class="xp-lane" data-lane="finance">   finance | tech | other
+         <ol><li><a class="xp-span" style="--a:53;--b:56;--slot:0">
+           <span class="xp-span-bar"><i class="xp-soft"></i><i></i></span>
+           <span class="xp-span-label">Capstone</span>
+           <span class="xp-sr xp-span-name">…</span></a></li></ol>
+       </div>
+       <div class="xp-lane" data-lane="tech">
+         <ol>…</ol>
+         <span class="xp-touch" style="--a:41;--b:43"></span>   a finance role's echo
+       </div>
+       <span class="xp-band-lit"></span>           the lit months, through all lanes
+     </div>
+     <a class="xp-band-readout">…</a>              the lit entry in words, under its months
+   </nav>
+
+   A bar sits at --a / --n of the plot's width and is (--b - --a) / --n wide. Lanes differ by
+   position, name and weight, not by colour alone: Finance tall solid red, Tech solid ink,
+   the third lane thin grey. Months whose source is not exact are lighter (.xp-soft). A
+   finance role that also has a tech tag gets a hollow echo over the same months in the
+   Tech lane (.xp-touch). Red is only ever a finance role.
+
+   Base rules are the compact band: phones, tablets and print. The desktop band, with the
+   lane-name column and the labels, starts at 900px. Everything works without the script;
+   the script adds .is-lit, .is-rest, .is-band-lit and, with a canvas of dots drawn, .is-live.
+   ============================================================ */
+
+/* Visually hidden, still read by screen readers. */
+.xp-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------
+   FRAME
+   ------------------------------------------------------------ */
+.xp-band {
+  --xb-axis: 16px;                 /* height of the year row */
+  --xb-gap: 8px;                   /* between lanes */
+  --xb-first-gap: 8px;             /* between the year row and the first lane */
+  position: relative;
+  padding-block: var(--space-3) var(--space-2);
+  border-top: 1px solid var(--hairline-strong);
+  border-bottom: 1px solid var(--hairline);
+  overflow: clip;                  /* dots on the move never widen the page */
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;            /* 11px */
+  line-height: 14px;
+  letter-spacing: var(--tracking-mono);
+  text-transform: uppercase;
+}
+
+/* Lane styles. Set on anything that carries data-lane: lanes, lane names, strips, the lit
+   months, the readout. --xb-lift and --xb-rest are how far the canvas raises a lit bar and
+   the resting current role (even numbers, so labels move by whole pixels); a lane's rows
+   are at least that far apart. */
+[data-lane="finance"] {
+  --xb-ink: var(--red);
+  --xb-fill: var(--red);
+  --xb-slots: 1;
+  --xb-slot-h: 14px;
+  --xb-slot-gap: 0px;
+  --xb-lift: 6px;
+  --xb-rest: 4px;
+}
+
+[data-lane="tech"] {
+  --xb-ink: var(--paper);
+  --xb-fill: var(--paper);
+  --xb-slots: 2;
+  --xb-slot-h: 10px;
+  --xb-slot-gap: 4px;
+  --xb-lift: 4px;
+  --xb-rest: 4px;
+}
+
+[data-lane="other"] {
+  --xb-ink: var(--paper-dim);
+  --xb-fill: transparent;
+  --xb-slots: 4;
+  --xb-slot-h: 6px;
+  --xb-slot-gap: 4px;
+  --xb-lift: 4px;
+  --xb-rest: 4px;
+}
+
+@supports (background: color-mix(in srgb, red 50%, transparent)) {
+  [data-lane="other"] {
+    --xb-fill: color-mix(in srgb, var(--paper-dim) 50%, transparent);
+  }
+}
+
+.xp-band [data-lane] {
+  --xb-pad-top: 0px;               /* room for a label line above the bars (desktop) */
+  --xb-pad-bottom: 0px;            /* and below the baseline */
+  --xb-lane-h: calc(var(--xb-pad-top) + var(--xb-slots) * var(--xb-slot-h) + (var(--xb-slots) - 1) * var(--xb-slot-gap) + 1px + var(--xb-pad-bottom));
+}
+
+/* ------------------------------------------------------------
+   KEY: lane names with swatches. A row above the plot here,
+   a column beside the lanes on desktop.
+   ------------------------------------------------------------ */
+.xp-band-key {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+  min-height: 20px;
+  color: var(--paper);
+  letter-spacing: 0.06em;          /* all three names on one line from 375px */
+}
+
+.xp-lane-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.xp-swatch {
+  flex: none;
+  width: 14px;
+  height: 10px;
+  border: 1px solid var(--xb-ink);
+  background: var(--xb-fill);
+}
+
+.xp-lane-name[data-lane="tech"] .xp-swatch {
+  height: 8px;
+}
+
+.xp-lane-name[data-lane="other"] .xp-swatch {
+  height: 6px;
+}
+
+/* ------------------------------------------------------------
+   PLOT
+   ------------------------------------------------------------ */
+.xp-band-plot {
+  position: relative;
+  padding-top: var(--xb-axis);
+  touch-action: pan-y;             /* swipes scroll the page; a sideways scrub selects */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.xp-band-axis {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.xp-band-year {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--a) / var(--n) * 100%);
+  padding-left: 4px;
+  border-left: 1px solid var(--hairline);
+  line-height: var(--xb-axis);
+  letter-spacing: 0.04em;
+  color: var(--paper-faint);
+}
+
+.xp-lane {
+  position: relative;
+  z-index: 1;
+  height: var(--xb-lane-h);
+  margin-top: var(--xb-gap);
+}
+
+.xp-band-axis + .xp-lane {
+  margin-top: var(--xb-first-gap);
+}
+
+/* The baseline the bars stand on. */
+.xp-lane::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--xb-pad-bottom);
+  height: 1px;
+  background: var(--hairline-strong);
+}
+
+.xp-lane ol {
+  list-style: none;
+  position: absolute;
+  inset: 0;
+}
+
+/* ------------------------------------------------------------
+   SPANS
+   ------------------------------------------------------------ */
+.xp-span {
+  position: absolute;
+  left: calc(var(--a) / var(--n) * 100%);
+  width: max(6px, calc((var(--b) - var(--a)) / var(--n) * 100% - 2px));
+  bottom: calc(var(--xb-pad-bottom) + 1px + var(--slot) * (var(--xb-slot-h) + var(--xb-slot-gap)));
+  height: var(--xb-slot-h);
+  color: var(--paper);
+}
+
+.xp-span.is-open-end {
+  width: calc((var(--b) - var(--a)) / var(--n) * 100%);
+}
+
+/* A taller target than the bar: 24px where the lane has one row, the row's pitch otherwise.
+   It stays put when the canvas lifts the bar, so a lit bar never slips from under the pointer. */
+.xp-span::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--xb-slot-gap) / -2) 0;
+}
+
+.xp-lane[data-lane="finance"] .xp-span::after {
+  inset: calc((var(--xb-slot-h) - 24px) / 2) 0;
+}
+
+.xp-span-bar {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+/* The bar is one to three parts, sized in months: soft, solid, soft. */
+.xp-span-bar i {
+  flex: var(--m, 1) 1 0;
+  min-width: 0;
+  border-block: 1px solid var(--xb-ink);
+  background: var(--xb-fill);
+}
+
+.xp-span-bar i:first-child {
+  border-left: 1px solid var(--xb-ink);
+}
+
+.xp-span-bar i:last-child {
+  border-right: 1px solid var(--xb-ink);
+}
+
+/* Open start: flush with the left edge, no cap. Open end: no cap. */
+.xp-span.is-open-start .xp-span-bar i:first-child {
+  border-left: 0;
+}
+
+.xp-span.is-open-end .xp-span-bar i:last-child {
+  border-right: 0;
+}
+
+/* Soft months, where the source is not month-exact: the same bar at a third of its ink,
+   inside the same outline. (Fine stripes where color-mix is missing.) */
+.xp-span-bar i.xp-soft {
+  background: repeating-linear-gradient(135deg, var(--xb-ink) 0, var(--xb-ink) 1px, transparent 1px, transparent 3px);
+  background: color-mix(in srgb, var(--xb-ink) 34%, transparent);
+}
+
+.xp-lane[data-lane="other"] .xp-span-bar i.xp-soft {
+  background: none;
+  border-block-style: dashed;
+}
+
+.xp-span-label {
+  display: none;
+}
+
+/* A finance role's echo on the Tech lane: the same months, hollow and lighter. Not a link:
+   the bar on its own lane is. It lights with its bar. */
+.xp-touch {
+  position: absolute;
+  left: calc(var(--a) / var(--n) * 100%);
+  width: max(6px, calc((var(--b) - var(--a)) / var(--n) * 100% - 2px));
+  bottom: calc(var(--xb-pad-bottom) + 1px);
+  height: var(--xb-slot-h);
+  border: 1px solid var(--xb-ink);
+  opacity: 0.6;
+}
+
+.xp-touch.is-open-end {
+  width: calc((var(--b) - var(--a)) / var(--n) * 100%);
+  border-right: 0;
+}
+
+/* ---- Lit: hover, keyboard focus, or the script's .is-lit. At rest the current role is
+   marked the same way (.is-rest, set in the markup and kept up by the script). ---- */
+.xp-span:hover .xp-span-bar,
+.xp-span.is-lit .xp-span-bar,
+.xp-span.is-rest .xp-span-bar,
+.xp-touch.is-lit,
+.xp-touch.is-rest {
+  outline: 1px solid var(--paper);
+  outline-offset: 1px;
+}
+
+.xp-touch.is-lit,
+.xp-touch.is-rest {
+  opacity: 1;
+}
+
+.xp-span:hover .xp-span-label,
+.xp-span.is-lit .xp-span-label,
+.xp-span.is-rest .xp-span-label,
+.xp-span:focus-visible .xp-span-label {
+  font-weight: 600;
+  color: var(--paper);
+}
+
+.xp-span:focus-visible {
+  outline: none;
+}
+
+.xp-span:focus-visible .xp-span-bar {
+  outline: 2px solid var(--paper);
+  outline-offset: 1px;
+}
+
+/* The lit months, drawn through all three lanes, with a foot in the lane's colour that the
+   readout hangs from. In the markup it marks the current role; the script moves it. */
+.xp-band-lit {
+  position: absolute;
+  top: var(--xb-axis);
+  bottom: 0;
+  left: calc(var(--a) / var(--n) * 100%);
+  width: calc((var(--b) - var(--a)) / var(--n) * 100%);
+  min-width: 6px;
+  background: var(--green-wash);
+  border-inline: 1px solid var(--hairline);
+  border-bottom: 2px solid var(--xb-ink);
+  pointer-events: none;
+}
+
+.xp-band-lit[hidden] {
+  display: none;
+}
+
+/* ------------------------------------------------------------
+   READOUT: the lit entry in words. A link to it; with no script
+   it names and links the current role.
+   ------------------------------------------------------------ */
+.xp-band-readout {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 48px;                /* three lines, so the band keeps its height as the text changes */
+  margin-top: var(--xb-gap);
+  line-height: 16px;
+  color: var(--paper);
+}
+
+.xp-band-readout::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 10px;
+  border: 1px solid var(--xb-ink);
+  background: var(--xb-fill);
+}
+
+.xp-band-readout-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.xp-band-readout:hover .xp-band-readout-text,
+.xp-band-readout:focus-visible .xp-band-readout-text {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------
+   CANVAS (assets/js/band.js): dots drawn over the plot. Once the
+   first frame is on screen the static fills step aside; labels,
+   links and the focus outline stay HTML.
+   ------------------------------------------------------------ */
+.xp-band-canvas {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: -12px;                      /* room for dots that spring past the plot's edge */
+  width: 100%;
+  height: calc(100% + 24px);
+  pointer-events: none;
+}
+
+.xp-band.is-live .xp-span-bar i,
+.xp-band.is-live .xp-span-bar i.xp-soft {
+  background: none;
+  border-color: transparent;
+}
+
+.xp-band.is-live .xp-touch {
+  border-color: transparent;
+}
+
+.xp-band.is-live .xp-lane::before {
+  background: none;
+}
+
+/* With the canvas the lift is the mark, so the hover outline goes. The bar's own box (no
+   text in it) rises with the dots, and with it the focus outline and the open-end ticks.
+   A label above a bar rises with it in whole pixels. Nothing with text is scaled, tilted
+   or blurred. */
+.xp-band.is-live .xp-span:hover .xp-span-bar,
+.xp-band.is-live .xp-span.is-lit .xp-span-bar,
+/* The open-end ticks wait for the bars to build in (.is-entered, from the script). */
+.xp-band.is-live .xp-span.is-open-end .xp-span-bar::after {
+  opacity: 0;
+}
+
+.xp-band.is-live.is-entered .xp-span.is-open-end .xp-span-bar::after {
+  opacity: 1;
+  transition: opacity 200ms linear;
+}
+
+.xp-band.is-live .xp-span.is-rest .xp-span-bar,
+.xp-band.is-live .xp-touch.is-lit,
+.xp-band.is-live .xp-touch.is-rest {
+  outline: none;
+}
+
+.xp-band.is-live .xp-span:focus-visible .xp-span-bar {
+  outline: 2px solid var(--paper);
+}
+
+.xp-band.is-live .xp-span-bar,
+.xp-band.is-live .xp-span-label {
+  transition: transform 120ms steps(2, end);
+}
+
+/* The open-end ticks wait for the bars to build in (.is-entered, from the script). */
+.xp-band.is-live .xp-span.is-open-end .xp-span-bar::after {
+  opacity: 0;
+}
+
+.xp-band.is-live.is-entered .xp-span.is-open-end .xp-span-bar::after {
+  opacity: 1;
+  transition: opacity 200ms linear;
+}
+
+.xp-band.is-live .xp-span.is-rest .xp-span-bar,
+.xp-band.is-live .xp-span.is-rest[data-line="top"] .xp-span-label {
+  transform: translateY(calc(-1 * var(--xb-rest)));
+}
+
+.xp-band.is-live .xp-span.is-lit .xp-span-bar,
+.xp-band.is-live .xp-span.is-lit[data-line="top"] .xp-span-label {
+  transform: translateY(calc(-1 * var(--xb-lift)));
+}
+
+/* Before the canvas takes over. An inline script in xp-band.html adds .is-waiting where a
+   canvas will be drawn, so the static bars do not flash before the dots build in. band.js
+   takes the class off; if it never runs, the bars come back by themselves. */
+.xp-band.is-waiting .xp-span-bar i,
+.xp-band.is-waiting .xp-span-bar::after,
+.xp-band.is-waiting .xp-touch,
+.xp-band.is-waiting .xp-lane::before {
+  opacity: 0;
+  animation: xp-band-wait 1ms linear 2500ms forwards;
+}
+
+@keyframes xp-band-wait {
+  to { opacity: 1; }
+}
+
+/* ------------------------------------------------------------
+   THE LIST: rows and cards the band links to. The same wash as
+   the lit months in the band.
+   ------------------------------------------------------------ */
+.xp-row.is-band-lit,
+a.xp-row.is-band-lit:hover {
+  background: var(--green-wash);
+  border-bottom-color: var(--hairline-strong);
+}
+
+.card.is-band-lit {
+  border-color: var(--hairline-strong);
+  background: var(--green-wash);
+}
+
+.xp-row[data-band]:target,
+.xp-row[data-band][tabindex]:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: -2px;
+}
+
+.card[data-band]:target {
+  outline: 2px solid var(--paper);
+  outline-offset: 0;
+}
+
+/* Strips: phones only, see below. */
+.xp-strip {
+  display: none;
+}
+
+/* ------------------------------------------------------------
+   DESKTOP: 900px and wider. Lane names in a column as wide as
+   the date column of the rows below (.xp-row: 12px padding and
+   132px), so the plot's left edge carries on down the list as
+   the rule beside the dates. Then the plot, and a 16px gutter
+   where open ends run on.
+   ------------------------------------------------------------ */
+@media screen and (min-width: 900px) {
+  body[data-page="experience"] .page-head {
+    padding-bottom: var(--space-5);
+  }
+
+  .xp-band {
+    --xb-axis: 20px;
+    --xb-gap: 10px;
+    --xb-first-gap: 8px;
+    display: grid;
+    grid-template-columns: calc(var(--space-3) + 132px) minmax(0, 1fr) 16px;
+    padding-block: var(--space-4) var(--space-2);
+  }
+
+  /* A 14px label line above the bars, 6px clear of them so a bar can rise under its
+     neighbour's label, and one below the baseline, 3px clear. */
+  .xp-band [data-lane="finance"] {
+    --xb-slot-h: 20px;
+    --xb-pad-top: 20px;
+    --xb-pad-bottom: 16px;
+  }
+
+  .xp-band [data-lane="tech"] {
+    --xb-slot-h: 16px;
+    --xb-slot-gap: 6px;
+    --xb-lift: 6px;
+    --xb-pad-top: 20px;
+    --xb-pad-bottom: 16px;
+  }
+
+  .xp-band [data-lane="other"] {
+    --xb-slot-h: 8px;
+  }
+
+  /* The key becomes the lane-name column: one name per lane, at the lane's height. */
+  .xp-band-key {
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    padding-top: var(--xb-axis);
+    letter-spacing: var(--tracking-mono);   /* as the labels in the plot */
+  }
+
+  .xp-lane-name {
+    height: var(--xb-lane-h);
+    margin-top: var(--xb-gap);
+  }
+
+  .xp-lane-name:first-child {
+    margin-top: var(--xb-first-gap);
+  }
+
+  .xp-lane-name > span > span {
+    display: block;
+  }
+
+  .xp-lane-name .xp-key-dot {
+    display: none;
+  }
+
+  .xp-swatch {
+    width: 16px;
+    height: 12px;
+  }
+
+  .xp-lane-name[data-lane="tech"] .xp-swatch {
+    height: 10px;
+  }
+
+  .xp-band-plot {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  /* The readout is the caption of the lit bar: one line that starts under the bar's first
+     month or, where that leaves too little room, ends under its last (data-align, set in
+     Liquid for the current role and by the script after that). A name too long for either
+     runs full width on two lines ("fill"), so two lines are always kept free. */
+  .xp-band-readout {
+    grid-column: 2;
+    grid-row: 2;
+    align-items: flex-start;
+    min-height: 40px;
+    margin-top: 6px;
+    padding-left: calc(var(--a, 0) / var(--n) * 100%);
+    line-height: 20px;
+  }
+
+  .xp-band-readout[data-align="end"] {
+    justify-content: flex-end;
+    padding-left: 0;
+    padding-right: calc((var(--n) - var(--b, var(--n))) / var(--n) * 100%);
+  }
+
+  .xp-band-readout[data-align="fill"] {
+    padding-left: 0;
+  }
+
+  .xp-band-readout::before {
+    width: 16px;
+    height: 12px;
+    margin-top: 4px;
+  }
+
+  .xp-band-readout-text {
+    display: block;
+    min-width: 0;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .xp-band-readout[data-align="fill"] .xp-band-readout-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    white-space: normal;
+  }
+
+  /* Labels: one line above the bars or one below the baseline (data-line), set in Liquid. */
+  .xp-span-label {
+    display: block;
+    position: absolute;
+    left: 0;
+    white-space: nowrap;
+  }
+
+  .xp-span[data-line="top"] .xp-span-label {
+    bottom: calc(100% + 6px);
+  }
+
+  .xp-span[data-line="bottom"] .xp-span-label {
+    top: calc(100% + 4px);       /* past the 1px baseline */
+  }
+
+  /* A bar that starts on a year line: its label clears the line, in step with the numerals. */
+  .xp-span.is-on-year .xp-span-label {
+    left: 5px;
+  }
+
+  .xp-span[data-align="end"] .xp-span-label {
+    left: auto;
+    right: 0;
+  }
+
+  .xp-span[data-kind="project"] .xp-span-label {
+    color: var(--paper-dim);
+  }
+
+  /* Open end: three ticks into the gutter. */
+  .xp-span.is-open-end .xp-span-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 3px);
+    width: 9px;
+    background: repeating-linear-gradient(90deg, var(--xb-ink) 0, var(--xb-ink) 1px, transparent 1px, transparent 4px);
+  }
+}
+
+/* Room for a larger caption once the plot is about 850px wide. */
+@media screen and (min-width: 1100px) {
+  .xp-band-readout {
+    font-size: 0.8125rem;          /* 13px */
+  }
+}
+
+/* ------------------------------------------------------------
+   PAGE HEAD, 1000px and wider: the lead sits beside the title
+   instead of under it, in the right half of the page. The head
+   is about 130px shorter, so the band and the first role both
+   start on the first screen of a laptop.
+   ------------------------------------------------------------ */
+@media screen and (min-width: 1000px) {
+  body[data-page="experience"] .page-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-6);
+    align-items: end;
+    max-width: none;
+  }
+
+  body[data-page="experience"] .page-head > * {
+    grid-column: 1 / -1;
+  }
+
+  body[data-page="experience"] .page-head > .mono-label:first-child,
+  body[data-page="experience"] .page-head > .xp-page-title {
+    grid-column: 1;
+  }
+
+  body[data-page="experience"] .page-head > .xp-page-title {
+    margin-bottom: 0;
+  }
+
+  body[data-page="experience"] .page-head > .page-lead {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    max-width: 46ch;
+  }
+}
+
+/* ------------------------------------------------------------
+   PHONES: 640px and under. Each row and card carries the band's
+   axis on its top edge with its own months marked, so the list
+   can be read against the band above it. Same width as the plot.
+   ------------------------------------------------------------ */
+@media screen and (max-width: 640px) {
+  .xp-strip {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+    pointer-events: none;
+    border-top: 1px solid var(--hairline);
+    /* a tick at each January */
+    background: repeating-linear-gradient(to right, var(--hairline-strong) 0, var(--hairline-strong) 1px, transparent 1px, transparent calc(1200% / var(--n)));
+  }
+
+  /* A card's border box, so the strip is as wide as the plot. */
+  .card > .xp-strip {
+    top: -1px;
+    left: -1px;
+    right: -1px;
+  }
+
+  .xp-strip::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(var(--a) / var(--n) * 100%);
+    width: max(4px, calc((var(--b) - var(--a)) / var(--n) * 100%));
+    height: 5px;
+    border: 1px solid var(--xb-ink);
+    background: var(--xb-fill);
+  }
+}
+
+/* The narrowest phones: the longest name needs a fourth line. */
+@media screen and (max-width: 380px) {
+  .xp-band-readout {
+    min-height: 64px;
+  }
+
+  .xp-band-readout-text {
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+}
+
+/* ------------------------------------------------------------
+   FORCED COLORS, PRINT
+   ------------------------------------------------------------ */
+@media (forced-colors: active) {
+  .xp-span-bar i,
+  .xp-swatch,
+  .xp-touch,
+  .xp-band-lit,
+  .xp-band-readout::before {
+    border-color: CanvasText;
+  }
+
+  .xp-lane::before {
+    background: CanvasText;
+  }
+
+  /* Solid months stay solid; soft months and the third lane are outlines. */
+  .xp-lane:not([data-lane="other"]) .xp-span-bar i:not(.xp-soft),
+  .xp-lane-name:not([data-lane="other"]) .xp-swatch {
+    forced-color-adjust: none;
+    background: CanvasText;
+    border-color: CanvasText;
+  }
+}
+
+@media print {
+  .xp-band {
+    break-inside: avoid;
+  }
+
+  /* The band's own skip link is position: fixed, which would print on every page. */
+  .skip-link[href="#roles"],
+  .xp-band-canvas,
+  .xp-band-readout,
+  .xp-band-lit,
+  .xp-strip {
+    display: none !important;
+  }
+
+  /* Outlines only: 1px borders in each bar's colour, dashed over the soft months. */
+  .xp-band .xp-span-bar,
+  .xp-band .xp-span-label {
+    transform: none !important;
+  }
+
+  .xp-band .xp-span-bar,
+  .xp-band .xp-touch {
+    outline: none !important;
+  }
+
+  .xp-band .xp-span-bar i,
+  .xp-band .xp-span-bar i.xp-soft,
+  .xp-band.is-live .xp-span-bar i,
+  .xp-band.is-live .xp-span-bar i.xp-soft {
+    background: none;
+    border-color: var(--xb-ink);
+    opacity: 1;
+    animation: none;
+  }
+
+  .xp-band .xp-span-bar i.xp-soft {
+    border-block-style: dashed;
+  }
+
+  .xp-band .xp-touch,
+  .xp-band.is-live .xp-touch {
+    border-color: var(--xb-ink);
+    border-style: dotted;
+    opacity: 1;
+    animation: none;
+  }
+
+  /* Borders print where backgrounds may not. */
+  .xp-band .xp-lane::before,
+  .xp-band.is-live .xp-lane::before {
+    height: 0;
+    background: none;
+    border-top: 1px solid var(--hairline-strong);
+    opacity: 1;
+    animation: none;
+  }
+}

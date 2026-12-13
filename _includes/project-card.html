@@ -1,0 +1,24 @@
+{% comment %} One Projects page card. include.p = a grid entry of _data/projects.yml, include.num = its index. {% endcomment %}
+{% assign p = include.p %}
+        {% if p.url %}<a href="{{ p.url }}" class="card project-card reveal">
+          {% if p.image and include.image != false %}<div class="project-card-image">
+            <img loading="lazy" decoding="async" width="{{ p.image.width }}" height="{{ p.image.height }}" src="{{ p.image.src }}" alt="{{ p.image.alt }}" />
+          </div>{% endif %}{% else %}<div class="card project-card project-card--type reveal">{% endif %}
+          <div class="project-card-body">
+            <div class="project-card-meta">
+              <span class="proj-index">PRJ / {% if include.num < 10 %}0{% endif %}{{ include.num }}</span>
+              {% if p.status %}<span class="proj-status proj-status--{{ p.status_color }}">{{ p.status }}</span>{% endif %}
+            </div>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.text }}</p>
+            <div class="project-card-tags">
+              {% include tags.html tags=p.tags %}
+            </div>
+            {% if p.date or p.url or p.source %}<div class="project-card-footer">
+              <span class="project-card-date">{{ p.date }}</span>
+              {% if p.url %}<span class="card-arrow">↗</span>{% endif %}
+              {% if p.source %}<a href="{{ p.source.url }}" target="_blank" rel="noopener"
+                class="tag tag-link">{{ p.source.text }} ↗</a>{% endif %}
+            </div>{% endif %}
+          </div>
+        {% if p.url %}</a>{% else %}</div>{% endif %}

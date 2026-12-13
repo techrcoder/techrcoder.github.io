@@ -28,6 +28,7 @@ cta:
   icon_alt: "Assisty app icon"
   title: "Explore Assisty"
   text: "This post records the May 2025 beta update. Read about the app and how it was built."
+form: "chat"
 ---
 
 Assisty V1 (Build 7) is now on TestFlight. This build changes how the app records each user's

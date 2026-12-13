@@ -1,0 +1,50 @@
+{% comment %}
+  A globe's stage: canvas, hint and one button per place, by default the Three cities from
+  _data/cities.yml. assets/js/globe.js (window.Globe) draws it; styles/globe.css styles it.
+  The page needs front matter `scenes: ["figure", "globe"]` and a root element around this include:
+
+    <div class="tc" data-globe>{% raw %}{% include globe-stage.html %}{% endraw %} ...the page's own text... </div>
+
+  The buttons are the text twin of the pins, so the globe is never the only way to a place.
+  Parameters (all optional):
+    id        prefix for the ids in here, when a page has more than one globe (default "tc")
+    places    the list of places (default site.data.cities). Each: slug, name, lat, lon, and
+              optionally tz (a clock), label, side and lift (where its label goes, see globe.js)
+    group     what the places are called, for the keyboard help (default "cities")
+    picture   the canvas label's first sentence, what it draws
+              (default "Dotted globe with three pins, <names>, joined by dashed arcs.")
+    hint      the hint for a mouse (default "Drag to spin · ← → to change city")
+    controls  id prefix of one panel per city, such as "tc-city-" for #tc-city-paris:
+              sets aria-controls on each button. Leave out when there is no such panel.
+    note      last sentence of the canvas label, saying where the same facts are as text
+{% endcomment %}
+{% assign globe_id = include.id | default: "tc" %}
+{% assign globe_places = include.places | default: site.data.cities %}
+{% assign globe_group = include.group | default: "cities" %}
+{% capture globe_names %}{% for c in globe_places %}{{ c.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+{% capture globe_picture %}{% if include.picture %}{{ include.picture }}{% else %}Dotted globe with three pins, {{ globe_names }}, joined by dashed arcs.{% endif %}{% endcapture %}
+<div class="tc-stage-col">
+  <div class="tc-stage">
+    <div class="tc-globe" tabindex="0" role="group" aria-roledescription="interactive globe"
+      aria-label="Globe with pins for {{ globe_names }}. Left and right arrow keys move between the {{ globe_group }}. Hold Shift with an arrow key to spin the globe."
+      aria-describedby="{{ globe_id }}-hint">
+      <canvas class="tc-canvas" role="img"
+        aria-label="{{ globe_picture }} {{ include.note | default: 'The city panel beside it lists the same information as text.' }}"></canvas>
+    </div>
+    <p class="tc-readout mono-label" aria-hidden="true"></p>
+    <p class="tc-hint mono-label" id="{{ globe_id }}-hint">
+      <span class="tc-hint-fine">{{ include.hint | default: "Drag to spin · ← → to change city" }}</span>
+      <span class="tc-hint-touch">Swipe sideways to spin · tap a {% if globe_group == "cities" %}city{% else %}pin{% endif %}</span>
+    </p>
+    <div class="tc-cities" role="group" aria-label="{{ globe_group | capitalize }}">
+      {% for c in globe_places %}
+      <button type="button" class="tc-city" aria-pressed="false"{% if include.controls %} aria-controls="{{ include.controls }}{{ c.slug }}"{% endif %}
+        data-city="{{ c.slug }}" data-name="{{ c.name }}" data-lat="{{ c.lat }}" data-lon="{{ c.lon }}"{% if c.label != nil %} data-label="{{ c.label }}"{% endif %}{% if c.side %} data-label-side="{{ c.side }}"{% endif %}{% if c.lift %} data-label-lift="{{ c.lift }}"{% endif %}>
+        <span class="tc-city-name">{{ c.name }}</span>
+        {% if c.tz %}<span class="tc-city-time" data-tc-time="{{ c.tz }}"></span>{% endif %}
+      </button>
+      {% endfor %}
+    </div>
+    <p class="tc-status tc-sr" role="status"></p>
+  </div>
+</div>

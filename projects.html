@@ -2,24 +2,100 @@
 layout: "default"
 nav: "projects"
 title: "Projects"
-description: "The Lab: Rohan Patel's projects, where the AI and builder side shows. Assisty, Read-Rack, this website, and a few research and engineering experiments."
-lastmod: "2026-12-04"
+description: "The Lab: Rohan Patel's projects. Apps for iPhone, iPad and Mac, an AI and automation system for work and daily life, and a few side projects."
+lastmod: "2026-12-12"
+styles: ["/styles/os.css?v=20261212f", "/styles/os-apps.css?v=20261212f"]
+scripts: ["/assets/js/os.js?v=20261212f", "/assets/js/os-apps.js?v=20261212f"]
 ---
 
     <!-- ═══════════════ PAGE HEAD ═══════════════ -->
     <div class="container">
       <header class="page-head reveal">
-        <p class="mono-label">03 / The Lab</p>
-        <h1>Projects</h1>
+        <div class="page-head-row">
+          <h1>RohanOS</h1>
+          <button type="button" class="os-expand-btn" data-os-expand aria-pressed="false">Full view <span aria-hidden="true">⤢</span></button>
+        </div>
         <p class="page-lead">
-          I launched Assisty, an <em>AI</em> productivity app, in beta and shipped Read-Rack,
-          a reading tracker built in eight days. Other projects include physics research and
-          a bike-mounted power generator.
+          Two kinds of building live here: apps for iPhone, iPad and Mac, and the <em>AI</em> and
+          automation system I use for work and daily life. A few side projects sit at the end.
         </p>
       </header>
     </div>
 
-    <!-- ═══════════════ FEATURED PROJECT ═══════════════ -->
+
+    {% comment %}
+      MINI OS (laptops and bigger, html.os-on): a monitor with a small desktop OS on it. Finder opens
+      on "Coding Projects"; projects open as app windows. Engine: assets/js/os.js; apps (Contact,
+      Terminal, Photos, demos): assets/js/os-apps.js; styles: styles/os.css. All content comes from
+      the JSON below, built from _data. Phones, small windows and no-JS get .projects-fallback, the
+      plain grouped list, instead. Contract: docs in the session notes (mini-os-CONTRACT.md).
+    {% endcomment %}
+    <script>
+      /* Before first paint: OS mode only on a big window with a mouse. Undone on load if the engine never starts. */
+      (function (w, h) {
+        if (w.matchMedia && w.matchMedia("(min-width: 1024px) and (min-height: 700px) and (pointer: fine)").matches) {
+          h.classList.add("os-on");
+          var rollback = function () { if (!h.classList.contains("os-live")) h.classList.remove("os-on"); };
+          /* the engine boots on DOMContentLoaded; give it a moment, then show the list if it never started */
+          document.addEventListener("DOMContentLoaded", function () { setTimeout(rollback, 300); });
+          w.addEventListener("load", rollback);
+        }
+      })(window, document.documentElement);
+    </script>
+    {% assign os_apps = site.data.projects.grid | where: "group", "apps" %}
+    {% assign os_side = site.data.projects.grid | where: "group", "side" %}
+    <script type="application/json" id="os-data">
+    {
+      "root": {"id": "coding", "name": "Coding Projects", "note": {{ "Two kinds of building live here: apps for iPhone, iPad and Mac, and the AI and automation system I use for work and daily life. A few side projects sit at the end." | jsonify }}},
+      "folders": [
+        {"id": "apps", "name": "Apps", "items": [{{ site.data.projects.featured | jsonify }}{% for p in os_apps %}, {{ p | jsonify }}{% endfor %}]},
+        {"id": "ai-automation", "name": "AI & automation", "note": {{ site.data.projects.ai.intro | jsonify }}, "items": {{ site.data.projects.ai.parts | jsonify }}},
+        {"id": "other", "name": "_Other", "aliases": ["side-projects"], "items": {{ os_side | jsonify }}}
+      ],
+      "contact": {
+        "heading": "Get in touch.",
+        "text": "Email is the fastest way to reach me, and LinkedIn works too.",
+        "links": {{ site.data.contact | jsonify }}
+      },
+      "skills": {{ site.data.experience.skills | jsonify }},
+      {% assign bust = site.data.photos.bust_version %}
+      "photos": {
+        "href": "/photography.html",
+        "albums": [{% assign album_keys = "paris,vienna,vietnam,amalfi" | split: "," %}{% assign album_names = "Paris,Vienna,Vietnam,Italy" | split: "," %}{% for key in album_keys %}{% assign roll = site.data.photos[key] %}
+          {"id": {{ key | jsonify }}, "name": {{ album_names[forloop.index0] | jsonify }}, "items": [{% for ph in roll %}{% assign thumb = ph.widths | first %}{% assign big = ph.widths[1] | default: thumb %}{% capture q %}{% if ph.bust %}?v={{ bust }}{% endif %}{% endcapture %}{"thumb": {{ "/photography-assets/gallery/" | append: ph.stem | append: "-" | append: thumb | append: ".webp" | append: q | jsonify }}, "src": {{ "/photography-assets/gallery/" | append: ph.stem | append: "-" | append: big | append: ".webp" | append: q | jsonify }}, "alt": {{ ph.alt | jsonify }}, "caption": {{ ph.caption | default: "" | jsonify }}}{% unless forloop.last %}, {% endunless %}{% endfor %}]}{% unless forloop.last %},{% endunless %}{% endfor %}
+        ]
+      },
+      "details": { {% for doc in site.details %}
+        {{ doc.url | jsonify }}: {"title": {{ doc.title | jsonify }}, "date": {{ doc.display_date | default: "" | jsonify }}, "image": {{ doc.body_image | jsonify }}, "html": {{ doc.content | markdownify | strip | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+      },
+      "github": "https://github.com/techrcoder"
+    }
+    </script>
+
+    <section class="os-stage container-wide" id="os" aria-label="Projects, shown as a small desktop computer">
+      <div class="os-monitor">
+        <div class="os-screen" data-os-screen></div>
+        <div class="os-chin" aria-hidden="true"></div>
+      </div>
+      <div class="os-stand" aria-hidden="true"></div>
+      <p class="os-hint">Open a folder, then pick a project.</p>
+    </section>
+
+    <!-- ═══════════════ FALLBACK: phones, small windows, no JavaScript ═══════════════ -->
+    <div class="projects-fallback">
+    {% assign apps = site.data.projects.grid | where: "group", "apps" %}
+    {% assign side = site.data.projects.grid | where: "group", "side" %}
+    {% assign ai = site.data.projects.ai %}
+
+    <!-- ═══════════════ 01 APPS ═══════════════ -->
+    <section class="projects-group container-wide" id="apps">
+      <header class="section-head reveal">
+        <span class="section-index">01</span>
+        <h2 class="section-title">Apps</h2>
+        <span class="section-note">{{ apps.size | plus: 1 }} entries</span>
+      </header>
+    </section>
+
     {% assign f = site.data.projects.featured %}
     <section class="feature-project container-wide reveal">
       <a href="{{ f.url }}" class="feature-card card">
@@ -53,44 +129,42 @@ lastmod: "2026-12-04"
       </a>
     </section>
 
-    <!-- ═══════════════ PROJECT GRID ═══════════════ -->
     <section class="projects-grid-section container-wide">
+      <div class="projects-grid">
+        {% for p in apps %}{% assign num = forloop.index | plus: 1 %}{% include project-card.html p=p num=num image=false %}
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- ═══════════════ 02 AI & AUTOMATION ═══════════════ -->
+    <section class="projects-group projects-ai container-wide" id="ai-automation">
       <header class="section-head reveal">
         <span class="section-index">02</span>
-        <h2 class="section-title">Other builds</h2>
-        <span class="section-note">{{ site.data.projects.grid.size }} entries</span>
+        <h2 class="section-title">AI &amp; automation</h2>
+        <span class="section-note">{{ ai.parts.size }} parts</span>
       </header>
-
-      <div class="projects-grid">
-
-        {% for p in site.data.projects.grid %}
-        {% assign num = forloop.index | plus: 1 %}
-        {% if p.url %}<a href="{{ p.url }}" class="card project-card reveal{% if p.delay %} reveal-delay-{{ p.delay }}{% endif %}">
-          <div class="project-card-image">
-            <img loading="lazy" decoding="async" width="{{ p.image.width }}" height="{{ p.image.height }}" src="{{ p.image.src }}" alt="{{ p.image.alt }}" />
-          </div>{% else %}<div class="card project-card project-card--type reveal{% if p.delay %} reveal-delay-{{ p.delay }}{% endif %}">{% endif %}
-          <div class="project-card-body">
-            <div class="project-card-meta">
-              <span class="proj-index">PRJ / 0{{ num }}</span>
-              <span class="proj-status proj-status--{{ p.status_color }}">{{ p.status }}</span>
-            </div>
-            <h3>{{ p.title }}</h3>
-            <p>
-              {{ p.text }}
-            </p>
-            <div class="project-card-tags">
-              {% include tags.html tags=p.tags %}
-            </div>
-            <div class="project-card-footer">
-              <span class="project-card-date">{{ p.date }}</span>
-              {% if p.url %}<span class="card-arrow">↗</span>{% endif %}
-              {% if p.source %}<a href="{{ p.source.url }}" target="_blank" rel="noopener"
-                class="tag tag-link">{{ p.source.text }} ↗</a>{% endif %}
-            </div>
-          </div>
-        {% if p.url %}</a>{% else %}</div>{% endif %}
+      <p class="projects-ai-intro reveal">{{ ai.intro }}</p>
+      <ul class="projects-ai-parts">
+        {% for part in ai.parts %}
+        <li class="projects-ai-part reveal">
+          <h3>{% if part.url %}<a href="{{ part.url }}">{{ part.title }} <span aria-hidden="true">↗</span></a>{% else %}{{ part.title }}{% endif %}</h3>
+          <p>{{ part.text }}</p>
+        </li>
         {% endfor %}
+      </ul>
+    </section>
 
+    <!-- ═══════════════ 03 SIDE PROJECTS ═══════════════ -->
+    <section class="projects-group projects-grid-section container-wide" id="side-projects">
+      <header class="section-head reveal">
+        <span class="section-index">03</span>
+        <h2 class="section-title">Side projects</h2>
+        <span class="section-note">{{ side.size }} entries</span>
+      </header>
+      <div class="projects-grid">
+        {% assign base = apps.size | plus: 1 %}
+        {% for p in side %}{% assign num = forloop.index | plus: base %}{% include project-card.html p=p num=num %}
+        {% endfor %}
       </div>
     </section>
 
@@ -101,4 +175,6 @@ lastmod: "2026-12-04"
       <p>Repos, commits, and the occasional messy branch, all on GitHub.</p>
       <a href="https://github.com/techrcoder" target="_blank" rel="noopener" class="btn btn-secondary">GitHub ↗</a>
     </section>
+    </div>
+
 

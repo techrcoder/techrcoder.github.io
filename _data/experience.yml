@@ -1,9 +1,22 @@
 # Experience page content. Text fields are HTML (use &amp; for &).
 # Roles newest first. url = links to a detail view; id = anchor other pages link to.
+#
+# band = where the entry sits on the timeline band at the top of the page (DESIGN.md,
+# "Experience timeline band"). Machine fields, never shown, except `label`:
+#   start, end   "YYYY-MM", both inclusive; end may be "present"
+#   soft_start, soft_end   months drawn lighter because the source is not month-exact
+#   slot         row inside the lane, 0 = on the baseline; two spans in one lane and slot must not overlap
+#   label        roles only: the short name printed by the bar, the start of `org`
+#   id           the row's anchor when the entry has no `id` (never add a top-level `id` for this)
+#   lanes        optional override, e.g. ["other"]; otherwise the lane comes from the tags
+# Changing a visible date string above a band line? Change the band line with it.
+band:
+  origin: "2022-01"        # the left edge of the axis
 roles:
   - id: "eldridge-acre"
     year: "2026"
     range: "Sep–Present"
+    band: {start: "2026-09", end: "present", slot: 0, label: "Eldridge Acre"}
     loc: "Los Angeles"
     title: "Investment &amp; AI Team (Part-Time)"
     status: "Current"
@@ -21,6 +34,7 @@ roles:
   - url: "/detail-views/capstone.html"
     year: "2026"
     range: "Jun–Aug"
+    band: {id: "capstone", start: "2026-06", end: "2026-08", slot: 0, label: "Capstone"}
     loc: "New York"
     title: "Summer Analyst"
     mark: "CAP"
@@ -37,6 +51,7 @@ roles:
   - id: "altheros-capital"
     year: "2025"
     range: "Sep–Dec"
+    band: {start: "2025-09", end: "2025-12", slot: 0, label: "Altheros"}
     loc: "Los Angeles"
     title: "Business Development &amp; Private Equity Intern"
     mark: "AC"
@@ -53,6 +68,7 @@ roles:
   - url: "/detail-views/bank-of-ireland.html"
     year: "2025"
     range: "Jun–Jul"
+    band: {id: "bank-of-ireland-2025", start: "2025-06", end: "2025-07", slot: 0, label: "Bank of Ireland"}
     loc: "Paris"
     title: "Investment Banking Summer Analyst, Leveraged Finance"
     mark: "BOI"
@@ -66,6 +82,7 @@ roles:
   - id: "respo-vision"
     year: "2024"
     range: "Jun–Apr '25"
+    band: {start: "2024-06", end: "2025-04", slot: 0, label: "ReSpo.Vision"}
     loc: "Remote · Warsaw"
     title: "AI Strategy &amp; ML Ops Intern"
     mark: "RV"
@@ -78,6 +95,7 @@ roles:
     tags: ["AI / ML", "Strategy"]
   - year: "2023"
     range: "Summer"
+    band: {id: "bank-of-ireland-2023", start: "2023-06", end: "2023-08", soft_start: 1, soft_end: 1, slot: 0, label: "Bank of Ireland"}
     loc: "Paris"
     title: "Investment Banking Summer Analyst"
     mark: "BOI"
@@ -87,6 +105,7 @@ roles:
     tags: ["Finance"]
   - year: "2022"
     range: "Winter"
+    band: {id: "bein-media-group", start: "2022-01", end: "2022-02", soft_start: 1, soft_end: 1, slot: 0, label: "beIN"}
     title: "Intern"
     mark: "beIN"
     logo: "/assets/images/logos/bein-media-group.png"
@@ -96,30 +115,36 @@ roles:
 leadership:
   - id: "trojan-finance-academy"
     date: "Oct 2026–Present"
+    band: {start: "2026-10", end: "present", slot: 3}
     title: "Class of 2029 Kilmer and Coleman Scholar"
     org: "Trojan Finance Academy"
     text: "Selected for USC Marshall's investment banking program, a cohort of 60 students."
   - date: "Nov 2025–Present"
+    band: {id: "trojan-venture-partners", start: "2025-11", end: "present", slot: 2}
     title: "Director of Technology &amp; Capstone Program Analyst"
     org: "Trojan Venture Partners"
     text: "Built a five-year DCF and public comps for LivePerson and pitched a buy recommendation to the investment committee."
   - date: "Jan 2026–Present"
+    band: {id: "trojan-investing-society", start: "2026-01", end: "present", slot: 1}
     title: "Leaders Program Member"
     org: "Trojan Investing Society"
     text: "Selected for the spring and fall 2026 cohorts. Training in valuation, technology deal analysis, and leveraged finance modeling."
     delay: 1
   - date: "Sep 2025–May 2026"
+    band: {id: "marshall-ai-association", start: "2025-09", end: "2026-05", slot: 3}
     title: "Finance Project Team"
     org: "Marshall AI Association"
     text: "Built a financial fraud detection system using natural language processing and audio analysis to flag scams targeting seniors."
     delay: 2
   - date: "2021–2025"
+    band: {id: "eagle-scout", start: "2021-01", end: "2025-12", soft_end: 12, slot: 1}
     title: "Eagle Scout"
     org: "Troop 112 · Transatlantic Council, Paris"
     text: "Led a 50-person troop, organized ceremonies for the 80th anniversary of the Normandy D-Day landings, and completed a 100-hour service project on the way to Eagle rank in October 2024."
     delay: 3
 education:
   - date: "2025–2029 · Expected"
+    band: {id: "usc", start: "2025-08", end: "2029-05", slot: 0}
     title: "University of Southern California"
     degree: "B.S., AI for Business · Marshall &amp; Viterbi Joint Degree"
     blurb: "A joint business and engineering degree. Coursework so far includes Financial Valuation, Statistics and Data Science, Advanced Business Finance, and AI Engineering."
@@ -129,6 +154,7 @@ education:
       - value: "F'25"
         key: "Dean's List"
   - date: "2017–2025"
+    band: {id: "ecole-jeannine-manuel", start: "2017-01", end: "2025-04", slot: 0}
     title: "École Jeannine Manuel"
     degree: "International Baccalaureate Diploma · Paris, France"
     stats:
