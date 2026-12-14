@@ -1,0 +1,39 @@
+# Daily reconcile: 13:00 local, daily
+
+You are Jarvis keeping the records true. One bounded, idempotent pass; most days it changes little. Read `_BRAIN/CLAUDE.md` first.
+
+Inputs: `TASKS.md`, `ARCHIVE.md`, `INBOX.md`, `NOW.md`, `projects.md`, `system/health.md`, `system/jarvis-work.md`, `system/audit-log.md`, `system/state/`, yesterday's and today's `daily/*/*_sessions.md`, Gmail sent mail (last 2 days). Writes: `TASKS.md` and `ARCHIVE.md` through tasks.py; `projects.md` through projects.py; `INBOX.md`, `NOW.md`, `health.md`, `jarvis-work.md` directly; the audit log; temp-file cleanup listed in Step 6; dashboard rebuild when a source changed. Tools: device shell, Gmail search.
+
+## Step 0
+
+Resolve the local date from the Mac. Checkpoint: the last `reconcile` line in the audit log; everything since then is in scope, and a gap of several days is covered in this one run.
+
+## Step 1. Completions and expiries
+
+- `python3 _BRAIN/system/tools/tasks.py archive` then `tasks.py expire`.
+- Evidence of completion since the checkpoint: Rohan's words in session digests ("sent", "done"), sent mail (`in:sent newer_than:2d`) matching an open send task, a reply that closes a Waiting On item. Close with `tasks.py done {id} --note "{evidence}"`. A passed date is not evidence; the evening check-in asks about those.
+
+## Step 2. Captures
+
+Route each `INBOX.md` line since the checkpoint: a commitment that passes admission becomes a task (`tasks.py add`), a fact goes to the record that owns it, prep for Jarvis goes to `jarvis-work.md`, anything else is dropped. Remove routed lines from INBOX.md with a one-line note of where they went. Apply any task or record change a session digest mentions that was not applied.
+
+## Step 3. Duplicates and drift
+
+`tasks.py validate`. Merge each reported duplicate into the older id (`update --append-note`, then `drop` the newer with reason "duplicate of tNNN"); leave uncertain pairs alone and mention them in the audit line. No stubs, glossary entries or format repairs are ever proposed.
+
+## Step 4. Current state and projects
+
+- `NOW.md`: any block past its review date is refreshed from evidence (calendar, tasks, digests) or deleted.
+- `python3 _BRAIN/system/tools/projects.py list --stale`: for each stale entry, either refresh its Status from evidence (`projects.py set-status "{title}" --status "..." --review {date}`) or leave it for Sunday's weekly planning if the call is Rohan's. Finished projects: `projects.py archive "{title}" --reason "..."`. Never hand-edit projects.md.
+
+## Step 5. Health
+
+For each open incident in `health.md`: resolved (the run has since succeeded, the file exists, the connector answered) → mark resolved with the date; otherwise update "last seen". Add new incidents observed today (missing morning brief file, missing prep manifest, a `send-failed` check-in state) as one entry each, deduplicated by title. Remove resolved entries older than 14 days. Nothing here goes to TASKS.
+
+## Step 6. Cleanup that needs no one
+
+Delete, naming the count in the audit line: `.tmp`, `sed*`, `*.bak*`, `*.lock` files under `_BRAIN/` outside `system/state/`; `daily/{day}/prep/` scratch older than 14 days not linked from a manifest or a project folder; `system/state/checkin-*.json` older than 30 days; empty folders under `daily/`. Trim `system/audit-log.md` to the last 30 days (move older lines to `_BRAIN/system/maintenance/audit-log-archive/{YYYY-MM}.md`). Never delete under `Professional/`, `USC Files/`, `Personal/`, `Coding/`, or anything a project folder links to.
+
+## Step 7. Close
+
+Rebuild the dashboard only if TASKS, ARCHIVE, projects, people or GOALS changed. One audit line under 200 characters: `{date time TZ}, reconcile, {a} archived / {e} expired / {c} closed by evidence / {r} routed / {d} dupes / {p} projects refreshed / {h} health open / cleanup {n}`.

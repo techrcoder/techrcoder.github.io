@@ -1,0 +1,17 @@
+Sample: invented entries
+
+# Market and tech brief: Monday, December 1
+
+All companies and figures below are made up for this sample.
+
+## Three things to know
+1. **Northwind Robotics agrees to buy a warehouse-software maker.** An all-stock deal; the buyer wants the software to sell alongside its arms.
+2. **Harbor Cloud raises prices on its smallest plans.** The first change in two years; small customers carry most of it.
+3. **A chip designer delays its next laptop part to spring.** The note blames packaging capacity, not design.
+
+## Deal of the day
+Northwind Robotics and the software maker: why a hardware company pays for software, what it adds to recurring revenue, and the one question an interviewer would ask about it.
+
+## Worth reading later
+- A long piece on how small app studios price subscriptions.
+- An explainer on why on-device AI changes laptop design.

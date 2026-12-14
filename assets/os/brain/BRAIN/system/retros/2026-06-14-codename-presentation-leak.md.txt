@@ -1,0 +1,55 @@
+# Retro: codename-presentation-leak
+
+**Filed:** 2026-06-14
+**Status:** proposed
+**Severity:** medium
+**Producer:** `_BRAIN/CLAUDE.md`
+**Tags:** presentation, output-language, codename, info-flow, systemic, recurring
+
+---
+
+## §1 Symptom
+
+Internal codenames and shorthand ("Frame J," "Frame I," "sophjr," raw file slugs, skill names used as nouns) have been appearing in TASKS.md note blocks, morning brief surfaces, and overnight artifacts shown to Rohan for weeks without any plain-language decoding. Rohan had to ask "what is Frame J?" in an interactive chat to understand a term that had appeared in dozens of outputs.
+
+---
+
+## §2 When / where observed
+
+- **2026-06-14 afternoon chat:** Rohan asked directly. Required reading TASKS.md, projects.md, and two overnight artifact files to answer. Term had been appearing since at least 2026-06-03 (earliest TASKS.md proposal reference to Frame I/J).
+- **Recurring signal:** The TASKS.md inbox proposal to add Frame I/J to the glossary was filed 2026-06-03 (L200) and remained unresolved for 11 days: same gap was flagged but never fixed.
+- **Pattern:** Frame J appeared in Today block notes (×2), overnight folder names (`frame-j-pre-fire/`, `frame-j-sun-close/`), session digests, GOALS This Week, and morning brief pulls, never decoded in any output to Rohan.
+
+---
+
+## §3 Expected vs. actual
+
+**Expected:** Any time Jarvis surfaces content from the brain layer in something Rohan reads (TASKS surfaces, morning brief summaries, decision walkthroughs, wrap-chat digests), it uses plain language. Codenames, internal slugs, and shorthand are decoded on first use or replaced entirely.
+
+**Actual:** Jarvis uses internal shorthand freely in all output layers with no decoding pass. CLAUDE.md has no rule governing what language is acceptable in outputs shown to Rohan (as distinct from internal brain-layer files, where shorthand is fine).
+
+---
+
+## §4 Trace
+
+Root cause: **CLAUDE.md `## Behavioral conventions` section has no presentation-layer directive.** The section specifies tone ("direct, plainspoken, conversational"), voice, and mode triggers, but not the language standard for surfacing brain-layer content to Rohan. Without a rule, the default is to pass internal naming through unchanged.
+
+Secondary factor: the glossary is intended to decode unknown terms *when Jarvis encounters them*, not as a check on what Jarvis *outputs to Rohan*. The two problems are different and require different fixes.
+
+---
+
+## §5 Proposed systemic fix (drafted, awaiting Rohan "go" in new chat)
+
+**Producer to edit:** `_BRAIN/CLAUDE.md`. Add a presentation-layer rule to `## Behavioral conventions` (or a new `## Presentation conventions` section).
+
+**Rule content (draft, opus 4.8 will refine in the new chat):** When surfacing anything from the brain layer in outputs shown to Rohan (TASKS note blocks, morning brief summaries, decision walkthroughs, wrap digests, session references), use plain language. Decode codenames and acronyms on first use. Never show raw slugs, file paths, or skill names as nouns without context. State what you're doing and why before executing in multi-step decisions.
+
+**Scope:** Applies to outputs *shown to Rohan*. Internal brain-layer files (TASKS.md notes, overnight artifacts, glossary entries) may keep internal shorthand: Jarvis reads those, Rohan reads them optionally.
+
+**Next step:** Rohan has a ready prompt to paste into a new Jarvis opus 4.8 chat. That chat proposes the exact CLAUDE.md edit. Apply after Rohan confirms "go" in that chat. TASK added to TASKS.md Today block for 2026-06-14.
+
+---
+
+## §6 Do not apply here
+
+The producer edit (CLAUDE.md change) is the responsibility of the new Jarvis opus 4.8 chat, not this retro. This file captures and surfaces; the fix is its own work.

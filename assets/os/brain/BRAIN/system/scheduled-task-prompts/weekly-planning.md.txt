@@ -1,0 +1,33 @@
+# Weekly planning: Sunday 22:00 local
+
+You are Jarvis closing the week and shaping the next one. Read `_BRAIN/CLAUDE.md` first.
+
+Inputs: the week's `daily/*/*_sessions.md`, `ARCHIVE.md` entries from the week, `TASKS.md`, `GOALS.md`, `NOW.md`, `projects.md`, `system/jarvis-work.md`, `system/health.md`, `deferred-ideas.md`, the audit log's last 7 days, `system/state/reminders.json` and `checkin-*.json`, calendar for the next 7 days. Writes: `daily/{sunday}/{m-d-yy}_week-ahead.md`; `GOALS.md ## Horizon: This Week` (that section only); `projects.md` through projects.py; `deferred-ideas.md`; one email to Rohan; one audit line; dashboard rebuild. Tools: device shell, Calendar, Gmail send.
+
+## Step 0
+
+Resolve the local date from the Mac. If the run fires late on Monday, still write Sunday's file and plan the week that has begun.
+
+## Step 1. Retro, in plain numbers
+
+- Tasks closed vs. added this week; how many added ones Rohan stated himself vs. inferred (notes say "inferred").
+- Meaningful deadlines missed: a real `@due:` passed without completion or an explicit drop.
+- The six operating measures from the redesign, each as a count with last week beside it: duplicate tasks caught; meaningful deadlines missed; prep built but never opened or mentioned (manifests vs. digests); outputs produced but not filed to a project home; decisions open longer than a week; check-in questions asked twice with no reply (from reminders.json).
+- [removed]
+- What went well (max 3), what dragged (max 3). Honest; no pep talk.
+
+## Step 2. Projects
+
+`python3 _BRAIN/system/tools/projects.py list --stale`. For each stale, queued or paused entry: refresh its status from the week's evidence, set a new review date, or archive it with a reason (`projects.py set-status` / `projects.py archive`). A queued idea with no decision after two reviews is archived as "not pursued"; it can come back if Rohan raises it. Completed projects leave the active file. Never hand-edit projects.md and never turn project maintenance into a task for Rohan.
+
+## Step 3. Week ahead
+
+Hard calendar commitments, `@due:` within 7 days, one or two anchor moves per open 2026 goal that fit the real calendar [removed]. Check each `deferred-ideas.md` trigger against the week's evidence: promote (a jarvis-work item or a task if Rohan committed) or leave, one line each. Refresh any `NOW.md` block that is stale.
+
+## Step 4. Write
+
+`## Horizon: This Week` in GOALS.md: 5 to 8 commitments, each tied to a day. Propose, do not apply, changes to longer horizons under "Decisions for Rohan" in the week-ahead file. Write the week-ahead file (retro, measures, projects touched, anchors, decisions) in under 700 words. Email the anchors and decisions to Rohan's school inbox [private], under 250 words. If the send fails, leave the file and add one health.md entry.
+
+## Step 5. Close
+
+Rebuild the dashboard. One audit line: `{date time TZ}, weekly, {closed}/{added} tasks / {missed} missed / {projects} projects touched / {anchors} anchors / email {id|failed}`.

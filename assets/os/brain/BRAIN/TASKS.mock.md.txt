@@ -1,0 +1,21 @@
+Sample: invented entries
+
+# TASKS
+
+## Today
+- [ ] [coding/notchy] Fix the timer widget so it stops when the Mac sleeps #high @id:t901 {Mon 12/1: the one bug that shows every morning}
+- [ ] [coding/site] Write the alt text for the new RohanOS screenshots @review:2026-12-03 #medium @id:t902
+
+## Active
+- [ ] [coding/notchy] Fix the timer widget so it stops when the Mac sleeps #high @id:t901
+- [ ] [coding/site] Write the alt text for the new RohanOS screenshots @review:2026-12-03 #medium @id:t902
+- [ ] [coding/tracky] Export a week of activity to CSV for the daily review @review:2026-12-05 #medium @id:t903
+- [ ] [coding/macy] Add a dry-run flag to the file tools @review:2026-12-08 #low @id:t904 {inferred from the Nov 28 session}
+- [ ] [coding/read-rack] Answer the review note about screenshots @due:2026-12-04 #high @id:t905
+- [ ] [usc/study] Turn the week's handwritten notes into one study sheet @review:2026-12-06 #medium @id:t906
+
+## Waiting On
+- [ ] [coding/lintera] Beta feedback from two testers @waiting-since:2026-11-26 @review:2026-12-03 #low @id:t907
+
+## Paused
+- [ ] [coding/planey] Live Activity for a flight in progress #low @id:t908 {paused until the core sync works}

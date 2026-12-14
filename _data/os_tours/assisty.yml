@@ -1,0 +1,65 @@
+# Assisty interface tour. Rendered by _layouts/os-tour.html at /assets/os/web/assisty/tour.html.
+# Copy from the Assisty README, CLAUDE.md, architecture/14-changes-applied.md, architecture/16-proxy-and-ai-security.md,
+# direction/00-product-thesis.md, the Assistant tool registry and the Assisty entry in _data/projects.yml.
+# Images: the app's own simulator baselines (baselines/2026-07-22-after-sweeps, iPhone, light and dark default),
+# resized. The settings screens are left out. The dark variants are kept only for Today. No figures from the beta are repeated here.
+id: assisty
+project: apps/assisty
+title: Assisty
+subtitle: Interface tour
+blurb: "A second-brain app for iPhone: capture a thought in one motion, keep tasks and the calendar organized, and ask an assistant to act on the day. It is on TestFlight. Every screen here is a simulator render of the July 2026 build."
+icon: /assets/os/web/assisty/icon.webp
+thumb: /assets/os/web/assisty/thumb-tour.webp
+theme: {bg: "#0c0b1a", accent: "#6f63ff", accent2: "#ff8fb1"}
+hero: {src: /assets/os/web/assisty/today-light.webp, width: 380, frame: phone, alt: "Assisty Today screen: a Good Morning greeting over a pink gradient, quick-add pills, an empty schedule line and one task due at 3:00 PM"}
+pages:
+  - num: "01"
+    kicker: "Today"
+    title: "The day at a glance"
+    lead: "Today answers what is happening and what needs me, without a tap."
+    notes:
+      - {b: "Time of day", text: "The greeting and the gradient behind it change as the day moves from morning to night."}
+      - {b: "Honest when empty", text: "With nothing on the calendar it says so: \"It looks like your schedule is empty\"."}
+      - {b: "Tasks due today", text: "They sit under Today's Tasks with their time, and See Your Day goes further into the day."}
+      - {b: "One-tap adds", text: "A row of pills adds a task, an idea or a status entry, or opens the assistant."}
+      - {b: "Notices", text: "A row at the bottom carries a notice for TestFlight testers."}
+    shots:
+      - {src: /assets/os/web/assisty/today-light.webp, width: 350, frame: phone, cap: "Light mode", alt: "Today screen in light mode"}
+      - {src: /assets/os/web/assisty/today-dark.webp, width: 350, frame: phone, cap: "Dark mode", alt: "Today screen in dark mode"}
+  - num: "02"
+    kicker: "Plan"
+    title: "Everything I have committed to"
+    lead: "Plan puts the task buckets in one list, with ideas and finished work underneath."
+    notes:
+      - {b: "Buckets", text: "Overdue sits in a red banner. Today, Tomorrow and Upcoming each show a count, or say plainly that there is nothing."}
+      - {b: "Overdue", text: "Overdue tasks can be moved to Tomorrow, a date I choose or Anytime, and the move can be undone."}
+      - {b: "Ideas Inbox", text: "An idea is a capture with no date. The inbox keeps it until I decide what it is."}
+      - {b: "Task detail", text: "A task shows its date and time, where it is filed, a description and subtasks."}
+    shots:
+      - {src: /assets/os/web/assisty/plan-light.webp, width: 262, frame: phone, cap: "All tasks", alt: "All Tasks list with a red Overdue banner, Today, Tomorrow, Upcoming, Ideas Inbox and Recently Completed"}
+      - {src: /assets/os/web/assisty/ideas-light.webp, width: 262, frame: phone, cap: "Ideas Inbox", alt: "Ideas Inbox with one idea and an add button"}
+      - {src: /assets/os/web/assisty/task-light.webp, width: 262, frame: phone, cap: "Task detail", alt: "Task details with a date and time, an Organize control, a description field and a new subtask row"}
+  - num: "03"
+    kicker: "Capture"
+    title: "One sentence, then filed"
+    lead: "Capture is a sentence, not a form. Everything else is an optional chip."
+    notes:
+      - {b: "Read on the device", text: "The words are parsed on the phone, so a day or time in the sentence sets the date."}
+      - {b: "Chips", text: "Date, subtasks, description and priority are chips in a row that scrolls sideways."}
+      - {b: "Organize", text: "The Organize row names where it will be filed, a Space, Project or Header. The arrow saves."}
+      - {b: "It learns filing", text: "When I change where something was filed, the next suggestion reads that correction. The learning stays on the device."}
+    shots:
+      - {src: /assets/os/web/assisty/capture-light.webp, width: 350, frame: phone, cap: "Capture card over Today", alt: "Composer card over Today with a Remind me to field, chips and an Organize row"}
+  - num: "04"
+    kicker: "Assistant and Calendar"
+    title: "Ask it, see the day"
+    lead: "The assistant takes voice or text in a sheet over the app. Calendar answers when. Both shots are simulator renders."
+    notes:
+      - {b: "Permission first", text: "Before it can listen it asks, in the banner at the top."}
+      - {b: "What it can do", text: "Read tasks, ideas and events, find free time, create tasks, ideas and events, move or complete them, and remember a fact."}
+      - {b: "Confirm, then undo", text: "A change shows as a confirmation card first, and one turn is one undo."}
+      - {b: "No key on the phone", text: "Requests go through a Cloudflare Worker that holds the key. If the assistant cannot be reached, the raw words still land in Unsorted."}
+      - {b: "Week strip and hour rail", text: "The selected day runs down an hour-by-hour rail with a red line at the current time. Events come from the calendars on the device, and the assistant reads them when it looks for free time."}
+    shots:
+      - {src: /assets/os/web/assisty/assistant-light.webp, width: 300, frame: phone, cap: "Assistant, before permissions", alt: "Assistant sheet reading What can I do for you, with a permissions banner and a microphone button"}
+      - {src: /assets/os/web/assisty/calendar-light.webp, width: 300, frame: phone, cap: "Calendar, a day with no events", alt: "Calendar for July 15 with a week strip and an empty hour rail"}

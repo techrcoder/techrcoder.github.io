@@ -37,6 +37,11 @@
     contact: '<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><defs><linearGradient id="osp-g-mail" x1="0" y1="0" x2="0" y2="1">' +
       '<stop offset="0" stop-color="#5fc6ff"/><stop offset="1" stop-color="#1a7cf5"/></linearGradient></defs><rect width="60" height="60" rx="14" fill="url(#osp-g-mail)"/>' +
       '<rect x="12" y="18" width="36" height="25" rx="4" fill="#fff"/><path d="M13 20l17 13 17-13" fill="none" stroke="#1a7cf5" stroke-width="2.6" stroke-linejoin="round"/></svg>',
+    brain: '<svg viewBox="0 0 60 60" aria-hidden="true" focusable="false"><defs><linearGradient id="osp-g-brain" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#3a3c44"/><stop offset="1" stop-color="#16171b"/></linearGradient></defs><rect width="60" height="60" rx="14" fill="url(#osp-g-brain)"/>' +
+      '<path d="M12 20a3 3 0 013-3h9l3.5 3.5H45a3 3 0 013 3V41a3 3 0 01-3 3H15a3 3 0 01-3-3z" fill="#8e9099"/>' +
+      '<path d="M12 25a3 3 0 013-3h30a3 3 0 013 3v16a3 3 0 01-3 3H15a3 3 0 01-3-3z" fill="#d9dbe1"/>' +
+      '<path d="M20 30h14M20 35h20" stroke="#6b6e78" stroke-width="2.4" stroke-linecap="round"/><rect x="40" y="27" width="5" height="5" fill="#ff5a52"/></svg>',
     close: '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     back: '<svg viewBox="0 0 12 20" width="10" height="17" aria-hidden="true" focusable="false"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     chev: '<svg viewBox="0 0 8 14" width="7" height="12" aria-hidden="true" focusable="false"><path d="M1.5 1.5L6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -76,13 +81,14 @@
   function albums() { var d = OS.data(); return (d && d.photos && d.photos.albums) || []; }
   function findAlbum(id) { var a = albums(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
 
-  // The project's icon image, or a monogram tile in one of 8 hues (as on the desktop).
+  // The project's icon image (its icon block, else the scene icon), or as a last resort a monogram
+  // tile in one of 8 hues, chosen as on the desktop so same-letter projects differ.
   function projectIcon(entry, cls) {
-    var box = h("span", cls), it = entry.item;
-    if (it.icon && it.icon.src) box.appendChild(img(it.icon.src, "", it.icon.width, it.icon.height));
+    var box = h("span", cls), it = entry.item, ic = U.iconOf ? U.iconOf(it) : (it.icon && it.icon.src ? it.icon : null);
+    if (ic) box.appendChild(img(ic.src, "", ic.width, ic.height));
     else {
       var letter = (plain(it.title).match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase();
-      box.appendChild(h("span", "osp-tile", letter, { "data-hue": entry.idx % 8 }));
+      box.appendChild(h("span", "osp-tile", letter, { "data-hue": U.tileHue ? U.tileHue(entry) : entry.idx % 8 }));
     }
     return box;
   }
@@ -123,6 +129,33 @@
       sec.appendChild(grid);
       home.appendChild(sec);
     });
+
+    // Archive: nested Finder locations (the Second brain, under its short name) and Jarvis.
+    var locs = OS.locations ? OS.locations().filter(function (l) { return typeof l.phone === "function"; }) : [];
+    var arch = [];
+    locs.forEach(function (l) {
+      arch.push([l.short || l.name, svg("osp-icon", "brain"), { kind: "loc", id: l.id, path: "" }]);
+    });
+    if (jarvisReady()) {
+      var ji = h("span", "osp-icon");
+      ji.appendChild(img(window.OSJarvis.iconSrc, "", 256, 256));
+      arch.push([window.OSJarvis.title || "Jarvis", ji, { kind: "app", name: "jarvis" }]);
+    }
+    if (arch.length) {
+      var sec = h("section", "osp-sec", null, { "aria-label": "Archive" });
+      sec.appendChild(h("h3", "osp-sec-label", "Archive"));
+      var ag = h("ul", "osp-grid");
+      arch.forEach(function (a) {
+        var li = h("li"), b = btn("osp-app", null, a[0]);
+        b.appendChild(a[1]);
+        b.appendChild(h("span", "osp-app-label", a[0], { "aria-hidden": "true" }));
+        b.addEventListener("click", function () { openSheet(a[2], b); });
+        li.appendChild(b);
+        ag.appendChild(li);
+      });
+      sec.appendChild(ag);
+      home.appendChild(sec);
+    }
 
     var dock = h("ul", "osp-dock", null, { "aria-label": "Dock" });
     [["photos", "Photos", { kind: "app", name: "photos" }],
@@ -202,9 +235,11 @@
       case "page": return { kind: "page", id: t.id };
       case "script": case "demo": return OS.demo(t.name) ? { kind: "demo", name: t.name } : null;
       case "documents": case "demos": case "viewer": return t;
+      case "loc": return OS.location && OS.location(t.id) ? { kind: "loc", id: t.id, path: t.path || "" } : null;
       case "app":
         var path = t.path || "";
         if (t.name === "contact") return { kind: "app", name: "contact" };
+        if (t.name === "jarvis") return jarvisReady() ? { kind: "app", name: "jarvis", path: path } : null;
         if (t.name === "photos") return path ? toSheet({ kind: "album", id: path }) : { kind: "app", name: "photos" };
         if (t.name === "terminal") return /^run\//.test(path) ? toSheet({ kind: "demo", name: path.slice(4) }) : { kind: "demos" };
         if (t.name === "browser") return path ? { kind: "page", id: path } : null;
@@ -324,7 +359,7 @@
     if (d === null) {                    // an entry the phone did not write: a typed hash, an anchor, the desktop's
       var t = toSheet(OS.parse(location.hash));
       while (P.stack.length) removeTop();
-      if (t) openSheet(t, null, { push: false });
+      openDeep(t);
       return;
     }
     while (P.stack.length > d) removeTop();
@@ -352,7 +387,35 @@
       case "demos": return fillDemos(sheet);
       case "demo": return fillDemo(sheet, t.name);
       case "page": return fillPage(sheet, t.id);
-      case "app": return t.name === "contact" ? fillContact(sheet) : fillPhotos(sheet);
+      case "app": return t.name === "contact" ? fillContact(sheet) : t.name === "jarvis" ? fillJarvis(sheet, t) : fillPhotos(sheet);
+      case "loc": return fillLoc(sheet, t);
+    }
+  }
+
+  // A nested location (the Second brain): its own script fills the sheet; folders and files open
+  // as further sheets, so Back walks up the tree.
+  function fillLoc(sheet, t) {
+    var def = OS.location(t.id);
+    setTitle(sheet, def.name || t.id);
+    def.phone({
+      body: sheet.body, path: t.path || "",
+      setTitle: function (text) { setTitle(sheet, String(text)); },
+      open: function (target, opener) { return openSheet(target, opener); },
+      rows: rows, note: note
+    });
+  }
+
+  // Jarvis (os-jarvis.js): the desktop app's mount, run in a sheet with the phone ctx.
+  function jarvisReady() { return !!(window.OSJarvis && typeof window.OSJarvis.mount === "function"); }
+  function fillJarvis(sheet, t) {
+    setTitle(sheet, window.OSJarvis.title || "Jarvis");
+    sheet.body.classList.add("osp-sheet-body--flush");
+    try {
+      var c = window.OSJarvis.mount(sheet.body, makeCtx(sheet, null), { path: t.path || "" });
+      if (typeof c === "function") sheet.cleanups.push(c);
+    } catch (err) {
+      console.error("[os-phone] Jarvis failed:", err);
+      sheet.body.appendChild(note("Jarvis could not start."));
     }
   }
 
@@ -402,7 +465,8 @@
 
   function note(text) { return h("p", "osp-note", text); }
 
-  /* Project: like the desktop project window. */
+  /* Project: like the desktop project window (one column): header, actions, summary, figures,
+     screenshots, sections, the inline demo, then facts, links and the note. */
   function fillProject(sheet, entry) {
     var item = entry.item, w = item.window || null, d = OS.data();
     var detail = item.url && d.details && d.details[item.url];
@@ -412,22 +476,27 @@
     var head = h("header", "osp-project-head");
     head.appendChild(projectIcon(entry, "osp-icon osp-icon--big"));
     var info = h("div", "osp-project-info");
-    if (item.eyebrow) info.appendChild(h("p", "osp-eyebrow", plain(item.eyebrow)));
     info.appendChild(h("h3", "osp-project-title", itemTitle(item)));
-    var meta = h("p", "osp-meta");
+    var sub = (w && w.subtitle) || item.subtitle;
+    if (sub) info.appendChild(h("p", "osp-sub", plain(sub)));
+    var meta = h("div", "osp-meta");
     if (item.status) meta.appendChild(h("span", "osp-pill", plain(item.status), item.status_color ? { "data-tone": item.status_color } : null));
     var date = item.date || (detail && detail.date);
     if (date) meta.appendChild(h("span", null, plain(date)));
+    var tagList = Array.isArray(item.tags) ? item.tags.filter(Boolean) : [];
+    if (tagList.length) {
+      var tags = h("ul", "osp-tags", null, { "aria-label": "Tags" });
+      tagList.forEach(function (t) { tags.appendChild(h("li", null, plain(t))); });
+      meta.appendChild(tags);
+    }
     if (meta.firstChild) info.appendChild(meta);
-    if (item.stack && item.stack.length) info.appendChild(h("p", "osp-meta", plain(Array.isArray(item.stack) ? item.stack.join(", ") : item.stack)));
     head.appendChild(info);
     box.appendChild(head);
-    if (item.tags && item.tags.length) {
-      var tags = h("ul", "osp-tags");
-      item.tags.forEach(function (t) { tags.appendChild(h("li", null, plain(t))); });
-      box.appendChild(tags);
-    }
-    var tr = tryRow(entry);
+
+    var inline = item.demo && OS.getDemo(item.demo);
+    var host = inline && inline.kind === "inline" && typeof inline.mount === "function" ? h("div", "osp-inline-demo") : null;
+    var acts = OS.projectActions ? OS.projectActions(entry) : { actions: [], note: null };
+    var tr = actionRow(sheet, acts, host);
     if (tr) box.appendChild(tr);
     if (w) windowDetail(box, w, item);
     else if (item.text && !detailHtml) box.appendChild(h("p", "osp-text", plain(item.text)));
@@ -440,21 +509,23 @@
       var image = item.image && item.image.src ? item.image : detail && detail.image && detail.image.src ? detail.image : null;
       if (image) { var fig = h("figure", "osp-shot"); fig.appendChild(img(image.src, image.alt, image.width, image.height)); box.appendChild(fig); }
     }
-    var inline = item.demo && OS.getDemo(item.demo);
-    if (inline && inline.kind === "inline" && typeof inline.mount === "function") {
-      var host = h("div", "osp-inline-demo");
+    if (host) {
       box.appendChild(host);
       try {
         var c = inline.mount(host, makeCtx(sheet, item));
         if (typeof c === "function") sheet.cleanups.push(c);
       } catch (err) { console.error("[os-phone] demo failed:", item.demo, err); }
     }
+    if (w) infoBlock(box, w);
+    var hrefs = {};
+    acts.actions.forEach(function (a) { if (a.href) hrefs[a.href] = true; });
     var links = h("div", "osp-links");
     var internal = item.url && !/^https?:/i.test(item.url);
-    if (item.url && !internal) links.appendChild(linkBtn("Read more ↗", item.url, true));
-    if (item.source && item.source.url) links.appendChild(linkBtn((plain(item.source.text || "") || "Source") + " ↗", item.source.url, true));
-    if (internal) links.appendChild(linkBtn("Open as a page", item.url, false, "osp-btn osp-btn--quiet"));
+    if (item.url && !internal && !hrefs[item.url]) links.appendChild(linkBtn("Read more ↗", item.url, true, "osp-btn osp-btn--quiet"));
+    if (item.source && item.source.url && !hrefs[item.source.url]) links.appendChild(linkBtn((plain(item.source.text || "") || "Source") + " ↗", item.source.url, true, "osp-btn osp-btn--quiet"));
+    if (internal && !hrefs[item.url]) links.appendChild(linkBtn("Open as a page", item.url, false, "osp-btn osp-btn--quiet"));
     if (links.firstChild) box.appendChild(links);
+    if (w && w.note) box.appendChild(h("p", "osp-small osp-note-foot", w.note));
     sheet.body.appendChild(box);
   }
 
@@ -464,25 +535,37 @@
     return a;
   }
 
-  function tryRow(entry) {
-    var acts = [];
-    OS.demoList().forEach(function (dm) {
-      if (dm.project !== entry.key) return;
-      acts.push({ label: dm.kind === "script" ? "Run the script" : dm.kind === "web" ? "Open the page" : "Open the demo", target: { kind: "demo", name: dm.name } });
-    });
-    OS.pages().forEach(function (p) {
-      if (p.project === entry.key && !(p.demo && OS.demo(p.demo))) acts.push({ label: p.button || "Open the page", target: { kind: "page", id: p.id } });
-    });
-    if (!acts.length) return null;
-    var row = h("div", "osp-try");
-    var btns = h("div", "osp-try-btns");
-    acts.forEach(function (a) {
-      var b = btn("osp-btn osp-btn--primary", a.label);
-      b.addEventListener("click", function () { openSheet(a.target, b); });
+  // The engine's action list (shared with the desktop), as phone buttons. Script demos replay in a
+  // console sheet here, so their label says so.
+  function actionRow(sheet, acts, host) {
+    if (!acts.actions.length) return null;
+    var row = h("div", "osp-actions");
+    var btns = h("div", "osp-actions-btns");
+    acts.actions.forEach(function (a) {
+      var cls = "osp-btn " + (a.primary ? "osp-btn--primary" : "osp-btn--quiet");
+      var label = a.type === "demo-script" ? "Run the script" : a.type === "demo-web" ? "Open the page" : a.label;
+      var b;
+      if (a.href) b = linkBtn(label + (a.external ? " ↗" : ""), a.href, !!a.external, cls);
+      else {
+        b = btn(cls, label);
+        b.addEventListener("click", function () {
+          if (a.type === "inline") {
+            if (!host) return;
+            var body = sheet.body;
+            var top = host.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 12;
+            body.scrollTo({ top: Math.max(0, top), behavior: U.reduced() ? "auto" : "smooth" });
+            var first = host.querySelector("button, input");
+            if (first) first.focus({ preventScroll: true });
+            return;
+          }
+          var t = toSheet(a.target);
+          if (t) openSheet(t, b);
+        });
+      }
       btns.appendChild(b);
     });
     row.appendChild(btns);
-    row.appendChild(h("p", "osp-try-note", "Runs here on made-up sample data. Nothing is saved or sent."));
+    if (acts.note) row.appendChild(h("p", "osp-try-note", acts.note));
     return row;
   }
 
@@ -491,6 +574,7 @@
     if (w.figures && w.figures.length) {
       var stats = h("dl", "osp-stats");
       w.figures.forEach(function (f) {
+        if (!f) return;
         var cell = h("div", "osp-stat");
         cell.appendChild(h("dt", null, f.key));
         cell.appendChild(h("dd", null, f.value));
@@ -498,22 +582,7 @@
       });
       box.appendChild(stats);
     }
-    if (w.gallery && w.gallery.length) {
-      var strip = h("div", "osp-gallery", null, { role: "region", tabindex: "0", "aria-label": "Screenshots of " + itemTitle(item) });
-      w.gallery.forEach(function (g) {
-        if (!g || !g.src) return;
-        var fig = h("figure", "osp-gallery-item", null, { "data-frame": g.frame || "wide" });
-        fig.appendChild(img(g.src, g.alt, g.width, g.height));
-        if (g.caption) fig.appendChild(h("figcaption", null, g.caption));
-        strip.appendChild(fig);
-      });
-      strip.addEventListener("keydown", function (e) {
-        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        e.preventDefault();
-        strip.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * strip.clientWidth * 0.8, behavior: U.reduced() ? "auto" : "smooth" });
-      });
-      box.appendChild(strip);
-    }
+    if (w.gallery && w.gallery.length) box.appendChild(gallery(w.gallery, item));
     [["What it does", w.what], ["Why I built it", w.why], ["How it works", w.how]].forEach(function (s) {
       if (!s[1] || (Array.isArray(s[1]) && !s[1].length)) return;
       var sec = h("section", "osp-section");
@@ -525,12 +594,43 @@
       } else sec.appendChild(h("p", null, s[1]));
       box.appendChild(sec);
     });
-    if (w.facts && w.facts.length) {
-      var dl = h("dl", "osp-facts");
-      w.facts.forEach(function (f) { dl.appendChild(h("dt", null, f.key)); dl.appendChild(h("dd", null, f.value)); });
-      box.appendChild(dl);
-    }
-    if (w.note) box.appendChild(h("p", "osp-small", w.note));
+  }
+
+  function infoBlock(box, w) {
+    if (!(w.facts && w.facts.length)) return;
+    var dl = h("dl", "osp-facts");
+    w.facts.forEach(function (f) { if (f) { dl.appendChild(h("dt", null, f.key)); dl.appendChild(h("dd", null, f.value)); } });
+    box.appendChild(dl);
+  }
+
+  // Screenshots: boxes sized from width/height before load (first 3 eager), bleeding to the sheet
+  // edges; a tap opens the shot full screen.
+  function gallery(list, item) {
+    var shots = list.filter(function (g) { return g && g.src; });
+    var strip = h("div", "osp-gallery" + (shots.length > 1 ? " is-multi" : ""), null, { role: "region", tabindex: "0", "aria-label": "Screenshots of " + itemTitle(item) });
+    shots.forEach(function (g, i) {
+      var frame = /^(phone|wide|mac|panel)$/.test(g.frame) ? g.frame : "wide";
+      var fig = h("figure", "osp-gallery-item", null, { "data-frame": frame });
+      var ar = U.galleryRatio ? U.galleryRatio(g) : 0;
+      if (ar) fig.style.setProperty("--ar", ar.toFixed(4));
+      var b = btn("osp-gallery-shot", null, "Show larger" + (g.alt ? ": " + g.alt : ""));
+      var im = img(g.src, g.alt, g.width, g.height);
+      if (i < 3) im.setAttribute("loading", "eager");
+      b.appendChild(im);
+      b.addEventListener("click", function () {
+        openSheet({ kind: "viewer", title: itemTitle(item), index: i,
+          items: shots.map(function (s) { return { src: s.src, alt: s.alt || "", caption: s.caption || "" }; }) }, b);
+      });
+      fig.appendChild(b);
+      if (g.caption) fig.appendChild(h("figcaption", null, g.caption));
+      strip.appendChild(fig);
+    });
+    strip.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      strip.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * strip.clientWidth * 0.8, behavior: U.reduced() ? "auto" : "smooth" });
+    });
+    return strip;
   }
 
   /* Documents and one document. */
@@ -617,15 +717,16 @@
   }
 
   function fillViewer(sheet, t) {
-    var album = findAlbum(t.album), items = (album && album.items) || [], i = t.index || 0;
+    var album = t.items ? null : findAlbum(t.album), items = t.items || (album && album.items) || [], i = t.index || 0;
     sheet.el.classList.add("osp-sheet--dark");
     sheet.body.classList.add("osp-sheet-body--flush");
     var stage = h("div", "osp-viewer");
     var pic = h("img", "osp-viewer-img", null, { decoding: "async" });
     var cap = h("p", "osp-viewer-cap", null, { "aria-live": "polite" });
     var bar = h("div", "osp-viewer-bar");
-    var prev = btn("osp-btn osp-btn--dark", "Previous", "Previous photo");
-    var next = btn("osp-btn osp-btn--dark", "Next", "Next photo");
+    var prev = btn("osp-btn osp-btn--dark", "Previous", t.items ? "Previous screenshot" : "Previous photo");
+    var next = btn("osp-btn osp-btn--dark", "Next", t.items ? "Next screenshot" : "Next photo");
+    if (items.length < 2) { prev.hidden = true; next.hidden = true; }
     bar.appendChild(prev);
     bar.appendChild(next);
     stage.appendChild(pic);
@@ -638,7 +739,7 @@
       pic.src = p.src;
       pic.alt = p.alt || "";
       cap.textContent = (p.caption ? p.caption + " · " : "") + (i + 1) + " of " + items.length;
-      setTitle(sheet, (album ? album.name : "Photos"));
+      setTitle(sheet, t.title || (album ? album.name : "Photos"));
     }
     prev.addEventListener("click", function () { show(i - 1); });
     next.addEventListener("click", function () { show(i + 1); });
@@ -664,7 +765,7 @@
     setTitle(sheet, "Demos");
     sheet.body.appendChild(note("Small versions of what I built, running here on made-up sample data. Nothing is saved or sent."));
     sheet.body.appendChild(rows(OS.demoList().map(function (dm) {
-      return { icon: demoIcon(dm), title: dm.title, meta: kindLabel(dm.kind) + (dm.summary ? " — " + dm.summary : ""),
+      return { icon: demoIcon(dm), title: dm.title, meta: kindLabel(dm.kind) + (dm.summary ? ": " + dm.summary : ""),
         onClick: function (row) { openSheet({ kind: "demo", name: dm.name }, row); } };
     }), "Demos"));
   }
@@ -836,7 +937,24 @@
         var frame = h("iframe", "osp-web-frame", null, { sandbox: "allow-scripts", title: page.title || id, loading: "lazy", referrerpolicy: "no-referrer" });
         if (page.kind === "src" && page.src) frame.src = page.src;
         else frame.srcdoc = typeof page.html === "function" ? page.html() : String(page.html || "");
-        wrap.appendChild(frame);
+        var design = +page.width || 0;
+        if (design && window.ResizeObserver) {
+          // A page laid out for a fixed width (the 1440 px tours) is scaled down to the sheet width.
+          var fbox = h("div", "osp-web-framebox");
+          fbox.appendChild(frame);
+          wrap.appendChild(fbox);
+          var fit = function () {
+            var fw = fbox.clientWidth, fh = fbox.clientHeight;
+            if (!fw || !fh) return;
+            var sc = Math.min(1, fw / design);
+            frame.style.width = (sc < 1 ? design : fw) + "px";
+            frame.style.height = (sc < 1 ? fh / sc : fh) + "px";
+            frame.style.transform = sc < 1 ? "scale(" + sc + ")" : "";
+          };
+          var ro = new ResizeObserver(fit);
+          ro.observe(fbox);
+          sheet.cleanups.push(function () { ro.disconnect(); });
+        } else wrap.appendChild(frame);
       }
       if (page.description) wrap.appendChild(h("p", "osp-small osp-web-desc", page.description));
       sheet.body.appendChild(wrap);
@@ -881,8 +999,18 @@
     document.addEventListener("focusin", onFocusIn);
     var st = history.state;
     if (!st || typeof st.osp !== "number") history.replaceState(Object.assign({}, st, { osp: 0 }), "", location.href);
-    var t = toSheet(OS.parse(location.hash));
-    if (t) openSheet(t, null, { push: false });
+    openDeep(toSheet(OS.parse(location.hash)));
+  }
+
+  // A deep link: open it without new history entries. A file or folder inside a location gets its
+  // parent folders underneath, so Back walks up the tree rather than straight to Home.
+  function openDeep(t) {
+    if (!t) return;
+    if (t.kind === "loc" && t.path) {
+      var segs = t.path.split("/");
+      for (var i = 0; i < segs.length; i++) openSheet({ kind: "loc", id: t.id, path: segs.slice(0, i).join("/") }, null, { push: false });
+    }
+    openSheet(t, null, { push: false });
   }
 
   function deactivate() {

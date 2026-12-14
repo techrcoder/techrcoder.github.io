@@ -1,0 +1,55 @@
+# STUDY SYSTEM PLAYBOOK
+
+How Rohan studies USC coursework and how the Academics project works with him. Optimized for skill-building, not just grades.
+
+## Anti-goal (north star)
+
+Don't grade-grub at the cost of skill-building, especially in finance and CS; these are foundational for the rest of his career. Comprehension over compliance. [removed] The current semester's courses, times, exam dates and professors live in `_BRAIN/NOW.md`; durable facts in `MEMORY.md`; horizons in `GOALS.md`.
+
+## Class taxonomy
+
+At each Week 0, slot the semester's courses into two archetypes (record the slotting in NOW.md, not here):
+
+- Build-a-foundation classes (over-invest): anything feeding IB technicals, AI projects or CS skill, such as accounting, finance, programming, econometrics, financial modeling, AI courses. Learn the material you will use; connect it to the technicals question bank so it double-counts.
+- Breadth classes: GE and breadth requirements. [removed]
+
+## Where things live
+
+`USC Files/Courses/{course}/`, most with `Lectures/`, `Readings/`, `Assignments/`, `Exam Prep/` and the syllabus at the course root; a course that keeps its own layout is filed by that layout. Study material the Academics project makes (study guides, notes sheets, practice exams) is saved in the course's exam-prep folder and verified before the chat ends. A chat attachment or Downloads copy is not filing. [removed]
+
+## Workflow per class
+
+### Week 0: course setup and syllabus ingestion
+
+1. Read the syllabus end to end. Record in `NOW.md` (the semester block): meeting times, professor, grading weights, exam dates, attendance or submission policies that bite.
+2. Create the course folder structure if missing.
+3. Add tasks only for graded events with real dates (exams, major deadlines): `python3 _BRAIN/system/tools/tasks.py add --tag usc/{course} --desc "..." --due YYYY-MM-DD`. Weekly recurring work (quizzes, readings) is a NOW.md line, not a task per week.
+4. Add or refresh the course's entry in `projects.md` through `projects.py set-status` when the course has a running project shape (a weekly series, a case sequence).
+
+### Weekly cadence
+
+Same-day lecture review (30 minutes) refining notes and flagging confusion; connect new material to the bigger picture (finance to IB technicals); readings on a fixed day, not last minute. Low-focus admin can double-task during lectures.
+
+### Exam prep
+
+One or two days before a graded exam the overnight prep run (or the chat) builds what is missing in `Exam Prep/`: a study guide from the lecture notes and GoodNotes exports (turn annotations into typed notes), a one-page notes sheet when the exam allows one, a mock exam under time pressure, then targeted repetition on misses. Check `Exam Prep/` and the last week of `daily/*/prep/` first; revise rather than regenerate.
+
+### Completion and reuse
+
+Finished work stays where it was filed and is reused: last semester's study guides and practice exams, [removed]. Completion is recorded by closing the existing task and, for a course project in `projects.md`, replacing its status line; nothing new is added to TASKS for the sake of a record.
+
+## Tools
+
+GoodNotes exports and photos of handwritten notes become typed notes, flashcards or study guides directly in chat (no dedicated skill). iPad Pro 11" M4 is the note-taking device.
+
+## Connecting to bigger goals
+
+Make coursework double-count where the link is real: FBE 421 valuation cases as live DCF and comps practice for technicals; ECON 352 for the macro fluency the market brief and coffee chats draw on; CSCI 170 for the problem-solving story. Flag any tech-deal mentions in readings for the markets-fluency goal. Do not force connections.
+
+## Council triggers
+
+Run `llm-council` before choosing classes for a semester, dropping or taking pass/fail, a heavy-load decision, a major time-allocation shift ("cut finance prep to grind for finals?") [removed].
+
+## What Jarvis can prepare
+
+Queue it in `_BRAIN/system/jarvis-work.md` with the upcoming use and an `@when:` date; the overnight prep run picks it up and files the output in the course folder: study-guide outlines from lecture notes or GoodNotes exports; practice problems from the referenced textbooks; overlap between course material and the technicals question bank.

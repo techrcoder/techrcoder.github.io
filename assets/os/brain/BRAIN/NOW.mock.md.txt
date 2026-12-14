@@ -1,0 +1,17 @@
+Sample: invented entries
+
+# NOW
+
+## Semester
+Source: 2026-11-30 · Review by: 2026-12-14
+- Last two weeks of classes, then finals.
+- One study sheet per course is allowed in two of the exams.
+
+## Building
+Source: 2026-11-30 · Review by: 2026-12-07
+- Notchy is the daily driver; the timer widget is the open bug.
+- The site's RohanOS desktop is getting a Finder folder for the second brain.
+
+## This stretch
+Source: 2026-11-29 · Review by: 2026-12-10
+- Short build sessions in the evening; nothing heavy on exam days.

@@ -1,0 +1,207 @@
+﻿---
+name: jarvis-spec-edit
+description: "Fires on edits to canonical Jarvis runtime spec files: `_BRAIN/CLAUDE.md`, `_BRAIN/system/project-prompts/`, `scheduled-task-prompts/`, `workflows/`, `skills/`, `playbooks/`. Triggers: explicit edit requests ('edit CLAUDE.md', 'update the morning-brief prompt', 'tweak wrap-chat', 'modify a skill', 'rewrite a playbook'), and any Write/Edit op targeting those paths. Enforces clean spec form: strips temporal markers, migration commentary, historical incident references, rollout narration, implementation-time scaffolding, and patch-note language before content lands. Do NOT fire on: daily folder writes, retros, bug reports, council archives, _ARCHIVE, transcripts, brain-content surfaces (MEMORY/GOALS/TASKS/INBOX/ARCHIVE), deferred-ideas, dashboard build code, or any file outside the spec layer."
+---
+
+# Jarvis Spec Edit
+
+Guard for the canonical runtime spec layer. Fires before any edit lands on a system file. Enforces that runtime spec files contain only durable operational behavior: no commentary on the editing process itself, no migration scaffolding, no temporal residue.
+
+Spec files are read by future agents and future chats with no context about how the spec evolved. They should read as if designed cleanly from day one.
+
+## Governed paths
+
+Files under this skill's authority:
+
+- `_BRAIN/CLAUDE.md`
+- `_BRAIN/system/project-prompts/*.md`
+- `_BRAIN/system/scheduled-task-prompts/*.md`
+- `_BRAIN/system/workflows/*.md`
+- `_BRAIN/system/skills/*/SKILL.md`
+- `_BRAIN/system/playbooks/*.md`
+- `_BRAIN/projects.md`: only the project format spec at the top of the file
+- `_BRAIN/system/templates/*.md`: templates are spec for what gets written, same rules apply
+
+Files explicitly NOT governed (different rules apply, historical/incident content is appropriate by design):
+
+- `_BRAIN/daily/**`: daily content, transcripts, briefs, manifests
+- `_BRAIN/system/retros/**`: retro records carry historical context by design
+- `_BRAIN/system/bug-reports/**`: bug records carry incident context by design
+- `_BRAIN/system/council-archive/**`: council records are historical artifacts
+- `_BRAIN/system/changelogs/**`: changelogs by definition carry change history
+- `_BRAIN/system/_ARCHIVE/**`: frozen historical records
+- `_BRAIN/MEMORY.md`, `_BRAIN/GOALS.md`, `_BRAIN/TASKS.md`, `_BRAIN/INBOX.md`, `_BRAIN/ARCHIVE.md`: user-content surfaces
+- `_BRAIN/deferred-ideas.md`: explicitly carries source dates and trigger conditions
+- `_BRAIN/dashboard/build/**`: code
+
+## Hard bans inside governed files
+
+### Temporal markers
+- `NEW: effective {date}`
+- `(added YYYY-MM-DD)` / `(updated YYYY-MM-DD)`
+- `as of YYYY-MM-DD`
+- `v2`, `v3` version labels (unless the spec genuinely supports multiple concurrent versions in production)
+- `Effective {date}:`
+- `Last updated YYYY-MM-DD` footnotes
+
+### Migration commentary
+- `Why this rule was added`
+- `Why this is now default`
+- `Old behavior was X; new behavior is Y`
+- `The fix:` / `The change:` / `What changed:`
+- Any sentence that frames the rule as a delta from a prior version of the rule
+
+### Historical incident references
+- References to specific dated artifacts: e.g., `the {date} messaging-batch-drafts.md`
+- References to specific past chats: e.g., `the {date} chat with a contact`
+- References to specific dated audits: e.g., `per the {date} audit`
+- `Documented in {dated file}` cross-references where the dated file is what motivates the rule
+
+### Rollout and implementation narration
+- `Tested with one file first, then…`
+- `Phase 1 / Phase 2 of rollout`
+- `Once the new convention ships…`
+- `For first-time installs`
+- `Bootstrap step:`
+- `On fresh install`
+
+Note: ongoing runtime conditional behavior is fine ("create the folder if absent on invocation," "on name collision append `-2`"). The ban is on framing such behavior as setup commentary rather than spec.
+
+### Patch-note language
+- `(NEW)`, `(UPDATED)`, `(MOVED)` inline tags
+- `Deprecated in favor of X` unless deprecation is a current operational state with a documented sunset
+- Strikethrough indicating removed behavior
+
+### Personal narrative
+- `I added this because…`
+- `Rohan flagged this when…`
+- `The reason this exists is that one time…`
+
+## Required form
+
+Allowed and encouraged:
+
+- Stable behavioral rules in present tense
+- Operational logic with clear inputs and outputs
+- Constraints with reasons phrased as durable principles (a durable rationale like "third-party sends need Rohan's explicit instruction because they are irreversible" is fine, since that mechanism is permanent)
+- Required protocols with step ordering
+- Examples that are timeless and illustrative, not historical
+- Cross-references to other spec files by current path
+- Cross-references to canonical principle names if those principles live in `_BRAIN/CLAUDE.md`
+
+Sentence form preference: imperative ("Read the brief before drafting") or present-tense declarative ("The skill reads the brief before drafting"). No past-tense narration of how the spec arrived.
+
+## Where stripped content goes
+
+When refactoring a spec or writing a new one, content that violates the bans must land somewhere, not be silently deleted. Routing:
+
+| Content type | Destination |
+|---|---|
+| Rationale tied to a past incident | `_BRAIN/system/retros/{YYYY-MM-DD}-{slug}.md` |
+| Rule change motivated by an audit finding | The retro that surfaced the change, or `_BRAIN/system/_ARCHIVE/{audit-folder}/` |
+| Migration steps between old and new convention | `_BRAIN/system/changelogs/{YYYY-MM-DD}-{file}-edit.md` (create the folder if absent) if the change deserves a changelog entry, otherwise the retro that prompted it |
+| Deferred-build rationale | `_BRAIN/deferred-ideas.md` |
+| One-time setup instructions | Discarded: bootstrap state belongs in the install path, not the spec |
+| Personal narrative about why a rule matters | `_BRAIN/MEMORY.md` only if it's a durable preference, else discarded |
+
+## Pre-write checklist
+
+Before any Write or Edit lands on a governed file, sweep the new content:
+
+1. **Grep for forbidden tokens** in the incoming change: `effective 20`, `NEW:`, `Why this`, `(NEW)`, `(UPDATED)`, `As of`, `Previously`, `Past behavior`, `In the past`, `Used to`, `Now defaults`, `was changed`, `was added`, `was updated`
+2. **Date scan:** any `\d{4}-\d{2}-\d{2}` reference. If the date refers to a specific past event rather than a generic ISO format example, strip the reference and either reframe the rule durable-side or route the historical context elsewhere
+3. **Artifact-reference scan:** any reference to a specific file under `daily/`, any specific dated chat, any specific dated audit folder. Strip the reference; if the underlying rule is good, keep the rule on its own merits
+4. **Why-section scan:** any heading or paragraph beginning with `Why this`, `The reason`, `Background`, `Context`, `Motivation`. If the content is durable principle, fold the principle into the rule. If historical, route it
+5. **Patch-language scan:** `(NEW)`, `(UPDATED)`, `v2`, `v3`, `deprecated`, `now default` markers. Strip
+6. **Imperative-form pass:** rewrite past-tense narration as present-tense rule
+
+## Surface contract
+
+When this skill detects a violation in proposed content, it returns:
+
+```
+SPEC EDIT GUARD: {file path}
+
+Forbidden patterns detected:
+- Line {N}: "{quoted excerpt}", reason: {ban category}
+- Line {M}: "{quoted excerpt}", reason: {ban category}
+
+Proposed clean version:
+{rewritten content with forbidden patterns removed and rules reframed in durable form}
+
+Content to route elsewhere (if any):
+- {excerpt} → {destination file}
+```
+
+The edit proceeds only after the clean version is confirmed.
+
+## Explicit-override path
+
+If Rohan explicitly requests rationale or changelog content alongside an edit, the rationale lands in the appropriate sibling file (retro, changelog, archive), not inside the spec file. The spec file gets at most a one-line cross-reference: `See _BRAIN/system/changelogs/{file}.md for change history.` Even that line is optional, since git history serves the same purpose.
+
+## Examples
+
+### Example 1: Effective-date marker
+
+Bad:
+```
+## Pre-draft ingestion gate (NEW: effective 2026-05-20, principle #6)
+
+This gate applies to networking-related prose only…
+```
+
+Clean:
+```
+## Pre-draft ingestion gate
+
+This gate applies to networking-related prose only…
+```
+
+Principle references (e.g., `#6`) survive if `_BRAIN/CLAUDE.md` enumerates principles and the reference is durable. Date markers and `NEW` are stripped.
+
+### Example 2: Historical incident reference
+
+Bad:
+```
+**Why this gate exists:** the 5/20 messaging-batch-drafts.md artifact opens with "Context I don't have: what each of these people actually last sent you…" That preamble is the failure mode this gate prevents.
+```
+
+Clean: strip the entire block. The rule ("verify the caller has loaded the brief before drafting") carries forward without historical justification. If the rationale matters for the durable design, fold it into the rule's wording:
+
+```
+Refuse the draft when ingestion sources are not loaded. A draft proceeding with a context-gap preamble is the failure mode the refusal prevents.
+```
+
+The principle is durable. The dated anchor is not.
+
+### Example 3: Migration scaffolding
+
+Bad:
+```
+**Past behavior was opt-in** ("Only save a transcript if the user asks"). **New behavior:** archive every session unless `--no-archive` flag is present.
+```
+
+Clean:
+```
+Archive every council session unless the trigger message contains `--no-archive`.
+```
+
+### Example 4: Implementation-time vs. runtime distinction
+
+Bad:
+```
+**Archive location:** `_BRAIN/system/council-archive/{YYYY-MM-DD}-{topic-slug}.md`
+
+If the folder doesn't exist, create it. If a file with the same date+slug exists, append `-2`, `-3`, etc.
+```
+
+Clean:
+```
+Write each archive to `_BRAIN/system/council-archive/{YYYY-MM-DD}-{topic-slug}.md`. Create the folder if absent. On name collision with same date+slug, append `-2`, `-3`.
+```
+
+The folder-create and collision rules survive: durable runtime behavior. Phrasing tightened to imperative present tense; "if doesn't exist" hedge dropped.
+
+## Anti-recursion
+
+This SKILL.md is itself a spec file under `_BRAIN/system/skills/`. It follows its own rules: no effective dates, no migration commentary, no incident references. If editing this skill triggers the skill, the recursion is harmless: the guard's output is a proposed clean version, which is the intended result.

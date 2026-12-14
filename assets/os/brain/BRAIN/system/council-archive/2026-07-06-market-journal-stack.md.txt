@@ -1,0 +1,84 @@
+# Council: 2026-07-06, Market Journal Stack (SwiftData vs Core Data, Watch, AI Proxy)
+
+**Date:** 2026-07-06
+**Project:** Coding
+**Trigger:** "run the /llm-council on this stack"
+**Stakes:** Wrong data-layer choice = painful migration after months of irreplaceable journal data; over-engineering = never ships, loses the compounding-data window. Spec is going to a Claude Code build session.
+
+---
+
+## Question (framed)
+
+Lock the tech stack for "Market Journal", a personal, single-user market conviction journal (a macro/market diary). iOS-first, must sync via iCloud across iPhone, iPad, Mac, and Apple Watch. Core loop: low-friction capture of dated notes tagged with OPTIONAL stance (bullish/neutral/bearish) / conviction (1–5) / time-horizon / condition (buy/hold/sell/avoid/watch) / ticker + extensible tags, plus a per-ticker timeline review. "Light AI": one on-demand feature where Claude (Anthropic API) summarizes how the user's views evolved over a period. Sentiment/opinion only, never a position or trade log [removed].
+
+Builder context: Rohan, decent SwiftUI ability (already shipped a native macOS app on SwiftUI + SwiftData with no third-party deps). Third concurrent side project during a demanding internship; time scarce; friction-budget rule = default "no" to new tools. App value compounds with longitudinal data, so reaching daily use fast matters more than feature completeness.
+
+Proposed stack (his leanings): SwiftUI + SwiftData + CloudKit. Watch target shares the model somehow (TBD). Light-AI Claude call: leans thin server-side proxy eventually (key not in binary) but fine starting in-app for v1.
+
+Three open questions: (1) SwiftData vs Core Data for the CloudKit-synced store; (2) how the Watch target shares the model + quick-capture without a fragile sync path; (3) in-app Claude call vs thin proxy for the Light-AI summary, start in-app and migrate, or proxy from day one.
+
+---
+
+## Advisor responses
+
+### The Contrarian
+Here's what breaks. SwiftData is the wrong bet for a data layer you cannot afford to lose. Its CloudKit sync is a thin, opinionated wrapper over `NSPersistentCloudKitContainer` with fewer escape hatches; its schema migration story is immature: lightweight migrations work until you need a custom migration (renaming a field, splitting a relationship, adding a non-optional attribute with a derived default), at which point you're fighting an underdocumented `VersionedSchema`/`SchemaMigrationPlan` API with sparse precedent. CloudKit compounds this: every model must have optional/defaulted properties, no unique constraints, no cascade deletes CloudKit can't reconcile, and SwiftData hides which invariant you've violated until sync silently fails on-device. Core Data + `NSPersistentCloudKitContainer` is strictly more mature: 7+ years of production hardening, explicit migration control, documented conflict resolution. For a store holding irreplaceable longitudinal data, boring and battle-tested wins. Core Data isn't a "new tool," it's the safer default. The Watch quietly turns this into two apps: "shares the model somehow" is a red flag; a full CloudKit-synced stack on watchOS is heavy, and WatchConnectivity as a sync path is fragile (unreliable background delivery, no ordering). Watch should NOT own the store: thin capture surface that stages entries locally and pushes opportunistically, phone/CloudKit as source of truth. In-app Claude key ships [private] sentiment data through a string any `strings` dump exposes, and that's the failure mode, not a shortcut.
+
+### The First Principles Thinker
+The framing smuggles in a false symmetry: it treats "data layer," "watch sync," and "AI proxy" as three peer-weight decisions. They're not. There's exactly one irreducible core (durable, non-corruptible, cross-device persistence of dated text) and two implementation details dressed up as architecture questions. Question 1 is the only one that can destroy this project. If the store corrupts or a migration silently drops data eighteen months in, there's no do-over: the irreplaceable-data risk the prompt itself names. Here the first-principles answer cuts against Rohan's default-no-to-new-tools instinct: Core Data + NSPersistentCloudKitContainer is the boring, load-bearing choice, not SwiftData, whose CloudKit sync still has sharper edges around migrations, undocumented schema requirements, and debuggability. "Fewer new tools" doesn't mean "the newer Apple framework", it means whichever has the least chance of an unrecoverable failure mode. For a single developer's irreplaceable journal, boring wins. Question 2 is a distraction: don't build a Watch target for v1 at all; the phone is already frictionless enough for a dated note with optional tags; Watch is feature-completeness bait, the trap the prompt says to avoid. Question 3 doesn't matter now: reversible, low-stakes; in-app call, ship it, migrate later. The decision to lock: Core Data/CloudKit, no Watch v1, in-app Claude call. Everything else is noise dressed as diligence.
+
+### The Expansionist
+Every "safe" choice here also quietly buys the biggest option value later. SwiftData vs Core Data: pick SwiftData, because it's the AI-story unlock, not just convenience. The real prize isn't sync reliability. It's that SwiftData's `@Model` macro plus typed querying makes it trivial to expose structured data to a tool-calling Claude later. When Light-AI stops being "summarize a date range" and becomes "ask Claude anything about your conviction history" (it will, and that's the obvious v2), you want a schema Claude can query semantically, not a Core Data graph you're fighting. SwiftData is also the bet that ages well as Apple invests for exactly this on-device-plus-cloud-plus-intelligence use case. Watch: build it now, not TBD: the most undervalued line item. An analyst having a conviction thought at 6:47am on a train and speaking "bullish, high conviction, NVDA, buy" into his wrist before he opens [removed] is the single best demo moment in the product: the interview story and App Store hook in one gesture. App Intents/SiriKit capture also sets up Shortcuts and a Siri-native path: free distribution. Claude call: start in-app, but architect for the proxy from day one because the proxy IS the second product: structured longitudinal sentiment + an LLM is an evaluable dataset (backtest your calls against price action), and the proxy is the seam where market-data joins, multi-user, or a rules engine bolt on. Don't build it now, just don't paint yourself into single-device auth. The compounding asset is the tagged history, not the code.
+
+### The Outsider
+Four devices for a single-user diary is the first thing that should get poked. Does this person actually use an Apple Watch daily, or is "Watch target" on the list because Apple offers it and he's already Apple-native? A conviction entry ("I think oil's setup is turning bearish, 6-month horizon") is not something you dictate in an 8-second Watch glance. If the honest answer is "maybe twice a month for a one-line reminder," that's not a v1 feature, it's a distraction from reaching daily use on the device he actually carries and types on: the phone. Second: why does a single-user diary sync across four device targets, and why is that a four-target native build instead of one SwiftUI app plus maybe a widget? CloudKit + SwiftData across iPhone/iPad/Mac is really "one codebase, three window sizes." The Watch is the odd one out: its own interface layer, complication/glance design, testing surface, all for a feature (quick capture) whose value is genuinely unclear. That's real ongoing maintenance tax on every schema change, forever, on a project whose entire value proposition is that the data compounds (meaning the schema WILL change as he learns what a conviction needs to capture). Third: routing an API-key/proxy decision before the note schema has survived six months of real use is premature: the summarization depends on what the notes look like once filled, so "in-app vs proxy" is deferrable at no cost. The one that should actually worry an outsider: SwiftData is genuinely young and has had real CloudKit sync bugs in the last two OS cycles. For data that compounds and where trust in it not silently dropping entries is the entire point, betting durability on the less-battle-tested framework is the one place I'd want MORE scrutiny.
+
+### The Executor
+SwiftData over Core Data. Full stop. One dev, solo journal app, SwiftData+CloudKit in current SDKs is stable enough for this workload (append-mostly text, low volume). Core Data buys "control" you won't use and costs weeks you don't have; the only reason to pick it is if you distrust SwiftData's CloudKit bugs, but worst case for a personal journal is a rare re-sync glitch, not a business emergency. Fastest path: Week 1 (no sync, no Watch, no AI): iPhone-only SwiftData app, one `Entry` model (date, text, optional ticker, optional stance/conviction/horizon/condition enums, `[String]` tags), capture screen (open-to-type, <5 sec), reverse-chron list, per-ticker filter, local store only, and it must be daily-usable or nothing downstream matters. Week 2: turn on CloudKit sync + Mac target sharing the model via a Swift package/shared source; test sync across two devices before adding anything else. Week 3+: Light-AI summary as a plain in-app URLSession call to Anthropic, key in Keychain, no proxy (you're the only user; no abuse vector). Defer Watch indefinitely (classic scope trap); later a separate target via App Group + shared SwiftData container URL, but not until the phone app has weeks of real use. CloudKit gotchas to hand Claude Code explicitly: every property optional or defaulted (no non-optional-no-default), no unique constraints/`@Attribute(.unique)`, relationships optional and to-many inverse-defined, no `didSet`/validation assuming non-nil, enums stored as raw `String`/`Int`, container created in the right entitlement before first run. Retrofitting a non-optional schema after real data exists is the painful migration to avoid, so get it right in week 1's data model.
+
+---
+
+## Chairman verdict
+
+### Where the council agrees
+- Persistence is the one irreducible, hard-to-reverse decision; the Watch and the AI-proxy are reversible details (First Principles, Contrarian, Executor, Outsider all rank it as the only project-killer).
+- Defer the Apple Watch app for v1. Four of five: the phone is already low-friction; the Watch is a second app with its own interface, complication, testing, and a maintenance tax on every future schema change.
+- The Light-AI proxy is not a v1 concern. Start in-app; the decision is reversible and cheap to migrate.
+- The CloudKit-safe schema rules are non-negotiable and must be handed to Claude Code up front: every property optional or defaulted, no unique constraints, relationships optional/inverse-defined, enums stored as raw values, container/entitlement set before first run. Retrofitting a non-optional schema after real data exists IS the painful migration to avoid.
+
+### Where the council clashes
+- SwiftData vs Core Data. Executor + Expansionist: SwiftData, stable enough for a solo append-mostly journal, it's the builder's existing skill (velocity), and the typed `@Model` schema is the cleaner base for a future tool-calling AI. Contrarian + First Principles + Outsider: Core Data + NSPersistentCloudKitContainer, for irreplaceable longitudinal data, the mature migration/sync path is worth the overhead; SwiftData's custom-migration story and silent CloudKit failures are a real risk on data you can't lose. Peer reviewers split too (one each for Executor, Contrarian, First Principles).
+
+### Blind spots the council caught
+- All three reviewers independently flagged the SAME miss: nobody proposed a local export/backup (periodic JSON/Markdown dump to Files/iCloud Drive). That single hedge makes data loss recoverable regardless of ORM: largely dissolving the SwiftData-vs-Core-Data safety argument and also covering the "Apple deprecates SwiftData mid-build" abandonment risk.
+- Reviewers also surfaced: (a) the builder already has SwiftData muscle memory, so for HIM, Core Data is the "new tool," inverting the safety framing; (b) App Intents / Action Button / Lock Screen / Siri quick-capture on the phone delivers the Watch's speed with none of its schema tax. The Expansionist conflated "Watch" with "voice capture," but they're separable; (c) test CloudKit sync in a separate dev container before trusting it with real entries.
+
+### The recommendation
+Go SwiftData + CloudKit (matching Rohan's leaning), conditional on the durability hedge the blind-spot round exposed. The Core Data camp's only real point is "irreplaceable data on a young framework," and a local JSON export path answers that far more cheaply than eating Core Data's overhead (which, for this builder, is itself the new-tool tax he's rightly avoiding). Conditions, baked into the v1 spec:
+1. CloudKit-safe schema from line one (rules above).
+2. A local export/backup (JSON, to Files/iCloud Drive) shipped in v1, not deferred: the load-bearing safety net and migration escape hatch.
+3. Sync tested in a separate CloudKit dev container before real data lands.
+4. Keep the schema additive; any breaking change goes export → transform → reimport.
+No Watch app in v1, instead an App Intent for phone quick-capture (Action Button / Lock Screen / Siri). Watch stays a v2 thin capture surface (stages + pushes, never owns the store) only if daily use proves the need.
+In-app Claude call for v1, key in Keychain (never in the binary/source), placed behind a single `SummaryService` protocol so the swap to a thin proxy is a one-file change if he ever distributes beyond his own devices.
+
+### The one thing to do first
+Before any sync, Watch, or AI: nail the CloudKit-safe `Entry` schema and build the JSON export path. That single piece is the expensive-to-reverse one, and it makes every other decision cheap.
+
+---
+
+## Confidence + re-evaluate trigger
+
+- **Confidence:** high (the export/backup hedge de-risks the central clash; the reversible decisions were deferred rather than forced).
+- **Re-evaluate when:** a breaking schema migration is ever needed; OR CloudKit sync proves unreliable across devices in real use (then reconsider Core Data); OR Rohan decides to distribute beyond his own devices (then the thin proxy + key hygiene become real, not optional).
+- **Status:** open
+
+---
+
+## Status log
+
+- `2026-07-06`: verdict delivered, archived. Feeds DECISIONS.md in `Coding/market-journal/`.
+
+---
+
+Excerpt: 5 of 8 sections (context files, prior councils and the peer-review round are not shown).

@@ -1,0 +1,83 @@
+# AI PROJECTS PLAYBOOK
+
+How Rohan picks, scopes, builds, and ships AI side projects.
+
+## Thesis
+
+Build things that solve Rohan's own problems first. Real users (starting with himself), real feedback, real shipping. Not toys, not portfolio fillers, not ChatGPT wrappers without distinct value.
+
+**2026 ship goal:** One AI side project end-to-end with real users and a story worth telling on a resume / in an interview.
+
+## Current queue
+
+`_BRAIN/projects.md` is the source of truth for what's active, queued, and done. Read the coding-domain entries there rather than trusting a list here. Queued ideas live in projects.md [removed]. Which project carries the 2026 ship goal is a council-gated call tracked in projects.md and GOALS.md. The playbook never names a presumptive ship.
+
+## Project picking (council reflex)
+
+Before committing to which project to build next, run `llm-council` on:
+- "Which of these queued ideas should I build next, given my time budget and goals?"
+
+Council should weigh:
+- **Time-to-ship**: can v1 be in real-user hands in <8 weeks?
+- **Learning value**: does it teach you something you don't know?
+- **Recruiting story value**: does it become a great answer to "tell me about a project"?
+- **Real user count potential**: does anyone besides Rohan want it?
+- **Distinct vs. derivative**: is this a meaningful improvement over what exists?
+
+## Scope discipline (the planning artifacts)
+
+For each picked project, write planning artifacts in `Rohan iCloud Files/Coding/{project-name}/`:
+
+- `PLAN.md`: problem, target user (start with self), scope cuts (what's NOT in v1), success criteria
+- `ARCHITECTURE.md`: stack, services, data model
+- `SKELETON.md`: proposed file/folder structure for Claude Code to scaffold
+- `DECISIONS.md`: log of architectural choices and why (council outputs land here)
+
+When ready to build, hand `PLAN.md` + `SKELETON.md` to a Claude Code session pointed at `~/Documents/Coding/{project-name}/`.
+
+## Stack defaults (calibrate per project)
+
+- **Local Mac apps:** Python or TypeScript + Electron / Tauri
+- **AI calls:** Claude API (primary), OpenAI as fallback
+- **Web apps:** Next.js + Tailwind (when web is right), but bias toward local for personal tools
+- **DBs:** SQLite for local, Postgres if multi-user
+- **Auth:** skip until v2 (single-user local first)
+- **Deploy:** Vercel (web), Tauri-bundled DMG (Mac local), TestFlight (iOS if ever)
+
+## Anti-patterns
+
+- Premature multi-user before v1 works for Rohan alone
+- ChatGPT wrapper without distinct prompt/data/UX advantage
+- Scope creep mid-build: write a v2 doc instead of expanding v1
+- Building in iCloud: actual code stays in `~/Documents/Coding/`
+- Skipping the PLAN.md to "just start coding": the planning is what makes Claude Code useful
+
+## Hand-off discipline
+
+After every coding session, write a fresh `HANDOFF.md` in the iCloud planning folder:
+- What got done
+- What's broken / WIP
+- Next 3 actions
+- Any council questions queued for next session
+
+This is the only sync point between the workshop (`~/Documents/Coding/`) and Jarvis's view (iCloud).
+
+## Council triggers
+
+Run `llm-council` before:
+- Picking the next project to build
+- Major architecture decisions (stack, deployment, model choice)
+- Calling a project "done" / shippable
+- Posting publicly about a shipped project
+- Pivoting scope mid-build
+
+## What Jarvis can do overnight
+
+**To queue an item below for the overnight prep run:** add a line to `_BRAIN/system/jarvis-work.md` with the upcoming use and an `@when:` date; the overnight run picks it up and files the output in its project home.
+
+Queueable items:
+
+- Generate first-pass `PLAN.md` / `ARCHITECTURE.md` / `SKELETON.md` for queued projects
+- Pull recent landscape research (competitors, similar tools, what's been tried) for any candidate
+- Draft the "ship announcement" copy (LinkedIn post, project README) once a v1 is real
+- Surface code-level questions Rohan will need to answer in next coding session

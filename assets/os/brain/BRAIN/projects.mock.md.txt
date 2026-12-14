@@ -1,0 +1,58 @@
+Sample: invented entries
+
+# Projects
+
+## Notchy
+- Status: in daily use; one open bug in the timer widget.
+- Review: 2026-12-07
+- Files: Coding/y-suite/notchy/
+
+## Macy
+- Status: file and calendar tools working; dry-run flag next.
+- Review: 2026-12-10
+- Files: Coding/y-suite/macy/
+
+## Tracky
+- Status: daily review screen done; CSV export queued.
+- Review: 2026-12-10
+- Files: Coding/y-suite/tracky/
+
+## Commandy
+- Status: planning; waiting on the model router design.
+- Review: 2026-12-21
+- Files: Coding/y-suite/commandy/
+
+## Planey
+- Status: paused until core sync works.
+- Review: 2027-01-05
+- Files: Coding/y-suite/planey/
+
+## Journy
+- Status: planning only.
+- Review: 2027-01-05
+- Files: Coding/y-suite/journy/
+
+## -y Core
+- Status: store and change bus running locally.
+- Review: 2026-12-14
+- Files: Coding/y-suite/y-core/
+
+## Read-Rack
+- Status: in review; one note to answer.
+- Review: 2026-12-04
+- Files: Coding/Read-Rack/
+
+## Lintera
+- Status: beta with two testers.
+- Review: 2026-12-03
+- Files: Coding/Lintera/
+
+## Market journal
+- Status: stack chosen by council; schema first.
+- Review: 2026-12-14
+- Files: Coding/market-journal/
+
+## This website
+- Status: RohanOS Finder folder for the second brain in progress.
+- Review: 2026-12-07
+- Files: Coding/techrcoder.github.io/

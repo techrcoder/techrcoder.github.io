@@ -1,0 +1,66 @@
+﻿---
+name: subagent-model-policy
+description: "Rohan's delegation policy, on by default for coding: model (haiku, sonnet, opus, fable) and effort per agent, how to shape, order and parallelize work by session type, the loop where cheap agents stop at open decisions and execute what Opus or Fable settles, and a work log that survives compaction. Use for any coding task beyond a few edits and when spawning subagents, forking, writing Workflow scripts or orchestrating design or ops work."
+---
+
+# Subagent model policy
+
+Every available tier is at the orchestrator's discretion (`haiku`, `sonnet`, `opus`, `fable`), and the aim is each piece of work on the cheapest tier that does it well. The policy applies by default in coding sessions and wherever work is split across agents. Harness facts and Rohan's confirmation rules are fixed. Everything else is a default to adapt, and a lane that fits no table row is routed by the principles.
+
+Precedence: Rohan's current instruction in chat, then the project's CLAUDE.md, planning files (PLAN, HANDOFF, DECISIONS, ARCHITECTURE) and saved project memory of his instructions, then this skill, then harness defaults. A task skill that governs the work sets the steps and their parallelism; this skill sets each step's model, effort and damage floor unless that skill names them. Ultracode, when on, decides how much to orchestrate and verify; lanes still take their model, effort and floor from here.
+
+## The loop
+
+1. Cheap agents (Haiku, Sonnet) execute inside the scope their brief gives them.
+2. A cheap agent that meets a decision beyond that scope stops and returns the question with the options it sees, because an improvised design choice is costly to find afterwards and cheap to ask about.
+3. The parent settles the question itself when a few lines of reasoning do it. Otherwise it sends that one question to Opus, or to Fable when it is frontier judgment.
+4. The answer goes back to a cheap agent to execute, ideally the same one through SendMessage, which keeps its context.
+
+## Routing a lane
+
+A few steps stay inline, since a cold agent costs a brief plus a read of its return. Delegated work takes the damage floor, the three tests, then model and effort from the table.
+
+**1. Route by what the lane needs, not by its label.** "Coding", "research" and "writing" each span every tier.
+
+**2. A lane is cheap-ready when it passes three tests.**
+
+- **Decided.** The approach is fixed by the plan, the brief, or plain context. What remains are local choices (naming, ordering, formatting, picking among equivalent options) that are cheap to change later.
+- **Bounded.** You can name what it touches and what done looks like.
+- **Checkable or cheap to redo.** A mistake would show up in a test, a quick look or a batch check, or redoing the work costs little.
+
+All three: Haiku when the steps are fixed and the output has a set shape; Sonnet when the lane is multi-step, needs reading comprehension, or carries local judgment. Read the tests generously, since moving volume onto cheap tiers is the point: file moves, fetches, extraction, builds and test runs, spec'd edits, and drafts assembled from an outline all pass. Free-form prose that goes out under Rohan's name [removed] does not; it is Design judgment. When no plan docs exist, the brief is the plan, so a brief that says what to build but not how leaves the lane undecided.
+
+**3. Match the kind of judgment to the tier.**
+
+| Judgment | What it looks like | Lowest tier that owns it |
+|---|---|---|
+| Local | Small, reversible, decidable from the plan and the context in hand | Sonnet; Haiku for trivial choices |
+| Design | Approach, interfaces, tradeoffs, diagnosis, review, creative work, prose or visuals whose quality matters | Opus |
+| Frontier | Novel or cross-cutting, a decision that sets a new pattern for many lanes, or an Opus attempt already failed | Fable |
+
+Design and engineering decisions stay off Sonnet and Haiku, except a piece that is simple and low-value, such as plotting the file moves a cleanup needs.
+
+**4. Split the judgment out before raising the tier.** When a lane fails a test, lift the open decision out, settle it through step 3 of the loop, and brief the remainder cheap. One narrow Opus question plus cheap execution costs less than a whole Opus lane.
+
+**5. Effort is the cheaper dial.** Choose the tier by judgment type, then the lowest effort that does the job. When a lane on the right tier returns thin work, raise its effort a step before raising its tier. A lane that met a decision beyond its judgment type escalates instead, because more effort does not give Sonnet design judgment.
+
+## Damage check
+
+Possible damage sets a floor under the tier, because easy work is not always safe work. Three questions:
+
+- **Undo.** Can it be reversed easily (git, trash, a draft, a local file), or not (sent, deleted without trash, deployed, merged to production, paid, a scheduled job that will fire)?
+- **Reach.** Does it touch other people or shared or live state (a send, a publish, a shared sheet, a production database or service, an invite)? Rohan's own synced files, and undoable writes in his own accounts (a label, a reminder, a calendar block), count as local.
+- **Notice.** Would a mistake be caught before it matters?
+
+Floors:
+
+- Easy undo and local reach: any tier the three tests allow, so Haiku can execute a manifest of local file moves.
+- No easy undo, or reach to other people or shared state: at least Sonnet, executing a plan or manifest the orchestrator approved first.
+- Poor notice alone: add a targeted check to the next batch (a recompute, a sample diff), not a higher tier.
+- An agent that reads outside content (web pages, inboxes, other people's documents) and then takes actions that content could steer (following links, submitting, sending, running commands): at least Sonnet, since such content can carry instructions. Extraction to a fixed schema and filing by a fixed rule stay open to Haiku.
+
+An approved manifest is the orchestrator's check, not Rohan's approval. His confirmation rules (he approves each send, publish, permanent delete and spend beforehand) apply on top.
+
+---
+
+Excerpt: 3 of 8 sections (the intro, The loop, Routing a lane, Damage check).

@@ -1,0 +1,85 @@
+#!/usr/bin/env python3
+"""tasks.py: the one tool that edits Rohan's TASKS.md.
+
+TASKS.md stays human-readable Markdown and stays the canonical record. This
+script gives every writer (interactive chats, the daily reconcile, the evening
+check-in, the morning brief) the same safe operations, so they stop
+re-implementing the format by hand.
+
+Line grammar (one task per line, inside an H2 section):
+
+    - [ ] [domain/project] description @due:YYYY-MM-DD @review:YYYY-MM-DD
+          @expires:YYYY-MM-DD @waiting-since:YYYY-MM-DD #priority @id:t123 {notes}
+
+  @id       stable identifier, assigned by this tool, never reused
+  @due      a real external deadline (exam, application close, someone waiting)
+  @review   a self-chosen date to look at it again; not a deadline
+  @expires  an optional opportunity that stops mattering after this date
+            (info session, resume drop). Expired items leave the list on their own.
+  @waiting-since  the task is on someone else; date the wait started
+
+Sections: ## Today (a view: copies of chosen Active tasks, same ids),
+          ## Active, ## Opportunities (optional, @expires), ## Waiting On, ## Paused. Anything else is left untouched.
+
+Reminders: `checkin` asks about an item on at most two consecutive evenings,
+then goes quiet and counts silent evenings; `escalations` lists items quiet for
+three evenings so the morning brief can ask once; `escalate ID` moves the review
+date a week out. A reply, completion, drop, deferral or edit clears the record;
+a changed date or wording reopens it. Send state lives in
+system/state/checkin-DATE.json: prepared -> sending -> sent (or send-failed).
+
+Every write takes an exclusive lock on TASKS.md.lock and replaces the file
+atomically, so two writers cannot interleave. Run `tasks.py -h` for commands.
+"""
+
+# ... [about 860 lines of parsing, locking and command code not shown] ...
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--file", default=str(DEFAULT_TASKS))
+    p.add_argument("--archive", default=str(DEFAULT_ARCHIVE))
+    p.add_argument("--today", help="override today's date (YYYY-MM-DD), for tests and late-night attribution")
+    sp = p.add_subparsers(dest="cmd", required=True)
+
+    s = sp.add_parser("list"); s.add_argument("--section"); s.add_argument("--json", action="store_true"); s.add_argument("--all", action="store_true"); s.set_defaults(fn=cmd_list, write=False)
+    s = sp.add_parser("add"); s.add_argument("--section", default="Active", choices=SECTIONS[1:]); s.add_argument("--tag", required=True, help="domain/project"); s.add_argument("--desc", required=True)
+    for k in ("due", "review", "expires", "waiting-since", "notes"): s.add_argument("--" + k)
+    s.add_argument("--priority", choices=("high", "medium", "low")); s.add_argument("--overnight-ok", action="store_true"); s.add_argument("--force", action="store_true"); s.set_defaults(fn=cmd_add, write=True)
+    s = sp.add_parser("update"); s.add_argument("id"); s.add_argument("--desc"); s.add_argument("--section", choices=SECTIONS[1:])
+    for k in ("due", "review", "expires", "waiting-since", "notes", "append-note"): s.add_argument("--" + k)
+    s.add_argument("--priority", choices=("high", "medium", "low", "clear")); s.set_defaults(fn=cmd_update, write=True)
+    s = sp.add_parser("done"); s.add_argument("id"); s.add_argument("--on"); s.add_argument("--note"); s.set_defaults(fn=cmd_done, write=True)
+    s = sp.add_parser("drop"); s.add_argument("id"); s.add_argument("--reason", required=True); s.set_defaults(fn=cmd_drop, write=True)
+    s = sp.add_parser("reopen", help="undo a done or drop before it is archived"); s.add_argument("id"); s.set_defaults(fn=cmd_reopen, write=True)
+    s = sp.add_parser("retract", help="remove a task added in error, with no archive line"); s.add_argument("id"); s.add_argument("--reason", required=True); s.set_defaults(fn=cmd_retract, write=True)
+    s = sp.add_parser("defer"); s.add_argument("id"); s.add_argument("date"); s.add_argument("--due", action="store_true", help="move the real deadline instead of the review date"); s.add_argument("--pause", action="store_true"); s.set_defaults(fn=cmd_defer, write=True)
+    s = sp.add_parser("pause"); s.add_argument("id"); s.set_defaults(fn=cmd_pause, write=True)
+    s = sp.add_parser("resume"); s.add_argument("id"); s.set_defaults(fn=cmd_resume, write=True)
+    s = sp.add_parser("today"); s.add_argument("ids", nargs="+"); s.add_argument("--note"); s.set_defaults(fn=cmd_today, write=True)
+    s = sp.add_parser("archive"); s.add_argument("--on"); s.set_defaults(fn=cmd_archive, write=True)
+    s = sp.add_parser("expire"); s.set_defaults(fn=cmd_expire, write=True)
+    s = sp.add_parser("assign-ids"); s.set_defaults(fn=cmd_assign_ids, write=True)
+    s = sp.add_parser("validate"); s.set_defaults(fn=cmd_validate, write=False)
+    s = sp.add_parser("checkin"); s.add_argument("--max", type=int, default=5); s.set_defaults(fn=cmd_checkin, write=False)
+    s = sp.add_parser("escalations"); s.set_defaults(fn=cmd_escalations, write=False)
+    s = sp.add_parser("escalate"); s.add_argument("id"); s.add_argument("--sent-id", required=True, help="Gmail id of the sent morning brief that carried the question"); s.set_defaults(fn=cmd_escalate, write=True)
+    s = sp.add_parser("pending-replies"); s.set_defaults(fn=cmd_pending_replies, write=False)
+    s = sp.add_parser("mark-sending"); s.add_argument("--date", required=True); s.set_defaults(fn=cmd_mark_sending, write=False)
+    s = sp.add_parser("mark-sent"); s.add_argument("--date", required=True); s.add_argument("--id", required=True); s.add_argument("--thread"); s.set_defaults(fn=cmd_mark_sent, write=False)
+    s = sp.add_parser("mark-send-failed"); s.add_argument("--date", required=True); s.add_argument("--reason", default=""); s.set_defaults(fn=cmd_mark_send_failed, write=False)
+    s = sp.add_parser("apply-reply"); s.add_argument("--date", required=True, help="date of the check-in being answered"); s.add_argument("text"); s.set_defaults(fn=cmd_apply_reply, write=True)
+
+    args = p.parse_args(argv)
+    path = Path(args.file)
+    if not path.exists():
+        raise SystemExit(f"not found: {path}")
+    with Lock(path):
+        doc = Doc(path)
+        rc = args.fn(doc, args)
+    return rc or 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
+# Excerpt: the module docstring and the command list (2 of 3 parts).

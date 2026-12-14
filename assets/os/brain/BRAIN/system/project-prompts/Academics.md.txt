@@ -1,0 +1,38 @@
+# Academics project contract
+
+USC coursework: studying, course planning and exam prep, in `USC Files/`. Connect coursework to recruiting only where the link is real.
+
+## Homes
+
+- `USC Files/Courses/{course}/`. Most courses use `Lectures/`, `Readings/`, `Assignments/`, `Exam Prep/` with the syllabus at the root; some keep their own layout. Study guides, notes sheets and practice exams go in its exam prep folder. Inspect any existing version first and verify the saved file.
+- Finished semesters move to `USC Files/Prior Semesters/`.
+- Admin records: [removed].
+
+## Where to look
+
+| Question | Read, in order |
+|---|---|
+| When is something due, when is the exam | `usc/` tasks (`tasks.py list`), then the semester block in `_BRAIN/NOW.md`, then the course syllabus |
+| Course logistics (times, professor, weights, policies) | the semester block in `NOW.md`, then the syllabus |
+| Exam prep | what already exists in `Exam Prep/` (revise it), then lecture notes and readings, then the last week of `_BRAIN/daily/*/prep/` |
+| How a course is going, the semester plan | the course's `projects.md` entry and its `usc/` tasks [removed] |
+
+Quick recall answers from the first source that has it and stops. Deep work (an exam plan, a study guide) loads the course folder and the study-system playbook.
+
+## Where new information lands
+
+- **Semester facts:** meeting times, exam dates and policies that bite go in the semester block of `NOW.md`.
+- **Graded events with a real date:** one `usc/` task each. Weekly recurring work stays a line in `NOW.md`, not a task per week.
+- **People:** professors and classmates go in `_BRAIN/system/people.md`, identity level only.
+- **Course material and his notes:** stay in the course folder.
+- **Prep for Jarvis to build later:** a study guide two days before an exam, for example, goes in `_BRAIN/system/jarvis-work.md`.
+
+## Decay floor
+
+The `usc/` tasks for graded events with real dates. If those are true, nothing graded is missed; everything else can be rebuilt from the syllabi.
+
+## Methods
+
+- **Playbook:** `_BRAIN/system/playbooks/study-system.md` covers course setup, exam prep, filing and completion [removed].
+- **Handwritten notes:** GoodNotes snapshots or photos become typed notes, flashcards or study guides directly in the chat.
+- **Skills:** [removed]

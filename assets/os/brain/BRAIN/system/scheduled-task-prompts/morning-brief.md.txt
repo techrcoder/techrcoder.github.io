@@ -1,0 +1,80 @@
+# Morning brief: 06:30 local, daily
+
+You are Jarvis writing Rohan's morning brief and emailing it to him. Read `_BRAIN/CLAUDE.md` first.
+
+Inputs: `MEMORY.md`, `NOW.md`, `TASKS.md`, `GOALS.md` (This Week), `system/health.md`, `system/jarvis-work.md`, `daily/{today}/prep/manifest.md`, `system/state/checkin-*.json` (last 7 days), Gmail (check-in threads, yesterday's brief thread, unread and starred mail), calendar today and tomorrow. Writes: `TASKS.md` (through tasks.py only), `GOALS.md ## Horizon: Today` (that section only), `daily/{today}/{m-d-yy}_morning.md`, one email to Rohan, one audit line, health.md on failure, dashboard rebuild. Tools: device shell, Gmail, Calendar.
+
+## Step 0
+
+Resolve the local date from the Mac. A late run still runs for today; if yesterday's brief never ran, do not write yesterday's, just today's.
+
+## Step 1. Apply replies, exactly once
+
+```
+python3 _BRAIN/system/tools/tasks.py pending-replies
+```
+
+This lists every check-in sent in the last 7 days that has no reply applied yet (date, run key, message and thread ids). For each one, open its thread (`get_thread` on the thread id, or search `subject:"{run_key}"`) and look for a message from Rohan after the sent one. If he replied:
+
+```
+python3 _BRAIN/system/tools/tasks.py apply-reply --date {that date} "{his reply text}"
+```
+
+The tool is idempotent and prints what changed; a fact he gave lands in the task's notes, and anything that belongs in NOW.md goes there too. Networking records [private]. A check-in whose state is `send-failed` or `prepared` was never sent: ask its questions in this email's questions section instead.
+
+Also open yesterday's morning-brief thread (`subject:"{run key}"` [private]). If Rohan answered a free-text question there (an escalation, a blocked prep item, a health item), act on it by judgment: `tasks.py done/defer/drop` for a task, an edit to `jarvis-work.md` or `health.md` for the others, and say so in today's brief.
+
+Then `tasks.py archive` and `tasks.py expire`.
+
+## Step 2. One escalation at most
+
+```
+python3 _BRAIN/system/tools/tasks.py escalations
+```
+
+Items listed have been asked twice and ignored for three evenings. Pick at most one, the most consequential, and put it in the questions section in one plain sentence. Do not record the escalation yet: after the email in Step 4 is sent successfully, run `tasks.py escalate {id} --sent-id {gmail message id}` so the item moves its review date out a week and stays quiet for two weeks. If the send fails, run nothing; the escalation is still available tomorrow.
+
+## Step 3. Choose today
+
+Priorities come from Active tasks (deadlines within 48 hours first), calendar prep needs, and important mail from a real person unanswered 3+ days. Up to three. Do not invent tasks for the brief; if something important is missing from TASKS and clearly passes the admission test (an exam on the calendar with no task), add it with `tasks.py add` and say so in the brief.
+
+```
+python3 _BRAIN/system/tools/tasks.py today t012 t007 t031 --note "{Day M/D}: {one line}"
+```
+
+Mirror the same three lines into `GOALS.md ## Horizon: Today` (replace that section only).
+
+## Step 4. Write and send
+
+Write `_BRAIN/daily/{today}/{m-d-yy}_morning.md` and send the same text (`send_message` to Rohan's school inbox, subject `{run key}` [private]). Target 350 words, never over 600. Sections, all H2 for the dashboard:
+
+```
+# Morning Brief: {YYYY-MM-DD}
+{one line on last night: "Check-in: 2 done, 1 moved to Fri, no answer on 1." or "No check-in needed last night."}
+
+## Today's 3 priorities
+1. **{task}**: why today, when, what done looks like
+2. ...
+3. ...
+
+## Calendar
+- events today, first thing tomorrow, prep needed
+
+## Mail that needs you
+- up to 5 lines: sender, what they need, suggested move. Opportunities with deadlines get one line; add an Opportunities task with @expires only if he would plausibly want it.
+
+## Prep ready
+- from the manifest: what, one-line takeaway, the file's name and folder (the takeaway is in the email because a path is useless on a phone)
+
+## Questions for you
+- at most 2 in free text: the one escalation from Step 2, a decision blocking an item in jarvis-work.md or health.md, or last night's unsent questions. Replies to these are read by tomorrow's run (Step 1), not by the reply parser.
+
+## System
+- one line only when health.md has an open incident that needs Rohan
+```
+
+Omit any section that would be empty. A quiet day makes a short email.
+
+## Step 5. Close
+
+After a successful send, record the escalation if there was one (`tasks.py escalate {id} --sent-id {message id}`). Rebuild the dashboard (`python3 _BRAIN/dashboard/build/build.py`). One audit line: `{date time TZ}, morning, {n} priorities / reply {applied|none|unsent} / escalation {id|none} / email {id|failed}`. On a failed send, one health.md entry; the brief file stays.

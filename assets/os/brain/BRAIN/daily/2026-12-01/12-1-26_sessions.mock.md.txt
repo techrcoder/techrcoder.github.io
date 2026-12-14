@@ -1,0 +1,14 @@
+Sample: invented entries
+
+## 09:40 Notchy timer bug | project: Notchy
+- Chat: Coding chat started 09:40, opened with "the timer keeps running when the lid is closed"
+- Context: the widget counts time from a start date and never hears about sleep.
+- Outcome: the widget now listens for sleep and wake and pauses its count.
+- Decisions: pause on sleep instead of resetting, because a reset loses a real session.
+- Changed: t901 done
+- Open: test on battery overnight (Rohan).
+
+## 15:10 RohanOS alt text | project: This website
+- Chat: Coding chat started 15:10, opened with "write alt text for the new screenshots"
+- Outcome: alt text for six images, one line each, in the projects data file.
+- Changed: t902 done

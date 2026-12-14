@@ -1,0 +1,22 @@
+Sample: invented entries
+
+# Morning Brief: 2026-12-01
+Check-in: 1 done, 1 moved to Wed, no answer on 1.
+
+## Today's 3 priorities
+1. **Fix the Notchy timer bug**: it shows every morning; done when the timer stops while the Mac sleeps.
+2. **Alt text for the RohanOS screenshots**: the page is close to done; done when every image has a description.
+3. **Study sheet, first pass**: fifteen minutes tonight so Thursday is not a cram.
+
+## Calendar
+- 10:00 class, 14:00 class.
+- Tomorrow: first thing is a 9:00 class; nothing to prep.
+
+## Mail that needs you
+- Review note: asks for updated screenshots on Read-Rack; reply by Thursday.
+
+## Prep ready
+- Study sheet outline (one page, from last week's notes), in the course's Exam Prep folder.
+
+## Questions for you
+- The Tracky export has slipped twice. Keep it for this week or move it to next?

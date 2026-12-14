@@ -1,0 +1,238 @@
+﻿---
+name: llm-council
+description: "Run any question, idea, or decision through a council of 5 AI advisors who independently analyze it, peer-review each other anonymously, and synthesize a final verdict, for difficult decisions requiring multiple perspectives. MANDATORY TRIGGERS: 'council this', 'run the council', 'war room this', 'pressure-test this', 'stress-test this', 'debate this'. STRONG TRIGGERS (use when combined with a real decision or tradeoff): 'should I X or Y', 'which option', 'what would you do', 'is this the right move', 'validate this', 'get multiple perspectives', 'I can't decide', 'I'm torn between'. Do NOT trigger on simple yes/no questions, factual lookups, or casual 'should I' without a meaningful tradeoff (e.g. 'should I use markdown' is not a council question). DO trigger when the user presents a genuine decision with stakes, multiple options, and context that suggests they want it pressure-tested from multiple angles."
+---
+
+# LLM Council
+
+A single answer hides its own blind spots. The council puts a hard question to five advisors who each argue one angle, has them review each other without names attached, and ends with one verdict that says where they agree, where they split, and what to do first. Sub-agents with different lenses stand in for different models.
+
+---
+
+## When to run the council
+
+The council is for questions where being wrong is expensive.
+
+Good council questions: [removed: example questions]
+
+Bad council questions: [removed: example questions]
+
+The council shines when there's genuine uncertainty and the cost of a bad call is high. If you already know the answer and just want validation, the council will likely tell you things you don't want to hear. That's the point.
+
+---
+
+## The five advisors
+
+Five lenses, chosen so they pull against each other:
+
+- **Contrarian:** hunts for the flaw that sinks the plan.
+- **First Principles:** asks whether this is even the right question.
+- **Expansionist:** looks for the upside nobody priced in.
+- **Outsider:** has no context and flags what only insiders find obvious.
+- **Executor:** asks what the first concrete step is on Monday.
+
+Contrarian against Expansionist covers downside and upside; First Principles against Executor covers rethinking and doing; the Outsider keeps both pairs honest.
+
+---
+
+## How a council session works
+
+### Step 1: Frame the question (with context enrichment)
+
+When the user says "council this" (or any trigger phrase), do two things before framing:
+
+**A. Scan the workspace for context.** The user's question is often just the tip of the iceberg. Their Claude setup likely contains files that would dramatically improve the council's output. Before framing, quickly scan for and read any relevant context files:
+
+- `_BRAIN/CLAUDE.md` (system rules and constraints), `_BRAIN/MEMORY.md`, `_BRAIN/GOALS.md` (who Rohan is, what he's working toward)
+- `_BRAIN/projects.md` and `_BRAIN/system/people.md` for whatever projects or people the decision touches
+- Any files the user explicitly referenced or attached
+- **`_BRAIN/system/council-archive/` recent transcripts (last 30 days)**: to avoid re-counciling the same ground and to surface decision-priors from past councils
+- Any other context files that seem relevant to the specific question [removed]
+
+Use `Glob` and quick `Read` calls to find these. Don't spend more than 30 seconds on this. You're looking for the 2-3 files that would give advisors the context they need to give specific, grounded advice instead of generic takes.
+
+**B. Frame the question.** Take the user's raw question AND the enriched context and reframe it as a clear, neutral prompt that all five advisors will receive. The framed question should include:
+
+1. The core decision or question
+2. Key context from the user's message
+3. Key context from workspace files (business stage, audience, constraints, past results, relevant numbers)
+4. What's at stake (why this decision matters)
+5. **Relevant prior council verdicts (if any)**: if a past council touched adjacent ground, name the verdict and date so advisors don't redo what's been decided
+
+Don't add your own opinion. Don't steer it. But DO make sure each advisor has enough context to give a specific, grounded answer rather than generic advice.
+
+If the question is too vague ("council this: my business"), ask one clarifying question. Just one. Then proceed.
+
+Save the framed question for the transcript.
+
+### Step 2: Advisors (5 sub-agents in parallel)
+
+Each advisor gets its lens and the framed question, answers alone in 150-300 words, and commits fully to its angle. Balance comes later.
+
+### Step 3: Anonymous peer review (5 sub-agents in parallel)
+
+Shuffle the five answers into Responses A-E. Each reviewer names the strongest answer, the biggest blind spot, and what all five missed, in under 200 words.
+
+### Step 4: Chairman
+
+One agent reads the question, the five named answers and the five reviews, and writes the verdict: where the council agrees, where it clashes, blind spots the review caught, a clear recommendation (it may side with a lone dissenter), and the one thing to do first.
+
+### Step 5: Present the verdict in chat
+
+After the chairman synthesis is complete, present the full verdict directly in chat using markdown. Do NOT generate an HTML report or any files (the archive happens in Step 6, automatic). The user reads it in the conversation.
+
+Format the output as:
+
+```
+## Council Verdict: {short topic}
+
+### Where the Council Agrees
+{content}
+
+### Where the Council Clashes
+{content}
+
+### Blind Spots the Council Caught
+{content}
+
+### The Recommendation
+{content}
+
+### The One Thing to Do First
+{content}
+```
+
+Keep it scannable. Use bullet points where they help. Include any examples that ground the verdict.
+
+### Step 6: Archive the council
+
+Archive every council session unless the trigger message contains `--no-archive`.
+
+Write each archive to `_BRAIN/system/council-archive/{YYYY-MM-DD}-{topic-slug}.md`. Create the folder if absent. On name collision with the same date+slug, append `-2`, `-3`.
+
+Archives turn council outputs into a corpus of decision priors that future councils consult in Step 1A.
+
+**Archive file format:**
+
+```markdown
+# Council: {YYYY-MM-DD}, {Topic in title case}
+
+**Date:** {YYYY-MM-DD HH:MM TZ}
+**Project:** {Cowork project name: Jarvis, Academics, Professional, Personal, Coding}
+**Trigger:** {user's exact phrase that fired the council, e.g., "council this" / "should I X or Y"}
+**Stakes:** {one-line summary of what's at stake}
+
+---
+
+## Question (framed)
+
+{the framed question that all 5 advisors received, verbatim}
+
+## Context files referenced
+
+- {file path}: {one-line on what context this provided}
+- {...}
+
+## Prior councils consulted
+
+- {date, topic}: {one-line on whether/how it influenced this session}
+- {if no prior councils relevant: "None"}
+
+---
+
+## Advisor responses
+
+### The Contrarian
+{verbatim 150–300 words}
+
+### The First Principles Thinker
+{verbatim}
+
+### The Expansionist
+{verbatim}
+
+### The Outsider
+{verbatim}
+
+### The Executor
+{verbatim}
+
+---
+
+## Peer reviews
+
+### Review (advisor: {de-anonymized after archive})
+{verbatim}
+
+{... 5 reviews ...}
+
+---
+
+## Chairman verdict
+
+### Where the council agrees
+{verbatim}
+
+### Where the council clashes
+{verbatim}
+
+### Blind spots the council caught
+{verbatim}
+
+### The recommendation
+{verbatim}
+
+### The one thing to do first
+{verbatim}
+
+---
+
+## Confidence + re-evaluate trigger
+
+- **Confidence:** {high / medium / low (chairman's call, default medium)}
+- **Re-evaluate when:** {trigger condition that should make Rohan revisit this verdict, e.g., "30 days from today" [removed]}
+- **Status:** open
+
+---
+
+## Status log
+
+- `{date}`: verdict delivered, archived
+- *(append future entries when re-evaluated, overridden, or confirmed by reality)*
+```
+
+**Index update:** prepend a one-line entry to `_BRAIN/system/council-archive/_INDEX.md` (create file if absent):
+
+```
+- {YYYY-MM-DD}: [{confidence}] {topic-slug}, verdict: {one-line}, `_BRAIN/system/council-archive/{filename}`
+```
+
+**Pattern detection (lightweight):** if 3+ councils on adjacent topics fire in 30 days, the index file flags as: *"PATTERN ALERT: {N} councils on {topic-cluster} since {date}. Consider whether the underlying question is unresolved at a deeper level."* The weekly planning pass reads the index and acts on these alerts.
+
+### Step 7: Close the loop
+
+After archiving, return to chat with a brief confirmation:
+
+*"Council archived to `_BRAIN/system/council-archive/{filename}`. Re-evaluate trigger: {trigger condition}. Status: open."*
+
+If the council session was inside a substantive chat that should run wrap-chat afterward, **mention this in the wrap-chat plan**: the wrap-chat workflow should note "Council archive: {filename}" in the session digest so the cross-reference exists.
+
+---
+
+## Important notes
+
+- **Always spawn all 5 advisors in parallel.** Sequential spawning wastes time and lets earlier responses bleed into later ones.
+- **Always anonymize for peer review.** If reviewers know which advisor said what, they'll defer to certain thinking styles instead of evaluating on merit.
+- **The chairman can disagree with the majority.** If 4 out of 5 advisors say "do it" but the reasoning of the 1 dissenter is strongest, the chairman should side with the dissenter and explain why.
+- **Don't council trivial questions.** If the user asks something with one right answer, just answer it. The council is for genuine uncertainty where multiple perspectives add value.
+- **Archive is read-only after write.** Don't edit the chairman verdict after delivery. The status log appends new lines; the existing verdict stays as-is for the record.
+
+## Retro hook
+
+If a council verdict turned out to be wrong (Rohan acted on it and the outcome was bad), the wrap-chat workflow surfaces it as a retro candidate. The retro's "producer" field is `skill:llm-council`. The systemic fix may be: adjusting which advisor lens matters for this question type, tightening the context-enrichment step, or revising the framing rules. See `_BRAIN/system/templates/retro.md`.
+
+A wrong verdict is not always a council failure: sometimes the verdict was right given what was known, and new information changed the call. The status log distinguishes: *"overridden by new info"* vs. *"verdict was wrong, retro filed."*
+
+---
+
+Excerpt: 5 of 6 sections (the worked example is not shown). Adapted from a public LLM Council skill write-up, reworked for Jarvis (workspace context scan, archive, retro hook).

@@ -1,0 +1,76 @@
+# Tracky interface tour. Rendered by _layouts/os-tour.html at /assets/os/web/tracky/tour.html.
+# Copy from y-suite/Tracky README.md, CLAUDE.md and docs/ (score, cli, menu-bar, panel-spec, analysis)
+# and the Tracky entry in _data/projects.yml.
+# Images: the app's own snapshot renders (docs/snapshots, dark), cropped. They hold the app's
+# sample day. Not used: the panels and windows that list the sample course codes, the move
+# sheets and the journey renders.
+id: tracky
+project: ai-automation/tracky
+title: Tracky
+subtitle: Interface tour
+blurb: "A menu bar app that records what I actually do on my Mac without me entering anything, groups it into project blocks and writes a short daily review. Every screen here was drawn by the app itself, off-screen, from a sample day."
+icon: /assets/os/web/tracky/icon.webp
+thumb: /assets/os/web/tracky/thumb-tour.webp
+theme: {bg: "#0b0f10", accent: "#2fb5a3", accent2: "#6fd17f"}
+hero: {src: /assets/os/web/tracky/tracks.webp, width: 760, frame: wide, alt: "Tracky review window, Tracks view: one row per project across a sample day, with the day ribbon above"}
+pages:
+  - num: "01"
+    kicker: "Menu bar and panel"
+    title: "Today at a glance"
+    lead: "A ring in the menu bar and a panel under it show where the day stands without opening anything."
+    notes:
+      - {b: "The ring", text: "It fills toward the day's deep-work goal. Its states are empty, part way, goal met, paused, private, error and setup."}
+      - {b: "The panel", text: "What is being recorded now, the day ribbon with the deep-work ring, projects, today's plan and anything that needs me, like Setup or an error."}
+      - {b: "Deep work", text: "A stretch counts as deep at 25 minutes or more. The panel also shows the longest deep stretch, switches an hour and drift."}
+      - {b: "Quick controls", text: "The panel's menu has Launch at Login, Pause, Private Mode and Quit. Clicking outside it or pressing Esc closes it."}
+    shots:
+      - {src: /assets/os/web/tracky/menubar-ring.webp, width: 700, frame: wide, cap: "The menu bar ring in each state", alt: "The ring at 0 hours, 60 percent, goal met, paused, private, error and setup"}
+      - {src: /assets/os/web/tracky/panel-today.webp, width: 520, frame: wide, cap: "Today: goal, longest deep stretch, switches, drift", alt: "Panel module: a ring reading 4h29 against a 4h goal, the longest deep stretch, switches an hour, drift and the day ribbon"}
+  - num: "02"
+    kicker: "The day"
+    title: "Tracks and Activity"
+    lead: "The review window shows a whole day two ways, switched with Option-Command-1 and Option-Command-2."
+    notes:
+      - {b: "Tracks", text: "One row per project across the day, so work that overlaps shows side by side."}
+      - {b: "Activity", text: "The same day as lists of apps, places and documents, with rows that open for detail."}
+      - {b: "The strip on top", text: "Active time, deep work, switches an hour and drift, with the day ribbon under them."}
+      - {b: "Around it", text: "Last 30 days, Week and Projects in the sidebar, and Search with Command-F across blocks, notes and labels."}
+    shots:
+      - {src: /assets/os/web/tracky/tracks.webp, width: 700, frame: wide, cap: "Tracks, on a sample day", alt: "Review window, Tracks: rows for -y Suite, Statisty, Private, Calls and Comms, with a calendar event and an away stretch"}
+      - {src: /assets/os/web/tracky/activity.webp, width: 700, frame: wide, cap: "Activity, the same day", alt: "Review window, Activity: Xcode, Terminal, Google Chrome and Finder with their time, then calls and meetings, private and off computer"}
+  - num: "03"
+    kicker: "Last 30 days"
+    title: "One score for the month"
+    lead: "Time by day, hour, project and app over the last 30 days, with a single number on top."
+    notes:
+      - {b: "The score", text: "Focus counts full, work half, drift none, out of the time counted. It shows a dash until 5 hours are counted."}
+      - {b: "What never counts", text: "Unsorted time, private time, time away, calls and agent time. Clicking the score lists them."}
+      - {b: "Plain readings", text: "Each chart carries one sentence, like which weekday runs longest and which hours are most active. There are no streaks and no worst day."}
+      - {b: "From the shell", text: "`tracky score` prints the same number, and `tracky day --today` prints the day's totals."}
+    shots:
+      - {src: /assets/os/web/tracky/overview.webp, width: 640, frame: wide, cap: "Last 30 days, sample data", alt: "Overview: active time, days tracked, longest day and score, then charts for which days, when in the day, where it went and which apps"}
+      - {src: /assets/os/web/tracky/score-popover.webp, width: 440, frame: wide, cap: "What the score means", alt: "Score popover: 96 for these 30 days, focus counts full, work half, drift zero, and what is not counted"}
+  - num: "04"
+    kicker: "Away and fixes"
+    title: "Time off the computer"
+    lead: "Time away is its own kind of block and never counts as active time. Tracky helps name it, and lets me fix anything it got wrong."
+    notes:
+      - {b: "Naming an absence", text: "For 30 minutes or more Tracky uses a calendar event, or asks once on Notchy what it was. It asks at most twice a day and never during a call."}
+      - {b: "By hand", text: "From the gap in the review window, a short list offers presets like Class, Gym, Meal, Errands and Commute."}
+      - {b: "Moving time", text: "Select blocks and press Shift-Command-M to move them to another project. Command-Z takes the last move back."}
+      - {b: "Teaching a rule", text: "Apply to similar turns a move into a rule for matching blocks."}
+    shots:
+      - {src: /assets/os/web/tracky/away-labelled.webp, width: 700, frame: wide, cap: "An absence labelled Class", alt: "Tracks view with the off computer stretch shown as Class, 3h35"}
+      - {src: /assets/os/web/tracky/away-popover.webp, width: 420, frame: wide, cap: "What was this?", alt: "Popover asking what an off computer stretch of 3h35 was, with presets Class, Gym, Meal, Errands, Commute and Sleep"}
+  - num: "05"
+    kicker: "Setup and care"
+    title: "Private and light"
+    lead: "Tracky says what it is missing, keeps raw data on the Mac and stays out of the way."
+    notes:
+      - {b: "Setup order", text: "Accessibility, Calendars, Automation for Chrome, then Documents and iCloud Drive. Each missing grant turns off one sensor, and app names and durations always work."}
+      - {b: "Private stays private", text: "Excluded apps and private browser windows are kept as a duration only, with no title or address."}
+      - {b: "Stays on the Mac", text: "Raw data lives in Tracky's own database. Other apps in my suite see project blocks, and Claude reaches them through Macy. The few items the rules cannot place are labelled by Claude Haiku behind a privacy guard, or by the on-device model when that fails."}
+      - {b: "Light", text: "With the screen locked it used 0.04% CPU and 19 MB over 90 s (2026-11-26). Working, with the panel closed, 0.17% CPU and 19 MB over 30 s (2026-11-27)."}
+    shots:
+      - {src: /assets/os/web/tracky/panel-setup.webp, width: 460, frame: wide, cap: "Setup: four grants, in order", alt: "Panel Setup card, 0 of 4: Accessibility, Calendars, Automation for Chrome, Documents and iCloud Drive, each with a Grant button"}
+      - {src: /assets/os/web/tracky/panel-error.webp, width: 400, frame: panel, cap: "When something is wrong, the panel says so", alt: "Panel with a red notice: Can't read today's data, details are in Tracky.log, with a Show Log button"}

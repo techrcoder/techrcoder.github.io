@@ -1,0 +1,6 @@
+Sample: invented entries
+
+09:58 | turn 09:40.1 | daily/2026-12-01/12-1-26_sessions.md | added entry "09:40 Notchy timer bug" | undo: remove the entry under ## 09:40 Notchy timer bug
+09:58 | turn 09:40.1 | TASKS.md | t901 done | undo: tasks.py reopen t901
+15:32 | turn 15:10.1 | daily/2026-12-01/12-1-26_sessions.md | added entry "15:10 RohanOS alt text" | undo: remove the entry under ## 15:10 RohanOS alt text
+15:32 | turn 15:10.1 | TASKS.md | t902 done | undo: tasks.py reopen t902

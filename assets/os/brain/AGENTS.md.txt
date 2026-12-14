@@ -1,0 +1,16 @@
+# Jarvis on ChatGPT
+
+This local project is the ChatGPT/Codex surface for the same Jarvis system used by Claude. `_BRAIN/` is the shared source of truth; do not create a parallel ChatGPT memory store or duplicate its records.
+
+Before substantive work, read:
+
+1. `_BRAIN/CLAUDE.md` for shared purpose, boundaries, record ownership, lifecycle, and judgment.
+2. `_BRAIN/system/project-prompts/Jarvis.md` for the cross-domain project contract and routing.
+
+Then read only the sources those files name for the question in front of you. Do not perform a broad orientation sweep. In particular, do not load all of `MEMORY.md`, `NOW.md`, `TASKS.md`, history, or old daily folders unless the request requires them.
+
+Treat provider-specific names as capabilities, not requirements. Use ChatGPT/Codex tools that provide the equivalent capability; never claim a Claude connector, memory, scheduled task, or browser action is available when it is not. Claude's scheduled-task deployment remains external unless Rohan explicitly asks to create a separate ChatGPT automation.
+
+Project skills are exposed from `.agents/skills/` and share their source files with `_BRAIN/system/skills/`. Invoke the relevant skill when its description matches. For a substantive chat that changes a decision, commitment, status, or stored fact, use `wrap-chat` before finishing; a no-change wrap is valid.
+
+When files and chat disagree, Rohan's current instruction wins. Preserve existing user edits and use the canonical tools named in `_BRAIN/CLAUDE.md` for tasks and projects.

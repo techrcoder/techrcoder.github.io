@@ -1,0 +1,19 @@
+Sample: invented entries
+
+# GOALS
+
+## Horizon: 2026
+- Ship one app end to end with real users and a story worth telling.
+- Keep the second brain small enough that it stays true.
+
+## Horizon: This Week
+- Mon: fix the Notchy timer bug.
+- Tue: alt text for the RohanOS screenshots.
+- Wed: answer the Read-Rack review note.
+- Thu: one study sheet for the first final.
+- Fri: Tracky CSV export, if the week allows.
+
+## Horizon: Today
+1. Fix the Notchy timer bug.
+2. Alt text for the new screenshots.
+3. Fifteen minutes on the study sheet.

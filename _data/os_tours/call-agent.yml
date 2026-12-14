@@ -1,0 +1,77 @@
+# Call Agent interface tour. Rendered by _layouts/os-tour.html at /assets/os/web/call-agent/tour.html.
+# Copy from call-agent-app README.md and app/README.md, and the Call Agent entry in _data/projects.yml.
+# Images: the app's own live panel, drawn by its panel preview (app/preview) from the recorded
+# synthetic.ndjson replay at chosen times, with transparent backgrounds. The replay is invented:
+# a made-up firm (Northwind Partners), a made-up bank and a made-up university. No real call,
+# person or transcript is shown, and the wide shot is taken at a time when the transcript does not show
+# the one replay line that names a real school. The replay's answer line was corrected to the right accounting (net income down 15,
+# cash up 5) in a scratch copy of the fixture, and the three affected frames were redrawn from that copy.
+id: call-agent
+project: apps/call-agent
+title: Call Agent
+subtitle: Interface tour
+blurb: "A Mac copilot for calls. It transcribes on the Mac and, while I talk, shows short cues from my own interview playbook. Every screen here is the live panel replaying an invented call, so no real conversation appears."
+icon: /assets/os/web/call-agent/icon.webp
+thumb: /assets/os/web/call-agent/thumb-tour.webp
+theme: {bg: "#090b14", accent: "#5b7cff", accent2: "#2dd4bf"}
+hero: {src: /assets/os/web/call-agent/wide.webp, width: 640, frame: wide, alt: "Call Agent live panel in its wide layout: an answer card with a Set-up strip on the left and the transcript on the right"}
+pages:
+  - num: "01"
+    kicker: "The live panel"
+    title: "Quiet until they ask"
+    lead: "Go live starts listening. The panel floats on top of the call and stays empty until the other person asks something."
+    notes:
+      - {b: "Hidden from screen sharing", text: "The panel is frameless, always on top, on every Space, and excluded from screen capture."}
+      - {b: "Listening", text: "With nothing to answer it says so: your answers appear the moment they ask. Only their questions trigger an answer card."}
+      - {b: "Fast", text: "A question the playbook covers gets its card, usually under a second after they stop talking."}
+      - {b: "Always one tap away", text: "A chip in the header names the stage of the conversation. Help answers the last question without typing, and the box below it asks my notes directly."}
+    shots:
+      - {src: /assets/os/web/call-agent/listening.webp, width: 390, frame: wide, cap: "Listening", alt: "Live panel in the Listening state: your answers appear here the moment they ask"}
+      - {src: /assets/os/web/call-agent/say-first.webp, width: 390, frame: wide, cap: "First answer", alt: "Live panel with a Say first card answering: So, walk me through your resume"}
+  - num: "02"
+    kicker: "Answer cards"
+    title: "One line to say first"
+    lead: "A card leads with the line to say, in large type, with the question as it was heard above it."
+    notes:
+      - {b: "Say first", text: "One headline line in large type, then up to three backup lines and the line to avoid."}
+      - {b: "Its source", text: "Each card names where it came from, such as a war sheet and its date, so I can check a line against the sheet."}
+      - {b: "Earlier cards", text: "The card for their latest question stays whole and on top. Earlier questions shrink to one row, and a quiet Used mark appears when my own answer covered a card."}
+      - {b: "Not the right card?", text: "Press N, or Option Command J from anywhere, for the next best one."}
+    shots:
+      - {src: /assets/os/web/call-agent/earlier-cards.webp, width: 420, frame: wide, cap: "Newest card whole, earlier ones as rows", alt: "Live panel: answer card for And why Northwind specifically, with two earlier questions below it and a Likely next row"}
+  - num: "03"
+    kicker: "Multi-step problems"
+    title: "One card for the whole problem"
+    lead: "When they set up numbers, one card follows the problem instead of a new card for every follow-up."
+    notes:
+      - {b: "Say, Working, Set-up", text: "What to say first with the number, up to three working steps, and the facts so far, labelled by party."}
+      - {b: "Updates in place", text: "Each new ask updates the same card. A correction re-asks it, and an answer that leads into the next question gets the next step."}
+      - {b: "Stays on the screen", text: "The set-up strip keeps the given numbers in view: here a cost of 100, a life of 5 years and a tax rate of 25 percent."}
+      - {b: "Invented numbers", text: "The machine, the cost and the tax rate in these shots belong to a made-up question."}
+    shots:
+      - {src: /assets/os/web/call-agent/multistep-1.webp, width: 390, frame: wide, cap: "The set-up lands", alt: "Live panel: Say card with the answer Depreciation cuts net income by 15 and lifts cash by 5, with 5 of tax saved, and a Set-up strip listing cost 100, life 5 years, tax 25 percent"}
+      - {src: /assets/os/web/call-agent/multistep-2.webp, width: 390, frame: wide, cap: "Step 2, same card", alt: "The same card marked Step 2 after they ask what if the machine was financed with debt"}
+  - num: "04"
+    kicker: "Questions to ask"
+    title: "What to ask them back"
+    lead: "Before the call, prep turns my brief into a checklist that includes questions to ask. On the call they wait in one list."
+    notes:
+      - {b: "Ask them", text: "A short list from my prep checklist and from the firm's notes, with a count of what is still open."}
+      - {b: "Your questions", text: "When it is my turn to ask, the header chip reads Your questions and the list is open."}
+      - {b: "Crossed off", text: "A question is struck through once it has been asked, or marked asked with the button beside it."}
+      - {b: "Notes", text: "A Notes row sits below the list, collapsed until I open it."}
+    shots:
+      - {src: /assets/os/web/call-agent/asks.webp, width: 390, frame: wide, cap: "Three questions waiting", alt: "Live panel in Your questions: Ask them with three questions about the analyst's day, staffing and what makes a first-year stand out"}
+      - {src: /assets/os/web/call-agent/asks-done.webp, width: 390, frame: wide, cap: "Two asked, one left", alt: "The same list with the asked questions crossed out and one open"}
+  - num: "05"
+    kicker: "Sizes"
+    title: "Wide or compact"
+    lead: "The same view fits the space it is given, so the panel can sit in a corner or fill a window."
+    notes:
+      - {b: "Wide", text: "From 560 px wide the view is two columns: answers and asks on the left, the full transcript on the right. Narrower, it is one column with a transcript drawer."}
+      - {b: "Compact", text: "A compact mode shrinks the panel to the newest card, the ask strip and the transcript row. Its size and mode are remembered."}
+      - {b: "Same everywhere", text: "The main window and the floating panel show the same live view, so Float on top only decides which of the two hosts it."}
+      - {b: "After the call", text: "The call's summary, my promises and a thank-you draft come a minute later. Nothing is written to my notes until I approve each edit."}
+    shots:
+      - {src: /assets/os/web/call-agent/wide.webp, width: 520, frame: wide, cap: "Two columns with the transcript", alt: "Wide live panel: Say card with a Set-up strip and an earlier question on the left, the transcript of the replay on the right"}
+      - {src: /assets/os/web/call-agent/glance.webp, width: 300, frame: wide, cap: "Compact", alt: "Compact live panel showing the question, the first lines of the answer card, the ask strip and the transcript row"}

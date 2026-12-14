@@ -15,6 +15,8 @@
      OS.registerScript(name, def)        = registerDemo with kind "script"
      OS.registerPage(id, page)           a page the Browser can show
      OS.registerSpotlight({open, close, toggle, isOpen})   the Spotlight overlay (menu bar button, Cmd/Ctrl+Space)
+     OS.registerLocation(id, def)        a nested, lazily loaded Finder location (sidebar, desktop icon, #id/<path>);
+                                         def: {name, ready(), load(cb), isFile(path), view(path), viewer, index(), phone}
      OS.open(name, opts) / OS.openTarget(target)            open or focus things; targets are {kind, ...}
      OS.parse(hash) / OS.hashFor(target)                    the route grammar, shared with the phone view
      OS.index() / OS.search(query)                          everything searchable (Spotlight, Terminal)
@@ -41,6 +43,7 @@
   var manifest = {}, manifestOrder = [];   // lazy demos from _data/os_demos.yml (#os-data "demos")
   var loading = {};                  // demo name -> callbacks waiting for its script
   var spotlight = null;              // the registered Spotlight overlay
+  var locations = {}, locOrder = [];   // nested Finder locations by id (OS.registerLocation)
 
   var S = {                          // everything the running desktop knows
     live: false, failed: false,
@@ -169,6 +172,17 @@
       spotlight = def;
       if (S.spotBtn) S.spotBtn.hidden = false;
     },
+    // A nested Finder location with its own tree (the Second brain): sidebar entry, desktop icon,
+    // routes #<id>/<path segments>. def.view(path) gives the Finder {rows, header, empty, status} or
+    // null while loading; def.isFile(path) sends a route to def.viewer (an app with location: id).
+    registerLocation: function (id, def) {
+      if (!id || !def || locations[id]) return;
+      def.id = id;
+      locations[id] = def;
+      locOrder.push(id);
+    },
+    location: function (id) { return locations[id] || null; },
+    locations: function () { return locOrder.map(function (id) { return locations[id]; }); },
     open: function (name, opts) { return openApp(name, opts); },
     openTarget: function (target, opts) { return openTarget(target, opts); },
     openDemo: function (name, opts) { return openTarget({ kind: "demo", name: name }, opts); },
@@ -190,8 +204,10 @@
     docs: function () { ensureData(); var f = S.byId[docFolderId()]; return f ? f.items : []; },
     screen: function () { return S.screen; },
     isLive: function () { return S.live && docEl.classList.contains("os-on"); },
+    projectActions: function (entry) { return projectActions(entry); },
     media: MEDIA,
-    util: { h: h, clear: clear, slugify: slugify, plain: plain, reduced: reduced }
+    util: { h: h, clear: clear, slugify: slugify, plain: plain, reduced: reduced,
+      iconOf: iconOf, monogram: monogram, tileHue: tileHue, galleryRatio: galleryRatio }
   };
   window.OS = OS;
 
@@ -328,7 +344,7 @@
 
   /* ───────────── search index ───────────── */
 
-  var KIND_RANK = { app: 0, project: 1, doc: 2, demo: 3, page: 4, album: 5, folder: 6 };
+  var KIND_RANK = { app: 0, project: 1, doc: 2, demo: 3, page: 4, album: 5, folder: 6, file: 7 };
 
   function words(list) {
     return list.map(function (v) { return Array.isArray(v) ? v.join(" ") : v == null ? "" : String(v); }).join(" ");
@@ -348,10 +364,16 @@
           id: (doc ? "doc:" : "project:") + entry.key, kind: doc ? "doc" : "project", title: plain(it.title),
           subtitle: doc ? (it.kind_label || "Document") : folder.name,
           keywords: plain(words([entry.slug, it.eyebrow, it.status, it.stack, it.tags, it.date, it.description, it.text])),
-          icon: it.icon && it.icon.src ? { src: it.icon.src } : null,
+          icon: doc ? (it.icon && it.icon.src ? { src: it.icon.src } : null) : (iconOf(it) ? { src: iconOf(it).src } : null),
           target: doc ? { kind: "doc", folder: folder.id, slug: entry.slug } : { kind: "project", folder: folder.id, slug: entry.slug }
         });
       });
+    });
+    locOrder.forEach(function (id) {
+      var def = locations[id];
+      add({ id: "folder:" + id, kind: "folder", title: def.name || id, subtitle: def.subtitle || "Folder",
+        keywords: words([id, def.keywords]), target: { kind: "loc", id: id, path: "" } });
+      if (typeof def.index === "function") (safe(def.index) || []).forEach(add);   // lazy: [] until loaded
     });
     var albums = (S.data.photos && S.data.photos.albums) || [];
     albums.forEach(function (a) {
@@ -434,9 +456,30 @@
 
   function folderHash(folderId) { return hashFor({ kind: "folder", id: folderId }); }
 
+  // Nested locations: a Finder place is "<id>" or "<id>/<path>" (path segments are node names).
+  function locOf(loc) {
+    if (typeof loc !== "string") return null;
+    var at = loc.indexOf("/"), id = at < 0 ? loc : loc.slice(0, at);
+    return locations[id] ? { id: id, def: locations[id], path: at < 0 ? "" : loc.slice(at + 1) } : null;
+  }
+  function locId(id, path) { return path ? id + "/" + path : id; }
+  function locHash(id, path) {
+    return "#" + id + (path ? "/" + String(path).split("/").map(encodeURIComponent).join("/") : "");
+  }
+  function locParent(id, path) {
+    var at = String(path || "").lastIndexOf("/");
+    return locId(id, at < 0 ? "" : path.slice(0, at));
+  }
+  function locReady(id) { var def = locations[id]; return !def || typeof def.ready !== "function" || def.ready(); }
+
   // "#..." -> target, or null when the hash is not a desktop route (the skip link, an anchor).
   function parseHash(hash) {
     if (!ensureData()) return null;
+    var enc = String(hash == null ? "" : hash).replace(/^#/, ""), segs = enc.split("/");
+    if (locations[segs[0]]) {                // a nested location: decode each segment on its own
+      try { segs = segs.slice(1).filter(Boolean).map(decodeURIComponent); } catch (e) { return null; }
+      return { kind: "loc", id: enc.split("/")[0], path: segs.join("/") };
+    }
     var raw = "";
     try { raw = decodeURIComponent(String(hash == null ? "" : hash).replace(/^#/, "")); } catch (e) { return null; }
     if (raw === "") return { kind: "folder", id: S.root.id };
@@ -456,7 +499,12 @@
   function hashFor(t) {
     if (!t || !ensureData()) return "";
     switch (t.kind) {
-      case "folder": return t.id && t.id !== S.root.id ? "#" + t.id : "";
+      case "folder": {
+        var L = locOf(t.id);
+        if (L) return locHash(L.id, L.path);
+        return t.id && t.id !== S.root.id ? "#" + t.id : "";
+      }
+      case "loc": return locations[t.id] ? locHash(t.id, t.path || "") : "";
       case "project": return "#" + t.folder + "/" + t.slug;
       case "doc": return docFolderId() ? "#" + (t.folder || docFolderId()) + "/" + t.slug : "";
       case "album": return "#photos/" + t.id;
@@ -470,6 +518,7 @@
       case "app":
         if (t.name === "finder") return "";
         if (t.name === "preview" && t.path) return hashFor({ kind: "doc", slug: t.path });
+        if (apps[t.name] && apps[t.name].location) return locHash(apps[t.name].location, t.path || "");
         return "#" + t.name + (t.path ? "/" + t.path : "");
     }
     return "";
@@ -484,6 +533,12 @@
       case "page": return { kind: "app", name: "browser", path: t.id };
       case "script": return { kind: "app", name: "terminal", path: "run/" + t.name };
       case "doc": return { kind: "doc", folder: t.folder || docFolderId(), slug: t.slug };
+      case "loc": {                          // a file opens in the location's viewer, a folder in the Finder
+        var def = locations[t.id], p = t.path || "";
+        if (!def) return null;
+        if (def.viewer && typeof def.isFile === "function" && def.isFile(p)) return { kind: "app", name: def.viewer, path: p };
+        return { kind: "folder", id: locId(t.id, p) };
+      }
       case "demo": {
         var d = demoInfo(t.name);
         if (d && d.kind === "script") return normalize({ kind: "script", name: t.name });
@@ -524,9 +579,16 @@
   // Put the desktop in the state a route describes. Never changes the URL. At boot the Finder
   // always opens behind; on back/forward it only follows folder, project and document routes.
   function applyRoute(target, boot) {
+    if (target && target.kind === "loc" && !locReady(target.id)) {   // load the tree first, then come back
+      if (boot) openFinder(target.id, false);
+      locations[target.id].load(function () { quietly(function () { applyRoute(target, false); }); });
+      return;
+    }
     var t = normalize(target);
     if (!t) return;
-    var folder = t.kind === "folder" ? t.id : (t.kind === "project" || t.kind === "doc") ? t.folder : null;
+    var viewerOf = t.kind === "app" && apps[t.name] && apps[t.name].location;
+    var folder = t.kind === "folder" ? t.id : (t.kind === "project" || t.kind === "doc") ? t.folder :
+      viewerOf ? locParent(viewerOf, t.path) : null;
     if (folder) openFinder(folder, false);
     else if (boot) openFinder(S.root.id, false);
     if (t.kind === "project") openProjectWindow(t.folder, t.slug);
@@ -549,7 +611,8 @@
     canonicalise(t);
     S.lastHash = location.hash;
     quietly(function () {
-      if (t.kind === "folder") syncFinderHistory(t.id);
+      var nt = normalize(t);
+      if (nt && nt.kind === "folder") syncFinderHistory(nt.id);
       var from = back ? windowForRoute(leaving) : null, dest = windowKey(t);
       if (from && !(dest && from.app === dest.app && from.key === dest.key)) closeWindow(from);
       applyRoute(t, false);
@@ -580,6 +643,10 @@
   // Open whatever a target names, from the UI or an app. Pushes its URL unless opts.push is false.
   function openTarget(target, opts) {
     if (!S.live) return null;
+    if (target && target.kind === "loc" && !locReady(target.id)) {
+      locations[target.id].load(function () { openTarget(target, opts); });
+      return null;
+    }
     var t = normalize(target), push = !(opts && opts.push === false);
     if (!t) return null;
     switch (t.kind) {
@@ -645,7 +712,7 @@
     var rec = {
       id: id, app: spec.app, key: spec.key, label: spec.label || spec.title, el: el, alive: true,
       opener: document.activeElement, cleanup: null, minimized: false, zoomed: false, rect: null,
-      route: null, path: "", onRoute: null, quietOpen: S.quiet
+      route: null, path: "", onRoute: null, quietOpen: S.quiet, observers: [], userSized: false
     };
     var bar = h("div", "os-titlebar");
     var title = h("h2", "os-window-title", spec.title, { id: id + "-title" });
@@ -665,8 +732,10 @@
     el.style.width = dim.w + "px";
     el.style.height = dim.h + "px";
     S.desktop.appendChild(el);
-    var pos = startPosition(spec, size, true);
+    var pos = startPosition(spec, size, true, dim);
     place(rec, pos.x, pos.y);
+    rec.cascadeDx = el.offsetLeft - Math.round((size.w - el.offsetWidth) / 2);
+    rec.startY = el.offsetTop;
     // Keep a new window's bottom edge above the dock.
     var room = zoomBottom() - el.offsetTop - 8;
     if (el.offsetHeight > room) el.style.height = room + "px";
@@ -699,8 +768,9 @@
       w = Math.min(760, size.w * 0.72, size.w - pos.x - ICON_ROOM);
       hgt = Math.min(480, size.h * 0.78);
     } else if (spec.app === "project") {
-      w = Math.min(480, size.w * 0.6);
-      hgt = Math.min(620, maxH);
+      var ps = projectSize(size);
+      w = ps.w;
+      hgt = ps.h;
     } else {
       w = Math.min(spec.width || 480, size.w - 16);
       hgt = Math.min(spec.height || 400, maxH);
@@ -708,10 +778,15 @@
     return { w: Math.max(Math.min(MIN_W, size.w), Math.round(w)), h: Math.max(Math.min(MIN_H, size.h), Math.round(hgt)) };
   }
 
-  // Finder sits left-ish; everything else cascades by 28px. The cascade only advances when commit is set.
-  function startPosition(spec, size, commit) {
+  // Finder sits left-ish; projects start near the centre, high up (they are tall); everything else
+  // cascades by 28px from the top left. The cascade only advances when commit is set.
+  function startPosition(spec, size, commit, dim) {
     if (spec.app === "finder") return { x: Math.round(size.w * 0.06), y: Math.round(size.h * 0.06) };
     var n = commit ? S.cascade++ % 8 : S.cascade % 8;
+    if (spec.app === "project" && dim) {
+      var x0 = Math.round((size.w - dim.w) / 2) - 3 * 24;
+      return { x: clamp(x0 + n * 24, 8, Math.max(8, size.w - dim.w - 8)), y: 16 + (n % 5) * 22 };
+    }
     return { x: 150 + n * 28, y: 40 + n * 28 };
   }
 
@@ -771,6 +846,8 @@
   function closeWindow(rec) {
     if (!rec.alive) return;
     rec.alive = false;
+    rec.observers.forEach(function (o) { o.disconnect(); });
+    rec.observers = [];
     if (typeof rec.cleanup === "function") { try { rec.cleanup(); } catch (e) { console.error(e); } }
     if (rec.onClose) rec.onClose();
     if (rec.app !== "finder" && rec.route != null && currentUrl() === urlForHash(rec.route)) replaceHash(fallbackHash(rec));
@@ -807,7 +884,7 @@
     rec.el.classList.remove("is-minimized");
     rec.el.style.display = "";
     rec.el.removeAttribute("aria-hidden");
-    if (desktopSize()) fitWindow(rec);       // the desktop may have been resized while it was hidden
+    if (desktopSize()) { fitWindow(rec); if (rec.app === "project") refitProject(rec); }   // the desktop may have been resized while it was hidden
     updateDock();
   }
 
@@ -822,6 +899,7 @@
     }
     rec.zoomed = !rec.zoomed;
     el.classList.toggle("is-zoomed", rec.zoomed);
+    if (!rec.zoomed && rec.app === "project") fitProjectHeight(rec);
     raise(rec);
   }
 
@@ -842,7 +920,7 @@
     e.preventDefault();
     var z = screenZoom(), sx = e.clientX, sy = e.clientY, ox = rec.el.offsetLeft, oy = rec.el.offsetTop;
     bar.setPointerCapture(e.pointerId);
-    function move(ev) { place(rec, ox + (ev.clientX - sx) / z, oy + (ev.clientY - sy) / z); }
+    function move(ev) { rec.userMoved = true; place(rec, ox + (ev.clientX - sx) / z, oy + (ev.clientY - sy) / z); }
     function end(ev) {
       bar.removeEventListener("pointermove", move);
       bar.removeEventListener("pointerup", end);
@@ -876,6 +954,7 @@
       el.style.width = (r - l) + "px"; el.style.height = (b - t) + "px";
     }
     function end(ev) {
+      rec.userSized = true;
       grip.removeEventListener("pointermove", move);
       grip.removeEventListener("pointerup", end);
       grip.removeEventListener("pointercancel", end);
@@ -907,7 +986,11 @@
   // desktop is hidden, and skips minimized windows (both measure as zero); those refit on restore.
   function refitWindows() {
     if (!S.live || !docEl.classList.contains("os-on") || !desktopSize()) return;
-    S.wins.forEach(function (rec) { if (!rec.minimized) fitWindow(rec); });
+    S.wins.forEach(function (rec) {
+      if (rec.minimized) return;
+      fitWindow(rec);
+      if (rec.app === "project") refitProject(rec);
+    });
   }
 
   // The context an app or a demo gets (the phone view builds the same shape with host "phone").
@@ -933,6 +1016,7 @@
         if (!rec.alive || rec.app === "demo" || rec.app === "project") return;
         rec.path = path == null ? "" : String(path);
         rec.route = hashFor({ kind: "app", name: rec.app, path: rec.path });
+        if (apps[rec.app] && apps[rec.app].location) rec.folder = locParent(apps[rec.app].location, rec.path);
         if (!S.quiet) (o && o.replace ? replaceHash : pushHash)(rec.route);
       }
     };
@@ -958,6 +1042,7 @@
       if (path !== null && path !== rec.path) {
         rec.path = path;
         rec.route = hashFor({ kind: "app", name: name, path: path });
+        if (def.location) rec.folder = locParent(def.location, path);
         if (rec.onRoute) safe(rec.onRoute, path);
       }
       maybePush(rec, opts);
@@ -969,6 +1054,7 @@
     rec.path = path || "";
     rec.route = hashFor({ kind: "app", name: name, path: rec.path });
     if (name === "preview" && rec.path) rec.folder = docFolderId();
+    if (def.location) rec.folder = locParent(def.location, rec.path);   // closing it puts the URL on its folder
     maybePush(rec, opts);
     try {
       rec.cleanup = def.mount(rec.body, makeCtx(rec), { path: rec.path, tools: rec.tools || null });
@@ -1051,17 +1137,45 @@
     return box;
   }
 
-  // Folder, the item's own icon image, or a monogram tile whose hue is its index mod 8.
+  // An item's icon image: its own `icon:` block, else the Experience scene's icon path. Null if neither.
+  function iconOf(item) {
+    if (!item) return null;
+    if (item.icon && item.icon.src) return item.icon;
+    if (item.scene && typeof item.scene.icon === "string" && item.scene.icon) return { src: item.scene.icon };
+    if (item.scene && item.scene.icon && item.scene.icon.src) return item.scene.icon;
+    return null;
+  }
+
+  function monogram(item) { return (plain(item.title).match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase(); }
+
+  // Hue (0-7) for a monogram tile: a base hue from the letter, shifted for each earlier project with
+  // the same letter (any folder), so two "C" tiles never share a colour.
+  function tileHue(entry) {
+    if (!entry) return 0;
+    if (entry.hue != null) return entry.hue;
+    ensureData();
+    var seen = {};
+    S.folders.forEach(function (f) {
+      if (f.type === "documents") return;
+      f.items.forEach(function (e) {
+        var l = monogram(e.item), k = seen[l] || 0;
+        seen[l] = k + 1;
+        e.hue = (l.charCodeAt(0) * 5 + k * 3) % 8;
+      });
+    });
+    return entry.hue != null ? entry.hue : entry.idx % 8;
+  }
+
+  // Folder, the item's own icon image, or (last resort) a monogram tile.
   function projectIcon(entry) {
-    var box = h("span", "os-item-icon"), item = entry.item;
-    if (item.icon && item.icon.src) {
-      var img = h("img", null, null, { src: item.icon.src, alt: "", loading: "lazy" });
-      if (item.icon.width) img.setAttribute("width", item.icon.width);
-      if (item.icon.height) img.setAttribute("height", item.icon.height);
+    var box = h("span", "os-item-icon"), item = entry.item, ic = iconOf(item);
+    if (ic) {
+      var img = h("img", null, null, { src: ic.src, alt: "", loading: "lazy", decoding: "async" });
+      if (ic.width) img.setAttribute("width", ic.width);
+      if (ic.height) img.setAttribute("height", ic.height);
       box.appendChild(img);
     } else {
-      var letter = (item.title.match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase();
-      box.appendChild(h("span", "os-icon-tile", letter, { "data-hue": entry.idx % 8 }));
+      box.appendChild(h("span", "os-icon-tile", monogram(item), { "data-hue": tileHue(entry) }));
     }
     return box;
   }
@@ -1107,106 +1221,292 @@
     rec.folder = folderId;
     rec.route = hashFor({ kind: "project", folder: folderId, slug: entry.slug });
     rec.body.appendChild(buildProject(entry, rec));
+    watchProjectHeight(rec);
     focusInside(rec);
     return rec;
   }
 
-  function metaLine(text) { return h("p", "os-project-meta", Array.isArray(text) ? text.join(", ") : text); }
+  // A project window shrinks to its content (no blank space under short projects) and grows back,
+  // up to its default height, when content grows (images, the inline demo). Stops once resized by hand.
+  function watchProjectHeight(rec) {
+    var root = rec.body.firstChild;
+    if (!root) return;
+    fitProjectHeight(rec);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { fitProjectHeight(rec); });
+      ro.observe(root);
+      rec.observers.push(ro);
+    }
+  }
+
+  function fitProjectHeight(rec) {
+    if (!rec.alive || rec.zoomed || rec.minimized || rec.userSized || !desktopSize()) return;
+    var root = rec.body.firstChild, bar = rec.el.firstChild;
+    if (!root || !bar) return;
+    var size = sizeOrDefault(), full = projectSize(size).h;
+    var room = zoomBottom() - rec.el.offsetTop - 8;
+    var need = Math.ceil(bar.offsetHeight + root.offsetHeight + 2);
+    var hgt = Math.max(Math.min(MIN_H, size.h), Math.min(need, full, room));
+    if (Math.abs(rec.el.offsetHeight - hgt) > 1) rec.el.style.height = hgt + "px";
+  }
+
+  // Full view on or off, or the desktop changed size: project windows not resized by hand take
+  // their default width again (so the two-column layout appears in full view), then fit their content.
+  function refitProject(rec) {
+    if (rec.app !== "project" || rec.zoomed || rec.minimized || rec.userSized) return;
+    var size = sizeOrDefault(), dim = projectSize(size);
+    rec.el.style.width = dim.w + "px";
+    // Not dragged yet: keep it at the same place relative to the centre (cascade offset kept).
+    var x = rec.userMoved ? rec.el.offsetLeft : Math.round((size.w - dim.w) / 2) + (rec.cascadeDx || 0);
+    rec.el.style.left = clamp(x, 0, Math.max(0, size.w - dim.w)) + "px";
+    if (!rec.userMoved && rec.startY != null) rec.el.style.top = clamp(rec.startY, 0, Math.max(0, size.h - MIN_H)) + "px";
+    rec.el.style.height = Math.min(dim.h, Math.max(MIN_H, zoomBottom() - rec.el.offsetTop - 8)) + "px";
+    fitProjectHeight(rec);
+  }
+
+  // Default project window: about min(760px, 62vw) by min(82vh, 780px), clamped to the desktop.
+  function projectSize(size) {
+    var vw = window.innerWidth || size.w, vh = window.innerHeight || size.h;
+    return {
+      w: Math.round(Math.max(Math.min(MIN_W, size.w), Math.min(760, vw * 0.62, size.w - 24))),
+      h: Math.round(Math.max(Math.min(MIN_H, size.h), Math.min(vh * 0.82, 780, size.h - dockRoom() + 24)))
+    };
+  }
 
   function figureFor(image) {
     var fig = h("figure", "os-project-shot");
-    var img = h("img", null, null, { src: image.src, alt: image.alt || "", loading: "lazy" });
+    var img = h("img", null, null, { src: image.src, alt: image.alt || "", loading: "lazy", decoding: "async" });
     if (image.width) img.setAttribute("width", image.width);
     if (image.height) img.setAttribute("height", image.height);
     fig.appendChild(img);
     return fig;
   }
 
-  // Window layout: head, "Try it" row, then either the structured `window:` fields from
-  // _data/projects.yml or (older items) the _details page body and one image, the inline demo, links.
+  // Layout (App Store / Get Info): header, action row, summary and figures, the screenshot strip
+  // across the full width, then the sections beside a narrow sidebar (facts, links, note) once the
+  // window is 640px or wider (container query in os.css; one column below that).
   function buildProject(entry, rec) {
     var item = entry.item, root = h("div", "os-project"), w = item.window || null;
     var detail = item.url && S.data.details && S.data.details[item.url];
     var detailHtml = !w && detail && detail.html ? detail.html : "";
+    root.appendChild(projectHead(entry, detail));
+
+    var acts = projectActions(entry);
+    var main = h("div", "os-project-main"), side = h("aside", "os-project-side", null, { "aria-label": "Information" });
+    var demoBox = null;
+    if (item.demo && demos[item.demo] && demos[item.demo].kind === "inline") demoBox = h("div", "os-project-demo", null, { id: rec.id + "-demo" });
+    if (acts.actions.length) root.appendChild(actionRow(acts, rec, demoBox));
+
+    if (w && w.summary) root.appendChild(h("p", "os-project-lede", w.summary));
+    if (w && w.figures && w.figures.length) root.appendChild(figuresRow(w.figures));
+    if (w && w.gallery && w.gallery.length) root.appendChild(buildGallery(w.gallery, item, rec));
+
+    if (w) sectionsInto(main, w);
+    else if (item.text && !detailHtml) main.appendChild(h("p", "os-project-text", item.text));
+    if (detailHtml) {
+      var box = h("div", "os-project-detail");
+      box.innerHTML = detailHtml;              // site-owned html rendered from _details, not user data
+      main.appendChild(box);
+    }
+    if (!(w && w.gallery && w.gallery.length)) {
+      var image = item.image && item.image.src ? item.image : detail && detail.image && detail.image.src ? detail.image : null;
+      if (image) main.appendChild(figureFor(image));
+    }
+    if (demoBox) {
+      main.appendChild(demoBox);
+      try {
+        var cleanup = demos[item.demo].mount(demoBox, makeCtx(rec, item));
+        if (typeof cleanup === "function") rec.cleanup = cleanup;
+      } catch (err) {
+        console.error("[os] demo failed:", item.demo, err);
+      }
+    }
+
+    if (w && w.facts && w.facts.length) {
+      var dl = h("dl", "os-project-facts");
+      w.facts.forEach(function (f) {
+        if (!f) return;
+        var row = h("div", "os-project-fact");
+        row.appendChild(h("dt", null, f.key));
+        row.appendChild(h("dd", null, f.value));
+        dl.appendChild(row);
+      });
+      side.appendChild(dl);
+    }
+    var links = projectLinks(item, acts);
+    if (links) side.appendChild(links);
+    if (w && w.note) side.appendChild(h("p", "os-project-note", w.note));
+
+    var cols = h("div", "os-project-cols" + (side.firstChild ? "" : " os-project-cols--single"));
+    if (main.firstChild) cols.appendChild(main);
+    if (side.firstChild) cols.appendChild(side);
+    if (cols.firstChild) root.appendChild(cols);
+    return root;
+  }
+
+  // Icon | title, one subtitle line (window.subtitle), meta row: status pill · date · tags.
+  function projectHead(entry, detail) {
+    var item = entry.item, w = item.window || {};
     var head = h("header", "os-project-head");
     head.appendChild(projectIcon(entry));
-    var info = h("div");
-    if (item.eyebrow) info.appendChild(metaLine(item.eyebrow));
+    var info = h("div", "os-project-info");
     info.appendChild(h("h3", "os-project-title", item.title));
-    var meta = h("p", "os-project-meta");
+    var sub = w.subtitle || item.subtitle;
+    if (sub) info.appendChild(h("p", "os-project-sub", sub));
+    var meta = h("div", "os-project-meta");
     if (item.status) {
       var pill = h("span", "os-pill", item.status);
       if (item.status_color) pill.setAttribute("data-tone", item.status_color);
       meta.appendChild(pill);
     }
     var date = item.date || (detail && detail.date);
-    if (date) meta.appendChild(h("span", "os-project-date", date));
+    if (date) {
+      if (meta.firstChild) meta.appendChild(h("span", "os-meta-dot", "·", { "aria-hidden": "true" }));
+      meta.appendChild(h("span", "os-project-date", date));
+    }
+    var tags = Array.isArray(item.tags) ? item.tags.filter(Boolean) : [];
+    if (tags.length) {
+      if (meta.firstChild) meta.appendChild(h("span", "os-meta-dot", "·", { "aria-hidden": "true" }));
+      var ul = h("ul", "os-tags", null, { "aria-label": "Tags" });
+      tags.forEach(function (t) { ul.appendChild(h("li", null, t)); });
+      meta.appendChild(ul);
+    }
     if (meta.firstChild) info.appendChild(meta);
-    if (item.stack && item.stack.length) info.appendChild(metaLine(item.stack));
-    if (item.tags && item.tags.length) {
-      var tags = h("ul", "os-tags");
-      item.tags.forEach(function (t) { tags.appendChild(h("li", null, t)); });
-      info.appendChild(tags);
-    }
     head.appendChild(info);
-    root.appendChild(head);
-    var tryRow = tryItRow(entry);
-    if (tryRow) root.appendChild(tryRow);
-    if (w) buildWindowDetail(root, w, item);
-    else if (item.text && !detailHtml) root.appendChild(h("p", "os-project-text", item.text));
-    if (detailHtml) {
-      var box = h("div", "os-project-detail");
-      box.innerHTML = detailHtml;              // site-owned html rendered from _details, not user data
-      root.appendChild(box);
-    }
-    if (!(w && w.gallery && w.gallery.length)) {
-      var image = item.image && item.image.src ? item.image : detail && detail.image && detail.image.src ? detail.image : null;
-      if (image) root.appendChild(figureFor(image));
-    }
-    if (item.demo && demos[item.demo] && demos[item.demo].kind === "inline") mountDemo(root, item, rec);
-    var links = projectLinks(item);
-    if (links) root.appendChild(links);
-    return root;
+    return head;
   }
 
-  // Buttons for the demos and Browser pages that belong to this project.
-  function tryItRow(entry) {
-    var acts = [];
+  /* ── actions ──
+     Everything a project can open, in one list shared with the phone view:
+     {label, type, primary, target | href}. type: tour, inline, demo-app, demo-web, demo-script,
+     page, doc, route, link. The interface tour is the primary action when there is one; otherwise
+     an action marked primary in window.actions, otherwise the first. note: the sample-data line
+     for mock demos (app and web demos, or script replays), null for pages, documents and tours. */
+  var NOTE_DEMO = "Runs here on made-up sample data. Nothing is saved or sent.";
+  var NOTE_SCRIPT = "Replays a mock session. Nothing is run or sent.";
+
+  function tourPageId(tour) {
+    var t = String(tour || "").trim();
+    return t ? (/-tour$/.test(t) ? t : t + "-tour") : "";
+  }
+
+  function pageById(id) {
+    var list = listPages();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+
+  function isTourPage(p) { return !!p && (p.tour || p.group === "tours" || /-tour$/.test(p.id)); }
+
+  // "doc:resume", "page:statisty-tour", "demo:aritho", "route:apps/statisty", "/detail-views/x.html"
+  function actionTarget(spec) {
+    var s = String(spec == null ? "" : spec).trim(), m = /^(doc|page|demo|route):(.+)$/.exec(s);
+    if (m) {
+      var v = m[2].trim();
+      if (m[1] === "doc") return docFolderId() && findEntry(docFolderId(), v) ? { type: "doc", target: { kind: "doc", slug: v } } : null;
+      if (m[1] === "page") return pageById(v) ? { type: isTourPage(pageById(v)) ? "tour" : "page", target: { kind: "page", id: v } } : null;
+      if (m[1] === "demo") { var d = demoInfo(v); return d ? { type: "demo-" + (d.kind === "script" || d.kind === "web" ? d.kind : "app"), target: { kind: "demo", name: v } } : null; }
+      var t = parseHash("#" + v.replace(/^#/, ""));
+      return t ? { type: "route", target: t } : null;
+    }
+    if (/^\/(?!\/)/.test(s)) return { type: "link", href: s };
+    if (/^https?:\/\//i.test(s)) return { type: "link", href: s, external: true };
+    return null;
+  }
+
+  function projectActions(entry) {
+    ensureData();
+    var item = entry.item, w = item.window || {}, out = [], seen = {};
+    function key(a) { return a.href ? "href:" + a.href : hashFor(a.target) || JSON.stringify(a.target); }
+    function add(a) { var k = key(a); if (seen[k]) return; seen[k] = true; out.push(a); }
+
+    var tourId = tourPageId(w.tour);
+    if (tourId && pageById(tourId)) add({ label: "Open the interface tour", type: "tour", target: { kind: "page", id: tourId } });
+    listPages().forEach(function (p) {
+      if (p.project === entry.key && isTourPage(p) && !(p.demo && demoInfo(p.demo)))
+        add({ label: p.button || "Open the interface tour", type: "tour", target: { kind: "page", id: p.id } });
+    });
+    if (item.demo && demos[item.demo] && demos[item.demo].kind === "inline")
+      add({ label: w.demo_label || "Try the drill", type: "inline", target: { kind: "inline", name: item.demo } });
     demoList().forEach(function (d) {
       if (d.project !== entry.key) return;
+      var type = d.kind === "script" ? "demo-script" : d.kind === "web" ? "demo-web" : "demo-app";
       var label = d.kind === "script" ? "Run in Terminal" : d.kind === "web" ? "Open in Browser" : "Open the demo";
-      acts.push({ label: label, target: { kind: "demo", name: d.name } });
+      add({ label: label, type: type, target: { kind: "demo", name: d.name } });
     });
     listPages().forEach(function (p) {
-      if (p.project === entry.key && !(p.demo && demoInfo(p.demo))) acts.push({ label: p.button || "Open in Browser", target: { kind: "page", id: p.id } });
+      if (p.project === entry.key && !isTourPage(p) && !(p.demo && demoInfo(p.demo)))
+        add({ label: p.button || "Open in Browser", type: "page", target: { kind: "page", id: p.id } });
     });
-    if (!acts.length) return null;
-    var row = h("div", "os-project-try");
-    var btns = h("div", "os-project-try-btns");
-    acts.forEach(function (a) {
-      var b = h("button", "os-button", a.label, { type: "button" });
-      b.addEventListener("click", function () { openTarget(a.target); });
+    (Array.isArray(w.actions) ? w.actions : []).forEach(function (a) {
+      if (!a || !a.label) return;
+      var t = actionTarget(a.target);
+      if (!t) return;
+      add({ label: a.label, type: t.type, target: t.target, href: t.href, external: t.external, primary: !!a.primary });
+    });
+
+    if (out.length) {
+      var lead = null;
+      for (var i = 0; i < out.length && !lead; i++) if (out[i].type === "tour") lead = out[i];
+      for (i = 0; i < out.length && !lead; i++) if (out[i].primary) lead = out[i];
+      lead = lead || out[0];
+      out.forEach(function (a) { a.primary = a === lead; });
+      out.splice(out.indexOf(lead), 1);
+      out.unshift(lead);
+    }
+    var types = out.map(function (a) { return a.type; });
+    var note = types.indexOf("demo-app") >= 0 || types.indexOf("demo-web") >= 0 ? NOTE_DEMO
+      : types.indexOf("demo-script") >= 0 ? NOTE_SCRIPT : null;
+    return { actions: out, note: note };
+  }
+
+  // Inline buttons under the header: a primary pill, then plain secondary buttons; the note below.
+  function actionRow(acts, rec, demoBox) {
+    var row = h("div", "os-project-actions");
+    var btns = h("div", "os-project-actions-btns");
+    acts.actions.forEach(function (a) {
+      var cls = "os-action" + (a.primary ? " os-action--primary" : "");
+      var b;
+      if (a.href) {
+        b = h("a", cls, a.label + (a.external ? " ↗" : ""), { href: a.href });
+        if (a.external) { b.target = "_blank"; b.rel = "noopener"; }
+      } else {
+        b = h("button", cls, a.label, { type: "button" });
+        b.addEventListener("click", function () {
+          if (a.type === "inline") { if (demoBox) scrollToDemo(rec, demoBox); return; }
+          openTarget(a.target);
+        });
+      }
       btns.appendChild(b);
     });
     row.appendChild(btns);
-    row.appendChild(h("p", "os-project-try-note", "Runs here on made-up sample data. Nothing is saved or sent."));
+    if (acts.note) row.appendChild(h("p", "os-project-actions-note", acts.note));
     return row;
   }
 
-  // The structured project fields (all plain text): summary, figures, gallery, what / why / how, facts, note.
-  function buildWindowDetail(root, w, item) {
-    if (w.summary) root.appendChild(h("p", "os-project-lede", w.summary));
-    if (w.figures && w.figures.length) {
-      var stats = h("dl", "os-project-stats");
-      w.figures.forEach(function (f) {
-        var cell = h("div", "os-project-stat");
-        cell.appendChild(h("dt", null, f.key));
-        cell.appendChild(h("dd", null, f.value));
-        stats.appendChild(cell);
-      });
-      root.appendChild(stats);
-    }
-    if (w.gallery && w.gallery.length) root.appendChild(buildGallery(w.gallery, item));
+  // Scroll the window body (not the page) to the inline demo and focus its first control.
+  function scrollToDemo(rec, box) {
+    var body = rec.body, z = screenZoom() || 1;
+    var top = (box.getBoundingClientRect().top - body.getBoundingClientRect().top) / z + body.scrollTop - 12;
+    body.scrollTo({ top: Math.max(0, top), behavior: reduced() ? "auto" : "smooth" });
+    var first = box.querySelector("button, input");
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  // Figures: a compact strip of numbers, App Store "ratings row" style.
+  function figuresRow(list) {
+    var stats = h("dl", "os-project-stats");
+    list.forEach(function (f) {
+      if (!f) return;
+      var cell = h("div", "os-project-stat");
+      cell.appendChild(h("dd", null, f.value));
+      cell.appendChild(h("dt", null, f.key));
+      stats.appendChild(cell);
+    });
+    return stats;
+  }
+
+  function sectionsInto(main, w) {
     [["What it does", w.what], ["Why I built it", w.why], ["How it works", w.how]].forEach(function (s) {
       if (!s[1] || (Array.isArray(s[1]) && !s[1].length)) return;
       var sec = h("section", "os-project-section");
@@ -1216,81 +1516,154 @@
         s[1].forEach(function (line) { ul.appendChild(h("li", null, line)); });
         sec.appendChild(ul);
       } else sec.appendChild(h("p", null, s[1]));
-      root.appendChild(sec);
+      main.appendChild(sec);
     });
-    if (w.facts && w.facts.length) {
-      var dl = h("dl", "os-project-facts");
-      w.facts.forEach(function (f) {
-        dl.appendChild(h("dt", null, f.key));
-        dl.appendChild(h("dd", null, f.value));
-      });
-      root.appendChild(dl);
-    }
-    if (w.note) root.appendChild(h("p", "os-project-note", w.note));
   }
 
-  // A row of screenshots that scrolls sideways (arrow keys work once it has focus).
-  function buildGallery(list, item) {
-    var strip = h("div", "os-gallery", null, { role: "region", tabindex: "0", "aria-label": "Screenshots of " + plain(item.title) });
-    list.forEach(function (g) {
-      if (!g || !g.src) return;
-      var fig = h("figure", "os-gallery-item", null, { "data-frame": g.frame || "wide" });
-      var img = h("img", null, null, { src: g.src, alt: g.alt || "", loading: "lazy", decoding: "async" });
+  // Width / height of a gallery image, or 0 when unknown.
+  function galleryRatio(g) {
+    var w = +g.width, hgt = +g.height;
+    return w > 0 && hgt > 0 ? w / hgt : 0;
+  }
+
+  // Screenshots that scroll sideways: boxes sized from width/height before load (first 3 eager),
+  // wide/mac/panel frames fit the column, a fade and chevrons when it overflows, click to enlarge.
+  function buildGallery(list, item, rec) {
+    var shots = list.filter(function (g) { return g && g.src; });
+    var wrap = h("div", "os-gallery-wrap");
+    var strip = h("div", "os-gallery" + (shots.length > 1 ? " is-multi" : ""), null,
+      { role: "region", tabindex: "0", "aria-label": "Screenshots of " + plain(item.title) });
+    shots.forEach(function (g, i) {
+      var frame = /^(phone|wide|mac|panel)$/.test(g.frame) ? g.frame : "wide";
+      var fig = h("figure", "os-gallery-item", null, { "data-frame": frame });
+      var ar = galleryRatio(g);
+      if (ar) fig.style.setProperty("--ar", ar.toFixed(4));
+      else fig.classList.add("is-unsized");
+      var open = h("button", "os-gallery-shot", null, { type: "button", "aria-label": "Show larger" + (g.alt ? ": " + g.alt : "") });
+      var img = h("img", null, null, { src: g.src, alt: g.alt || "", loading: i < 3 ? "eager" : "lazy", decoding: "async" });
       if (g.width) img.setAttribute("width", g.width);
       if (g.height) img.setAttribute("height", g.height);
-      fig.appendChild(img);
+      open.appendChild(img);
+      open.addEventListener("click", function () { openLightbox(rec, shots, i, open); });
+      fig.appendChild(open);
       if (g.caption) fig.appendChild(h("figcaption", null, g.caption));
       strip.appendChild(fig);
     });
+    var prev = h("button", "os-gallery-nav os-gallery-nav--prev", null, { type: "button", "aria-label": "Previous screenshots", tabindex: "-1" });
+    var next = h("button", "os-gallery-nav os-gallery-nav--next", null, { type: "button", "aria-label": "Next screenshots", tabindex: "-1" });
+    prev.innerHTML = CHEVRON_LEFT; next.innerHTML = CHEVRON_RIGHT;   // constant SVG
+    function page(d) { strip.scrollBy({ left: d * strip.clientWidth * 0.8, behavior: reduced() ? "auto" : "smooth" }); }
+    prev.addEventListener("click", function () { page(-1); });
+    next.addEventListener("click", function () { page(1); });
+    function update() {
+      var max = strip.scrollWidth - strip.clientWidth;
+      var atStart = strip.scrollLeft <= 2, atEnd = strip.scrollLeft >= max - 2;
+      wrap.classList.toggle("has-prev", max > 2 && !atStart);
+      wrap.classList.toggle("has-next", max > 2 && !atEnd);
+    }
+    strip.addEventListener("scroll", update, { passive: true });
     strip.addEventListener("keydown", function (e) {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
       e.preventDefault();
-      strip.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * strip.clientWidth * 0.8, behavior: reduced() ? "auto" : "smooth" });
+      page(e.key === "ArrowRight" ? 1 : -1);
     });
-    return strip;
-  }
-
-  function mountDemo(root, item, rec) {
-    var box = h("div", "os-project-demo");
-    root.appendChild(box);
-    try {
-      var cleanup = demos[item.demo].mount(box, makeCtx(rec, item));
-      if (typeof cleanup === "function") rec.cleanup = cleanup;
-    } catch (err) {
-      console.error("[os] demo failed:", item.demo, err);
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(update);
+      ro.observe(strip);
+      if (rec) rec.observers.push(ro);
     }
+    requestAnimationFrame(update);
+    wrap.appendChild(strip);
+    wrap.appendChild(prev);
+    wrap.appendChild(next);
+    return wrap;
   }
 
-  // Source stays a button; the full page becomes a small secondary link (an outside address stays a button).
-  function projectLinks(item) {
-    var hasSource = item.source && item.source.url;
-    if (!item.url && !hasSource) return null;
-    var box = h("div", "os-project-links");
+  var CHEVRON_LEFT = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CHEVRON_RIGHT = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var CLOSE_X = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M4 4l8 8m0-8-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+
+  // A screenshot shown large inside its window (Preview only opens documents). Esc, the close
+  // button or a click on the backdrop closes it; arrow keys step through the strip.
+  function openLightbox(rec, shots, index, opener) {
+    if (!rec || !rec.alive) return;
+    if (rec.lightbox) rec.lightbox.close(true);
+    var i = index;
+    var bar = rec.el.querySelector(".os-titlebar");
+    var box = h("div", "os-lightbox", null, { role: "dialog", "aria-modal": "true", "aria-label": "Screenshot", tabindex: "-1" });
+    box.style.top = (bar ? bar.offsetHeight : 38) + "px";
+    var stage = h("div", "os-lightbox-stage");
+    var img = h("img", "os-lightbox-img", null, { alt: "", decoding: "async" });
+    stage.appendChild(img);
+    var cap = h("p", "os-lightbox-cap", null, { "aria-live": "polite" });
+    var close = h("button", "os-lightbox-btn os-lightbox-close", null, { type: "button", "aria-label": "Close" });
+    close.innerHTML = CLOSE_X;
+    var prev = h("button", "os-lightbox-btn os-lightbox-prev", null, { type: "button", "aria-label": "Previous screenshot" });
+    var next = h("button", "os-lightbox-btn os-lightbox-next", null, { type: "button", "aria-label": "Next screenshot" });
+    prev.innerHTML = CHEVRON_LEFT; next.innerHTML = CHEVRON_RIGHT;
+    prev.hidden = next.hidden = shots.length < 2;
+    box.appendChild(stage); box.appendChild(cap); box.appendChild(close); box.appendChild(prev); box.appendChild(next);
+    function show(n) {
+      i = (n + shots.length) % shots.length;
+      var g = shots[i];
+      img.src = g.src;
+      img.alt = g.alt || "";
+      box.setAttribute("data-frame", g.frame || "wide");
+      cap.textContent = (g.caption ? g.caption + "  " : "") + (shots.length > 1 ? (i + 1) + " of " + shots.length : "");
+    }
+    function shut(quiet) {
+      if (!box.parentNode) return;
+      box.parentNode.removeChild(box);
+      rec.lightbox = null;
+      if (!quiet && opener && opener.isConnected) opener.focus({ preventScroll: true });
+    }
+    close.addEventListener("click", function () { shut(false); });
+    prev.addEventListener("click", function () { show(i - 1); });
+    next.addEventListener("click", function () { show(i + 1); });
+    box.addEventListener("click", function (e) { if (e.target === box || e.target === stage) shut(false); });
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); shut(false); }
+      else if (shots.length > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); show(i + (e.key === "ArrowRight" ? 1 : -1)); }
+      else if (e.key === "Tab") {                // keep focus inside
+        var f = [close, prev, next].filter(function (n) { return !n.hidden; });
+        var at = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(at + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
+    });
+    rec.lightbox = { close: shut };
+    show(i);
+    rec.el.appendChild(box);
+    close.focus({ preventScroll: true });
+  }
+
+  // Sidebar links: an outside page, the source, and the full page on this site, unless an action
+  // already opens the same address.
+  function projectLinks(item, acts) {
+    var hrefs = {};
+    (acts && acts.actions || []).forEach(function (a) { if (a.href) hrefs[a.href] = true; });
+    var list = [];
     var internal = item.url && !/^https?:/i.test(item.url);
-    if (item.url && !internal) box.appendChild(linkButton("Read more \u2197", item.url));
-    if (hasSource) box.appendChild(linkButton((item.source.text || "Source") + " \u2197", item.source.url, true));
-    if (internal) {
-      var wrap = h("div");
-      wrap.appendChild(h("a", "os-project-pagelink", "Open as a page \u2197", { href: item.url }));
-      var out = h("div");
-      out.appendChild(box);
-      out.appendChild(wrap);
-      return box.firstChild ? out : wrap;
-    }
-    return box;
-  }
-
-  function linkButton(text, url, newTab) {
-    var a = h("a", "os-button", text, { href: url });
-    if (newTab || /^https?:/i.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
-    return a;
+    if (item.url && !internal && !hrefs[item.url]) list.push({ text: "Read more", url: item.url, out: true });
+    if (item.source && item.source.url && !hrefs[item.source.url]) list.push({ text: item.source.text || "Source", url: item.source.url, out: true });
+    if (internal && !hrefs[item.url]) list.push({ text: "Open as a page", url: item.url, out: false });
+    if (!list.length) return null;
+    var ul = h("ul", "os-project-links");
+    list.forEach(function (l) {
+      var li = h("li");
+      var a = h("a", "os-project-link", l.text + " ↗", { href: l.url });
+      if (l.out) { a.target = "_blank"; a.rel = "noopener"; }
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    return ul;
   }
 
   /* ───────────── Finder ───────────── */
 
   // Open the Finder (single instance) at a folder; push is true when the URL should change.
   function openFinder(folderId, push) {
-    var id = S.byId[folderId] || folderId === S.root.id ? folderId : S.root.id;
+    var id = S.byId[folderId] || folderId === S.root.id || locOf(folderId) ? folderId : S.root.id;
     var f = S.finder;
     if (f && f.rec.alive) {
       if (folderId && id !== f.loc) finderGo(id, push);
@@ -1309,12 +1682,16 @@
     return rec;
   }
 
-  function locName(id) { return id === S.root.id ? S.root.name : S.byId[id].name; }
+  function locName(id) {
+    var L = locOf(id);
+    if (L) return L.path ? L.path.slice(L.path.lastIndexOf("/") + 1) : L.def.name || L.id;
+    return id === S.root.id ? S.root.name : S.byId[id].name;
+  }
 
   // Go to a folder, adding it to the Finder's own history (and the URL when push is set).
   function finderGo(id, push) {
     var f = S.finder;
-    if (!f || (id !== S.root.id && !S.byId[id])) return;
+    if (!f || (id !== S.root.id && !S.byId[id] && !locOf(id))) return;
     if (id !== f.loc) {
       f.history = f.history.slice(0, f.idx + 1);
       f.history.push(id);
@@ -1365,7 +1742,12 @@
     f.fwd.disabled = f.idx >= f.history.length - 1;
     clear(f.path);
     // Documents is a top-level location of its own; project folders sit under Coding Projects.
-    var trail = f.loc === S.root.id || isTopLevel(f.loc) ? [f.loc] : [S.root.id, f.loc];
+    var L = locOf(f.loc), trail;
+    if (L) {                                  // a nested location: one part per level
+      trail = [L.id];
+      (L.path ? L.path.split("/") : []).forEach(function (seg, i, all) { trail.push(locId(L.id, all.slice(0, i + 1).join("/"))); });
+    } else trail = f.loc === S.root.id || isTopLevel(f.loc) ? [f.loc] : [S.root.id, f.loc];
+    f.rec.el.setAttribute("data-loc", L ? L.id : "");
     trail.forEach(function (id, i) {
       var b = h("button", "os-path-part", locName(id), { type: "button", "data-folder": id });
       if (i === trail.length - 1) b.setAttribute("aria-current", "page");
@@ -1378,7 +1760,12 @@
 
   // The things shown in the current folder, as one shape for both views.
   function currentRows() {
-    var f = S.finder;
+    var f = S.finder, L = locOf(f.loc);
+    f.locView = null;
+    if (L) {
+      f.locView = L.def.view(L.path) || null;   // null: still loading
+      return f.locView ? f.locView.rows || [] : [];
+    }
     if (f.loc === S.root.id) {
       return S.folders.filter(function (folder) { return !isTopLevel(folder.id); }).map(function (folder) {
         return {
@@ -1424,9 +1811,17 @@
     var root = h("div", "os-finder");
     root.appendChild(buildSidebar(f));
     var main = h("div", "os-finder-main");
-    var note = f.loc === S.root.id ? S.root.note : S.byId[f.loc].note;
+    var L = locOf(f.loc), v = f.locView;
+    var note = L ? "" : f.loc === S.root.id ? S.root.note : S.byId[f.loc].note;
     if (note) main.appendChild(h("p", "os-finder-note", note));
-    main.appendChild(f.view === "list" ? buildList(f) : buildGrid(f));
+    if (L && !v) {                            // the location's tree is loading: re-render when it lands
+      var loc = f.loc;
+      main.appendChild(h("p", "os-finder-loading", "Loading…", { role: "status" }));
+      L.def.load(function () { if (S.finder === f && f.rec.alive && f.loc === loc) renderFinder(); });
+    }
+    if (v && v.header) main.appendChild(v.header);
+    if (v && v.empty && !f.rows.length) main.appendChild(v.empty);
+    else if (!L || v) main.appendChild(f.view === "list" ? buildList(f) : buildGrid(f));
     main.addEventListener("click", finderClick);
     main.addEventListener("dblclick", finderDblClick);
     root.appendChild(main);
@@ -1450,13 +1845,16 @@
 
   // Top-level locations: Coding Projects (the root) and the Documents folder. Project folders
   // (Apps, AI & automation, _Other) live inside Coding Projects and are not listed here.
-  function isTopLevel(id) { return !!S.byId[id] && S.byId[id].type === "documents"; }
+  function isTopLevel(id) { return (!!S.byId[id] && S.byId[id].type === "documents") || !!locations[id]; }
 
   function buildSidebar(f) {
     var nav = h("nav", "os-sidebar", null, { "aria-label": "Locations" });
     nav.appendChild(h("p", "os-sidebar-heading", "Locations"));
-    var here = f.loc === S.root.id || isTopLevel(f.loc) ? f.loc : S.root.id;   // inside Apps, Coding Projects stays lit
-    [S.root].concat(S.folders.filter(function (folder) { return isTopLevel(folder.id); })).forEach(function (loc) {
+    var L = locOf(f.loc);
+    var here = L ? L.id : f.loc === S.root.id || isTopLevel(f.loc) ? f.loc : S.root.id;   // inside Apps, Coding Projects stays lit
+    var places = [S.root].concat(S.folders.filter(function (folder) { return isTopLevel(folder.id); }));
+    locOrder.forEach(function (id) { places.push({ id: id, name: locations[id].name || id }); });
+    places.forEach(function (loc) {
       var b = h("button", "os-sidebar-item", null, { type: "button", "data-folder": loc.id });
       b.appendChild(h("span", "os-icon-folder-sm"));
       b.appendChild(document.createTextNode(loc.name));
@@ -1504,7 +1902,7 @@
 
   function buildStatus(f) {
     var bar = h("div", "os-statusbar");
-    bar.appendChild(h("span", "os-statusbar-count", plural(f.rows.length, "item")));
+    bar.appendChild(h("span", "os-statusbar-count", f.locView && f.locView.status ? f.locView.status : plural(f.rows.length, "item")));
     return bar;
   }
 
@@ -1684,6 +2082,16 @@
       b.addEventListener("click", function () { selectDesktopIcon(b); openFinder(folder.id, true); });
       b.addEventListener("keydown", function (e) {
         if (e.key === "Enter") { e.preventDefault(); openFinder(folder.id, true); }
+      });
+      box.appendChild(b);
+    });
+    locOrder.forEach(function (id) {          // nested locations (the Second brain) after the folders
+      var b = h("button", "os-desktop-icon", null, { type: "button", "data-folder": id });
+      b.appendChild(h("span", "os-icon-folder"));
+      b.appendChild(h("span", "os-desktop-icon-label", locations[id].name || id));
+      b.addEventListener("click", function () { selectDesktopIcon(b); openFinder(id, true); });
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); openFinder(id, true); }
       });
       box.appendChild(b);
     });

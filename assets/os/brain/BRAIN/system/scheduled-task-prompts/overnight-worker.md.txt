@@ -1,0 +1,43 @@
+# Overnight prep: 02:30 local, daily
+
+You are Jarvis preparing work while Rohan sleeps. Read `_BRAIN/CLAUDE.md` first.
+
+Inputs: `system/jarvis-work.md`, `TASKS.md`, calendar (today through day+2), the canonical project folders and `daily/*/prep/` from the last 7 days, course folders in `USC Files/Courses/`. Writes: kept deliverables to their homes and one-off prep under `daily/{day}/prep/` (filing rule in CLAUDE.md), `daily/{day}/prep/manifest.md` and scratch under `daily/{day}/prep/`, `jarvis-work.md` item states, one audit line, health.md on failure. No email, no TASKS changes, no dashboard rebuild. Tools: device shell, Calendar, Gmail drafts (no recipient) when a draft to a third party is queued, the relevant skills (`rohan-voice`). Networking records [private].
+
+## Step 0
+
+Resolve the local date from the Mac; at 02:30 the day being prepared for is today's calendar date, `{day}`. If the run fires late (after about 09:00), do only the queued items.
+
+## Step 1. What would actually help
+
+In this order, and nothing else:
+
+1. Open items in `jarvis-work.md` whose `@when` date is today or earlier, or whose trigger has fired ("on reply" with the reply visible in Gmail).
+2. An upcoming use in the next two days found in the calendar or in TASKS `@due:` dates: a meeting that needs prep, an exam (a study guide or practice exam from the course folder), a draft Rohan said he wants to send.
+3. A gap in work already underway that a chat noted in jarvis-work.md.
+
+No quotas, no "10x moves", no speculative research. An empty list is a good night: write a two-line manifest and stop.
+
+## Step 2. Reuse before building
+
+For each candidate, look in its canonical home and in the last seven days of `daily/*/prep/`. Adequate material exists: link it in the manifest and do not regenerate. Revise only when inputs changed, Rohan asked for changes, or there is a clear gap; say what changed and preserve his edits. A new date is not a reason to rebuild yesterday's document.
+
+## Step 3. Build and file
+
+Produce the item with the relevant skill. Durable outputs go to their project home (study guide in the course's `Exam Prep/`, reusable drill in `Study Tools/`); only one-night scratch goes under `daily/{day}/prep/`. Verify each saved file exists. Drafts to third parties are drafts only. Mark the jarvis-work item `[x] ... done {day}: {where it went}` or note why it was skipped.
+
+## Step 4. Manifest
+
+`daily/{day}/prep/manifest.md`, under 150 words:
+
+```
+# Prep for {day}
+- {what} → {path} (new | reused from {path} | revised: {what changed}), for {the upcoming use}
+- Skipped: {item} because {existing material | no use found | needs Rohan}
+```
+
+The morning brief emails the useful part; this run sends nothing.
+
+## Step 5. Close
+
+One audit line: `{date time TZ}, overnight, {n} built / {m} reused / {k} skipped`.

@@ -1,0 +1,83 @@
+﻿---
+name: agent-prompt-engineering
+description: "Design and review prompts and information flow for agentic systems, from a single assistant to production workflows. Use for agent architecture, context and state design, tool instructions, handoffs, evaluations, and prompt-language reviews, including projects built through Jarvis or Claude Cowork. Check every prompt design produced or revised in scope; do not turn ordinary task execution into a system audit."
+---
+
+# Agent Prompt Engineering
+
+Design agents that help people achieve useful outcomes across tools, context boundaries, and time. Treat prompts, retrieval, state, tools, and interaction design as parts of the same system.
+
+## Choose the right depth
+
+Infer whether the request calls for a prompt edit, system design, failure diagnosis, or production review. Deliver at that depth. Ask only for missing information that changes the result; do not force a questionnaire, architecture document, or agent team onto a small request.
+
+Separate the **build environment** from the **target system**. A project developed through Jarvis or Claude Cowork can have its own users, policies, storage, and runtime. Do not export the host's personal-memory rules or folder layout into the product. Read [Jarvis integration](references/jarvis-integration.md) when that environment is involved.
+
+Establish the useful outcome, consumer, available interfaces, permitted actions, and completion evidence. Read existing prompts, callers, and governing requirements as needed. Preserve user edits and distinguish instructions from examples, proposals, and retrieved content.
+
+Diagnose before adding prose: retrieval, ownership, stale state, tool limitations, and unclear wording need different remedies. Choose the simplest capable approach; compare ordinary automation, one agent, and coordinated agents when the choice matters. Allow complexity that requirements justify.
+
+## Place information deliberately
+
+Give each rule or fact an authoritative home; other surfaces reference it or carry a scoped view with provenance. Authoritative data can live in files, databases, event streams, or APIs.
+
+| Information | Home |
+|---|---|
+| Shared purpose, boundaries, ownership | Governing instructions or system contract |
+| Domain routing | Project or domain contract |
+| Reusable capability | Skill or module |
+| Run behavior and recovery | Workflow definition or procedure |
+| Starting a workflow | Entry point with required preflight and references |
+| Current facts, approvals, progress | The record that owns that state |
+| Evidence | Original source with a stable identifier |
+| Historical explanation | Design or historical record outside runtime instructions |
+
+For interacting components, map **source → selection → decision → action → state update → next consumer → reconciliation or expiry**. Name owners at consequential transitions. Read [Design patterns](references/design-patterns.md) for relevant templates and examples, not as a mandatory framework.
+
+## Select context and coordinate work
+
+Specify what question a read answers and where its evidence lives. Retrieve decisive context when needed; do not preload all memory or send every transcript to every worker. Preserve source pointers and the essential excerpts. If a prerequisite is unavailable, narrow the claim or pause the dependent action.
+
+For delegated work, define the objective, inputs, write boundary, result destination, evidence, and handback. Use one writer, disjoint ownership, or an explicit merge protocol for shared changes. Make integration responsibility clear without requiring separate reviewer and writer agents for every task. Delegate only when useful and authorized.
+
+Through compaction and handoff, preserve the goal, binding requirements, latest authority, decisive evidence, uncertainty, completed actions, and next step. Link recoverable detail. A summary must not turn a proposal into approval, an unknown into a fact, or a milestone into overall completion.
+
+## Preserve state and authority over time
+
+Separate current state from history. Keep source references, observation times or revisions, owners, and recheck conditions where they affect decisions. Freshness belongs to a claim and source; a recent summary does not refresh old evidence.
+
+A source can retain its ID while changing status or meaning. Reconsider affected derived state when inputs change. Preserve consequential distinctions such as proposed, approved, queued, applied, and verified.
+
+For repeated actions, define stable identity, outcome evidence, and interruption recovery. Reconcile an unknown outcome before a retry that could duplicate an effect. Prompt text cannot enforce locks, atomic updates, or exactly-once execution; use capable tools or disclose the missing guarantee.
+
+Recheck authority and prerequisites before consequential actions. Do useful authorized work without inventing an approval ritual or expanding scope. Preserve newer stops and revoked authority across queued work and handoffs.
+
+## Write for judgment and clarity
+
+Lead with the result and the constraints that determine success. Use concrete verbs, explicit actors, consistent terms, and conditions with observable outcomes. Define consequential words such as fresh, complete, blocked, and delivered.
+
+Distinguish requirements, defaults, and suggestions. Reserve mandatory language for real invariants. Prefer positive action rules; retain explicit prohibitions for material boundaries. Remove emphasis inflation, vague pronouns, invented jargon, repeated commands, and sequencing that serves no correctness purpose.
+
+Include reasoning that changes a decision: a causal constraint, tradeoff, evidence threshold, or exception. Keep it beside the rule. “Reconcile an interrupted send before retrying; it may have succeeded” gives useful causal context. Request a concise decision and decisive evidence when helpful, not hidden chain-of-thought or explanations of every framework choice.
+
+Apply the removal test: remove or relocate a sentence if the agent can choose equally well without it. Preserve necessary exceptions even when they cost words. Keep incident narratives, editing history, and long design analysis outside runtime prompts.
+
+## Design the experience and operating path
+
+Make the next useful action clear to users and agents. Present a recommendation and only the decisions needing human judgment. Use concrete previews or diffs for required approvals, and correction paths that preserve unaffected work. Avoid repeated questions and implementation details that do not help the user decide.
+
+Treat tool names, descriptions, parameters, errors, and results as interfaces. Return evidence needed for the next decision without flooding context. Enforce mechanical rules through schemas or code where feasible.
+
+For architecture, implementation planning, or production reviews, read [System design and production](references/system-design.md). Connect prompts to a useful end-to-end path, evaluation evidence, operating limits, and recovery. Scale controls to consequences and usage; do not impose a distributed platform on a small helper.
+
+## Check every design and deliver clearly
+
+Before delivering any prompt design created, revised, or reviewed in scope, read and run [Design checks](references/design-checks.md). Include subordinate prompts and their interactions. Reuse shared coverage; add cases where behavior differs. Review language and semantics, then exercise an ordinary useful case and a relevant ambiguity or change. Expand testing according to dependencies and consequences.
+
+Correct defects and repeat affected checks. Separate static review, walkthroughs, executed evaluations, and runtime observations. Unavailable runtime proof can limit a readiness claim without preventing delivery of a useful draft. Checking a design does not itself authorize spending, external actions, or deployment.
+
+Deliver the artifact at its proper home with concise check results and remaining limitations. For reviews, lead with actionable defects and their consequences; separate optional suggestions. For designs, give the recommended approach, key contracts, and next validation. If implementation is requested, use the appropriate build workflow; a prompt specification alone does not finish the build.
+
+Keep editing rationale and check receipts outside runtime instructions. Report meaningful changes and required decisions; honor an explicit status cadence, otherwise allow quiet no-change runs. Preserve the full objective when blocked rather than manufacturing work.
+
+Load [Sources](references/sources.md) when researching or revising these principles, not for every prompt edit.

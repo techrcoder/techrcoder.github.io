@@ -1,0 +1,3609 @@
+note: 'A read-only copy of my second brain (Jarvis): the real system prompts, skills and scheduled runs, with personal records blacked out or replaced by samples.'
+root:
+  name: Second brain
+  kind: folder
+  children:
+  - name: AGENTS.md
+    kind: md
+    mode: show
+    date: '2026-10-07'
+    size: 1.5 KB
+    src: /assets/os/brain/AGENTS.md.txt
+    note: Points ChatGPT and Codex at the same brain
+  - name: Coding
+    kind: folder
+    children:
+    - name: Assisty 4
+      kind: folder
+      mode: locked
+      count: 3
+    - name: hirevue-sim
+      kind: folder
+      mode: locked
+      count: 3
+    - name: ib-deal-digest
+      kind: folder
+      mode: locked
+      count: 1
+    - name: Lintera
+      kind: folder
+      mode: locked
+      count: 2
+    - name: Machine Learning
+      kind: folder
+      mode: locked
+      count: 8
+    - name: market-journal
+      kind: folder
+      children:
+      - name: ARCHITECTURE.md
+        kind: md
+        mode: redact
+        date: '2026-07-06'
+        size: 8.7 KB
+      - name: DECISIONS.md
+        kind: md
+        mode: redact
+        date: '2026-07-06'
+        size: 5.5 KB
+      - name: HANDOFF.md
+        kind: md
+        mode: redact
+        date: '2026-07-06'
+        size: 1.6 KB
+      - name: PLAN.md
+        kind: md
+        mode: redact
+        date: '2026-07-06'
+        size: 6.0 KB
+      - name: SKELETON.md
+        kind: md
+        mode: redact
+        date: '2026-07-06'
+        size: 6.5 KB
+    - name: MentalMath
+      kind: folder
+      mode: locked
+      count: 1
+    - name: plotly-dash-starter
+      kind: folder
+      mode: locked
+      count: 1
+    - name: Read-Rack
+      kind: folder
+      mode: locked
+      count: 4
+    - name: techrcoder.github.io
+      kind: folder
+      mode: locked
+      count: 13
+    - name: ti-study-ref
+      kind: folder
+      mode: locked
+      count: 5
+    - name: y-suite
+      kind: folder
+      children:
+      - name: ARCHITECTURE.md
+        kind: md
+        mode: redact
+        date: '2026-11-27'
+        size: 58 KB
+      - name: buildy
+        kind: folder
+        mode: locked
+        count: 4
+      - name: commandy
+        kind: folder
+        mode: locked
+        count: 2
+      - name: DECISIONS.md
+        kind: md
+        mode: redact
+        date: '2026-11-26'
+        size: 35 KB
+      - name: HANDOFF.md
+        kind: md
+        mode: redact
+        date: '2026-12-10'
+        size: 34 KB
+      - name: inboxy
+        kind: folder
+        mode: locked
+        count: 1
+      - name: journy
+        kind: folder
+        mode: locked
+        count: 2
+      - name: macy
+        kind: folder
+        mode: locked
+        count: 2
+      - name: namey
+        kind: folder
+        mode: locked
+        count: 4
+      - name: notchy
+        kind: folder
+        mode: locked
+        count: 2
+      - name: OPS.md
+        kind: md
+        mode: redact
+        date: '2026-11-27'
+        size: 81 KB
+      - name: ORCHESTRATOR.md
+        kind: md
+        mode: redact
+        date: '2026-12-10'
+        size: 97 KB
+      - name: planey
+        kind: folder
+        mode: locked
+        count: 2
+      - name: pointy
+        kind: folder
+        mode: locked
+        count: 1
+      - name: posty
+        kind: folder
+        mode: locked
+        count: 1
+      - name: README.md
+        kind: md
+        mode: show
+        date: '2026-11-25'
+        size: 2.4 KB
+        src: /assets/os/brain/Coding/y-suite/README.md.txt
+        note: The plan for his suite of native Mac and iPhone apps
+      - name: ROADMAP.md
+        kind: md
+        mode: redact
+        date: '2026-11-25'
+        size: 26 KB
+      - name: runny
+        kind: folder
+        mode: locked
+        count: 4
+      - name: SESSIONS.md
+        kind: md
+        mode: redact
+        date: '2026-12-10'
+        size: 25 KB
+      - name: slouchy
+        kind: folder
+        mode: locked
+        count: 1
+      - name: snippy
+        kind: folder
+        mode: locked
+        count: 4
+      - name: tably
+        kind: folder
+        mode: locked
+        count: 4
+      - name: tracky
+        kind: folder
+        mode: locked
+        count: 2
+      - name: y-core
+        kind: folder
+        mode: locked
+        count: 2
+  - name: Personal
+    kind: folder
+    note: Folder names only
+    children:
+    - name: Computer Setup
+      kind: folder
+      mode: locked
+    - name: Cooking Guides
+      kind: folder
+      mode: locked
+    - name: Finances
+      kind: folder
+      children:
+      - name: 1. Spending
+        kind: folder
+        mode: locked
+      - name: 2. Income
+        kind: folder
+        mode: locked
+      - name: 3. Accounts & Net Worth
+        kind: folder
+        mode: locked
+      - name: 4. Statements
+        kind: folder
+        mode: locked
+      - name: 5. Taxes
+        kind: folder
+        mode: locked
+      - name: 6. Templates
+        kind: folder
+        mode: locked
+    - name: Housing
+      kind: folder
+      mode: locked
+    - name: NYC Summer 2026
+      kind: folder
+      mode: locked
+    - name: Scouting
+      kind: folder
+      children:
+      - name: Eagle Application
+        kind: folder
+        mode: locked
+      - name: Merit Badge Files
+        kind: folder
+        mode: locked
+      - name: NYLT
+        kind: folder
+        mode: locked
+    - name: University Applications
+      kind: folder
+      mode: locked
+  - name: Professional
+    kind: folder
+    children:
+    - name: Banking Recruiting
+      kind: folder
+      children:
+      - name: 1. Interview Prep
+        kind: folder
+        children:
+        - name: Pitches & Case Work
+          kind: folder
+          children:
+          - name: Case competition 01
+            kind: folder
+            mode: locked
+            gen: true
+          - name: Stock pitch 01
+            kind: folder
+            mode: locked
+            gen: true
+          - name: Stock pitch 02
+            kind: folder
+            mode: locked
+            gen: true
+        - name: README.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 1.1 KB
+        - name: Technicals Library
+          kind: folder
+          children:
+          - name: Club tech-group materials
+            kind: folder
+            mode: locked
+            count: 2
+            gen: true
+          - name: Guides
+            kind: folder
+            mode: locked
+            count: 9
+            gen: true
+          - name: Question Banks
+            kind: folder
+            mode: locked
+            count: 1
+          - name: README.md
+            kind: md
+            mode: redact
+            date: '2026-12-10'
+            size: 1.9 KB
+          - name: Study Tools
+            kind: folder
+            mode: locked
+            count: 5
+        - name: _Kit
+          kind: folder
+          children:
+          - name: Call Packs
+            kind: folder
+            mode: locked
+            count: 4
+          - name: Company One-Pagers
+            kind: folder
+            mode: locked
+            count: 13
+          - name: Deal One-Pagers
+            kind: folder
+            mode: locked
+            count: 40
+          - name: HireVue Prep
+            kind: folder
+            mode: locked
+            count: 1
+          - name: Reference
+            kind: folder
+            mode: locked
+            count: 5
+          - name: Trend Write-Ups
+            kind: folder
+            mode: locked
+            count: 15
+          - name: deal-log.md
+            kind: md
+            mode: redact
+            date: '2026-10-19'
+            size: 8.1 KB
+          - name: market-picks.md
+            kind: md
+            mode: redact
+            date: '2026-12-10'
+            size: 21 KB
+          - name: story-bank.md
+            kind: md
+            mode: redact
+            date: '2026-12-10'
+            size: 8.9 KB
+      - name: 2. Applications & Processes
+        kind: folder
+        children:
+        - name: 0. Planned - Not Yet Submitted
+          kind: folder
+          mode: locked
+        - name: YYYY-MM-DD Firm 01 - Office Group Cycle
+          kind: folder
+          gen: true
+          note: Name changed for privacy
+          children:
+          - name: Application notes.md
+            kind: md
+            mode: redact
+            size: 3.2 KB
+            gen: true
+          - name: Essay answers.docx
+            kind: docx
+            mode: redact
+            size: 24 KB
+            gen: true
+          - name: Prep & Debrief
+            kind: folder
+            mode: locked
+          - name: Resume.pdf
+            kind: pdf
+            mode: redact
+            size: 92 KB
+            gen: true
+        - name: YYYY-MM-DD Firm 02 - Office Group Cycle
+          kind: folder
+          gen: true
+          note: Name changed for privacy
+          children:
+          - name: Application notes.md
+            kind: md
+            mode: redact
+            size: 3.2 KB
+            gen: true
+          - name: Essay answers.docx
+            kind: docx
+            mode: redact
+            size: 24 KB
+            gen: true
+          - name: Prep & Debrief
+            kind: folder
+            mode: locked
+          - name: Resume.pdf
+            kind: pdf
+            mode: redact
+            size: 92 KB
+            gen: true
+        - name: YYYY-MM-DD Firm 03 - Office Group Cycle
+          kind: folder
+          gen: true
+          note: Name changed for privacy
+          children:
+          - name: Application notes.md
+            kind: md
+            mode: redact
+            size: 3.2 KB
+            gen: true
+          - name: Essay answers.docx
+            kind: docx
+            mode: redact
+            size: 24 KB
+            gen: true
+          - name: Prep & Debrief
+            kind: folder
+            mode: locked
+          - name: Resume.pdf
+            kind: pdf
+            mode: redact
+            size: 92 KB
+            gen: true
+        - name: More application folders
+          kind: folder
+          mode: locked
+          summary: true
+        - name: _Closed (before Fall 2026)
+          kind: folder
+          mode: locked
+        - name: applications.md
+          kind: md
+          mode: redact
+          date: '2026-12-14'
+          size: 12 KB
+        - name: recruiting-plan.md
+          kind: md
+          mode: redact
+          date: '2026-12-11'
+          size: 7.7 KB
+          gen: true
+      - name: 3. Firms & Networking
+        kind: folder
+        mode: locked
+      - name: README.md
+        kind: md
+        mode: show
+        date: '2026-12-10'
+        size: 1.5 KB
+        src: /assets/os/brain/Professional/Banking-Recruiting/README.md.txt
+        note: The front door for recruiting
+    - name: Internships
+      kind: folder
+      children:
+      - name: Internship (Fall 2026)
+        kind: folder
+        mode: locked
+        gen: true
+      - name: Internship (Summer 2026)
+        kind: folder
+        mode: locked
+        gen: true
+      - name: Past (before 2026)
+        kind: folder
+        children:
+        - name: Altheros Capital
+          kind: folder
+          mode: locked
+        - name: Bank of Ireland (Summer 2025)
+          kind: folder
+          mode: locked
+        - name: ReSpo.Vision
+          kind: folder
+          mode: locked
+    - name: LinkedIn Media
+      kind: folder
+      mode: locked
+      count: 2
+    - name: Resume
+      kind: folder
+      children:
+      - name: 1. General (IB, VC, PE)
+        kind: folder
+        children:
+        - name: Rohan Patel Resume.pdf
+          kind: pdf
+          mode: show
+          date: '2026-11-10'
+          size: 185 KB
+          src: /assets/documents/Rohan%20Patel%20Resume.pdf
+          note: The public résumé
+      - name: 2. AI + Tech
+        kind: folder
+        mode: locked
+        count: 1
+      - name: 3. Historical
+        kind: folder
+        mode: locked
+        count: 14
+      - name: CHANGELOG.md
+        kind: md
+        mode: redact
+        date: '2026-11-03'
+        size: 6.7 KB
+      - name: Templates
+        kind: folder
+        mode: locked
+        count: 3
+    - name: _Meta
+      kind: folder
+      children:
+      - name: index.md
+        kind: md
+        mode: redact
+        date: '2026-12-11'
+        size: 14 KB
+  - name: USC Files
+    kind: folder
+    children:
+    - name: Clubs
+      kind: folder
+      children:
+      - name: Marshall AI Association - Finance
+        kind: folder
+        mode: locked
+        count: 5
+      - name: Trojan Investing Society - Leaders
+        kind: folder
+        mode: locked
+        count: 4
+      - name: Trojan Venture Partners
+        kind: folder
+        mode: locked
+        count: 6
+    - name: Courses
+      kind: folder
+      note: Fall 2026
+      children:
+      - name: BUAD 281 - Managerial Accounting
+        kind: folder
+        children:
+        - name: Assignments
+          kind: folder
+          mode: locked
+          count: 0
+        - name: Exam Prep
+          kind: folder
+          mode: locked
+          count: 3
+        - name: Lectures
+          kind: folder
+          mode: locked
+          count: 0
+        - name: Readings
+          kind: folder
+          mode: locked
+          count: 0
+        - name: BUAD281_Prep_Guide.md
+          kind: md
+          mode: redact
+          date: '2026-08-09'
+          size: 2.2 KB
+        - name: Syllabus.pdf
+          kind: pdf
+          mode: redact
+          date: '2026-08-24'
+          size: 5.2 MB
+          gen: true
+      - name: CSCI 170 - Discrete Methods
+        kind: folder
+        children:
+        - name: Assignments
+          kind: folder
+          mode: locked
+          count: 12
+        - name: Discussions
+          kind: folder
+          mode: locked
+          count: 2
+        - name: Exam Prep
+          kind: folder
+          mode: locked
+          count: 4
+        - name: Lectures
+          kind: folder
+          mode: locked
+          count: 17
+        - name: Readings
+          kind: folder
+          mode: locked
+          count: 0
+        - name: Study Guides
+          kind: folder
+          mode: locked
+          count: 9
+        - name: Syllabus
+          kind: folder
+          mode: locked
+          count: 1
+      - name: ECON 352 - Macroeconomics
+        kind: folder
+        children:
+        - name: Assignments
+          kind: folder
+          mode: locked
+          count: 8
+        - name: Exam Prep
+          kind: folder
+          mode: locked
+          count: 19
+        - name: Lectures
+          kind: folder
+          mode: locked
+          count: 14
+        - name: ECON352_Prep_Guide.md
+          kind: md
+          mode: redact
+          date: '2026-08-09'
+          size: 2.1 KB
+        - name: Syllabus.pdf
+          kind: pdf
+          mode: redact
+          date: '2026-08-28'
+          size: 431 KB
+          gen: true
+      - name: FBE 421
+        kind: folder
+        children:
+        - name: Assignments
+          kind: folder
+          mode: locked
+          count: 8
+        - name: Exam Prep
+          kind: folder
+          mode: locked
+          count: 14
+        - name: Readings
+          kind: folder
+          mode: locked
+          count: 12
+        - name: Week Brief
+          kind: folder
+          mode: locked
+          count: 1
+        - name: FBE421_Ch3-8-9_Synthesis.md
+          kind: md
+          mode: redact
+          date: '2026-09-02'
+          size: 11 KB
+        - name: FBE421_Sep9_Ch12_ClassPrep.md
+          kind: md
+          mode: redact
+          date: '2026-09-09'
+          size: 15 KB
+        - name: FBE421_Week2_ChapterReview.md
+          kind: md
+          mode: redact
+          date: '2026-08-31'
+          size: 19 KB
+        - name: Syllabus.pdf
+          kind: pdf
+          mode: redact
+          date: '2026-08-24'
+          size: 439 KB
+          gen: true
+      - name: HIST 250 - Climate Change
+        kind: folder
+        children:
+        - name: 1 Syllabus
+          kind: folder
+          mode: locked
+          count: 1
+        - name: 2 Readings
+          kind: folder
+          mode: locked
+          count: 15
+        - name: 3 Lecture Slides
+          kind: folder
+          mode: locked
+          count: 8
+        - name: 4 Assignments
+          kind: folder
+          mode: locked
+          count: 4
+        - name: 5 Exams
+          kind: folder
+          mode: locked
+          count: 2
+        - name: 6 Other Material
+          kind: folder
+          mode: locked
+          count: 6
+      - name: MPGU 126 - Fingerstyle Beatles
+        kind: folder
+        children:
+        - name: MPGU126_Prep_Guide.md
+          kind: md
+          mode: redact
+          date: '2026-08-09'
+          size: 1.1 KB
+        - name: Songs
+          kind: folder
+          mode: locked
+          count: 6
+    - name: Prior Semesters
+      kind: folder
+      children:
+      - name: F25 Courses
+        kind: folder
+        children:
+        - name: BUAD312
+          kind: folder
+          mode: locked
+          count: 13
+        - name: CSCI113
+          kind: folder
+          mode: locked
+          count: 10
+        - name: ECON351
+          kind: folder
+          mode: locked
+          count: 13
+        - name: WRIT150
+          kind: folder
+          mode: locked
+          count: 10
+      - name: S26 Courses
+        kind: folder
+        children:
+        - name: BUAD 280 - Accounting
+          kind: folder
+          mode: locked
+          count: 5
+        - name: BUAD 308 - Finance
+          kind: folder
+          mode: locked
+          count: 19
+        - name: CSCI 114 - C++ Applications
+          kind: folder
+          mode: locked
+          count: 5
+        - name: GESM 130 - Nature
+          kind: folder
+          mode: locked
+          count: 8
+        - name: MUSC 320 - Hip Hop
+          kind: folder
+          mode: locked
+          count: 7
+  - name: _BRAIN
+    kind: folder
+    note: 'The brain itself: rules, procedures, skills, records'
+    children:
+    - name: Artifacts
+      kind: folder
+      children:
+      - name: daily-brief-2026-05-22
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-05-25
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-05-26
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-05-27
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-05-28
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-05-29
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-05-30
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-05-31
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-06-01
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-06-02
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-06-03
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-06-05
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-06-08
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-06-09
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-06-10
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-06-11
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-06-18
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-06-20
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-06-22
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-06-23
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-06-24
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-06-25
+        kind: folder
+        mode: locked
+        count: 3
+      - name: daily-brief-2026-06-27
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-06-28
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-07-01
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-07-05
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-07-06
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-07-07
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-07-08
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-07-10
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-07-11
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-07-13
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-2026-07-15
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-07-16
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-07-18
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-07-19
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-07-20
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-07-21
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-07-22
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-08-19
+        kind: folder
+        mode: locked
+        count: 3
+      - name: daily-brief-2026-08-20
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-08-23
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-08-28
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-01
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-02
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-03
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-04
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-06
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-07
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-08
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-09
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-10
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-12
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-13
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-15
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-16
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-17
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-19
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-20
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-21
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-22
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-23
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-2026-09-24
+        kind: folder
+        mode: locked
+        count: 3
+      - name: daily-brief-aug-25-2026
+        kind: folder
+        mode: locked
+        count: 3
+      - name: daily-brief-june-19-2026
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-june-6-2026
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-may-23-2026
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-may23-2026
+        kind: folder
+        mode: locked
+        count: 2
+      - name: daily-brief-sep-14-2026
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-sep-18-2026
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-brief-sept-11-2026
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-market-brief-2026-06-15
+        kind: folder
+        mode: locked
+        count: 3
+      - name: daily-market-brief-2026-06-16
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-market-brief-2026-07-17
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-market-brief-aug-29-2026
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-market-brief-aug-31
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-market-brief-aug-31-2026
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-market-brief-jun-13-2026
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-market-brief-jun-14-2026
+        kind: folder
+        mode: locked
+        count: 1
+      - name: daily-market-tech-brief-2026-08-26
+        kind: folder
+        mode: locked
+        count: 1
+    - name: Scheduled
+      kind: folder
+      children:
+      - name: daily-market-tech-brief
+        kind: folder
+        children:
+        - name: SKILL.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.8 KB
+      - name: data-police-afternoon
+        kind: folder
+        children:
+        - name: SKILL.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.4 KB
+      - name: data-police-hard-close
+        kind: folder
+        children:
+        - name: SKILL.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.4 KB
+      - name: data-police-midday
+        kind: folder
+        children:
+        - name: SKILL.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.4 KB
+      - name: data-police-soft-close
+        kind: folder
+        children:
+        - name: SKILL.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.5 KB
+      - name: evening-review
+        kind: folder
+        children:
+        - name: SKILL.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.4 KB
+      - name: inbox-triage
+        kind: folder
+        children:
+        - name: SKILL.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.4 KB
+      - name: morning-brief-6am-daily
+        kind: folder
+        children:
+        - name: SKILL.md
+          kind: md
+          mode: show
+          date: '2026-10-03'
+          size: 0.8 KB
+          src: /assets/os/brain/BRAIN/Scheduled/morning-brief-6am-daily/SKILL.md.txt
+          note: 'Legacy loader stub: points the old scheduler at the live procedure'
+      - name: overnight-worker
+        kind: folder
+        children:
+        - name: SKILL.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.8 KB
+      - name: weekly-planning
+        kind: folder
+        children:
+        - name: SKILL.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.8 KB
+    - name: ARCHIVE.md
+      kind: md
+      mode: redact
+      date: '2026-12-14'
+      size: 89 KB
+    - name: CLAUDE.md
+      kind: md
+      mode: show
+      date: '2026-12-01'
+      size: 15 KB
+      src: /assets/os/brain/BRAIN/CLAUDE.md.txt
+      note: The master instructions every Jarvis chat reads first
+    - name: GOALS.md
+      kind: md
+      mode: mock
+      date: '2026-12-14'
+      size: 7.5 KB
+      src: /assets/os/brain/BRAIN/GOALS.mock.md.txt
+      note: 'Sample: invented entries'
+    - name: INBOX.md
+      kind: md
+      mode: redact
+      date: '2026-12-01'
+      size: 0.9 KB
+    - name: MEMORY.md
+      kind: md
+      mode: redact
+      date: '2026-12-10'
+      size: 6.8 KB
+    - name: NOW.md
+      kind: md
+      mode: mock
+      date: '2026-12-13'
+      size: 4.5 KB
+      src: /assets/os/brain/BRAIN/NOW.mock.md.txt
+      note: 'Sample: invented entries'
+    - name: TASKS.md
+      kind: md
+      mode: mock
+      date: '2026-12-14'
+      size: 12 KB
+      src: /assets/os/brain/BRAIN/TASKS.mock.md.txt
+      note: 'Sample: invented entries'
+    - name: daily
+      kind: folder
+      count: 197
+      note: One folder per day; the last two weeks show file names, older days are closed
+      children:
+      - name: '2026-05-05'
+        kind: folder
+        mode: locked
+        count: 4
+      - name: '2026-05-06'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-05-07'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-05-08'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-05-09'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-05-10'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-05-11'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-05-12'
+        kind: folder
+        mode: locked
+        count: 4
+      - name: '2026-05-13'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-05-14'
+        kind: folder
+        mode: locked
+        count: 3
+      - name: '2026-05-15'
+        kind: folder
+        mode: locked
+        count: 3
+      - name: '2026-05-16'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-05-17'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-05-18'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-05-19'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-05-20'
+        kind: folder
+        mode: locked
+        count: 4
+      - name: '2026-05-21'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-05-22'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-05-23'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-05-24'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-05-25'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-05-26'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-05-27'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-05-28'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-05-29'
+        kind: folder
+        mode: locked
+        count: 13
+      - name: '2026-05-30'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-05-31'
+        kind: folder
+        mode: locked
+        count: 11
+      - name: '2026-06-01'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-06-02'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-06-03'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-06-04'
+        kind: folder
+        mode: locked
+        count: 2
+      - name: '2026-06-05'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-06-06'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-06-07'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-06-08'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-06-09'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-06-10'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-06-11'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-06-12'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-06-13'
+        kind: folder
+        mode: locked
+        count: 11
+      - name: '2026-06-14'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-06-15'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-06-16'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-06-17'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-06-18'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-06-19'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-06-20'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-06-21'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-06-22'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-06-23'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-06-24'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-06-25'
+        kind: folder
+        mode: locked
+        count: 4
+      - name: '2026-06-26'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-06-27'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-06-28'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-06-29'
+        kind: folder
+        mode: locked
+        count: 3
+      - name: '2026-06-30'
+        kind: folder
+        mode: locked
+        count: 2
+      - name: '2026-07-01'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-07-05'
+        kind: folder
+        mode: locked
+        count: 4
+      - name: '2026-07-06'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-07-07'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-07-08'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-07-09'
+        kind: folder
+        mode: locked
+        count: 2
+      - name: '2026-07-10'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-07-11'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-07-12'
+        kind: folder
+        mode: locked
+        count: 3
+      - name: '2026-07-13'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-07-14'
+        kind: folder
+        mode: locked
+        count: 3
+      - name: '2026-07-15'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-07-16'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-07-17'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-07-18'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-07-19'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-07-20'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-07-21'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-07-22'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-07-23'
+        kind: folder
+        mode: locked
+        count: 1
+      - name: '2026-07-24'
+        kind: folder
+        mode: locked
+        count: 2
+      - name: '2026-08-06'
+        kind: folder
+        mode: locked
+        count: 1
+      - name: '2026-08-07'
+        kind: folder
+        mode: locked
+        count: 2
+      - name: '2026-08-12'
+        kind: folder
+        mode: locked
+        count: 2
+      - name: '2026-08-13'
+        kind: folder
+        mode: locked
+        count: 2
+      - name: '2026-08-19'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-08-20'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-08-21'
+        kind: folder
+        mode: locked
+        count: 2
+      - name: '2026-08-22'
+        kind: folder
+        mode: locked
+        count: 3
+      - name: '2026-08-23'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-08-24'
+        kind: folder
+        mode: locked
+        count: 3
+      - name: '2026-08-25'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-08-26'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-08-27'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-08-28'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-08-29'
+        kind: folder
+        mode: locked
+        count: 3
+      - name: '2026-08-31'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-09-01'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-09-02'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-09-03'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-09-04'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-09-05'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-09-06'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-09-07'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-09-08'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-09-09'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-09-10'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-09-11'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-09-12'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-09-13'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-09-14'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-09-15'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-09-16'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-09-17'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-09-18'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-09-19'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-09-20'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-09-21'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-09-22'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-09-23'
+        kind: folder
+        mode: locked
+        count: 10
+      - name: '2026-09-24'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-09-25'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-09-26'
+        kind: folder
+        mode: locked
+        count: 3
+      - name: '2026-09-27'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-09-28'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-09-29'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-09-30'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-10-01'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-10-02'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-10-03'
+        kind: folder
+        mode: locked
+        count: 4
+      - name: '2026-10-04'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-10-05'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-10-06'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-10-07'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-10-08'
+        kind: folder
+        mode: locked
+        count: 1
+      - name: '2026-10-09'
+        kind: folder
+        mode: locked
+        count: 2
+      - name: '2026-10-10'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-10-11'
+        kind: folder
+        mode: locked
+        count: 4
+      - name: '2026-10-12'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-10-13'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-10-14'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-10-15'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-10-16'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-10-17'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-10-18'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-10-19'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-10-20'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-10-21'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-10-22'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-10-23'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-10-24'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-10-25'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-10-26'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-10-27'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-10-28'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-10-29'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-10-30'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-10-31'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-11-01'
+        kind: folder
+        mode: locked
+        count: 10
+      - name: '2026-11-02'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-11-03'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-11-05'
+        kind: folder
+        mode: locked
+        count: 5
+      - name: '2026-11-06'
+        kind: folder
+        mode: locked
+        count: 11
+      - name: '2026-11-08'
+        kind: folder
+        mode: locked
+        count: 6
+      - name: '2026-11-09'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-11-10'
+        kind: folder
+        mode: locked
+        count: 10
+      - name: '2026-11-11'
+        kind: folder
+        mode: locked
+        count: 10
+      - name: '2026-11-12'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-11-13'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-11-14'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-11-15'
+        kind: folder
+        mode: locked
+        count: 11
+      - name: '2026-11-16'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-11-17'
+        kind: folder
+        mode: locked
+        count: 11
+      - name: '2026-11-18'
+        kind: folder
+        mode: locked
+        count: 14
+      - name: '2026-11-19'
+        kind: folder
+        mode: locked
+        count: 10
+      - name: '2026-11-20'
+        kind: folder
+        mode: locked
+        count: 10
+      - name: '2026-11-21'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-11-22'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-11-23'
+        kind: folder
+        mode: locked
+        count: 10
+      - name: '2026-11-24'
+        kind: folder
+        mode: locked
+        count: 8
+      - name: '2026-11-25'
+        kind: folder
+        mode: locked
+        count: 12
+      - name: '2026-11-26'
+        kind: folder
+        mode: locked
+        count: 11
+      - name: '2026-11-27'
+        kind: folder
+        mode: locked
+        count: 9
+      - name: '2026-11-28'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-11-29'
+        kind: folder
+        mode: locked
+        count: 7
+      - name: '2026-11-30'
+        kind: folder
+        mode: locked
+        count: 12
+      - name: '2026-12-01'
+        kind: folder
+        note: 'Sample day: the morning brief, session log, undo log, prep manifest and market brief are invented'
+        children:
+        - name: 12-1-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 1.7 KB
+        - name: 12-1-26_brain-writes.md
+          kind: md
+          mode: mock
+          date: '2026-12-09'
+          size: 3.2 KB
+          src: /assets/os/brain/BRAIN/daily/2026-12-01/12-1-26_brain-writes.mock.md.txt
+          note: 'Sample: invented entries'
+        - name: 12-1-26_deal-reports.json
+          kind: json
+          mode: redact
+          date: '2026-12-01'
+          size: 1.3 KB
+        - name: 12-1-26_market-brief.archive-html.json
+          kind: json
+          mode: redact
+          date: '2026-12-01'
+          size: 37 KB
+        - name: 12-1-26_market-brief.archive.json
+          kind: json
+          mode: redact
+          date: '2026-12-01'
+          size: 0.8 KB
+        - name: 12-1-26_market-brief.email.html
+          kind: html
+          mode: redact
+          date: '2026-12-01'
+          size: 40 KB
+        - name: 12-1-26_market-brief.html
+          kind: html
+          mode: mock
+          date: '2026-12-01'
+          size: 36 KB
+          src: /assets/os/brain/BRAIN/daily/2026-12-01/12-1-26_market-brief.mock.md.txt
+          note: 'Sample: invented entries'
+        - name: 12-1-26_market-brief.json
+          kind: json
+          mode: redact
+          date: '2026-12-01'
+          size: 21 KB
+        - name: 12-1-26_morning.md
+          kind: md
+          mode: mock
+          date: '2026-12-01'
+          size: 2.2 KB
+          src: /assets/os/brain/BRAIN/daily/2026-12-01/12-1-26_morning.mock.md.txt
+          note: 'Sample: invented entries'
+        - name: 12-1-26_sessions.md
+          kind: md
+          mode: mock
+          date: '2026-12-09'
+          size: 16 KB
+          src: /assets/os/brain/BRAIN/daily/2026-12-01/12-1-26_sessions.mock.md.txt
+          note: 'Sample: invented entries'
+        - name: chat-transcripts
+          kind: folder
+          mode: locked
+          count: 1
+        - name: outbox
+          kind: folder
+          mode: locked
+          count: 1
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: mock
+            date: '2026-12-01'
+            size: 0.8 KB
+            src: /assets/os/brain/BRAIN/daily/2026-12-01/prep/manifest.mock.md.txt
+            note: 'Sample: invented entries'
+      - name: '2026-12-02'
+        kind: folder
+        children:
+        - name: 12-2-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 1.6 KB
+        - name: 12-2-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-02'
+          size: 0.2 KB
+        - name: 12-2-26_deal-reports.json
+          kind: json
+          mode: redact
+          date: '2026-12-02'
+          size: 1.2 KB
+        - name: 12-2-26_market-brief.archive-html.json
+          kind: json
+          mode: redact
+          date: '2026-12-02'
+          size: 32 KB
+        - name: 12-2-26_market-brief.archive.json
+          kind: json
+          mode: redact
+          date: '2026-12-02'
+          size: 0.8 KB
+        - name: 12-2-26_market-brief.email.html
+          kind: html
+          mode: redact
+          date: '2026-12-02'
+          size: 32 KB
+        - name: 12-2-26_market-brief.html
+          kind: html
+          mode: redact
+          date: '2026-12-02'
+          size: 31 KB
+        - name: 12-2-26_market-brief.json
+          kind: json
+          mode: redact
+          date: '2026-12-02'
+          size: 17 KB
+        - name: 12-2-26_morning.md
+          kind: md
+          mode: redact
+          date: '2026-12-02'
+          size: 2.2 KB
+        - name: 12-2-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-02'
+          size: 5.3 KB
+        - name: outbox
+          kind: folder
+          mode: locked
+          count: 1
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: redact
+            date: '2026-12-02'
+            size: 0.9 KB
+      - name: '2026-12-03'
+        kind: folder
+        children:
+        - name: 12-3-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 1.6 KB
+        - name: 12-3-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-04'
+          size: 11 KB
+        - name: 12-3-26_deal-reports.json
+          kind: json
+          mode: redact
+          date: '2026-12-03'
+          size: 1.3 KB
+        - name: 12-3-26_market-brief.archive-html.json
+          kind: json
+          mode: redact
+          date: '2026-12-03'
+          size: 35 KB
+        - name: 12-3-26_market-brief.archive.json
+          kind: json
+          mode: redact
+          date: '2026-12-03'
+          size: 0.8 KB
+        - name: 12-3-26_market-brief.email.html
+          kind: html
+          mode: redact
+          date: '2026-12-03'
+          size: 34 KB
+        - name: 12-3-26_market-brief.html
+          kind: html
+          mode: redact
+          date: '2026-12-03'
+          size: 34 KB
+        - name: 12-3-26_market-brief.json
+          kind: json
+          mode: redact
+          date: '2026-12-03'
+          size: 19 KB
+        - name: 12-3-26_morning.md
+          kind: md
+          mode: redact
+          date: '2026-12-03'
+          size: 2.0 KB
+        - name: 12-3-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-04'
+          size: 7.5 KB
+        - name: outbox
+          kind: folder
+          mode: locked
+          count: 1
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: redact
+            date: '2026-12-03'
+            size: 0.6 KB
+      - name: '2026-12-04'
+        kind: folder
+        children:
+        - name: 12-4-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 1.5 KB
+        - name: 12-4-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-04'
+          size: 6.6 KB
+        - name: 12-4-26_deal-reports.json
+          kind: json
+          mode: redact
+          date: '2026-12-04'
+          size: 1.4 KB
+        - name: 12-4-26_market-brief.archive-html.json
+          kind: json
+          mode: redact
+          date: '2026-12-04'
+          size: 35 KB
+        - name: 12-4-26_market-brief.archive.json
+          kind: json
+          mode: redact
+          date: '2026-12-04'
+          size: 1.0 KB
+        - name: 12-4-26_market-brief.email.html
+          kind: html
+          mode: redact
+          date: '2026-12-04'
+          size: 34 KB
+        - name: 12-4-26_market-brief.html
+          kind: html
+          mode: redact
+          date: '2026-12-04'
+          size: 34 KB
+        - name: 12-4-26_market-brief.json
+          kind: json
+          mode: redact
+          date: '2026-12-04'
+          size: 20 KB
+        - name: 12-4-26_morning.md
+          kind: md
+          mode: redact
+          date: '2026-12-04'
+          size: 2.0 KB
+        - name: 12-4-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-04'
+          size: 9.4 KB
+        - name: outbox
+          kind: folder
+          mode: locked
+          count: 1
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: redact
+            date: '2026-12-04'
+            size: 0.9 KB
+      - name: '2026-12-05'
+        kind: folder
+        children:
+        - name: 12-5-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 1.3 KB
+        - name: 12-5-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-05'
+          size: 1.8 KB
+        - name: 12-5-26_market-brief.archive-html.json
+          kind: json
+          mode: redact
+          date: '2026-12-05'
+          size: 35 KB
+        - name: 12-5-26_market-brief.archive.json
+          kind: json
+          mode: redact
+          date: '2026-12-05'
+          size: 1.1 KB
+        - name: 12-5-26_market-brief.email.html
+          kind: html
+          mode: redact
+          date: '2026-12-05'
+          size: 37 KB
+        - name: 12-5-26_market-brief.html
+          kind: html
+          mode: redact
+          date: '2026-12-05'
+          size: 34 KB
+        - name: 12-5-26_market-brief.json
+          kind: json
+          mode: redact
+          date: '2026-12-05'
+          size: 20 KB
+        - name: 12-5-26_morning.md
+          kind: md
+          mode: redact
+          date: '2026-12-05'
+          size: 2.3 KB
+        - name: 12-5-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-05'
+          size: 1.7 KB
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: redact
+            date: '2026-12-05'
+            size: 0.9 KB
+      - name: '2026-12-06'
+        kind: folder
+        children:
+        - name: 12-6-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 1.2 KB
+        - name: 12-6-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-06'
+          size: 0.3 KB
+        - name: 12-6-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-06'
+          size: 1.7 KB
+        - name: 12-6-26_week-ahead.md
+          kind: md
+          mode: redact
+          date: '2026-12-06'
+          size: 3.9 KB
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: redact
+            date: '2026-12-06'
+            size: 0.8 KB
+      - name: '2026-12-07'
+        kind: folder
+        children:
+        - name: 12-7-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 1.6 KB
+        - name: 12-7-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-08'
+          size: 0.6 KB
+        - name: 12-7-26_deal-reports.json
+          kind: json
+          mode: redact
+          date: '2026-12-07'
+          size: 1.1 KB
+        - name: 12-7-26_market-brief.archive-html.json
+          kind: json
+          mode: redact
+          date: '2026-12-07'
+          size: 35 KB
+        - name: 12-7-26_market-brief.archive.json
+          kind: json
+          mode: redact
+          date: '2026-12-07'
+          size: 0.9 KB
+        - name: 12-7-26_market-brief.email.html
+          kind: html
+          mode: redact
+          date: '2026-12-07'
+          size: 37 KB
+        - name: 12-7-26_market-brief.html
+          kind: html
+          mode: redact
+          date: '2026-12-07'
+          size: 34 KB
+        - name: 12-7-26_market-brief.json
+          kind: json
+          mode: redact
+          date: '2026-12-07'
+          size: 20 KB
+        - name: 12-7-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-08'
+          size: 3.6 KB
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: redact
+            date: '2026-12-07'
+            size: 0.6 KB
+      - name: '2026-12-08'
+        kind: folder
+        children:
+        - name: 12-8-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 1.7 KB
+        - name: 12-8-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 7.5 KB
+        - name: 12-8-26_deal-reports.json
+          kind: json
+          mode: redact
+          date: '2026-12-08'
+          size: 1.2 KB
+        - name: 12-8-26_market-brief.archive-html.json
+          kind: json
+          mode: redact
+          date: '2026-12-08'
+          size: 35 KB
+        - name: 12-8-26_market-brief.archive.json
+          kind: json
+          mode: redact
+          date: '2026-12-08'
+          size: 0.8 KB
+        - name: 12-8-26_market-brief.email.html
+          kind: html
+          mode: redact
+          date: '2026-12-08'
+          size: 38 KB
+        - name: 12-8-26_market-brief.html
+          kind: html
+          mode: redact
+          date: '2026-12-08'
+          size: 34 KB
+        - name: 12-8-26_market-brief.json
+          kind: json
+          mode: redact
+          date: '2026-12-08'
+          size: 19 KB
+        - name: 12-8-26_morning.md
+          kind: md
+          mode: redact
+          date: '2026-12-08'
+          size: 1.9 KB
+        - name: 12-8-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 27 KB
+        - name: chat-transcripts
+          kind: folder
+          mode: locked
+          count: 4
+        - name: outbox
+          kind: folder
+          mode: locked
+          count: 1
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: redact
+            date: '2026-12-08'
+            size: 1.0 KB
+      - name: '2026-12-09'
+        kind: folder
+        children:
+        - name: 12-9-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 1.8 KB
+        - name: 12-9-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 3.4 KB
+        - name: 12-9-26_deal-reports.json
+          kind: json
+          mode: redact
+          date: '2026-12-09'
+          size: 1.0 KB
+        - name: 12-9-26_market-brief.archive-html.json
+          kind: json
+          mode: redact
+          date: '2026-12-09'
+          size: 40 KB
+        - name: 12-9-26_market-brief.archive.json
+          kind: json
+          mode: redact
+          date: '2026-12-09'
+          size: 1.0 KB
+        - name: 12-9-26_market-brief.email.html
+          kind: html
+          mode: redact
+          date: '2026-12-09'
+          size: 40 KB
+        - name: 12-9-26_market-brief.html
+          kind: html
+          mode: redact
+          date: '2026-12-09'
+          size: 39 KB
+        - name: 12-9-26_market-brief.json
+          kind: json
+          mode: redact
+          date: '2026-12-09'
+          size: 23 KB
+        - name: 12-9-26_morning.md
+          kind: md
+          mode: redact
+          date: '2026-12-09'
+          size: 2.4 KB
+        - name: 12-9-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 8.4 KB
+        - name: chat-transcripts
+          kind: folder
+          mode: locked
+          count: 3
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: redact
+            date: '2026-12-09'
+            size: 1.0 KB
+      - name: '2026-12-10'
+        kind: folder
+        children:
+        - name: 12-10-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-11'
+          size: 2.0 KB
+        - name: 12-10-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 11 KB
+        - name: 12-10-26_deal-reports.json
+          kind: json
+          mode: redact
+          date: '2026-12-10'
+          size: 1.0 KB
+        - name: 12-10-26_market-brief.archive-html.json
+          kind: json
+          mode: redact
+          date: '2026-12-10'
+          size: 39 KB
+        - name: 12-10-26_market-brief.archive.json
+          kind: json
+          mode: redact
+          date: '2026-12-10'
+          size: 1.0 KB
+        - name: 12-10-26_market-brief.email.html
+          kind: html
+          mode: redact
+          date: '2026-12-10'
+          size: 39 KB
+        - name: 12-10-26_market-brief.html
+          kind: html
+          mode: redact
+          date: '2026-12-10'
+          size: 37 KB
+        - name: 12-10-26_market-brief.json
+          kind: json
+          mode: redact
+          date: '2026-12-10'
+          size: 24 KB
+        - name: 12-10-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-11'
+          size: 19 KB
+        - name: chat-transcripts
+          kind: folder
+          mode: locked
+          count: 2
+        - name: outbox
+          kind: folder
+          mode: locked
+          count: 1
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: redact
+            date: '2026-12-10'
+            size: 0.9 KB
+      - name: '2026-12-11'
+        kind: folder
+        children:
+        - name: 12-11-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-12'
+          size: 1.6 KB
+        - name: 12-11-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-11'
+          size: 10 KB
+        - name: 12-11-26_deal-reports.json
+          kind: json
+          mode: redact
+          date: '2026-12-11'
+          size: 1.2 KB
+        - name: 12-11-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-11'
+          size: 11 KB
+        - name: chat-transcripts
+          kind: folder
+          mode: locked
+          count: 2
+        - name: outbox
+          kind: folder
+          mode: locked
+          count: 1
+      - name: '2026-12-12'
+        kind: folder
+        children:
+        - name: 12-12-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-13'
+          size: 1.6 KB
+        - name: 12-12-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-13'
+          size: 3.7 KB
+        - name: 12-12-26_catch-up.pdf
+          kind: pdf
+          mode: redact
+          date: '2026-12-12'
+          size: 23 KB
+        - name: 12-12-26_catch-up.svg
+          kind: svg
+          mode: redact
+          date: '2026-12-12'
+          size: 23 KB
+        - name: 12-12-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-13'
+          size: 5.6 KB
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: redact
+            date: '2026-12-12'
+            size: 0.3 KB
+      - name: '2026-12-13'
+        kind: folder
+        children:
+        - name: 12-13-26_activity.md
+          kind: md
+          mode: redact
+          date: '2026-12-14'
+          size: 1.8 KB
+        - name: 12-13-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-14'
+          size: 6.5 KB
+        - name: 12-13-26_market-brief.archive-html.json
+          kind: json
+          mode: redact
+          date: '2026-12-13'
+          size: 40 KB
+        - name: 12-13-26_market-brief.archive.json
+          kind: json
+          mode: redact
+          date: '2026-12-13'
+          size: 0.9 KB
+        - name: 12-13-26_market-brief.email.html
+          kind: html
+          mode: redact
+          date: '2026-12-13'
+          size: 35 KB
+        - name: 12-13-26_market-brief.html
+          kind: html
+          mode: redact
+          date: '2026-12-13'
+          size: 39 KB
+        - name: 12-13-26_market-brief.json
+          kind: json
+          mode: redact
+          date: '2026-12-13'
+          size: 24 KB
+        - name: 12-13-26_morning.md
+          kind: md
+          mode: redact
+          date: '2026-12-13'
+          size: 1.5 KB
+        - name: 12-13-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-14'
+          size: 7.3 KB
+        - name: 12-13-26_week-ahead.md
+          kind: md
+          mode: redact
+          date: '2026-12-13'
+          size: 4.0 KB
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: redact
+            date: '2026-12-13'
+            size: 0.3 KB
+      - name: '2026-12-14'
+        kind: folder
+        children:
+        - name: 12-14-26_brain-writes.md
+          kind: md
+          mode: redact
+          date: '2026-12-14'
+          size: 2.4 KB
+        - name: 12-14-26_market-brief.archive-html.json
+          kind: json
+          mode: redact
+          date: '2026-12-14'
+          size: 44 KB
+        - name: 12-14-26_market-brief.archive.json
+          kind: json
+          mode: redact
+          date: '2026-12-14'
+          size: 0.9 KB
+        - name: 12-14-26_market-brief.email.html
+          kind: html
+          mode: redact
+          date: '2026-12-14'
+          size: 40 KB
+        - name: 12-14-26_market-brief.html
+          kind: html
+          mode: redact
+          date: '2026-12-14'
+          size: 42 KB
+        - name: 12-14-26_market-brief.json
+          kind: json
+          mode: redact
+          date: '2026-12-14'
+          size: 27 KB
+        - name: 12-14-26_morning.md
+          kind: md
+          mode: redact
+          date: '2026-12-14'
+          size: 2.7 KB
+        - name: 12-14-26_sessions.md
+          kind: md
+          mode: redact
+          date: '2026-12-14'
+          size: 4.7 KB
+        - name: prep
+          kind: folder
+          children:
+          - name: manifest.md
+            kind: md
+            mode: redact
+            date: '2026-12-14'
+            size: 0.8 KB
+    - name: dashboard
+      kind: folder
+      children:
+      - name: build
+        kind: folder
+        children:
+        - name: build.py
+          kind: py
+          mode: redact
+          date: '2026-05-19'
+          size: 1.8 KB
+        - name: focus_pulse.py
+          kind: py
+          mode: redact
+          date: '2026-06-19'
+          size: 1.4 KB
+        - name: test_integrity.py
+          kind: py
+          mode: redact
+          date: '2026-05-19'
+          size: 5.9 KB
+        - name: jarvis
+          kind: folder
+          children:
+          - name: ai.py
+            kind: py
+            mode: redact
+            date: '2026-06-19'
+            size: 9.1 KB
+          - name: config.py
+            kind: py
+            mode: redact
+            date: '2026-05-19'
+            size: 5.6 KB
+          - name: integrity.py
+            kind: py
+            mode: redact
+            date: '2026-06-19'
+            size: 5.3 KB
+          - name: parsers.py
+            kind: py
+            mode: redact
+            date: '2026-10-03'
+            size: 29 KB
+          - name: render.py
+            kind: py
+            mode: redact
+            date: '2026-10-03'
+            size: 73 KB
+          - name: sources.py
+            kind: py
+            mode: redact
+            date: '2026-05-19'
+            size: 6.2 KB
+      - name: ai-layer.md
+        kind: md
+        mode: redact
+        date: '2026-06-19'
+        size: 3.2 KB
+      - name: handoff.md
+        kind: md
+        mode: redact
+        date: '2026-07-12'
+        size: 11 KB
+      - name: index.html
+        kind: html
+        mode: redact
+        date: '2026-12-14'
+        size: 146 KB
+      - name: kill-serve.sh
+        kind: sh
+        mode: redact
+        date: '2026-05-20'
+        size: 0.3 KB
+      - name: launch-serve.sh
+        kind: sh
+        mode: redact
+        date: '2026-05-20'
+        size: 0.5 KB
+      - name: serve.py
+        kind: py
+        mode: redact
+        date: '2026-07-12'
+        size: 7.4 KB
+      - name: workflow.md
+        kind: md
+        mode: redact
+        date: '2026-10-19'
+        size: 15 KB
+    - name: deferred-ideas.md
+      kind: md
+      mode: redact
+      date: '2026-12-13'
+      size: 23 KB
+    - name: projects.md
+      kind: md
+      mode: mock
+      date: '2026-12-13'
+      size: 11 KB
+      src: /assets/os/brain/BRAIN/projects.mock.md.txt
+      note: 'Sample: invented entries'
+    - name: system
+      kind: folder
+      children:
+      - name: _ARCHIVE
+        kind: folder
+        mode: locked
+        count: 22
+      - name: audit-log.md
+        kind: md
+        mode: redact
+        date: '2026-12-14'
+        size: 26 KB
+      - name: bug-reports
+        kind: folder
+        children:
+        - name: 2026-05-19_scheduler-tz-anchor.md
+          kind: md
+          mode: redact
+          date: '2026-05-20'
+          size: 4.0 KB
+      - name: changelogs
+        kind: folder
+        children:
+        - name: 2026-07-12-brain-cleanup.md
+          kind: md
+          mode: redact
+          date: '2026-07-12'
+          size: 4.1 KB
+        - name: 2026-09-23-rohan-voice-edit.md
+          kind: md
+          mode: redact
+          date: '2026-09-23'
+          size: 2.3 KB
+        - name: 2026-11-01-on-the-fly-capture-edit.md
+          kind: md
+          mode: show
+          date: '2026-11-01'
+          size: 1.8 KB
+          src: /assets/os/brain/BRAIN/system/changelogs/2026-11-01-on-the-fly-capture-edit.md.txt
+        - name: 2026-11-16-rohan-voice-edit.md
+          kind: md
+          mode: redact
+          date: '2026-11-15'
+          size: 0.8 KB
+      - name: council-archive
+        kind: folder
+        note: Every big decision gets a five-advisor council; most are about people or applications and stay private
+        children:
+        - name: 2026-05-13-dashboard-v2-closeout.md
+          kind: md
+          mode: redact
+          date: '2026-05-13'
+          size: 17 KB
+        - name: 2026-06-13-personal-os-redesign.md
+          kind: md
+          mode: redact
+          date: '2026-06-13'
+          size: 12 KB
+        - name: 2026-07-06-ai-ship-goal-anchor.md
+          kind: md
+          mode: redact
+          date: '2026-07-06'
+          size: 23 KB
+        - name: 2026-07-06-market-journal-stack.md
+          kind: md
+          mode: show
+          date: '2026-07-06'
+          size: 18 KB
+          src: /assets/os/brain/BRAIN/system/council-archive/2026-07-06-market-journal-stack.md.txt
+          excerpt: true
+          note: 'A real council: picking the data layer for a market journal app'
+        - name: 2026-09-17-rohan-voice-overhaul.md
+          kind: md
+          mode: redact
+          date: '2026-09-17'
+          size: 30 KB
+        - name: 2026-11-13-jarvis-project-ui-local-file-delivery.md
+          kind: md
+          mode: redact
+          date: '2026-11-13'
+          size: 32 KB
+        - name: 2026-12-01-subagent-model-policy-review.md
+          kind: md
+          mode: redact
+          date: '2026-12-01'
+          size: 47 KB
+        - name: 30 more decisions
+          kind: folder
+          mode: locked
+          count: 30
+          summary: true
+      - name: design
+        kind: folder
+        children:
+        - name: brain-os-setup-SKILL.md
+          kind: md
+          mode: redact
+          date: '2026-09-03'
+          size: 21 KB
+      - name: glossary.md
+        kind: md
+        mode: redact
+        date: '2026-12-10'
+        size: 19 KB
+      - name: jarvis-work.md
+        kind: md
+        mode: redact
+        date: '2026-12-14'
+        size: 7.0 KB
+      - name: maintenance
+        kind: folder
+        children:
+        - name: 2026-10-19-filing-fix
+          kind: folder
+          mode: locked
+          count: 13
+        - name: 2026-10-20-double-filing-fix
+          kind: folder
+          mode: locked
+          count: 4
+        - name: 2026-11-06_deal-reports-tuneup
+          kind: folder
+          mode: locked
+          count: 5
+        - name: 2026-11-10_daily-folder-audit
+          kind: folder
+          mode: locked
+          count: 1
+        - name: 2026-11-19-attachment-fix
+          kind: folder
+          mode: locked
+          count: 6
+        - name: 2026-12-01-daily-fallback
+          kind: folder
+          mode: locked
+          count: 2
+        - name: 2026-12-10-professional-reorg
+          kind: folder
+          mode: locked
+          count: 49
+        - name: deployments.md
+          kind: md
+          mode: redact
+          date: '2026-11-06'
+          size: 6.9 KB
+        - name: prompt-history
+          kind: folder
+          mode: locked
+          count: 7
+        - name: tests
+          kind: folder
+          children:
+          - name: repackage.py
+            kind: py
+            mode: redact
+            date: '2026-10-04'
+            size: 6.4 KB
+          - name: run-tests.py
+            kind: py
+            mode: redact
+            date: '2026-10-03'
+            size: 12 KB
+          - name: verify-refs.py
+            kind: py
+            mode: redact
+            date: '2026-10-04'
+            size: 8.5 KB
+      - name: playbooks
+        kind: folder
+        children:
+        - name: ai-projects.md
+          kind: md
+          mode: show
+          date: '2026-10-03'
+          size: 4.2 KB
+          src: /assets/os/brain/BRAIN/system/playbooks/ai-projects.md.txt
+        - name: behaviorals.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 9.1 KB
+        - name: study-system.md
+          kind: md
+          mode: show
+          date: '2026-10-19'
+          size: 5.2 KB
+          src: /assets/os/brain/BRAIN/system/playbooks/study-system.md.txt
+        - name: technicals.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 4.6 KB
+      - name: project-prompts
+        kind: folder
+        children:
+        - name: entrypoints
+          kind: folder
+          children:
+          - name: Jarvis.md
+            kind: md
+            mode: show
+            date: '2026-12-01'
+            size: 2.7 KB
+            src: /assets/os/brain/BRAIN/system/project-prompts/entrypoints/Jarvis.md.txt
+            note: The short instructions pasted into the Jarvis project in the app
+          - name: Academics.md
+            kind: md
+            mode: redact
+            date: '2026-12-01'
+            size: 2.7 KB
+          - name: Coding.md
+            kind: md
+            mode: redact
+            date: '2026-12-01'
+            size: 2.6 KB
+          - name: Personal.md
+            kind: md
+            mode: redact
+            date: '2026-12-01'
+            size: 2.7 KB
+          - name: Professional.md
+            kind: md
+            mode: redact
+            date: '2026-12-01'
+            size: 3.2 KB
+        - name: Academics.md
+          kind: md
+          mode: show
+          date: '2026-10-19'
+          size: 2.9 KB
+          src: /assets/os/brain/BRAIN/system/project-prompts/Academics.md.txt
+        - name: Coding.md
+          kind: md
+          mode: show
+          date: '2026-10-04'
+          size: 2.2 KB
+          src: /assets/os/brain/BRAIN/system/project-prompts/Coding.md.txt
+        - name: Jarvis.md
+          kind: md
+          mode: show
+          date: '2026-10-19'
+          size: 3.2 KB
+          src: /assets/os/brain/BRAIN/system/project-prompts/Jarvis.md.txt
+          note: The cross-domain project contract
+        - name: Personal.md
+          kind: md
+          mode: redact
+          date: '2026-11-01'
+          size: 3.2 KB
+        - name: Professional.md
+          kind: md
+          mode: show
+          date: '2026-12-10'
+          size: 7.3 KB
+          src: /assets/os/brain/BRAIN/system/project-prompts/Professional.md.txt
+      - name: retros
+        kind: folder
+        children:
+        - name: 2026-05-22-wrap-chat-omits-transcript.md
+          kind: md
+          mode: redact
+          date: '2026-05-22'
+          size: 10 KB
+        - name: 2026-06-14-codename-presentation-leak.md
+          kind: md
+          mode: show
+          date: '2026-06-14'
+          size: 3.8 KB
+          src: /assets/os/brain/BRAIN/system/retros/2026-06-14-codename-presentation-leak.md.txt
+        - name: 2026-06-15-sunday-council-outcome-not-captured.md
+          kind: md
+          mode: redact
+          date: '2026-06-27'
+          size: 7.1 KB
+        - name: _INDEX.md
+          kind: md
+          mode: redact
+          date: '2026-10-17'
+          size: 4.1 KB
+      - name: scheduled-task-prompts
+        kind: folder
+        note: The procedures behind the seven scheduled runs
+        children:
+        - name: entrypoints
+          kind: folder
+          children:
+          - name: daily-reconcile.md
+            kind: md
+            mode: redact
+            date: '2026-10-04'
+            size: 0.5 KB
+          - name: deal-reports.md
+            kind: md
+            mode: redact
+            date: '2026-11-06'
+            size: 0.8 KB
+          - name: evening-checkin.md
+            kind: md
+            mode: redact
+            date: '2026-10-04'
+            size: 0.5 KB
+          - name: market-brief.md
+            kind: md
+            mode: redact
+            date: '2026-10-04'
+            size: 0.5 KB
+          - name: morning-brief.md
+            kind: md
+            mode: redact
+            date: '2026-10-25'
+            size: 1.1 KB
+          - name: overnight-worker.md
+            kind: md
+            mode: redact
+            date: '2026-10-04'
+            size: 0.5 KB
+          - name: weekly-planning.md
+            kind: md
+            mode: redact
+            date: '2026-10-04'
+            size: 0.5 KB
+        - name: README.md
+          kind: md
+          mode: show
+          date: '2026-12-08'
+          size: 3.2 KB
+          src: /assets/os/brain/BRAIN/system/scheduled-task-prompts/README.md.txt
+        - name: _common-step0.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 1.1 KB
+        - name: daily-reconcile.md
+          kind: md
+          mode: show
+          date: '2026-10-19'
+          size: 3.9 KB
+          src: /assets/os/brain/BRAIN/system/scheduled-task-prompts/daily-reconcile.md.txt
+          note: Runs daily at 13:00
+        - name: data-police-afternoon.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.7 KB
+        - name: data-police-hard-close.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.7 KB
+        - name: data-police-midday.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.4 KB
+        - name: data-police-soft-close.md
+          kind: md
+          mode: redact
+          date: '2026-10-03'
+          size: 0.5 KB
+        - name: deal-reports.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 9.3 KB
+        - name: evening-checkin.md
+          kind: md
+          mode: show
+          date: '2026-10-04'
+          size: 3.6 KB
+          src: /assets/os/brain/BRAIN/system/scheduled-task-prompts/evening-checkin.md.txt
+          note: Runs daily at 21:00
+        - name: market-brief.md
+          kind: md
+          mode: redact
+          date: '2026-12-10'
+          size: 13 KB
+        - name: morning-brief.md
+          kind: md
+          mode: show
+          date: '2026-10-26'
+          size: 6.5 KB
+          src: /assets/os/brain/BRAIN/system/scheduled-task-prompts/morning-brief.md.txt
+          note: Runs daily at 06:30, emails the brief
+        - name: overnight-worker.md
+          kind: md
+          mode: show
+          date: '2026-12-10'
+          size: 3.6 KB
+          src: /assets/os/brain/BRAIN/system/scheduled-task-prompts/overnight-worker.md.txt
+          note: Runs daily at 02:30
+        - name: weekly-planning.md
+          kind: md
+          mode: show
+          date: '2026-10-04'
+          size: 3.2 KB
+          src: /assets/os/brain/BRAIN/system/scheduled-task-prompts/weekly-planning.md.txt
+          note: Runs Sundays at 22:00
+      - name: skills
+        kind: folder
+        children:
+        - name: agent-prompt-engineering
+          kind: folder
+          children:
+          - name: references
+            kind: folder
+            children:
+            - name: design-checks.md
+              kind: md
+              mode: redact
+              date: '2026-10-23'
+              size: 8.9 KB
+            - name: design-patterns.md
+              kind: md
+              mode: redact
+              date: '2026-10-23'
+              size: 6.7 KB
+            - name: jarvis-integration.md
+              kind: md
+              mode: redact
+              date: '2026-10-23'
+              size: 1.7 KB
+            - name: sources.md
+              kind: md
+              mode: redact
+              date: '2026-10-23'
+              size: 2.4 KB
+            - name: system-design.md
+              kind: md
+              mode: redact
+              date: '2026-10-23'
+              size: 5.3 KB
+          - name: SKILL.md
+            kind: md
+            mode: show
+            date: '2026-10-23'
+            size: 8.7 KB
+            src: /assets/os/brain/BRAIN/system/skills/agent-prompt-engineering/SKILL.md.txt
+        - name: availability-from-screenshot
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 6.1 KB
+        - name: catch-up-graphic
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-12-10'
+            size: 8.8 KB
+        - name: certificate-generator
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 5.4 KB
+        - name: club-event-marketer
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 3.3 KB
+        - name: connect-to-chrome
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-12-08'
+            size: 4.0 KB
+        - name: deal-one-pager
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-12-10'
+            size: 8.9 KB
+        - name: email-archive-pass
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-03'
+            size: 13 KB
+        - name: form-filler
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 4.5 KB
+        - name: formula-auditor
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 6.2 KB
+        - name: jarvis-spec-edit
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: show
+            date: '2026-10-03'
+            size: 11 KB
+            src: /assets/os/brain/BRAIN/system/skills/jarvis-spec-edit/SKILL.md.txt
+            note: Guard that keeps system files free of history and patch notes
+        - name: kpi-tracker
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 5.5 KB
+        - name: linkedin-ghostwriter
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 4.5 KB
+        - name: llm-council
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: show
+            date: '2026-07-12'
+            size: 19 KB
+            src: /assets/os/brain/BRAIN/system/skills/llm-council/SKILL.md.txt
+            excerpt: true
+            note: 'Adapted skill: five advisors, peer review, a chairman verdict'
+        - name: one-pager-creator
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 3.2 KB
+        - name: perplexity-research
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-07-12'
+            size: 14 KB
+        - name: pitch-deck-builder
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 3.8 KB
+        - name: plan-card
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 9.7 KB
+        - name: report-builder
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 3.8 KB
+        - name: retrieval-grounded-task-routing
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-04-29'
+            size: 8.5 KB
+        - name: rohan-voice
+          kind: folder
+          children:
+          - name: references
+            kind: folder
+            children:
+            - name: calibration-log.md
+              kind: md
+              mode: redact
+              date: '2026-11-26'
+              size: 5.8 KB
+            - name: voice-samples.md
+              kind: md
+              mode: redact
+              date: '2026-11-15'
+              size: 8.2 KB
+          - name: SKILL.md
+            kind: md
+            mode: show
+            date: '2026-12-10'
+            size: 21 KB
+            src: /assets/os/brain/BRAIN/system/skills/rohan-voice/SKILL.md.txt
+            excerpt: true
+            note: How drafts in his voice are written; examples replaced with invented ones
+        - name: save-chat
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: show
+            date: '2026-12-08'
+            size: 4.4 KB
+            src: /assets/os/brain/BRAIN/system/skills/save-chat/SKILL.md.txt
+            note: Keeps a transcript of a chat that matters
+        - name: scenario-model-builder
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 5.9 KB
+        - name: slide-from-doc-converter
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 4.4 KB
+        - name: smart-scheduler
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: redact
+            date: '2026-10-15'
+            size: 4.3 KB
+        - name: subagent-model-policy
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: show
+            date: '2026-12-01'
+            size: 16 KB
+            src: /assets/os/brain/BRAIN/system/skills/subagent-model-policy/SKILL.md.txt
+            excerpt: true
+            note: Which model and effort each delegated piece of work gets
+        - name: wrap-chat
+          kind: folder
+          children:
+          - name: SKILL.md
+            kind: md
+            mode: show
+            date: '2026-12-10'
+            size: 11 KB
+            src: /assets/os/brain/BRAIN/system/skills/wrap-chat/SKILL.md.txt
+            note: Files each chat's outcomes into the brain as it happens
+      - name: skills-permanent-keeps.md
+        kind: md
+        mode: redact
+        date: '2026-11-01'
+        size: 7.3 KB
+      - name: state
+        kind: folder
+        children:
+        - name: checkin-2026-12-07.json
+          kind: json
+          mode: redact
+          date: '2026-12-07'
+          size: 1.2 KB
+        - name: checkin-2026-12-08.json
+          kind: json
+          mode: redact
+          date: '2026-12-08'
+          size: 1.2 KB
+        - name: checkin-2026-12-09.json
+          kind: json
+          mode: redact
+          date: '2026-12-09'
+          size: 1.1 KB
+        - name: checkin-2026-12-10.json
+          kind: json
+          mode: redact
+          date: '2026-12-10'
+          size: 1.1 KB
+        - name: checkin-2026-12-11.json
+          kind: json
+          mode: redact
+          date: '2026-12-11'
+          size: 1.0 KB
+        - name: checkin-2026-12-12.json
+          kind: json
+          mode: redact
+          date: '2026-12-12'
+          size: 1.1 KB
+        - name: checkin-2026-12-13.json
+          kind: json
+          mode: redact
+          date: '2026-12-13'
+          size: 1.4 KB
+        - name: reminders.json
+          kind: json
+          mode: redact
+          date: '2026-12-14'
+          size: 4.2 KB
+        - name: weekly-2026-12-06.json
+          kind: json
+          mode: redact
+          date: '2026-12-06'
+          size: 0.1 KB
+        - name: weekly-2026-12-13.json
+          kind: json
+          mode: redact
+          date: '2026-12-13'
+          size: 0.1 KB
+      - name: templates
+        kind: folder
+        children:
+        - name: retro.md
+          kind: md
+          mode: show
+          date: '2026-05-21'
+          size: 5.7 KB
+          src: /assets/os/brain/BRAIN/system/templates/retro.md.txt
+      - name: tools
+        kind: folder
+        children:
+        - name: market-brief
+          kind: folder
+          children:
+          - name: archive_sync.py
+            kind: py
+            mode: redact
+            date: '2026-12-10'
+            size: 5.1 KB
+          - name: example-brief.json
+            kind: json
+            mode: redact
+            date: '2026-11-02'
+            size: 6.5 KB
+          - name: render_brief.py
+            kind: py
+            mode: redact
+            date: '2026-11-02'
+            size: 22 KB
+        - name: projects.py
+          kind: py
+          mode: redact
+          date: '2026-10-03'
+          size: 9.1 KB
+        - name: tasks.py
+          kind: py
+          mode: show
+          date: '2026-11-01'
+          size: 40 KB
+          src: /assets/os/brain/BRAIN/system/tools/tasks.py.txt
+          excerpt: true
+          note: The one tool that edits TASKS.md; docstring and command list shown
+        - name: tracker_tools.py
+          kind: py
+          mode: redact
+          date: '2026-11-11'
+          size: 42 KB

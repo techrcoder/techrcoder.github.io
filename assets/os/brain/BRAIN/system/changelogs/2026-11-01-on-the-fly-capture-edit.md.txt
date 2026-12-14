@@ -1,0 +1,16 @@
+# 2026-11-01: on-the-fly capture replaces the end-of-chat wrap
+
+Rohan asked for the brain to maintain itself: end-of-chat wraps were being missed (19 of the last 45 days had no session log, including 10/8 to 10/14), and the daily reconcile and Sunday planning depend on those logs.
+
+Changed:
+- `CLAUDE.md`: "Capturing a conversation" replaced by "Capture protocol (on the fly)"; daily-folder lifecycle line names the undo log.
+- `system/skills/wrap-chat/SKILL.md`: rewritten. Three-level gate (no capture on lookups and refinds; session log only on deeper work; records only when they changed), one batched write per turn, undo log with reverses, system files proposed unless the change is the work asked for, Filed line, commands. Previous version: `system/skills/_ARCHIVE/wrap-chat-2026-11-01/SKILL.md`.
+- `system/tools/tasks.py`: added `reopen` (undo a done or drop before archiving) and `retract` (remove a task added in error, no archive line). Test suite passes.
+- `system/project-prompts/entrypoints/*.md`: "Brain upkeep" line added; offline "To file before the chat ends" became a per-turn "To save later" list. Rohan pastes these into the five projects.
+- `system/skills-permanent-keeps.md` and the manual-steps README: wrap-chat rows updated.
+
+Replaced, not added: the audit log no longer takes chat lines; the undo log in each day folder is the chats' record.
+
+Adjustments to the original design, agreed in chat: no "{confirm due}" note (infer dates or set a review date); old values go to the undo log rather than superseded markers in compact records; one session-log entry per topic per chat, edited in place; MEMORY corrections Rohan states outright count as his ok.
+
+Rollback: originals in `system/maintenance/prompt-history/2026-11-01_on-the-fly-capture_originals/`.

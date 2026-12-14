@@ -1,0 +1,198 @@
+# Jarvis: scripted conversations for the mock harness in RohanOS (assets/js/os-jarvis.js).
+#
+# Nothing here reaches a model. Every reply is written out below and replayed in the browser.
+# Grounded only in the sanitized brain copy (assets/os/brain/**, _data/brain_tree.yml) and
+# public site copy (_data/projects.yml). Tasks, dates, headlines and outputs are SAMPLES set on
+# the brain copy's sample day (Monday 1 December 2026), and the window labels them as samples.
+#
+# Inline markup in text: **bold**, `code`, [[path]] or [[path|label]] for a file in the Second
+# brain folder (path relative to the brain root, as in brain_tree.yml; clickable only when the
+# file exists there).
+#
+# Block types in a turn's `reply`:
+#   - {tool: read|run|write|search|agent|mail, label, file?, out: [lines]}   a collapsible tool row
+#   - {p: text}            a paragraph
+#   - {h: text}            a small heading
+#   - {ul: [text]} / {ol: [text]}
+#   - {advisors: [{name, line}]}   council one-liners
+# `filed` is the closing wrap-chat line; `quiet` is used instead when a lookup files nothing.
+
+banner: "Mock harness: scripted replies, no AI model, nothing is sent or saved."
+day: "Sample day: Mon 1 Dec 2026"
+model: "Scripted replies"
+
+greeting: "Morning, Rohan."
+subgreeting: "Pick a suggestion to watch a scripted chat. Every task, date and headline here is a sample."
+
+fallback:
+  - {tool: read, label: "Read _BRAIN/CLAUDE.md", file: "_BRAIN/CLAUDE.md", out: ["Orientation: read for the question", "Boundaries (the few hard ones)", "Capture protocol (on the fly)"]}
+  - {p: "This is a mock, so nothing you type reaches a model, and nothing is sent or saved. Your message stays in this window until you close it."}
+  - {p: "The real Jarvis would read [[_BRAIN/CLAUDE.md|CLAUDE.md]] and this project's contract first, then only the files your question needs: [[_BRAIN/TASKS.md|TASKS.md]] for what's due, [[_BRAIN/NOW.md|NOW.md]] for the current stretch, [[_BRAIN/projects.md|projects.md]] for where a project stands. If the turn changed something, it would file it and end with one **Filed:** line."}
+  - {p: "Try one of the suggestions below to see a full scripted run."}
+
+projects:
+  - id: jarvis
+    name: Jarvis
+    blurb: "The cross-domain view: what matters today, the week ahead, and the system itself."
+    contract: "_BRAIN/system/project-prompts/Jarvis.md"
+    chips: [plate, brief, week, wrap, council, filing]
+  - id: academics
+    name: Academics
+    blurb: "School planning. In this mock it only shows the planning flows."
+    contract: "_BRAIN/system/project-prompts/Academics.md"
+    chips: [week, plate, brief, filing]
+  - id: professional
+    name: Professional
+    blurb: "Work and career. In this mock it only shows the briefing flows."
+    contract: "_BRAIN/system/project-prompts/Professional.md"
+    chips: [brief, plate, week, filing]
+  - id: personal
+    name: Personal
+    blurb: "Life admin. Its folders stay private; the mock shows planning only."
+    chips: [week, plate, brief, filing]
+  - id: coding
+    name: Coding
+    blurb: "Planning for the apps; code lives in ~/Documents/Coding."
+    contract: "_BRAIN/system/project-prompts/Coding.md"
+    chips: [statisty, council, plate, wrap]
+
+chats:
+  - id: plate
+    project: jarvis
+    chip: "What's on my plate today?"
+    title: "What's on my plate today"
+    when: "9:02"
+    turns:
+      - user: "What's on my plate today?"
+        reply:
+          - {tool: run, label: "Ran tasks.py today", file: "_BRAIN/system/tools/tasks.py", out: ["$ python3 _BRAIN/system/tools/tasks.py today --today 2026-12-01", "## Today (2)", "t901  [coding/notchy] Fix the timer widget so it stops when the Mac sleeps  #high", "t902  [coding/site] Write the alt text for the new RohanOS screenshots  #medium"]}
+          - {tool: run, label: "Ran tasks.py list --due 2026-12-04", file: "_BRAIN/system/tools/tasks.py", out: ["$ python3 _BRAIN/system/tools/tasks.py list --section Active", "t905  [coding/read-rack] Answer the review note about screenshots  @due:2026-12-04  #high", "t906  [usc/study] Turn the week's handwritten notes into one study sheet  @review:2026-12-06", "4 more, none due this week"]}
+          - {tool: read, label: "Read _BRAIN/NOW.md", file: "_BRAIN/NOW.md", out: ["## This stretch", "Short build sessions in the evening; nothing heavy on exam days."]}
+          - {p: "Three things today, in this order:"}
+          - {ol: ["**Fix the Notchy timer bug.** It shows every morning; done when the timer stops while the Mac sleeps.", "**Alt text for the RohanOS screenshots.** The page is close to done; one line per image.", "**Fifteen minutes on the study sheet**, so Thursday is not a cram."]}
+          - {p: "The one most likely to slip is the **Read-Rack review note**: it's due Thursday and nothing is blocking it, so it's easy to leave. I'd answer it right after the timer fix."}
+          - {p: "Beta feedback on Lintera is still out with two testers; nothing for you to do there yet."}
+        quiet: "Nothing filed: a lookup changes no records."
+
+  - id: brief
+    project: jarvis
+    chip: "Morning brief"
+    title: "Morning brief"
+    when: "6:30"
+    turns:
+      - user: "Run the morning brief."
+        reply:
+          - {tool: run, label: "Ran tasks.py pending-replies", file: "_BRAIN/system/tools/tasks.py", out: ["1 check-in from 2026-11-30 with no reply applied", "reply found: \"alt text done tomorrow, tracky can wait\""]}
+          - {tool: run, label: "Ran tasks.py apply-reply", file: "_BRAIN/system/tools/tasks.py", out: ["t902 review -> 2026-12-01", "t903 defer -> 2026-12-03", "1 item had no answer"]}
+          - {tool: run, label: "Ran tasks.py today t901 t902 t906", file: "_BRAIN/system/tools/tasks.py", out: ["## Today set (3)", "GOALS.md ## Horizon: Today mirrored"]}
+          - {tool: read, label: "Read today's prep manifest", file: "_BRAIN/daily/2026-12-01/prep/manifest.md", out: ["Study sheet outline (new)", "Read-Rack screenshot checklist (reused from 2026-11-24)", "Skipped: Tracky export plan"]}
+          - {tool: read, label: "Read the market and tech brief", file: "_BRAIN/daily/2026-12-01/12-1-26_market-brief.html", out: ["Three things to know (sample companies)"]}
+          - {tool: write, label: "Wrote 12-1-26_morning.md", file: "_BRAIN/daily/2026-12-01/12-1-26_morning.md", out: ["Morning Brief: 2026-12-01 (312 words)"]}
+          - {tool: mail, label: "Email to Rohan: not sent (mock harness)", out: ["The real run emails this text to Rohan's own inbox, once per run key."]}
+          - {h: "Morning Brief: Monday, 1 December (sample)"}
+          - {p: "Check-in: 1 done, 1 moved to Wed, no answer on 1."}
+          - {ol: ["**Fix the Notchy timer bug**: done when the timer stops while the Mac sleeps.", "**Alt text for the RohanOS screenshots**: one line per image.", "**Study sheet, first pass**: fifteen minutes tonight."]}
+          - {h: "Three things to know (sample headlines)"}
+          - {ul: ["Northwind Robotics agrees to buy a warehouse-software maker in an all-stock deal.", "Harbor Cloud raises prices on its smallest plans, the first change in two years.", "A chip designer delays its next laptop part to spring, blaming packaging capacity."]}
+          - {h: "Question for you"}
+          - {p: "The Tracky export has slipped twice. Keep it for this week or move it to next?"}
+        filed: "Filed: today's three priorities, morning brief in today's folder."
+
+  - id: week
+    project: jarvis
+    chip: "Plan my week"
+    title: "Plan my week"
+    when: "Sun 22:00"
+    turns:
+      - user: "Plan my week."
+        reply:
+          - {tool: read, label: "Read the week's session logs", file: "_BRAIN/daily/2026-12-01/12-1-26_sessions.md", out: ["7 session logs, 2026-11-24 to 2026-11-30 (sample)"]}
+          - {tool: run, label: "Ran projects.py list --stale", out: ["Read-Rack     review 2026-12-04", "Lintera       review 2026-12-03", "This website  review 2026-12-07"]}
+          - {tool: read, label: "Read GOALS.md and NOW.md", file: "_BRAIN/GOALS.md", out: ["Horizon: 2026  Ship one app end to end with real users", "Semester: last two weeks of classes, then finals"]}
+          - {tool: search, label: "Read the calendar, next 7 days (sample)", out: ["Mon-Fri: classes as usual", "Thu: first final", "No evenings blocked"]}
+          - {p: "**Last week, in numbers (sample):** 6 tasks closed, 4 added (3 you said yourself, 1 inferred). No real deadline missed. One decision open longer than a week: the Tracky export."}
+          - {h: "This week"}
+          - {ul: ["**Mon:** fix the Notchy timer bug.", "**Tue:** alt text for the RohanOS screenshots.", "**Wed:** answer the Read-Rack review note (due Thursday).", "**Thu:** one study sheet for the first final, nothing else heavy.", "**Fri:** Tracky CSV export, if the week allows."]}
+          - {p: "Thursday stays light on purpose: it's an exam day, and NOW.md says nothing heavy on those."}
+          - {h: "Decision for you"}
+          - {p: "Tracky's export has slipped twice. My recommendation: move it to next week and say so, rather than carry it a third time."}
+          - {tool: write, label: "Wrote GOALS.md ## Horizon: This Week", file: "_BRAIN/GOALS.md", out: ["5 commitments, one per day"]}
+          - {tool: run, label: "Ran projects.py set-status (2 projects)", out: ["Lintera  review -> 2026-12-10", "Read-Rack  review -> 2026-12-05"]}
+          - {tool: write, label: "Wrote 11-30-26_week-ahead.md", out: ["retro, measures, anchors, one decision (sample)"]}
+        filed: "Filed: this week's goals, week-ahead note, two project review dates. Proposed: none."
+
+  - id: wrap
+    project: jarvis
+    chip: "Wrap this chat"
+    title: "Notchy timer fix, wrapped"
+    when: "9:58"
+    turns:
+      - user: "The Notchy timer keeps running when the lid is closed."
+        reply:
+          - {tool: read, label: "Read _BRAIN/projects.md (Notchy)", file: "_BRAIN/projects.md", out: ["## Notchy", "Status: in daily use; one open bug in the timer widget."]}
+          - {p: "The widget counts from a start date and never hears about sleep, so a closed lid keeps counting. Two ways out: **reset** on sleep, or **pause** on sleep and resume on wake."}
+          - {p: "I'd pause. A reset throws away a real session, and pausing is a two-line change: listen for the sleep and wake notifications and hold the count between them."}
+      - user: "Done, it pauses now. Wrap this chat."
+        reply:
+          - {tool: run, label: "Ran date", out: ["$ TZ=America/Los_Angeles date '+%Y-%m-%d %H:%M'", "2026-12-01 09:58"]}
+          - {tool: run, label: "Ran tasks.py done t901", file: "_BRAIN/system/tools/tasks.py", out: ["t901 done  [coding/notchy] Fix the timer widget so it stops when the Mac sleeps"]}
+          - {tool: write, label: "Wrote session log", file: "_BRAIN/daily/2026-12-01/12-1-26_sessions.md", out: ["## 09:40 Notchy timer bug | project: Notchy", "- Outcome: the widget now listens for sleep and wake and pauses its count.", "- Decisions: pause on sleep instead of resetting, because a reset loses a real session.", "- Changed: t901 done", "- Open: test on battery overnight (Rohan)."]}
+          - {tool: write, label: "Wrote undo log", file: "_BRAIN/daily/2026-12-01/12-1-26_brain-writes.md", out: ["09:58 | turn 09:40.1 | TASKS.md | t901 done | undo: tasks.py reopen t901"]}
+          - {p: "Wrapped. The fix and the reason for pausing instead of resetting are in today's session log, and the bug is off your list. One thing left open: leave it on battery overnight to be sure."}
+          - {p: "Say **undo that** and every write above reverses from the undo log."}
+        filed: "Filed: tasks (done: Notchy timer bug), session log. Proposed: none."
+
+  - id: council
+    project: coding
+    chip: "Council this: should Notchy get a settings window?"
+    title: "Council: a settings window for Notchy"
+    when: "Yesterday"
+    turns:
+      - user: "Council this: should Notchy get a settings window?"
+        reply:
+          - {tool: read, label: "Read _BRAIN/CLAUDE.md, projects.md", file: "_BRAIN/projects.md", out: ["Notchy: in daily use; one open bug in the timer widget."]}
+          - {tool: read, label: "Read Coding/y-suite/README.md", file: "Coding/y-suite/README.md", out: ["Notchy: shows the one thing that needs you now, draws nothing otherwise."]}
+          - {tool: search, label: "Searched the council archive (last 30 days)", out: ["No prior council on Notchy."]}
+          - {tool: agent, label: "Ran 5 advisors in parallel", file: "_BRAIN/system/skills/llm-council/SKILL.md", out: ["Contrarian, First Principles, Expansionist, Outsider, Executor", "150 to 300 words each"]}
+          - {tool: agent, label: "Ran anonymous peer review (Responses A to E)", out: ["Strongest: E. Blind spot all five missed: what happens on a second Mac."]}
+          - {tool: agent, label: "Ran the chairman", out: ["Verdict written"]}
+          - {h: "Council Verdict: a settings window for Notchy (sample)"}
+          - {advisors: [{name: "Contrarian", line: "A settings window is where small apps start getting big. Every toggle is a promise to keep."}, {name: "First Principles", line: "The real question is which choices you make more than once. Those few can live in a menu."}, {name: "Expansionist", line: "One place where the other -y apps can switch their cards on and off is real upside."}, {name: "Outsider", line: "I'd look for settings in the menu bar icon first, not in a separate window."}, {name: "Executor", line: "List every setting you've wanted in two weeks. Under five: ship a menu on Monday."}]}
+          - {p: "**Where they agree:** the app's whole point is drawing nothing until it matters, so settings should be just as quiet."}
+          - {p: "**Recommendation:** no window for now. A short menu with the three or four choices that actually come up, and a plain settings file for the rest. Revisit if the list passes five."}
+          - {p: "**First step:** write the list of settings you've reached for this week."}
+          - {tool: write, label: "Archived the council transcript", out: ["_BRAIN/system/council-archive/2026-11-30-notchy-settings.md (sample)"]}
+        filed: "Filed: decision in Notchy's plan, council transcript, session log. Proposed: none."
+
+  - id: statisty
+    project: coding
+    chip: "Rebuild Statisty and check it"
+    title: "Rebuild Statisty and check it"
+    when: "Yesterday"
+    turns:
+      - user: "Rebuild Statisty and check it."
+        reply:
+          - {tool: read, label: "Read the Coding contract", file: "_BRAIN/system/project-prompts/Coding.md", out: ["Code lives in ~/Documents/Coding/{project}/, worked on from Claude Code."]}
+          - {tool: run, label: "Ran ./build.sh", out: ["$ cd ~/Documents/Coding/Statisty && ./build.sh", "Compiling Statisty (release)", "Compiling StatistyHelper", "Signing Statisty.app", "Build complete (sample output)"]}
+          - {tool: run, label: "Ran swift test", out: ["$ swift test", "Test Suite 'All tests' passed (sample output)"]}
+          - {tool: run, label: "Ran a headless snapshot", out: ["$ STATISTY_SNAPSHOT=/tmp/statisty-snap ./Statisty.app/Contents/MacOS/Statisty", "rendered cpu-gpu.png, memory.png, power.png, fans.png", "no window opened"]}
+          - {tool: read, label: "Looked at the 4 snapshots", out: ["CPU and GPU: rings and per-core bars present", "Power: battery, adapter, thermals present", "Power Flow: animates in the app; still frame fine", "Fans: six modes listed"]}
+          - {p: "Built and checked. Tests pass, and all four panels render from the headless snapshot mode, so nothing popped open on your screen."}
+          - {p: "Nothing looked off in the snapshots. If you want a closer look, the four images are in the snapshot folder; I didn't install the new build over the running one."}
+        filed: "Filed: Statisty status (rebuilt and checked), session log."
+
+  - id: filing
+    project: jarvis
+    chip: "Where do you file things?"
+    title: "How filing works"
+    when: "Last week"
+    turns:
+      - user: "Where do you file things?"
+        reply:
+          - {tool: read, label: "Read _BRAIN/CLAUDE.md", file: "_BRAIN/CLAUDE.md", out: ["Three kinds of work, three homes", "Filing deliverables", "Capture protocol (on the fly)"]}
+          - {tool: read, label: "Read the wrap-chat skill", file: "_BRAIN/system/skills/wrap-chat/SKILL.md", out: ["Step 1. Gate the turn", "Step 2. Write once, at the end of the turn", "Step 3. Tell him in one line"]}
+          - {p: "Three kinds of work, three homes:"}
+          - {ul: ["**Your commitments** go in [[_BRAIN/TASKS.md|TASKS.md]], only through [[_BRAIN/system/tools/tasks.py|tasks.py]], so every writer edits it the same way.", "**Project status** is one short line per project in [[_BRAIN/projects.md|projects.md]], replaced, never appended.", "**My own work** (prep to build, drafts) stays in my queue and never shows up as a task for you."]}
+          - {p: "A file worth keeping goes straight to its home folder. One with no clear home goes in that day's folder, like [[_BRAIN/daily/2026-12-01/12-1-26_sessions.md|the sample day's session log]]."}
+          - {p: "Every turn that builds, changes, decides or plans something gets one session-log entry and, if a record changed, one **Filed:** line. Each write is logged with its reverse, so **undo that** works. Lookups like this one file nothing."}
+        quiet: "Nothing filed: a lookup changes no records."

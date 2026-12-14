@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- RohanOS project icon: RotoPower. macOS-style squircle (824 px tile, 22.5% radius) on a 1024 canvas. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb340"/>
+      <stop offset="1" stop-color="#e8620c"/>
+    </linearGradient>
+    <linearGradient id="hi" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.32"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0.12"/>
+    </linearGradient>
+    <radialGradient id="sheen" cx="0.5" cy="0.08" r="0.75">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+    <filter id="gs" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity="0.22"/>
+    </filter>
+
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)" filter="url(#drop)"/>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#sheen)"/>
+  <rect x="103" y="103" width="818" height="818" rx="182" fill="none" stroke="url(#hi)" stroke-width="6"/>
+  <g filter="url(#gs)">
+    <circle cx="512" cy="512" r="232" fill="none" stroke="#fff" stroke-width="40"/>
+    <circle cx="512" cy="512" r="196" fill="none" stroke="#fff" stroke-opacity="0.35" stroke-width="10"/>
+    <line x1="552.0" y1="512.0" x2="704.0" y2="512.0" stroke="#fff" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <line x1="546.6" y1="532.0" x2="678.3" y2="608.0" stroke="#fff" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <line x1="532.0" y1="546.6" x2="608.0" y2="678.3" stroke="#fff" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <line x1="512.0" y1="552.0" x2="512.0" y2="704.0" stroke="#fff" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <line x1="492.0" y1="546.6" x2="416.0" y2="678.3" stroke="#fff" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <line x1="477.4" y1="532.0" x2="345.7" y2="608.0" stroke="#fff" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <line x1="472.0" y1="512.0" x2="320.0" y2="512.0" stroke="#fff" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <line x1="477.4" y1="492.0" x2="345.7" y2="416.0" stroke="#fff" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <line x1="492.0" y1="477.4" x2="416.0" y2="345.7" stroke="#fff" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <line x1="512.0" y1="472.0" x2="512.0" y2="320.0" stroke="#fff" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <line x1="532.0" y1="477.4" x2="608.0" y2="345.7" stroke="#fff" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <line x1="546.6" y1="492.0" x2="678.3" y2="416.0" stroke="#fff" stroke-opacity="0.55" stroke-width="8" stroke-linecap="round"/>
+    <path d="M548 346 L430 536 H508 L470 690 L604 482 H522 Z" fill="#fff" stroke="#f07a12" stroke-width="18" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+</svg>

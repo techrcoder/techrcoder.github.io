@@ -1,0 +1,91 @@
+# Notchy interface tour. Rendered by _layouts/os-tour.html at /assets/os/web/notchy/tour.html.
+# Copy from y-suite/Notchy README.md, CLAUDE.md and docs/ (ui-spec, dnd, claude-cards-spec),
+# Macy's README for the 60 s timeout, and the Notchy entry in _data/projects.yml.
+# Images: the app's own snapshot renders (docs/snapshots, dark), cropped. Every card holds
+# the app's demo sample data; the confirmation crops leave out the sample names and addresses.
+id: notchy
+project: ai-automation/notchy
+title: Notchy
+subtitle: Interface tour
+blurb: "The MacBook notch as one place for whatever needs me right now: Claude Code sessions, builds, the next meeting, a timer, downloads and approvals from Macy. Every card here was drawn by the app itself, off-screen, with sample data."
+icon: /assets/os/web/notchy/icon.webp
+thumb: /assets/os/web/notchy/thumb-tour.webp
+theme: {bg: "#0b0d12", accent: "#ff9f0a", accent2: "#ff375f"}
+hero: {src: /assets/os/web/notchy/claude-input.webp, width: 620, frame: wide, alt: "Notchy card grown from the notch: Claude needs your input, with an Open button"}
+pages:
+  - num: "01"
+    kicker: "The notch"
+    title: "One thing at a time"
+    lead: "Notchy shows the one thing that needs me now in the notch, and draws nothing otherwise."
+    notes:
+      - {b: "Anything can post", text: "Every app in my suite, every script and every Claude Code hook posts a card, through Core or the notchy command line."}
+      - {b: "Idle means nothing", text: "With no card the panel is gone and its views are torn down. Idle it used 0.022% CPU, 12 MB and no wakeups (measured 2026-11-26 on a 14-inch M1 Pro)."}
+      - {b: "Peek", text: "Hover over the notch for 300 ms and it lists everything live and queued, up to six rows."}
+      - {b: "One card on screen", text: "Cards wait their turn. A critical one, like Claude waiting on me, goes first."}
+    shots:
+      - {src: /assets/os/web/notchy/idle.webp, width: 640, frame: wide, cap: "Idle: nothing drawn", alt: "Menu bar with the bare notch and no card"}
+      - {src: /assets/os/web/notchy/peek.webp, width: 640, frame: wide, cap: "Peek: everything waiting", alt: "Peek list under the notch: a tea timer, a build in progress, Claude needs your input, a failed build and a finished download"}
+  - num: "02"
+    kicker: "Card states"
+    title: "Wings, card and pill"
+    lead: "One card has three shapes: wings around the notch, a card grown out of it, and a glass pill on a display without a notch."
+    notes:
+      - {b: "Compact wings", text: "An icon on the left and a short status on the right. Timers and running builds stay here until they end."}
+      - {b: "Expanded card", text: "The notch grows into a 380 pt card with a title, a short body and its buttons. Hovering pauses its clock."}
+      - {b: "Pill", text: "On a display without a notch, like an external monitor, the card is a glass pill that opens into a glass card."}
+      - {b: "One tint per kind", text: "Red for failures and approvals, orange for input, alerts and timers, blue for meetings and downloads, green for success."}
+    shots:
+      - {src: /assets/os/web/notchy/alert-compact.webp, width: 620, frame: wide, cap: "Compact wings", alt: "Notch wings with a gauge icon and the word alert"}
+      - {src: /assets/os/web/notchy/alert-expanded.webp, width: 620, frame: wide, cap: "Expanded card", alt: "Card from the notch: CPU has been above 90%, with an Open Statisty button"}
+      - {src: /assets/os/web/notchy/alert-pill.webp, width: 620, frame: wide, cap: "Pill, on a display without a notch", alt: "Glass pill under the menu bar reading CPU has been above 90%"}
+  - num: "03"
+    kicker: "Claude Code and builds"
+    title: "Sessions and builds"
+    lead: "A Claude Code hook posts when a session finishes or waits on me. Build scripts post when a build starts, passes or fails."
+    notes:
+      - {b: "Needs input", text: "Orange and critical, so it goes ahead of other cards. Open takes me to that session in the Claude app, Terminal or VS Code."}
+      - {b: "Several sessions", text: "Two or more become one stack with a row each, titled like \"1 session needs input · 3 finished\"."}
+      - {b: "Out of the way", text: "The hook adapter runs in 15 to 20 ms and prints nothing, so Claude Code never waits on it."}
+      - {b: "Builds", text: "A running build sits in the wings with a pulse. If it fails, a card with the error, Open log and Rebuild replaces it."}
+    shots:
+      - {src: /assets/os/web/notchy/claude-input.webp, width: 600, frame: wide, cap: "Claude needs input", alt: "Card: Claude needs your input, waiting on a permission prompt, with an Open button"}
+      - {src: /assets/os/web/notchy/build-started.webp, width: 600, frame: wide, cap: "Build running, in the wings", alt: "Notch wings with a hammer icon, a pulse and the word building"}
+      - {src: /assets/os/web/notchy/build-failed.webp, width: 600, frame: wide, cap: "Build failed", alt: "Card: Statisty build failed, one error and two warnings, with Open log and Rebuild buttons"}
+  - num: "04"
+    kicker: "Meetings, timers, downloads"
+    title: "The rest of the day"
+    lead: "Calendar, a timer and the Downloads folder are built-in sources. Each one is off until I turn it on, and asks for its permission only then."
+    notes:
+      - {b: "Meetings", text: "Five minutes before, a card with the time and a Join button for the call link."}
+      - {b: "Timers", text: "A countdown in the wings. The card shows when it ends and a Stop button, and timers still get through Focus."}
+      - {b: "Downloads", text: "A finished download shows its name and size, with Show in Finder."}
+      - {b: "Private by default", text: "Meeting titles and file names hide during a call or while a meeting app runs, and meeting titles are never stored."}
+    shots:
+      - {src: /assets/os/web/notchy/meeting.webp, width: 560, frame: wide, cap: "Meeting in five minutes", alt: "Card: Team sync in 5 min, 10:00 to 10:30 on Zoom, with a Join button"}
+      - {src: /assets/os/web/notchy/timer.webp, width: 560, frame: wide, cap: "Timer", alt: "Card: Tea timer, ends at 9:59, with a countdown in the wing and a Stop button"}
+      - {src: /assets/os/web/notchy/download.webp, width: 560, frame: wide, cap: "Download finished", alt: "Card: Download finished, a 2.4 MB PDF, with a Show in Finder button"}
+  - num: "05"
+    kicker: "Approvals from Macy"
+    title: "Only a click approves"
+    lead: "When Claude asks Macy for something with a side effect, the request shows here first, with exactly what will be sent."
+    notes:
+      - {b: "Real clicks only", text: "Approve counts only as a real mouse click on a card that has been on screen for at least 600 ms. No command, shortcut or accessibility press can answer, dismiss or hide one."}
+      - {b: "First in line", text: "A confirmation goes ahead of every other card, even one already showing."}
+      - {b: "Risk on the card", text: "The card names the tool and its risk. Dangerous tools also need Touch ID after Approve. Left alone, it denies itself after 60 seconds."}
+      - {b: "During a call", text: "The preview is hidden and Approve stays off until the call ends."}
+    shots:
+      - {src: /assets/os/web/notchy/confirm-detail.webp, width: 600, frame: wide, cap: "Payload, risk, Deny and Approve", alt: "Lower half of a confirmation: the message payload, mail_send marked dangerous with Touch ID after Approve, and Deny and Approve buttons"}
+      - {src: /assets/os/web/notchy/confirm-call.webp, width: 600, frame: wide, cap: "The same card during a call", alt: "Lower half of a confirmation during a call: preview hidden, Approve dimmed until the call ends"}
+  - num: "06"
+    kicker: "Calls, shares and Focus"
+    title: "Quiet when it matters"
+    lead: "Notchy goes quiet by itself. Every detector is a listener, so nothing polls."
+    notes:
+      - {b: "Calls", text: "When the microphone or camera is in use, cards shrink to a strip with the title only. Only high and critical cards get through, and sounds are off."}
+      - {b: "Screen shares and slides", text: "Mirroring or a Keynote or PowerPoint slideshow leaves only a red dot for anything critical."}
+      - {b: "Focus", text: "Switched on from Shortcuts. Only critical cards and timers show."}
+      - {b: "Afterwards", text: "When the quiet ends, everything that was held comes back as one summary card."}
+    shots:
+      - {src: /assets/os/web/notchy/call-strip.webp, width: 600, frame: wide, cap: "During a call: title only", alt: "Notch strip during a call reading Claude finished, with no body"}
+      - {src: /assets/os/web/notchy/share-dot.webp, width: 600, frame: wide, cap: "Sharing the screen: a red dot", alt: "Notch with only a small red dot"}
+      - {src: /assets/os/web/notchy/summary.webp, width: 600, frame: wide, cap: "Afterwards: one summary", alt: "Card: While you were busy: 3, listing Claude finished, Statisty built and Download finished"}

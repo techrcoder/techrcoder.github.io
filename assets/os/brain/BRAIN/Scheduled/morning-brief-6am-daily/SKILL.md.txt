@@ -1,0 +1,8 @@
+﻿---
+name: morning-brief-6am-daily
+description: Morning brief entrypoint (cloud task 'Morning brief + email' is live).
+---
+
+Legacy local scheduler entry. The live schedule is the cloud scheduled task of the same purpose in the Jarvis project; this file exists only so an old registration does not run stale instructions.
+
+If this entry is ever executed: exit if `_BRAIN/system/MAINTENANCE_LOCK` exists; otherwise read `_BRAIN/CLAUDE.md` and follow exactly one procedure, `_BRAIN/system/scheduled-task-prompts/morning-brief.md`, resolved against the connected "Rohan iCloud Files" folder. No other instructions apply. If the cloud task for the same purpose already ran today (its audit line exists in `_BRAIN/system/audit-log.md`), end with "duplicate schedule: no-op" and change nothing.

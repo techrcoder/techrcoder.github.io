@@ -11,7 +11,7 @@
   if (!OS || !OS.registerSpotlight) return;
 
   var LIMIT = 12;
-  var GROUPS = { app: "Applications", project: "Projects", doc: "Documents", demo: "Demos", page: "Web pages", album: "Photos", folder: "Folders" };
+  var GROUPS = { app: "Applications", project: "Projects", doc: "Documents", demo: "Demos", page: "Web pages", album: "Photos", folder: "Folders", file: "Second brain" };
 
   // One constant glyph per kind (used when an entry has no icon image of its own).
   var G = function (paths) {
@@ -24,7 +24,8 @@
     demo: G('<rect x="3.5" y="5" width="17" height="12" rx="2"/><path d="M10 9l4 2-4 2zM9 20h6"/>'),
     page: G('<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.3 3.5 5.2 3.5 8.5s-1 6.2-3.5 8.5c-2.5-2.3-3.5-5.2-3.5-8.5s1-6.2 3.5-8.5z"/>'),
     album: G('<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 3.5 3 3-2.5 4.5 4"/>'),
-    folder: G('<path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8A1.5 1.5 0 0 1 20.5 9v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17z"/>')
+    folder: G('<path d="M3.5 7a1.5 1.5 0 0 1 1.5-1.5h4l2 2h8A1.5 1.5 0 0 1 20.5 9v8a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17z"/>'),
+    file: G('<path d="M7.5 3.5h6l4.5 4.5v11.5a1 1 0 0 1-1 1h-9.5a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M13.5 3.5V8H18M9 12.5h6M9 15.5h4"/>')
   };
   var ICON_SEARCH = G('<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>');
 

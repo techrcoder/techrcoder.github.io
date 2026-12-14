@@ -1,0 +1,68 @@
+---
+# Interface tour for a RohanOS project: a stack of 1440x900 pages rendered from
+# _data/os_tours/<page.tour>.yml. Static HTML only (no script), so it runs under the
+# Browser iframe's CSP. How to add one: assets/os/web/tour/README.md.
+css_version: "20261214a"
+---
+{%- assign t = site.data.os_tours[page.tour] -%}
+{%- assign total = t.pages | size | plus: 1 -%}
+{%- assign hero = t.hero | default: t.pages.first.shots.first -%}
+<!doctype html>
+<html lang="en" style="--bg: {{ t.theme.bg | default: '#0b0d12' }}; --accent: {{ t.theme.accent | default: '#4d94ff' }}; --accent2: {{ t.theme.accent2 | default: '#ff7885' }};">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; font-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>{{ t.title | escape }} {{ t.subtitle | default: "Interface tour" | escape }}</title>
+<link rel="stylesheet" href="/assets/os/web/tour/tour.css?v={{ layout.css_version }}">
+</head>
+<body>
+
+<section class="page cover">
+  <div class="cover-text">
+    <img class="icon" src="{{ t.icon }}" width="128" height="128" alt="{{ t.title | escape }} app icon">
+    <h1>{{ t.title | escape }}</h1>
+    <h2>{{ t.subtitle | default: "Interface tour" | escape }}</h2>
+    <div class="heat-line"></div>
+    <p>{{ t.blurb | escape }}</p>
+  </div>
+  {%- if hero %}
+  <div class="cover-hero">
+    <div class="shot" style="width: {{ hero.width | default: 600 }}px">
+      <div class="frame frame-{{ hero.frame | default: 'panel' }}"><img src="{{ hero.src }}" alt="{{ hero.alt | default: hero.cap | escape }}"></div>
+    </div>
+  </div>
+  {%- endif %}
+  <div class="foot"><span>{{ t.title | escape }} · {{ t.subtitle | default: "Interface tour" | escape }}</span><span>01 / {% if total < 10 %}0{% endif %}{{ total }}</span></div>
+</section>
+{% for p in t.pages %}
+{%- assign n = forloop.index | plus: 1 %}
+<section class="page">
+  <div class="col">
+    <div class="num"><span>{{ p.num }}</span> · {{ p.kicker | escape }}</div>
+    <h1>{{ p.title | escape }}</h1>
+    {%- if p.lead %}
+    <p class="lead">{{ p.lead | escape }}</p>
+    {%- endif %}
+    {%- if p.notes %}
+    <ul class="notes">
+      {%- for note in p.notes %}
+      <li>{% if note.b %}<b>{{ note.b | escape }}</b>{% endif %}{% assign parts = note.text | escape | split: "`" %}{% for part in parts %}{% assign odd = forloop.index | modulo: 2 %}{% if odd == 0 %}<code>{{ part }}</code>{% else %}{{ part }}{% endif %}{% endfor %}</li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+  <div class="shots">
+    {%- for s in p.shots %}
+    <div class="shot" style="width: {{ s.width | default: 340 }}px">
+      <div class="frame frame-{{ s.frame | default: 'panel' }}"><img src="{{ s.src }}" alt="{{ s.alt | default: s.cap | escape }}"></div>
+      {%- if s.cap %}<div class="cap">{{ s.cap | escape }}</div>{% endif %}
+    </div>
+    {%- endfor %}
+  </div>
+  <div class="foot"><span>{{ t.title | escape }} · {{ t.subtitle | default: "Interface tour" | escape }}</span><span>{% if n < 10 %}0{% endif %}{{ n }} / {% if total < 10 %}0{% endif %}{{ total }}</span></div>
+</section>
+{% endfor %}
+</body>
+</html>

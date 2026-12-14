@@ -18,7 +18,8 @@ featured:
   title: "Assisty"
   text: "An ML-powered organization and productivity app for iPhone, iPad, and Mac. Built in SwiftUI, it combined natural-language processing and regression to learn how users planned their days. The beta reached 1,000 users. Iterations cut the crash rate by 85% and lifted daily task completion by 12%."
   stack: "Swift · Create ML · PyTorch"
-  date: "Started 2022 · Beta 2024"
+  date: "Since 2022"
+  tags: ["SwiftUI", "Create ML", "iPhone · iPad · Mac"]
   band: {start: "2022-01", end: "2024-12", soft_start: 12, soft_end: 12, slot: 1, lanes: ["tech"]}
   scene: {field: "ai", form: "chat"}
   image:
@@ -27,43 +28,44 @@ featured:
     height: 2556
     alt: "Assisty app screenshot showing its daily planning interface"
   icon:
-    src: "/assets/images/AssistyIcon.png"
-    width: 1024
-    height: 1024
+    src: "/assets/images/os/projects/assisty-icon.webp"
+    width: 256
+    height: 256
     alt: "Assisty app icon"
   window:
+    subtitle: "Productivity app for iPhone, iPad and Mac"
+    tour: assisty
     summary: "An iPhone, iPad and Mac productivity app that learned from how people planned their days to suggest what to do next."
     figures:
       - {value: "1,000", key: "beta users"}
       - {value: "85%", key: "crash rate cut"}
       - {value: "12%", key: "lift in daily task completion"}
     gallery:
-      - src: "/assets/images/os/projects/assisty-1.webp"
-        width: 415
-        height: 900
-        alt: "Assisty Today screen with a greeting, quick-add buttons and a short task list"
+      - src: "/assets/os/web/assisty/today-light.webp"
+        width: 506
+        height: 1100
+        alt: "Assisty Today screen with a Good Morning greeting, quick-add pills and one task due at 3:00 PM"
         frame: phone
-        caption: "Today view with quick add."
-      - src: "/assets/images/os/projects/assisty-2.webp"
-        width: 415
-        height: 900
-        alt: "Assisty Work space listing All Tasks, Agenda, Today and Priority"
+        caption: "Today, from the 2026 rebuild (Assisty 4) on TestFlight."
+      - src: "/assets/os/web/assisty/plan-light.webp"
+        width: 506
+        height: 1100
+        alt: "Assisty All Tasks list with an Overdue banner, Today, Tomorrow, Upcoming, Ideas Inbox and Recently Completed"
         frame: phone
-        caption: "Spaces and task lists."
-      - src: "/assets/images/os/projects/assisty-3.webp"
-        width: 415
-        height: 900
-        alt: "Assisty voice capture turning a spoken reminder into a task"
+        caption: "All tasks, from the 2026 rebuild (Assisty 4) on TestFlight."
+      - src: "/assets/os/web/assisty/capture-light.webp"
+        width: 506
+        height: 1100
+        alt: "Assisty composer card with a Remind me to field, date, subtask and priority chips and an Organize row"
         frame: phone
-        caption: "Voice capture turns a sentence into a task."
+        caption: "Quick capture, from the 2026 rebuild (Assisty 4) on TestFlight."
     what: "Assisty is a planner for tasks, projects and events. It suggests what to work on and adjusts those suggestions as it learns how a person uses their schedule."
     how: "Built in SwiftUI. I tested several machine learning approaches for task prioritization, using natural language processing and regression to adjust suggestions from how people used their schedules."
     facts:
       - {key: "Platforms", value: "iPhone, iPad, Mac"}
       - {key: "Stack", value: "Swift, Create ML, PyTorch"}
-      - {key: "Status", value: "Beta release"}
       - {key: "Built", value: "Started 2022, beta 2024"}
-    note: "Figures are from the 2024 beta. Screenshots are simulator captures from February 2024."
+    note: "Figures are from the 2024 beta. Screenshots are from the 2026 rebuild on TestFlight."
 grid:
   - group: apps
     url: "/detail-views/read-rack.html"
@@ -77,15 +79,17 @@ grid:
     title: "Read-Rack"
     text: "An entirely vibe-coded reading-list and progress tracker for iOS, built with ChatGPT and Cursor in May 2025: idea to App Store in eight days."
     icon:
-      src: "/assets/images/ReadRackIcon.png"
-      width: 512
-      height: 512
+      src: "/assets/images/os/projects/read-rack-icon.webp"
+      width: 256
+      height: 256
       alt: "Read-Rack app icon"
     tags: ["iOS", "Vibe-Coded"]
     date: "May 2025"
     band: {start: "2025-05", end: "2025-05", slot: 1}
     scene: {field: "tech", form: "books"}
     window:
+      subtitle: "iPhone app on the App Store"
+      tour: read-rack
       summary: "A reading tracker for iPhone that I vibe-coded with ChatGPT and Cursor and took to the App Store."
       gallery:
         - src: "/assets/images/os/projects/read-rack-1.webp"
@@ -112,20 +116,20 @@ grid:
           alt: "Read-Rack library filtered to books being read"
           frame: phone
           caption: "Filter the library to what you are reading."
-      what: "You create reading lists, track progress book by book and set reading goals, and a built-in timer helps you stay focused during a session. Trends and past reading stats are in the app."
-      how: "SwiftUI and Core Data, written with ChatGPT and Cursor between May 3 and May 11, 2025, while my IB exams were running."
+      what: "You create reading lists, track progress book by book and set reading goals. Trends and past reading stats are in the app."
+      how: "SwiftUI and Core Data, written with ChatGPT and Cursor between May 3 and May 11, 2025, while my International Baccalaureate (IB) exams were running."
       facts:
         - {key: "Platforms", value: "iPhone"}
         - {key: "Stack", value: "SwiftUI, Core Data"}
-        - {key: "Status", value: "Shipped on the App Store"}
         - {key: "Built", value: "May 2025"}
   - group: apps
     title: "Texty+"
     band: {start: "2022-08", end: "2026-07", slot: 2, scene_only: true}
     scene: {field: "tech ai", form: "xp-texty"}
     text: "A dataset studio for Apple's Create ML. You label text, split it and train a preview text classifier right on the Mac. It is on the App Store, with a 3.0 rebuild underway."
-    status: "Shipped"
+    status: "On the App Store"
     status_color: "green"
+    date: "Aug 2022–Jul 2026"
     tags: ["iOS", "macOS", "Create ML"]
     icon:
       src: "/assets/images/os/projects/texty-icon.webp"
@@ -133,19 +137,23 @@ grid:
       height: 256
       alt: "Texty+ app icon"
     window:
+      subtitle: "Create ML dataset studio for iOS and macOS"
       summary: "A dataset studio for Apple's Create ML: label text, split it and train a preview classifier on the Mac."
       what: "You build a labeled text dataset in classes, split it for training and testing, and train a preview text classifier on the device."
       how: "Native SwiftUI on Core Data and CloudKit, shared across iOS and macOS. Training uses Apple's Create ML text classifier."
       facts:
         - {key: "Platforms", value: "iOS, macOS"}
         - {key: "Stack", value: "SwiftUI, Core Data, CloudKit, Create ML"}
-        - {key: "Status", value: "On the App Store"}
+        - {key: "Built", value: "2022 to 2026"}
   - group: apps
     title: "Aritho"
     band: {start: "2026-09", end: "2026-09", slot: 2, scene_only: true}
     scene: {field: "tech finance", form: "xp-aritho"}
     demo: "aritho"
     text: "A mental math trainer for banking recruiting, with timed daily reps on the multiplication, division and percentages that come up in interviews."
+    status: "Personal project"
+    status_color: "gold"
+    date: "Sep 2026"
     tags: ["SwiftUI", "iPhone · iPad · Mac"]
     icon:
       src: "/assets/images/os/projects/aritho-icon.webp"
@@ -153,6 +161,7 @@ grid:
       height: 256
       alt: "Aritho app icon"
     window:
+      subtitle: "Mental math trainer for iPhone, iPad and Mac"
       summary: "A mental math trainer for banking recruiting, built around timed daily reps."
       gallery:
         - src: "/assets/images/os/projects/aritho-1.webp"
@@ -192,8 +201,17 @@ grid:
     band: {start: "2026-11", end: "2026-11", slot: 2, scene_only: true}
     scene: {field: "finance tech", form: "chart"}
     text: "A market conviction journal. It keeps dated notes on what I think the market is doing and why, with a timeline per ticker so I can see how a view held up."
+    status: "Personal project"
+    status_color: "gold"
+    date: "Nov 2026"
     tags: ["SwiftUI", "Claude"]
+    icon:
+      src: "/assets/images/os/projects/convicty-icon.webp"
+      width: 256
+      height: 256
+      alt: "Convicty app icon"
     window:
+      subtitle: "Market conviction journal for iPhone, iPad and Mac"
       summary: "A journal for what I think the market is doing and why, reviewed over time."
       what: "You capture dated notes with an optional stance, a conviction from 1 to 5, a time horizon and tickers. A timeline shows everything I thought about one ticker, in order. It is a conviction diary and deliberately not a position or trade log."
       how: "SwiftUI, SwiftData and CloudKit on iPhone, iPad and Mac. One tap exports a JSON backup. Claude summaries run only when I ask, with a preview of exactly what is sent, and the API key sits in the Keychain."
@@ -208,9 +226,38 @@ grid:
     band: {start: "2026-11", end: "present", slot: 2, scene_only: true}
     scene: {field: "ai", form: "xp-call-agent", stack: "mac", icon: "/assets/images/os/projects/call-agent-icon.webp"}
     text: "A Mac copilot for calls. It transcribes on the Mac, shows short cues from my interview playbook while I talk, and drafts the summary and thank-you note afterward."
+    status: "Personal project"
+    status_color: "gold"
+    date: "Since Nov 2026"
     tags: ["macOS", "Python"]
+    icon:
+      src: "/assets/images/os/projects/call-agent-icon.webp"
+      width: 256
+      height: 256
+      alt: "Call Agent app icon"
     window:
+      subtitle: "Call copilot for macOS"
+      tour: call-agent
       summary: "A Mac copilot for calls that transcribes on the Mac and shows short cues while I talk."
+      gallery:
+        - src: "/assets/os/web/call-agent/say-first.webp"
+          width: 800
+          height: 1360
+          alt: "Call Agent answer card for walk me through your resume, with a say-first line, three bullets and one thing to avoid"
+          frame: wide
+          caption: "A say-first answer from the playbook, in a mock session."
+        - src: "/assets/os/web/call-agent/asks.webp"
+          width: 800
+          height: 1360
+          alt: "Call Agent Ask them list with three questions for the interviewer"
+          frame: wide
+          caption: "Three questions to ask them."
+        - src: "/assets/os/web/call-agent/glance.webp"
+          width: 800
+          height: 720
+          alt: "Compact Call Agent view with only the say-first line and collapsed sections"
+          frame: wide
+          caption: "The compact view."
       what:
         - "While I talk it shows lines from my own interview playbook, answers from my second brain when the playbook has nothing, and the promises made on the call."
         - "Before a call I prep in a chat that searches my notes. Afterwards it drafts a summary and a thank-you note and proposes edits to my notes that I approve one by one."
@@ -219,13 +266,15 @@ grid:
       facts:
         - {key: "Platforms", value: "macOS"}
         - {key: "Stack", value: "Electron, Python, Swift"}
-        - {key: "Status", value: "Personal project"}
         - {key: "Built", value: "November to December 2026"}
   - group: apps
     title: "Lintera"
     band: {start: "2025-10", end: "2025-11", slot: 2, scene_only: true}
     scene: {field: "ai", form: "xp-lintera"}
     text: "A Mac app that turns a vague request into a well-engineered prompt before it goes to an AI model."
+    status: "Personal project"
+    status_color: "gold"
+    date: "Oct–Nov 2025"
     tags: ["macOS", "Prompting"]
     icon:
       src: "/assets/images/os/projects/lintera-icon.webp"
@@ -233,19 +282,22 @@ grid:
       height: 256
       alt: "Lintera app icon"
     window:
+      subtitle: "Prompt refiner for macOS"
       summary: "A Mac app that turns a vague request into a well-engineered prompt before it goes to an AI model."
       what: "You paste a draft prompt. Lintera finds what is missing, such as unclear goals, missing context or an unspecified output format, asks clarifying questions in a generated form and outputs a concise refined prompt. A side-by-side diff compares the two."
       how: "SwiftUI on macOS, using the OpenAI API with the key stored in the Keychain. Model, temperature and a second refinement pass are configurable. The demo here uses templated questions and makes no model call."
       facts:
         - {key: "Platforms", value: "macOS"}
         - {key: "Stack", value: "SwiftUI, OpenAI API"}
-        - {key: "Status", value: "Local project"}
         - {key: "Built", value: "October to November 2025"}
   - group: apps
     title: "Statisty"
     band: {start: "2026-11", end: "present", slot: 2, scene_only: true}
     scene: {field: "tech", form: "gauge", stack: "mac"}
     text: "A menu bar system monitor for Apple Silicon Macs. It shows CPU, GPU, memory, power and fan readings, and a Power Flow diagram of where the watts go."
+    status: "Personal project"
+    status_color: "gold"
+    date: "Since Nov 2026"
     tags: ["macOS", "Menu Bar"]
     icon:
       src: "/assets/images/os/projects/statisty-icon.webp"
@@ -253,6 +305,8 @@ grid:
       height: 256
       alt: "Statisty app icon"
     window:
+      subtitle: "Menu bar app for macOS"
+      tour: statisty
       summary: "A lightweight menu bar system monitor for Apple Silicon Macs."
       gallery:
         - src: "/assets/images/os/projects/statisty-1.webp"
@@ -287,7 +341,6 @@ grid:
       facts:
         - {key: "Platforms", value: "macOS 26, Apple Silicon"}
         - {key: "Stack", value: "Swift, SwiftUI, C"}
-        - {key: "Status", value: "Local project"}
         - {key: "Built", value: "November 2026"}
   - group: side
     status: "Live"
@@ -297,18 +350,49 @@ grid:
     scene: {field: "tech", form: "globe"}
     text: "Designed and built by hand, with no template. It runs on Jekyll and GitHub Pages, so each Journal entry is one file and every page shares the same nav and design system."
     tags: ["Jekyll", "Design System"]
-    date: "Ongoing"
+    date: "Since 2025"
     source:
       text: "Source"
       url: "https://github.com/techrcoder/techrcoder.github.io"
     delay: 1
+    icon:
+      src: "/assets/images/os/projects/this-website-icon.webp"
+      width: 256
+      height: 256
+      alt: "This Website icon: a browser window with the site's R mark"
     window:
+      subtitle: "Jekyll site, designed and built by hand"
       summary: "This site, designed and built by hand with no template."
+      gallery:
+        - src: "/assets/images/os/projects/this-website-1.webp"
+          width: 1200
+          height: 750
+          alt: "Home page of this site with the name, a short intro and a portrait"
+          frame: wide
+          caption: "The home page."
+        - src: "/assets/images/os/projects/this-website-2.webp"
+          width: 1200
+          height: 750
+          alt: "Experience page with a 3D timeline of roles and projects"
+          frame: wide
+          caption: "Experience, as a 3D timeline."
+        - src: "/assets/images/os/projects/this-website-3.webp"
+          width: 1200
+          height: 750
+          alt: "Journal page listing dated posts with thumbnails and tags"
+          frame: wide
+          caption: "The Journal."
+        - src: "/assets/images/os/projects/this-website-4.webp"
+          width: 1200
+          height: 750
+          alt: "Projects page showing the RohanOS desktop with a Finder window"
+          frame: wide
+          caption: "Projects, as this desktop."
       what: "Each Journal entry is one file, and every page shares the same nav and design system."
       how: "Jekyll on GitHub Pages. This desktop is part of it."
       facts:
         - {key: "Stack", value: "Jekyll, GitHub Pages"}
-        - {key: "Status", value: "Live"}
+        - {key: "Built", value: "2025 to present"}
   - group: side
     status: "Research"
     status_color: "gold"
@@ -319,8 +403,23 @@ grid:
     band: {start: "2024-01", end: "2024-04", slot: 2, lanes: ["other"]}
     scene: {field: "tech", form: "cern", lead: true}
     delay: 2
+    icon:
+      src: "/assets/images/os/projects/cern-beamline-icon.webp"
+      width: 256
+      height: 256
+      alt: "Beamline icon: a beam line with a magnet and particle tracks"
     window:
+      subtitle: "Student physics research proposal"
       summary: "A student proposal to CERN's Beamline for Schools competition that I led."
+      actions:
+        - {label: "Open the proposal", target: "doc:cern-beamline-proposal", primary: true}
+      gallery:
+        - src: "/assets/images/os/projects/cern-1.webp"
+          width: 780
+          height: 500
+          alt: "Beamline for Schools logo above the proposal title on DLVO theory, the electric double layer and microplastics"
+          frame: mac
+          caption: "The title block of the proposal's cover."
       what: "I led a team of nine students. The proposal studied microplastics and their electric double layers using the T9 beamline electron beam."
       facts:
         - {key: "Role", value: "Team lead"}
@@ -336,13 +435,18 @@ grid:
     band: {start: "2022-06", end: "2022-06", slot: 0}
     scene: {field: "tech", form: "dynamo"}
     delay: 3
+    icon:
+      src: "/assets/images/os/projects/rotopower-icon.webp"
+      width: 256
+      height: 256
+      alt: "RotoPower icon: a bike wheel with a lightning bolt"
     window:
+      subtitle: "Bike-mounted power generator"
       summary: "An affordable bike-mounted power generator, built in a summer bioengineering course."
       what: "A custom dynamo compartment, plus an energy-storage algorithm written in Python on a Raspberry Pi. It won the Most Impressive Engineering Award and a Design Visionary Certificate."
       how: "Built during a Duke University summer bioengineering course."
       facts:
         - {key: "Stack", value: "Python, Raspberry Pi"}
-        - {key: "Status", value: "Prototype"}
         - {key: "Built", value: "June 2022"}
 
 # AI & automation: one large section on the Projects page, and one row on Home's Building chapter.
@@ -353,7 +457,20 @@ ai:
       band: {start: "2026-05", end: "present", slot: 2, scene_only: true, lanes: ["tech"]}
       scene: {field: "ai", form: "brain"}
       text: "Notes, people, projects and decisions kept as files that Claude and ChatGPT both read, so either one starts with the context it needs."
+      status: "Ongoing"
+      status_color: "green"
+      date: "Since May 2026"
+      tags: ["Claude", "ChatGPT"]
+      icon:
+        src: "/assets/images/os/projects/second-brain-icon.webp"
+        width: 256
+        height: 256
+        alt: "Second brain icon: a small graph of linked notes"
       window:
+        subtitle: "Shared context for Claude and ChatGPT"
+        actions:
+          - {label: "Browse the folder", target: "route:brain", primary: true}
+          - {label: "Open Jarvis", target: "route:jarvis"}
         summary: "Notes, people, projects and decisions kept as plain files that Claude and ChatGPT both read."
         what: "Either assistant starts a conversation with the context it needs about me and my work, instead of from zero."
         how: "The notes are files, so any tool can read them. Macy gives Claude read-only access to them."
@@ -363,11 +480,25 @@ ai:
       band: {start: "2026-11", end: "present", slot: 2, scene_only: true, lanes: ["tech"]}
       scene: {field: "ai", form: "xp-macy", stack: "mac", icon: "/assets/images/os/projects/macy-icon.webp"}
       text: "A local MCP server. One menu bar app gives every Claude surface typed, permission-aware access to my Mac and to my other apps."
+      status: "Personal project"
+      status_color: "gold"
+      date: "Since Nov 2026"
+      tags: ["macOS", "MCP"]
+      icon:
+        src: "/assets/images/os/projects/macy-icon.webp"
+        width: 256
+        height: 256
+        alt: "Macy app icon"
       window:
+        subtitle: "Local MCP server for macOS"
         summary: "A local MCP server that gives every Claude surface typed, permission-aware access to my Mac."
         figures:
           - {value: "26", key: "built-in tools"}
-        what: "Claude Code, the Claude desktop app and the Claude iPhone app can reach files, apps, Calendar and Reminders, Notes, Shortcuts, the clipboard, one window at a time, my second brain (read only) and the tools of my other apps. Anything with a side effect asks first, as a card in Notchy. Only a mouse click approves it, and it denies itself after 60 seconds. Every call is audited."
+        what:
+          - "Claude Code, the Claude desktop app and the Claude iPhone app can reach files, apps, Calendar and Reminders, Notes, Shortcuts, the clipboard, one window at a time, my second brain (read only) and the tools of my other apps."
+          - "Anything with a side effect asks first, as a card in Notchy."
+          - "Only a mouse click approves it, and it denies itself after 60 seconds."
+          - "Every call is audited."
         how: "Plain Swift and SwiftUI with no dependencies, running as a menu bar app with no Dock icon. At idle it uses 0.00% CPU and 15 MB. The demo here replays a short mock session in Terminal."
         facts:
           - {key: "Platforms", value: "macOS"}
@@ -377,36 +508,41 @@ ai:
       band: {start: "2026-11", end: "present", slot: 2, scene_only: true, lanes: ["tech"]}
       scene: {field: "tech ai", form: "xp-notchy", stack: "mac", icon: "/assets/images/os/projects/notchy-icon.webp"}
       text: "Notchy shows the one thing that needs me now in the Mac's notch, and nothing otherwise."
+      status: "Personal project"
+      status_color: "gold"
+      date: "Since Nov 2026"
+      tags: ["macOS", "Swift"]
+      icon:
+        src: "/assets/images/os/projects/notchy-icon.webp"
+        width: 256
+        height: 256
+        alt: "Notchy app icon"
       window:
+        subtitle: "Notch app for macOS"
+        tour: notchy
         summary: "The MacBook notch as one place for whatever needs me right now, and nothing otherwise."
         figures:
           - {value: "0.022%", key: "idle CPU"}
           - {value: "12 MB", key: "idle memory"}
         gallery:
-          - src: "/assets/images/os/projects/notchy-1.webp"
-            width: 758
-            height: 320
-            alt: "Notchy card reading Claude finished with an Open button"
-            frame: wide
-            caption: "Claude Code finished a session."
-          - src: "/assets/images/os/projects/notchy-2.webp"
-            width: 758
-            height: 320
-            alt: "Notchy card showing a focus timer with a Stop button"
-            frame: wide
-            caption: "A focus timer."
-          - src: "/assets/images/os/projects/notchy-3.webp"
-            width: 758
-            height: 320
-            alt: "Notchy card announcing a meeting in five minutes with a Join button"
-            frame: wide
-            caption: "The next meeting, with Join."
-          - src: "/assets/images/os/projects/notchy-4.webp"
-            width: 758
-            height: 320
-            alt: "Notchy card showing a failed build with Open log and Rebuild buttons"
-            frame: wide
-            caption: "A failed build."
+          - src: "/assets/os/web/notchy/alert-expanded.webp"
+            width: 1040
+            height: 307
+            alt: "Card from the notch: CPU has been above 90%, with an Open Statisty button"
+            frame: panel
+            caption: "An alert from Statisty."
+          - src: "/assets/os/web/notchy/peek.webp"
+            width: 1040
+            height: 561
+            alt: "Peek list under the notch: a tea timer, a build in progress, Claude needs your input, a failed build and a finished download"
+            frame: panel
+            caption: "Peek: everything waiting."
+          - src: "/assets/os/web/notchy/timer.webp"
+            width: 1040
+            height: 329
+            alt: "Card: Tea timer, ends at 9:59, with a countdown in the wing and a Stop button"
+            frame: panel
+            caption: "A timer, with a countdown in the wing."
         what: "Notchy shows Claude Code sessions that finished or are waiting on me, build results, the next meeting with a Join button, a focus timer, finished downloads and Macy confirmations to approve or deny. When nothing is happening it draws nothing, and it goes quiet during calls, screen shares, presentations and Focus."
         how: "Swift. Every app in my suite, every script and every Claude Code hook posts a card to it. The screenshots were rendered with sample data."
         facts:
@@ -417,16 +553,94 @@ ai:
       band: {start: "2026-11", end: "present", slot: 2, scene_only: true, lanes: ["tech"]}
       scene: {field: "ai", form: "xp-tracky", stack: "mac", icon: "/assets/images/os/projects/tracky-icon.webp"}
       text: "Tracky records what I work on and writes a short daily review."
+      status: "Personal project"
+      status_color: "gold"
+      date: "Since Nov 2026"
+      tags: ["macOS", "Menu Bar"]
+      icon:
+        src: "/assets/images/os/projects/tracky-icon.webp"
+        width: 256
+        height: 256
+        alt: "Tracky app icon"
       window:
+        subtitle: "Menu bar time tracker for macOS"
+        tour: tracky
+        gallery:
+          - src: "/assets/os/web/tracky/overview.webp"
+            width: 1700
+            height: 1344
+            alt: "Tracky review of the last 30 days: active time, score, busiest days and hours, projects and apps"
+            frame: mac
+            caption: "The last 30 days at a glance."
+          - src: "/assets/os/web/tracky/panel-today.webp"
+            width: 660
+            height: 444
+            alt: "Tracky Today panel with a 4h29 focus ring, goal, longest deep stretch, switches, drift and a timeline of blocks"
+            frame: panel
+            caption: "Today, from the menu bar."
         summary: "A menu bar app that records what I work on without me entering anything, and writes a short daily review."
         what: "It records the frontmost app and window, browser hosts, idle time, calendar meetings, git commits, file edits and Claude Code sessions. It groups them into project blocks, shows a deep-work ring in the menu bar and writes a short daily analysis."
-        how: "Raw data stays on the Mac. The few items the rules cannot place are labelled by Claude Haiku through the Claude CLI behind a privacy guard. When that is not available, an on-device Apple model labels them and nothing leaves the Mac. Timing is the model for the interface."
+        how: "Raw data stays on the Mac. The few items the rules cannot place are labelled by Claude Haiku through the Claude CLI behind a privacy guard. When that is not available, an on-device Apple model labels them and nothing leaves the Mac."
         facts:
           - {key: "Platforms", value: "macOS"}
           - {key: "Stack", value: "Swift, SwiftUI"}
     - title: "Eldridge"
       text: "At Eldridge Acre Partners I build agentic deal sourcing and pipeline tools, and I mapped more than 3,000 historical models for AI-assisted search."
       url: "/experience.html"
+      status: "Current"
+      status_color: "green"
+      date: "Since Sep 2026"
+      tags: ["Real Estate", "AI / ML"]
+      icon:
+        src: "/assets/images/os/projects/eldridge-icon.webp"
+        width: 256
+        height: 256
+        alt: "Eldridge icon: model sheets with a magnifier"
+      window:
+        subtitle: "Investment & AI Team (Part-Time), Eldridge Acre Partners"
+        summary: "Agentic deal sourcing and pipeline tools for a $1B+ AUM real estate investment and lending firm."
+        figures:
+          - {value: "3,000+", key: "historical models mapped"}
+          - {value: "10+", key: "deal sources a day"}
+        what:
+          - "Build agentic deal sourcing and pipeline tools, handling intake from 10+ deal sources a day."
+          - "Mapped more than 3,000 historical underwriting, sources and uses, and DCF models for AI-assisted search."
+          - "Redesigned how the team reviews new deals."
+        facts:
+          - {key: "Role", value: "Investment & AI Team (Part-Time)"}
+          - {key: "Firm", value: "Eldridge Acre Partners"}
+          - {key: "Dates", value: "September 2026 to present"}
+          - {key: "Location", value: "Los Angeles"}
+        actions:
+          - {label: "Open in Experience", target: "/experience.html"}
     - title: "Capstone"
       text: "At Capstone I built Python checks for eight risk metrics and turned a multi-day month-end reconciliation into an automated daily check."
       url: "/detail-views/capstone.html"
+      status: "Summer 2026"
+      status_color: "gold"
+      date: "Jun–Aug 2026"
+      tags: ["Finance", "Python"]
+      icon:
+        src: "/assets/images/os/projects/capstone-icon.webp"
+        width: 256
+        height: 256
+        alt: "Capstone icon: risk bars under a limit line with a check"
+      window:
+        subtitle: "Summer Analyst, Capstone Investment Advisors"
+        summary: "Risk monitoring, reconciliation and reporting tools at a multi-strategy hedge fund in New York."
+        figures:
+          - {value: "8", key: "risk metrics checked in Python"}
+          - {value: "400+", key: "counterparty-permission sets moved"}
+          - {value: "15 to 30 min", key: "to route reconciliation breaks"}
+        what:
+          - "Turned eight portfolio and counterparty risk metrics into the data requirements and Python exception logic behind daily position monitoring."
+          - "Helped turn the month-end reconciliation for separately managed accounts, which took several days, into an automated daily check that routes breaks to the fund administrator within 15 to 30 minutes."
+          - "Built three Claude workflows behind the monthly investor report and the risk review."
+          - "Helped move more than 400 counterparty-permission sets, which had been kept across more than 20 spreadsheets, into one front-office system."
+        facts:
+          - {key: "Role", value: "Summer Analyst"}
+          - {key: "Firm", value: "Capstone Investment Advisors"}
+          - {key: "Dates", value: "June to August 2026"}
+          - {key: "Location", value: "New York"}
+        actions:
+          - {label: "Open the case study", target: "/detail-views/capstone.html", primary: true}

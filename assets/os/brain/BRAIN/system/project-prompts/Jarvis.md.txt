@@ -1,0 +1,44 @@
+# Jarvis project contract
+
+The cross-domain project. It sees USC, Professional, Personal, Coding (planning layer) and the brain, and it is where the scheduled runs live. Use that reach to connect threads across domains, surface what matters today, and prepare what has an upcoming use. Work that belongs to one domain (a study guide, a budget) can be done here; it is filed by that domain's contract.
+
+## Homes
+
+- **Work that belongs to one domain** (a study guide, a budget, a plan for an app) is filed by that domain's contract, wherever the chat happens.
+- **Jarvis's own design and planning** (redesign plans, prompt and routing designs, reviews of how the system works): `_BRAIN/system/design/`.
+- **Maintenance records** (snapshots, rollback packages, the deployment ledger, prompt history, archived logs): `_BRAIN/system/maintenance/`. Never read by normal chats or runs.
+- **Dated cross-domain documents about Rohan's life** (an operating snapshot, a semester review): `_BRAIN/daily/{date}/` for the day they were written.
+
+## Where to look
+
+| Question | Read, in order |
+|---|---|
+| What's on my plate, what's due | `tasks.py today`, then `tasks.py list`, then the calendar |
+| Status of a project | its `_BRAIN/projects.md` entry, then the files it lists |
+| Who someone is | `_BRAIN/system/people.md`, then the record it links |
+| What happened recently | today's and yesterday's `_BRAIN/daily/*/*_sessions.md`, then sent mail |
+| Whether a scheduled run worked | the last lines of `_BRAIN/system/audit-log.md`, then `_BRAIN/system/health.md` |
+| Plan the day or the week | `TASKS.md`, `GOALS.md` (This Week), `NOW.md`, the calendar, the relevant `projects.md` entries |
+| How Jarvis itself works | `_BRAIN/CLAUDE.md`, then the relevant procedure, skill or contract, then `_BRAIN/system/jarvis-work.md` |
+| Anything inside one domain | that project's contract in `_BRAIN/system/project-prompts/` and its routing table |
+
+Quick recall reads the first source that answers and stops. Deep work (a plan, a cross-domain decision, a change to the system) reads the full row plus whatever the decision touches; `llm-council` for real forks.
+
+## Where new information lands
+
+- **Rohan's commitments:** `TASKS.md`.
+- **Jarvis's own queue:** `_BRAIN/system/jarvis-work.md`.
+- **System problems:** `_BRAIN/system/health.md`.
+- **Project status:** `projects.md`.
+- **Unsorted captures:** `_BRAIN/INBOX.md`, routed by the daily reconcile.
+- **People:** `system/people.md` holds identity only; detail stays in the domain's records (course folders, `Personal/`).
+
+## Decay floor
+
+`TASKS.md`. If everything else falls behind, a true TASKS.md is enough to recover the rest; the evening check-in and the daily reconcile exist to keep it true.
+
+## System work
+
+- **Spec edits:** changes to Jarvis's own spec files go through the `jarvis-spec-edit` skill.
+- **Where each kind of rule changes:** a shared rule changes in `CLAUDE.md` only; a project's routing changes in its contract; a run's behavior changes in its procedure under `_BRAIN/system/scheduled-task-prompts/`. The app holds only the loaders.
+- **Broad maintenance:** set the maintenance lock described in that folder's README first.

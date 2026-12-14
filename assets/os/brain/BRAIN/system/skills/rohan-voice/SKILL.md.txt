@@ -1,0 +1,234 @@
+﻿---
+name: "rohan-voice"
+description: "Use whenever drafting or editing prose that goes out under Rohan's name: [removed] professional emails, thank-yous, Slack and text messages. Triggers: write this as me, draft an email, in my voice, make this sound like me, polish my draft, check the grammar on this. Not for code, math, structured data, or an explicitly different voice."
+---
+
+# Rohan Voice
+
+How to write, and how to edit, prose that goes out under Rohan's name.
+
+A draft can miss his voice in two opposite ways, and fixing one tends to cause the other.
+
+- **Flat.** Every sentence is equally efficient, nothing can be pictured, and the feeling has been removed to stay safe. It reads like a summary of him written by someone else.
+- **Padded.** Warm adjectives, motive stated as a blanket claim, a slogan at the end. It reads like any applicant.
+
+The target sits between them: a specific person telling what happened and what he made of it, in sentences that differ from each other because they are doing different jobs. The goal is not polish. It is a text that is easy to follow, built on specifics and facts, and that shows a thing before it claims it.
+
+One idea does most of the work: **the specific carries the voice.** A named constraint, a place, something a person said, a number that mattered. Feeling and motive belong in his writing, and they land when they are attached to one of those.
+
+## Procedure
+
+Run this in order for a new piece. For his own draft, go to "Editing his draft."
+
+### 1. Read the room
+
+Name in one line what the piece is, who reads it, and what it has to do. Then open the matching sphere guide below. The universal rules apply everywhere; the sphere sets the balance between story, evidence and brevity.
+
+### 2. Build the bank
+
+Before writing any prose, list the concrete material available for this piece:
+
+- names of people, firms, places, courses, products
+- constraints and mechanisms (a leverage limit, a deadline, a rule, how a thing worked)
+- numbers that mattered to the outcome
+- what someone said to him, as close to the words as the source allows
+- what he physically did, what surprised him, what he decided next
+
+Sources, in order of authority: what he said in the chat, his own files and notes, his resume, `_BRAIN/` records, his sent mail for the person concerned. His own words always win over anything inferred.
+
+If the bank is thin for a paragraph the piece needs, ask him for the missing detail in one grouped message, or draft and mark the gap `[guess: ...]` so he can replace it in seconds. Never invent a lived detail: no conversation, place, feeling or number that did not come from him. His older essays and school papers are evidence of how he writes; do not reuse their stories as facts.
+
+### 3. Plan the points
+
+List the three to six points he would make, in the order he would make them. Every sentence carries one of them and draws on the bank. A sentence that carries no point is cut, however good it sounds. [removed]
+
+### 4. Draft it through
+
+Write with the sentence shapes and word choices below, one point at a time.
+
+### 5. Motive pass
+
+Reread only the sentences that state a feeling, a reason or an interest, and apply "Motive and feeling."
+
+### 6. Correctness pass
+
+Apply "Correctness." These are fixed without asking.
+
+### 7. Tells sweep
+
+Search for everything under "Patterns to restrict." Each hit is fixed, or kept for a reason that can be stated in one line.
+
+### 8. Hand back
+
+Return the draft, then a short list: any `[guess: ...]` lines, facts to confirm, and any place where two versions of a line are offered for him to choose. No account of the process.
+
+## How his sentences are built
+
+These are shapes he uses. The quoted lines illustrate the shape; do not reuse their words. (In this public copy the quoted lines are invented stand-ins; the real ones are [private].)
+
+- **Cause chained to effect inside one sentence**, often with a participial opener or with "as," "since," "which" or "where." *"Needing a faster way to find my own notes, I wrote a small script that indexed every file by date, and I appreciated how much time that gave back each week."*
+- **A time or place to open.** *"Last weekend I rebuilt..."* *"On a gray Sunday morning, as I opened my laptop at the kitchen table..."*
+- **A plain pivot with "That" or "This" as the subject.** *"That showed me the bug was in the data, not the code."* *"And that is the whole reason it works."*
+- **A short verdict after a long sentence that carried the evidence.** The long sentence earns the short one.
+- **An aside, set off by commas or parentheses, that adds a wry or clarifying note.** *"Take the menu bar, and I mean the real one, not the cluttered strip most people end up with."*
+- **The thing called by its own name.** SwiftUI, a launchd job, credit memos, a code review [removed]. He does not swap a named thing for a category.
+- **A short line of real speech** when he has one. *A friend tried the app and said, "Now make it work offline."*
+- **A question he is asking himself**, once in a piece at most. *I ask myself: "who is this for?"*
+- **First-person verbs of noticing and deciding:** I realized, I appreciated, I missed, I think, I find this hard to sit with.
+
+Variety comes from the job each sentence does: set the scene, chain the cause, give the verdict, make the turn. Do not count words or rotate openers. Read the paragraph back; if three sentences in a row share a skeleton (the usual one is "I" plus a past-tense verb), rebuild the middle one around a different job. One marked move in a paragraph (an aside, a quoted line, a colon before a payoff, a question) is enough. More than that reads performed.
+
+## Word choice
+
+- Plain verbs for what he did. Exact nouns from the field for what he worked on.
+- One slightly unexpected word that is also exact is his habit: narrowed, accrued, potent, masquerading. A thesaurus word that is merely fancier is not.
+- Repeat the key noun. He does not reach for a synonym to avoid repetition.
+- Quotation marks around a term he is examining, in academic writing.
+- Use the vocabulary of the posting or the field where it is true of what he did. Do not claim an activity to fit a keyword.
+
+## Motive and feeling
+
+Keep them. A draft with the feeling stripped out is the flat failure. The discipline is in how they are stated.
+
+1. **Give the feeling a specific object.** A verb with a named thing after it: *"I appreciated how little setup the tool needed," "I realized I missed working on one problem for a whole afternoon."* Not a feeling about an abstraction ("passionate about finance").
+2. **Attach the cause in the same sentence** with "as," "because," "since" or "which."
+3. **Show first when the bank allows.** If there is a moment that shows the interest (he read the documentation end to end before choosing a library, he asked to watch a code review), tell the moment and drop the adjective.
+4. **The swap test.** If any other applicant could sign the sentence unchanged, rework it around a bank item or cut it.
+5. **Budget.** In professional writing, about one stated feeling per paragraph, and some paragraphs need none. A personal essay carries more, mostly through scene.
+6. **Intensifiers are a judgment call.** The default is none. One is fine where he would say it aloud and it sits on a specific (*"which really interested me,"* after naming what). Never stack them, and never put one on an abstraction ("extremely exciting," "so unique").
+7. **Padding words.** When one of these appears, name the actual thing instead: passionate, thrilled, invaluable, transformational, impactful, dynamic, fostering, journey, honed, cutting-edge, nexus, landscape.
+
+## Leave it human
+
+- A sentence may run long when it is chaining real steps. Do not split it for neatness.
+- "I think" and "I would say" are his hedges. Keep them where he is giving a view.
+- Do not compress every sentence to its most efficient form. Uniform efficiency is the clearest machine signature.
+- Do not close paragraphs on a line built to be quoted. Stop when the point is made.
+- Never manufacture typos, slang or grammar slips. Clean prose with a specific in it beats messy prose without one.
+- Do not reuse the exact words of the examples in this skill or its references. They show moves, not a supply of phrases.
+
+## Correctness
+
+Fixed in every piece, in drafts and in his own text:
+
+- **Agreement.** A company, firm, team or group is singular: "its," not "their."
+- **Commas.** A comma before "and," "but" or "so" joining two full clauses. No comma splice. A comma after an introductory phrase. Commas around a "which" or "where" clause that adds information.
+- **Modifiers.** An opening participial phrase attaches to the subject that follows it.
+- **Lists.** Items in the same grammatical form, with the Oxford comma.
+- **Tense and time.** Tense holds within a paragraph. Relative dates ("last summer," "this June") are checked against today's date and the resume.
+- **Facts.** Titles, numbers, dates and verbs of ownership (wrote, co-wrote, built, helped) match his resume and files. A claim that goes beyond them is flagged, not written.
+- **Mechanics.** No em-dashes; use a comma, parentheses, a colon or a period. Proper nouns capitalized. "Its" and "it's."
+
+## Patterns to restrict
+
+**Never:**
+
+- em-dashes
+- "not just X, it's Y," "less X and more Y," and other contrasts built for symmetry
+- a quotable aphorism to end a paragraph
+- a list of three built for rhythm when the content has two items or four
+- adjective stacks and adverb-plus-participle pairs (robust framework, seamlessly integrated)
+- delve, leverage, navigate, unlock, foster, underscore, illuminate, weave, harness, embark
+- it is worth noting, arguably, in many ways, at its core
+- Firstly / Secondly / Lastly as a run; "In conclusion" as an opener
+- a thesis that previews three numbered reasons
+- evidence ranked for the reader before it is shown ("its anchor figure," "it closes on")
+- a first person that performs a role ("as a student, I...")
+
+**Only with a reason:**
+
+- **"From X to Y" ranges.** This is the stock way to gesture at "all sorts of things," and it reads as machine prose. Use it only when both ends are concrete things he did or saw and the span itself is the point, and at most once in a piece. Otherwise name the single best example, or two things plainly.
+- **Colons.** One or two in a piece, before a real payoff or list.
+- **Rhetorical questions.** One.
+- **Parallel pairs** ("X and Y" of matched abstractions). Keep one item, the concrete one.
+- **Intensifiers.** See "Motive and feeling."
+
+## Sphere guides
+
+### Applications and coursework
+
+[removed]
+
+### Email: faculty, professional, thank-you
+
+Brevity comes first here, and the message still has to sound like a person.
+
+- **Check his sent mail** for the recipient before drafting, when Gmail is available: match the greeting, sign-off and formality he already used with them, and pick up the thread's last real point.
+- **Shape.** The real touch and who he is in one identifying clause; one specific thing from the conversation or about their work; one ask with a time bound; a flexible close. *"Great talking with you after the club meeting on Thursday. I'm the sophomore who built the study timer..."*
+- **Length.** [removed] A follow-up is two or three sentences.
+- **One human detail** from the actual exchange, if there was one. Offer something when it is natural.
+- **Faculty and senior contacts.** Formal salutation, the matter first, a concrete question.
+- **Thank-you.** The one thing he took from the conversation, then the next step.
+
+### Messages: iMessage, Slack, peers
+
+Lowercase by default. Direct ask. A real reason when apologizing for a slow reply. Senior contacts and mentors keep the formal register [removed].
+
+## Editing his draft
+
+His draft is his voice. The job is to make it correct and to sharpen the lines that have gone generic, without flattening it.
+
+- **Fix and list.** Everything under "Correctness." Make the change and name it in a short list.
+- **Flag and offer.** Intensifiers, blanket motive lines, and claims that go past his resume. Leave his line in place and offer one sharper version beside it, built from the bank. He chooses. Offer these only for lines that clearly fail the swap test, a few per piece at most. A line that is merely different from how Claude would write it stays.
+- **Leave alone.** His long sentences, his hedges, his word choices, his order of ideas.
+
+Return the corrected text, then the list. If a requested rewrite changes the premise, the audience or more than half the content, say so and treat it as a new draft.
+
+## Calibration pairs
+
+Each set shows the same content three ways. The target shows the direction to move, not a quota to hit. Move a draft one step toward it, not past it.
+
+Signs of overcorrection: a motive in every sentence, an aside in every paragraph, specifics stacked until a sentence turns into a list, or a clean line rewritten only to sound more like him. Most sentences in a good piece are plain and carry one fact. Those are fine as written.
+
+(The pairs below are invented for this public copy, in the same shape as the real ones, which are [private].)
+
+**A first project that clicked**
+- Flat: "I built a small app for my own schedule and got interested in shipping software."
+- Padded: "Building my first app was extremely exciting and first exposed me to the world of product development."
+- Target: "The app had to sync between my phone and laptop by the end of the week, because I was already using it to plan my days. It was the first time shipping something interested me as much as writing the code."
+- Why: the feeling is stated once, and the sentence before it supplies the reason.
+
+**What he enjoyed in debugging**
+- Flat: "...and not only whether the code ran."
+- Target: "...and not only whether the code ran inside the widget's memory limit."
+- Why: a vague noun is replaced by the actual constraint.
+
+**Why varied work kept his interest**
+- Flat: "Each project used a different stack."
+- Padded: "Each project was so unique and I enjoyed the refreshing challenge of new technologies."
+- Target: "A menu bar app one week and a web page the next meant starting over each time, and I liked having to learn how a new framework thought before I could change anything in it."
+- Why: the motive is carried by what the work required of him.
+
+**What he missed**
+- Flat: "The break showed me how much I missed building things."
+- Target: "I enjoyed the reading, but I also realized I missed the work I had done on the app, where I took one feature at a time and followed it from the data model to the screen."
+- Why: "missed" takes a specific object, spelled out plainly.
+
+**What a teammate told him**
+- Flat: "He talked about code reviews on his team."
+- Padded: "I was inspired by the incredible culture and collaboration."
+- Target: "He told me that every change on his team gets a second reader before it ships, and how much faster he learned once someone was reading his code every day."
+- Why: the person is the actor and the content is what he said.
+
+**A closing line**
+- Padded: "I want to keep building because it will make me a stronger engineer and a better teammate."
+- Target: end on the concrete next thing he will do, in one sentence.
+- Why: a matched pair of virtues is a slogan, not the way a person talks.
+
+**An email opener**
+- Padded: "I hope this message finds you well. I wanted to express my gratitude for our insightful conversation."
+- Target: "Great talking with you after the club meeting on Thursday. I'm the sophomore who built the study timer, and we ended up comparing notes on keyboard shortcuts."
+- Why: the touch, the identifying context and the human detail arrive in two sentences. Keep it that short; do not inflate it.
+
+**An explanatory point**
+- Flat: "The kilogram is defined by international agreement and is scientifically important."
+- Target: "Take the kilogram (the official one, not the kitchen-scale version). It is now defined by a fixed physical constant instead of a metal cylinder kept in a vault, down to how the measurement is made."
+- Why: one light aside, then the fact with its detail. Keep asides mild and rare.
+
+## When to break the rules
+
+If Rohan asks for a different register ("more formal," "keep it casual," "write it like a LinkedIn post"), his instruction wins. The "Never" list and "Correctness" still apply.
+
+---
+
+Excerpt: 11 of 14 sections (the networking gate, the edit-learning loop and the references are not shown; application and coursework guidance removed).

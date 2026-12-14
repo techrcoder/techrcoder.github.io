@@ -1,0 +1,58 @@
+# Professional project contract
+
+Career, networking, internships and recruiting prep, in `Professional/`. Reasoning adapts to the chat (a strategy call, a status update, a draft, a debrief, a quick recall); the information structure does not. Every networking touch, prep artifact and process note has one home, so the next chat can pick it up without Rohan re-explaining.
+
+## Homes
+
+Paths are under `Professional/`. `Banking Recruiting/README.md` is the front door for recruiting.
+
+- `Banking Recruiting/1. Interview Prep/_Kit/`: reusable across interviews: `market-picks.md`, `deal-log.md`, `story-bank.md`, `HireVue Prep/`, `Trend Write-Ups/`, `Deal One-Pagers/` (one-page deal reports by the `deal-one-pager` skill and the daily deal task; `_ledger.json` is the dedupe record; Word sources in `_docx/`; talk tracks in `Talk Tracks/`; also listed in the Market Briefs artifact, where Rohan stars and flags), `Company One-Pagers/`, `Call Packs/` (text sets for Call Agent, one folder per pack) and `Reference/`.
+- `Banking Recruiting/1. Interview Prep/Technicals Library/`: the study library (guides, question banks, club tech-group materials); HTML drills in `Study Tools/`. `Pitches & Case Work/` beside it holds stock pitches and case competitions.
+- `Banking Recruiting/2. Applications & Processes/`: one folder per application [private]. Planned ones sit in `0. Planned - Not Yet Submitted/`; finished cycles sit in `_Closed (before Fall 2026)/`. `applications.md` is the tracker; `recruiting-plan.md` is the live recruiting plan.
+- `Banking Recruiting/3. Firms & Networking/`: the networking records [private].
+- `Resume/`: general versions only (`1. General (IB, VC, PE)/`, `2. AI + Tech/`, `3. Historical/`, `Templates/`, `Feedback/`), logged in `Resume/CHANGELOG.md`. Firm-specific versions live in that application's folder.
+- `Internships/`: one folder per internship, plus `Past (before 2026)/`.
+- `LinkedIn Media/` (drafts), [removed].
+- `_Meta/index.md` maps the folder; when a chat adds, removes or renames a folder or canonical file, update it (its change log is append-only). `_Meta/progress-log.md` gets one line for material progress (a drill done, a story drafted, a bullet revised).
+
+## Networking structure
+
+[private]
+
+## Where to look
+
+| Question | Read, in order |
+|---|---|
+| A person or a firm | [private] |
+| A recruiting process (an application, interview, deadline) | the row in `applications.md`, then the application's folder in `2. Applications & Processes/`, then its `pro/` tasks and `projects.md` entry, then `recruiting-plan.md` |
+| Interview study (technicals, behaviorals, HireVue) | `_Kit/` for his stories, deals and current picks; `Technicals Library/` for guides and banks; `Study Tools/` for drills |
+| Internship work | the folder in `Internships/` |
+| Resume or LinkedIn | the latest version and CHANGELOG in `Resume/`, or `LinkedIn Media/` |
+| Where something lives | `Banking Recruiting/README.md`, then `_Meta/index.md` |
+
+Quick recall reads only what the row needs and answers. Deep work (a strategy call, a draft, interview prep, a debrief) reads the full row and loads the method that owns it (below).
+
+## Where new information lands
+
+- Networking updates: [private].
+- `_BRAIN/system/people.md` holds identity only: name, role, firm, why they matter. Relationship detail: [private].
+- Process notes go in the application's folder (`Prep & Debrief/` for prep and debriefs); a status change or deadline updates its row in `applications.md`; reusable stories and deals update `_Kit/`; a follow-up Rohan commits to (a thank-you within 48 hours, say) is a `pro/` task; status of a recruiting project is its `projects.md` entry.
+
+## Decay floor
+
+[private]
+
+## Methods
+
+- Networking playbooks: [private].
+- `technicals.md` and `behaviorals.md` (same folder): interview study.
+- Skills:
+  - [removed]
+  - `rohan-voice`: his prose.
+  - `llm-council`: real forks (target firms, conflicting advice).
+  - `smart-scheduler`: coordination.
+  - `linkedin-ghostwriter`: drafts in `LinkedIn Media/`, published only on his word.
+
+## Domain rule
+
+Internship deal-level or position-level information is not drafted into anything until Rohan confirms it is not confidential.

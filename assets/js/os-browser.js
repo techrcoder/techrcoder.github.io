@@ -104,7 +104,7 @@
   OS.registerPage("statisty-tour", {
     title: "Statisty: interface tour",
     address: "statisty · interface tour (local copy)",
-    group: "web", kind: "src",
+    group: "tours", kind: "src", tour: true,
     src: WEB + "statisty/interface.html", width: 1440,
     thumb: WEB + "statisty/thumb-tour.webp",
     description: "A page-by-page tour of Statisty's panel: CPU and GPU, memory, power flow and fans.",
@@ -112,6 +112,38 @@
     project: "apps/statisty",
     button: "Open the interface tour"
   });
+
+  // Interface tours from _data/os_tours/<id>.yml (inlined in #os-data as "tours": {id: tour}).
+  // Each is a Jekyll-rendered page of 1440 x 900 slides at assets/os/web/<id>/tour.html; the page
+  // id is "<id>-tour". A hand-made page already registered under that id (Statisty) wins.
+  var TOUR_V = "20261214a";
+  (function registerTours() {
+    var data = OS.data && OS.data();
+    var tours = data && data.tours && typeof data.tours === "object" ? data.tours : {};
+    var have = {};
+    OS.pages().forEach(function (p) { have[p.id] = true; });
+    Object.keys(tours).sort().forEach(function (key) {
+      var t = tours[key];
+      if (!t || typeof t !== "object") return;
+      var id = String(t.id || key).replace(/[^a-z0-9-]/gi, "").toLowerCase();
+      if (!id) return;
+      var pid = id + "-tour";
+      if (have[pid]) return;
+      have[pid] = true;
+      var name = t.title || id;
+      OS.registerPage(pid, {
+        title: name + ": " + (t.subtitle ? String(t.subtitle).toLowerCase() : "interface tour"),
+        address: id + " · interface tour (local copy)",
+        group: "tours", kind: "src", tour: true,
+        src: WEB + id + "/tour.html?v=" + TOUR_V, width: 1440,
+        thumb: t.thumb ? t.thumb + (String(t.thumb).indexOf("?") < 0 ? "?v=" + TOUR_V : "") : "",
+        description: t.blurb || "A page-by-page tour of " + name + "'s interface.",
+        keywords: [id, name, "interface tour screenshots"].join(" "),
+        project: t.project || "",
+        button: "Open the interface tour"
+      });
+    });
+  })();
 
   /* ───────────── helpers ───────────── */
 
@@ -248,9 +280,11 @@
         var inner = h("div", "osb-start-inner");
         wrap.appendChild(inner);
         var all = OS.pages();
+        var tours = all.filter(function (p) { return p.group === "tours"; });
         var web = all.filter(function (p) { return p.group === "web" || p.group === "demos"; });
         var old = all.filter(function (p) { return p.group === "old-sites"; })
           .sort(function (a, b) { return dateKey(b) < dateKey(a) ? -1 : dateKey(b) > dateKey(a) ? 1 : 0; });
+        if (tours.length) inner.appendChild(section("Interface tours", "Page-by-page tours of each app's interface.", tours, false));
         if (web.length) inner.appendChild(section("Web demos", "Pages from Rohan's projects, bundled with this site.", web, false));
         if (old.length) inner.appendChild(section("This site over time", "Screenshots of earlier versions of this website.", old, true));
         inner.appendChild(h("p", "osb-start-note", "Everything here is a local copy. Nothing is loaded from the internet."));

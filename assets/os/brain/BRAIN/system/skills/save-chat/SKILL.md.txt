@@ -1,0 +1,68 @@
+﻿---
+name: save-chat
+description: |
+  Keeps a running transcript of one chat in the day's chat-transcripts folder: Rohan's turns word for word, Jarvis's turns as short summaries, appended at the end of every turn once started. Triggers: 'save-chat', 'save this chat', 'transcript this', 'keep a transcript', 'log this chat'; wrap-chat also starts it for chats worth quoting later. 'stop saving' ends it. Never for family chats.
+---
+
+# save-chat
+
+A transcript is the context record of a chat that matters: what Rohan asked, said, decided and corrected, in his own words, with enough of Jarvis's side to follow the thread. The session log stays the index and points to it. Jarvis's reasoning, tool calls and tool output are not recorded.
+
+## Start
+
+On the trigger, in the same turn:
+
+1. Get the time from `TZ=America/Los_Angeles date '+%Y-%m-%d %H:%M'`. The day folder follows the 03:30 rule in CLAUDE.md, using the chat's start; the file stays in that folder for the life of the chat, even past midnight.
+2. Pick a slug of three to six lowercase words joined by hyphens that names the topic (`exam-plan-review`): letters, digits and hyphens only. On collision with an existing file, append `-2`, `-3`.
+3. Create `_BRAIN/daily/{date}/chat-transcripts/{date}_{slug}.md` with the header below. Create the folder if absent.
+4. Backfill every earlier turn still in context, in order, in the turn format. Where earlier turns were compacted and only a summary remains, write one block in their place, `### Turns 1-{n} · compacted`, holding the summary and the line "Reconstructed from the chat summary, not Rohan's words."
+5. Add `- Transcript: daily/{date}/chat-transcripts/{file}` to this chat's session-log entry, and one undo-log line for the new file.
+
+Header:
+
+```
+# {Topic in plain words}
+
+Project: {project} · Started: {YYYY-MM-DD HH:MM} PT · Opened with: "{Rohan's first words, up to 10}"
+Rohan's turns are word for word. Jarvis's turns are summaries; Jarvis's reasoning and tool output are not recorded.
+
+---
+```
+
+## Each turn
+
+At the end of every turn while save-chat is on, append one block, in the same end-of-turn device-shell command as wrap-chat's writes:
+
+```
+### Turn {n} · {HH:MM}
+**Rohan:** {his message exactly as sent}
+**Jarvis:** {two to five lines}
+```
+
+Rohan's side:
+
+- Copy it exactly, typos, shorthand and line breaks included. Never correct, tidy or summarize it.
+- Attachments and screenshots: `[attached: {file name or a one-line description}]` in place.
+- Pasted material over about 3,000 characters (a job description, an email thread, a document): keep the first 500 characters, then `[pasted, {N} characters: {what it is, and its path if it was saved}]`.
+- A message he sends mid-turn gets its own `**Rohan (mid-turn):**` line in the same block.
+- Passwords and account, card or ID numbers become `[redacted]`.
+
+Jarvis's side: what was answered or done, the recommendation and its reason, files created or changed by path, and questions put to Rohan, with names and numbers. No reasoning narrative, no tool-by-tool account, no copies of deliverables (point to their path).
+
+## How to write
+
+- Append with a quoted heredoc so nothing in the text is expanded: `cat >> "{file}" <<'EOF_SAVECHAT'` ... `EOF_SAVECHAT`. Never rewrite earlier blocks; a correction goes in the next block.
+- Write it in the main chat. A subagent starts with no context and would need the same text passed to it, so it adds a delay and saves nothing.
+- Only the file's creation goes in the undo log; per-turn appends do not.
+- When the folder cannot be reached, keep the missed turns and backfill them at the next turn that can reach it. Never say a turn was saved before it is written.
+
+## Stop and exceptions
+
+| Rohan says | Do |
+|---|---|
+| "stop saving", "stop the transcript" | Append `[transcript stopped {HH:MM}]` and write no more blocks this chat |
+| "off the record", "don't log this" | Append `### Turn {n} · off the record` with no content; resume next turn unless he extends it |
+| "save-chat" again in the same chat | Keep writing to the existing file; never start a second one |
+| "delete the transcript" | Request delete permission for the folder and delete it; if declined, empty the file and tell Rohan |
+
+Never run in family chats. Scheduled runs never start it. Scheduled runs and routine chats read the session log, not transcripts; a transcript is opened only when a question points to it.

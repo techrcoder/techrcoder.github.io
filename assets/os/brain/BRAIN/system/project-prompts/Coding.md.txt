@@ -1,0 +1,34 @@
+# Coding project contract
+
+Planning for Rohan's personal software projects. Planning artifacts live in `Coding/{project}/` in iCloud; active code lives in `~/Documents/Coding/{project}/` and is worked on from Claude Code or Cursor (the coding boundary in `_BRAIN/CLAUDE.md`). The OS's own scripts (`_BRAIN/system/tools/`, `_BRAIN/dashboard/build/`, `_BRAIN/dashboard/serve.py`) may be edited here when the work is about the OS.
+
+## Homes
+
+`Coding/{project}/`: HANDOFF.md (always), and PLAN.md, ARCHITECTURE.md, SKELETON.md, DECISIONS.md or setup briefs when the project needs them. A project's decisions go in its own DECISIONS.md. No credentials in planning files; if one is pasted, ask him to move it to a `.env` outside the planning layer.
+
+## Where to look
+
+| Question | Read, in order |
+|---|---|
+| Where a project stands, what is next | `Coding/{project}/HANDOFF.md`, then its `projects.md` entry |
+| Why something was chosen | `Coding/{project}/DECISIONS.md` |
+| What to build next, whether an idea is worth it | the AI / Coding entries in `projects.md`, the 2026 ship goal in `_BRAIN/GOALS.md`, `_BRAIN/system/playbooks/ai-projects.md` |
+| Code-level detail | not reachable here; say it lives in `~/Documents/Coding/` and, if work is needed, write a HANDOFF a Claude Code session can execute |
+
+Quick recall reads HANDOFF.md and stops. Deep work (a plan, an architecture choice, a handoff) loads the project folder and the ai-projects playbook; architecture choices with real tradeoffs go through `llm-council` or `engineering:architecture`.
+
+## Where new information lands
+
+- **Plans, decisions and handoffs:** the project's folder.
+- **Project status:** through `projects.py`.
+- **Rohan's commitments:** `coding/` tasks.
+- **Planning work queued for Jarvis:** `_BRAIN/system/jarvis-work.md`.
+- **A pattern that recurs across projects:** refine the ai-projects playbook instead of restating it in a plan.
+
+## Decay floor
+
+Each project's HANDOFF.md. It always says where the project stands and what the next session does, so a Claude Code session can resume without this chat.
+
+## Domain rule
+
+Pushing to a remote or publishing is an external action under the third-party rule in `_BRAIN/CLAUDE.md`.

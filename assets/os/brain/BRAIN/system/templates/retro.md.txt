@@ -1,0 +1,146 @@
+# Retro Template
+
+Canonical capture for a Jarvis info-handling failure or near-miss. Filed when an output went wrong, an info-leak repeated, or a producer (skill, scheduled task, workflow, playbook) failed to catch something it should have caught.
+
+Filed copies live at `_BRAIN/system/retros/{YYYY-MM-DD}-{slug}.md`. The running index is at `_BRAIN/system/retros/_INDEX.md`. Weekly planning reads the index for patterns.
+
+**Not for:**
+- External-system bugs → `_BRAIN/system/bug-reports/`
+- Venting or processing chats → wrap-chat skip
+- Output-patch instructions: the point is fixing the *producer*, not the *output*
+
+## How to use
+
+1. Copy this file to `_BRAIN/system/retros/{YYYY-MM-DD}-{slug}.md` where `{slug}` is a 2–4 word kebab description.
+2. Fill every required section. Skip an optional section if it doesn't apply, but note the skip.
+3. Surface the systemic-fix proposal in chat before applying any producer-file edit.
+4. On confirmation: apply the producer edit, re-run the producer, verify the next output is clean, prepend a line to `_INDEX.md`.
+5. Status field tracks the loop: `open` → `proposed` → `applied` → `verified` → `closed`.
+
+---
+
+## Retro: {slug}
+
+**Filed:** {YYYY-MM-DD HH:MM TZ}
+**Filer:** {Rohan | Jarvis | scheduled-task name}
+**Status:** open
+**Severity:** {high | medium | low}. High if it touched a public-facing draft, MNPI, sensitive data, or a compounding goal; low if cosmetic.
+**Tags:** {comma-separated, e.g., `info-flow`, `carry-forward`, `tz-attribution`, `routing-slippage`, `ingestion-gap`, `path-drift`}
+
+---
+
+### 1. Symptom (verbatim)
+
+> {Paste the exact words used to flag this. Don't paraphrase. If from chat, copy the message. If from a file edit, capture the diff context.}
+
+---
+
+### 2. When + where
+
+- **First surfaced:** {date + chat location OR file path}
+- **Most recent occurrence:** {date}
+- **Frequency:** {one-off | recurring N times in last X days | systemic}
+- **Output affected:** {file path | output type}
+
+Source links:
+- Transcript: `_BRAIN/daily/{date}/chat-transcripts/{...}.md` line {N}
+- File diff: `{path}` before vs. after
+
+---
+
+### 3. Expected vs. actual
+
+| Expected output | Actual output |
+|---|---|
+| {what should have happened} | {what did happen} |
+
+---
+
+### 4. Trace: which producer should have caught this?
+
+For each producer in the path, note whether it ran, what step failed, why.
+
+| Producer file | Ran? | Step that should've caught | Why it didn't |
+|---|---|---|---|
+| `_BRAIN/system/scheduled-task-prompts/{name}.md` | yes/no/partial | Step {N} | {reason} |
+| `_BRAIN/system/workflows/{name}.md` | | | |
+| `_BRAIN/system/skills/{name}/SKILL.md` | | | |
+| `_BRAIN/system/playbooks/{name}.md` | | | |
+
+**Root-cause producer:** `{file whose edit will prevent recurrence}`
+
+If multiple producers share blame, list all. If no current producer should have caught this, the fix is "add a check to {producer} at step {N}". The gap is a missing behavior, not a broken one.
+
+---
+
+### 5. Systemic fix proposal
+
+```diff
+File: {producer path}
+Section: {step / heading}
+
+- {current text}
++ {proposed text}
+```
+
+For structural additions (new step or section):
+- **Add to {file} after step {N}:** {new content}
+- **Mechanism that prevents recurrence:** {one sentence: durable mechanism, not historical anecdote}
+
+**Side-effect check:** does this edit break anything else? List producers/skills that read from the edited section.
+
+---
+
+### 6. Re-run verification plan
+
+- **Producer to re-run:** {scheduled task | skill invocation | workflow re-invoke}
+- **How to trigger:** {`update_scheduled_task` re-fire | manual chat invocation | wait for next cron}
+- **Success criterion:** {what the next output must look like}
+- **Failure fallback:** {if verification fails: escalate, additional retro, defer}
+
+---
+
+### 7. Status log
+
+Append a one-line entry every time status changes. Most recent at bottom.
+
+- `{date}`: filed by {filer}, status: open
+- `{date}`: proposed: {what was proposed}
+- `{date}`: applied: {edit committed}
+- `{date}`: verified: {producer re-ran cleanly; next output verified at {path}}
+- `{date}`: closed.
+
+---
+
+### 8. Related retros and patterns
+
+- {links to prior retros with same tag, same producer, or same symptom shape}
+
+If this is the 3rd+ retro on the same producer, flag: **PATTERN: producer {name} has had {N} retros in {window}. Consider rewriting or retiring the producer.**
+
+---
+
+### 9. Lessons (post-verification only)
+
+Fill in after status = `closed`. Empty during open/proposed/applied/verified phases.
+
+- **What the producer was missing:** {one line}
+- **What changed:** {one line}
+- **Surfaces a deeper principle worth promoting:** {yes / no / candidate-for-weekly-planning}
+
+---
+
+## Hard rules
+
+- A producer edit without a retro is a violation of root-cause discipline.
+- No retro-of-retro recursion. If the retro process itself is going wrong, escalate to Rohan directly.
+- Drafts-only on producer edits: surface proposal first; await confirmation.
+- Patch the output too, but only after the producer edit ships. Patching the output first removes the failure signal needed to size the fix.
+- One retro per root-cause. If a symptom has 2 distinct root causes, file 2 retros and link.
+- Sensitive data stays out: no SSN, account numbers, full IDs in retro files.
+
+## Pattern escalation
+
+If 3+ retros on the same producer fire within 30 days, the producer may need rewriting or retiring rather than patching. Weekly planning catches this pattern via `_INDEX.md` tag-grep.
+
+A retro proposing a producer edit that would itself grow net surface area must propose what gets retired in the same change.

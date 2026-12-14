@@ -1,0 +1,50 @@
+# Read-Rack interface tour. Rendered by _layouts/os-tour.html at /assets/os/web/read-rack/tour.html.
+# Copy from the Read-Rack README, the shipped v2.0 source (Read-Rack repo, commit of 2025-05-12),
+# the Read-Rack entry in _data/projects.yml and _journal/may-3-read-rack-launch.md.
+# Images: the four App Store screenshots in "Read-Rack App Store Images" (sample books only).
+id: read-rack
+project: apps/read-rack
+title: Read-Rack
+subtitle: Interface tour
+blurb: "A reading tracker for iPhone: a library you filter by status, a progress slider and chart for every book, and stats on your pace. I vibe-coded it with ChatGPT and Cursor in May 2025 and it is on the App Store. The screens here are the App Store screenshots, which use sample books."
+icon: /assets/os/web/read-rack/icon.webp
+thumb: /assets/os/web/read-rack/thumb-tour.webp
+theme: {bg: "#0f0d18", accent: "#a98bf5", accent2: "#6ea6e0"}
+hero: {src: /assets/os/web/read-rack/book-detail.webp, width: 340, frame: phone, alt: "Read-Rack book detail for Good to Great: page 166 of 250 and a Reading Progress Over Time chart"}
+pages:
+  - num: "01"
+    kicker: "My Library"
+    title: "Every book, one list"
+    lead: "The first tab is the whole shelf: a search box, a status filter and one row per book."
+    notes:
+      - {b: "Three statuses", text: "Each book is Want to Read, Reading or Finished. The bar at the top filters the list to one of them, or shows All."}
+      - {b: "Status dots", text: "A row shows the title, the author and a dot: orange for Want to Read, blue for Reading, green with a check mark for Finished."}
+      - {b: "Page on the row", text: "A book being read also shows where you are, like 166/250."}
+      - {b: "Search and add", text: "The search box matches a title or an author. The plus button adds a book from its title, author and page count."}
+    shots:
+      - {src: /assets/os/web/read-rack/library-all.webp, width: 330, frame: wide, cap: "All: four books", alt: "App Store screenshot headed Track your Reading: the My Library list on a tilted iPhone with the All filter"}
+      - {src: /assets/os/web/read-rack/library-reading.webp, width: 330, frame: wide, cap: "Filtered to Reading", alt: "App Store screenshot headed Focus on your Reading: My Library filtered to one book, Good to Great, at 166/250"}
+  - num: "02"
+    kicker: "One book"
+    title: "Where you are, and how you got there"
+    lead: "Opening a book shows its details, a slider for the current page and a chart of every page you logged."
+    notes:
+      - {b: "Book Details", text: "The author and the page count, in a card at the top."}
+      - {b: "Slider", text: "Drag it to set the current page, here page 166 of 250."}
+      - {b: "Status follows the page", text: "Moving the slider off page zero moves a Want to Read book to Reading. Reaching the last page marks it Finished."}
+      - {b: "Progress chart", text: "Reading Progress Over Time plots each logged page against its date. Edit Points opens the entries, where you can add one with a date and a page."}
+      - {b: "Notes", text: "The dates a book was added, started and finished, and a free text box you tap to edit."}
+    shots:
+      - {src: /assets/os/web/read-rack/book-detail.webp, width: 340, frame: wide, cap: "Book detail with the chart", alt: "App Store screenshot headed Small Steps, Big Progress: Good to Great at page 166 of 250, with a progress chart for May 6 to May 8"}
+  - num: "03"
+    kicker: "Stats and the build"
+    title: "Your pace, and how it was made"
+    lead: "The Stats tab sits next to Library and turns the logged pages into a trend. The whole app was vibe-coded: I described what I wanted to ChatGPT and Cursor and worked from the code they wrote."
+    notes:
+      - {b: "Your Reading Trend", text: "The average pages read per day, per week or per month, over the past week, month, 3 months, year or all time."}
+      - {b: "Historical Reading", text: "Books finished, the longest streak in days and the most active reading hour, over the same choice of period."}
+      - {b: "How pages are counted", text: "For each book, a day's pages are the furthest page logged that day minus the last page logged before it."}
+      - {b: "Idea to App Store", text: "Eight days in May 2025, while my IB exams (the International Baccalaureate) were running."}
+      - {b: "What ChatGPT did", text: "It helped with the design and with the SwiftUI and Core Data code. The full dialogues are linked on the Read-Rack project page."}
+      - {b: "Stack", text: "SwiftUI for the screens, Core Data for the books and progress entries, and the Charts framework for the progress chart."}
+      - {b: "Where to get it", text: "On the App Store, designed for iPhone."}
