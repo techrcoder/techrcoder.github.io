@@ -6,10 +6,26 @@
 #   start, end   "YYYY-MM", both inclusive; end may be "present"
 #   soft_start, soft_end   months drawn lighter because the source is not month-exact
 #   slot         row inside the lane, 0 = on the baseline; two spans in one lane and slot must not overlap
-#   label        roles only: the short name printed by the bar, the start of `org`
+#   label        the short name printed by the bar (roles: the start of `org`) and on the
+#                entry's plate in the desktop 3D landscape; the 2D band prints it for roles only
 #   id           the row's anchor when the entry has no `id` (never add a top-level `id` for this)
 #   lanes        optional override, e.g. ["other"]; otherwise the lane comes from the tags
+#   scene_only   true: drawn in the desktop 3D landscape only, not on the 2D band
 # Changing a visible date string above a band line? Change the band line with it.
+#
+# scene = how a dated entry looks in the desktop 3D timeline (DESIGN.md, "Experience: the
+# landscape"). Never shown as text, except `lead` and a phase `label`:
+#   field   its colour: one or two of finance, tech, ai, school, personal ("finance ai" =
+#           finance, with an edge of AI)
+#   form    the dot model shown in the card when the entry is in focus: a form slug from
+#           assets/js/figure.js or assets/js/forms/ (usc-horse, sparkle, fleur, eagle, cern,
+#           brain, and the xp-<entry> forms in xp-models.js)
+#   lead    true for a leadership position: a "Lead" mark in the card
+#   stack   entries with the same stack are one block in slices with one card listing them
+#           (labels in `stacks` at the top of _data/projects.yml)
+#   icon    the app icon shown in a stack's list, when the entry has no `icon` of its own
+#   phases  parts of one entry with their own label and model, e.g. a rank earned partway
+#           through; `rank: true` raises the block from that month on
 band:
   origin: "2022-01"        # the left edge of the axis
 roles:
@@ -17,6 +33,7 @@ roles:
     year: "2026"
     range: "Sep–Present"
     band: {start: "2026-09", end: "present", slot: 0, label: "Eldridge Acre"}
+    scene: {field: "finance ai", form: "buildings"}
     loc: "Los Angeles"
     title: "Investment &amp; AI Team (Part-Time)"
     status: "Current"
@@ -35,6 +52,7 @@ roles:
     year: "2026"
     range: "Jun–Aug"
     band: {id: "capstone", start: "2026-06", end: "2026-08", slot: 0, label: "Capstone"}
+    scene: {field: "finance", form: "gauge"}
     loc: "New York"
     title: "Summer Analyst"
     mark: "CAP"
@@ -52,6 +70,7 @@ roles:
     year: "2025"
     range: "Sep–Dec"
     band: {start: "2025-09", end: "2025-12", slot: 0, label: "Altheros"}
+    scene: {field: "finance", form: "xp-altheros"}
     loc: "Los Angeles"
     title: "Business Development &amp; Private Equity Intern"
     mark: "AC"
@@ -69,6 +88,7 @@ roles:
     year: "2025"
     range: "Jun–Jul"
     band: {id: "bank-of-ireland-2025", start: "2025-06", end: "2025-07", slot: 0, label: "Bank of Ireland"}
+    scene: {field: "finance tech", form: "xp-boi-2025"}
     loc: "Paris"
     title: "Investment Banking Summer Analyst, Leveraged Finance"
     mark: "BOI"
@@ -83,6 +103,7 @@ roles:
     year: "2024"
     range: "Jun–Apr '25"
     band: {start: "2024-06", end: "2025-04", slot: 0, label: "ReSpo.Vision"}
+    scene: {field: "ai", form: "camera"}
     loc: "Remote · Warsaw"
     title: "AI Strategy &amp; ML Ops Intern"
     mark: "RV"
@@ -96,6 +117,7 @@ roles:
   - year: "2023"
     range: "Summer"
     band: {id: "bank-of-ireland-2023", start: "2023-06", end: "2023-08", soft_start: 1, soft_end: 1, slot: 0, label: "Bank of Ireland"}
+    scene: {field: "finance", form: "xp-boi-2023"}
     loc: "Paris"
     title: "Investment Banking Summer Analyst"
     mark: "BOI"
@@ -106,6 +128,7 @@ roles:
   - year: "2022"
     range: "Winter"
     band: {id: "bein-media-group", start: "2022-01", end: "2022-02", soft_start: 1, soft_end: 1, slot: 0, label: "beIN"}
+    scene: {field: "finance", form: "camera"}
     title: "Intern"
     mark: "beIN"
     logo: "/assets/images/logos/bein-media-group.png"
@@ -115,36 +138,47 @@ roles:
 leadership:
   - id: "trojan-finance-academy"
     date: "Oct 2026–Present"
-    band: {start: "2026-10", end: "present", slot: 3}
+    band: {start: "2026-10", end: "present", slot: 3, label: "Trojan Finance Academy"}
+    scene: {field: "finance", form: "xp-tfa"}
     title: "Class of 2029 Kilmer and Coleman Scholar"
     org: "Trojan Finance Academy"
     text: "Selected for USC Marshall's investment banking program, a cohort of 60 students."
   - date: "Nov 2025–Present"
-    band: {id: "trojan-venture-partners", start: "2025-11", end: "present", slot: 2}
+    band: {id: "trojan-venture-partners", start: "2025-11", end: "present", slot: 2, label: "Trojan Venture Partners"}
+    scene: {field: "finance tech", form: "xp-tvp", lead: true}
     title: "Director of Technology &amp; Capstone Program Analyst"
     org: "Trojan Venture Partners"
     text: "Built a five-year DCF and public comps for LivePerson and pitched a buy recommendation to the investment committee."
   - date: "Jan 2026–Present"
-    band: {id: "trojan-investing-society", start: "2026-01", end: "present", slot: 1}
+    band: {id: "trojan-investing-society", start: "2026-01", end: "present", slot: 1, label: "Trojan Investing Society"}
+    scene: {field: "finance", form: "xp-tis"}
     title: "Leaders Program Member"
     org: "Trojan Investing Society"
     text: "Selected for the spring and fall 2026 cohorts. Training in valuation, technology deal analysis, and leveraged finance modeling."
     delay: 1
   - date: "Sep 2025–May 2026"
-    band: {id: "marshall-ai-association", start: "2025-09", end: "2026-05", slot: 3}
+    band: {id: "marshall-ai-association", start: "2025-09", end: "2026-05", slot: 3, label: "Marshall AI Association"}
+    scene: {field: "finance ai", form: "xp-maia"}
     title: "Finance Project Team"
     org: "Marshall AI Association"
     text: "Built a financial fraud detection system using natural language processing and audio analysis to flag scams targeting seniors."
     delay: 2
   - date: "2021–2025"
-    band: {id: "eagle-scout", start: "2021-01", end: "2025-12", soft_end: 12, slot: 1}
+    band: {id: "eagle-scout", start: "2021-01", end: "2025-10", soft_end: 4, slot: 1, label: "Eagle Scout"}
+    scene:
+      field: "personal"
+      lead: true
+      phases:
+        - {start: "2021-01", label: "Boy Scout", form: "fleur"}
+        - {start: "2024-10", label: "Eagle Scout", form: "eagle", rank: true}
     title: "Eagle Scout"
     org: "Troop 112 · Transatlantic Council, Paris"
     text: "Led a 50-person troop, organized ceremonies for the 80th anniversary of the Normandy D-Day landings, and completed a 100-hour service project on the way to Eagle rank in October 2024."
     delay: 3
 education:
   - date: "2025–2029 · Expected"
-    band: {id: "usc", start: "2025-08", end: "2029-05", slot: 0}
+    band: {id: "usc", start: "2025-08", end: "2029-05", slot: 0, label: "USC"}
+    scene: {field: "school", form: "usc-horse"}
     title: "University of Southern California"
     degree: "B.S., AI for Business · Marshall &amp; Viterbi Joint Degree"
     blurb: "A joint business and engineering degree. Coursework so far includes Financial Valuation, Statistics and Data Science, Advanced Business Finance, and AI Engineering."
@@ -154,7 +188,8 @@ education:
       - value: "F'25"
         key: "Dean's List"
   - date: "2017–2025"
-    band: {id: "ecole-jeannine-manuel", start: "2017-01", end: "2025-04", slot: 0}
+    band: {id: "ecole-jeannine-manuel", start: "2017-01", end: "2025-04", slot: 0, label: "École Jeannine Manuel"}
+    scene: {field: "school", form: "xp-ecole"}
     title: "École Jeannine Manuel"
     degree: "International Baccalaureate Diploma · Paris, France"
     stats:

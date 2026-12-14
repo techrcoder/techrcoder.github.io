@@ -2,7 +2,14 @@
 # AI & automation (the `ai` block), Side projects (grid entries with group: side).
 # Index labels (PRJ / 01) and the "N entries" notes are automatic. Status is optional.
 # band = the project's span on the Experience timeline band (fields at the top of
-# _data/experience.yml). A project without `band` is not drawn there.
+# _data/experience.yml). A project without `band` is not drawn there. `scene` = how it looks
+# in the desktop 3D timeline (fields at the top of _data/experience.yml). The dates of the apps,
+# the site and the AI & automation parts come from their own git history (first and last real
+# commit; checked 2026-12-13).
+# Stacks in the Experience landscape: entries with the same `scene.stack` are drawn as one block
+# in slices, with one card that lists them. The label is the block's name.
+stacks:
+  mac: "Mac apps"
 featured:
   url: "/detail-views/assisty.html"
   status: "On TestFlight"
@@ -13,6 +20,7 @@ featured:
   stack: "Swift · Create ML · PyTorch"
   date: "Started 2022 · Beta 2024"
   band: {start: "2022-01", end: "2024-12", soft_start: 12, soft_end: 12, slot: 1, lanes: ["tech"]}
+  scene: {field: "ai", form: "chat"}
   image:
     src: "/assets/images/Assisty-ss.png"
     width: 1179
@@ -76,6 +84,7 @@ grid:
     tags: ["iOS", "Vibe-Coded"]
     date: "May 2025"
     band: {start: "2025-05", end: "2025-05", slot: 1}
+    scene: {field: "tech", form: "books"}
     window:
       summary: "A reading tracker for iPhone that I vibe-coded with ChatGPT and Cursor and took to the App Store."
       gallery:
@@ -112,6 +121,8 @@ grid:
         - {key: "Built", value: "May 2025"}
   - group: apps
     title: "Texty+"
+    band: {start: "2022-08", end: "2026-07", slot: 2, scene_only: true}
+    scene: {field: "tech ai", form: "xp-texty"}
     text: "A dataset studio for Apple's Create ML. You label text, split it and train a preview text classifier right on the Mac. It is on the App Store, with a 3.0 rebuild underway."
     status: "Shipped"
     status_color: "green"
@@ -131,6 +142,8 @@ grid:
         - {key: "Status", value: "On the App Store"}
   - group: apps
     title: "Aritho"
+    band: {start: "2026-09", end: "2026-09", slot: 2, scene_only: true}
+    scene: {field: "tech finance", form: "xp-aritho"}
     demo: "aritho"
     text: "A mental math trainer for banking recruiting, with timed daily reps on the multiplication, division and percentages that come up in interviews."
     tags: ["SwiftUI", "iPhone · iPad · Mac"]
@@ -176,6 +189,8 @@ grid:
         - {key: "Built", value: "2026"}
   - group: apps
     title: "Convicty"
+    band: {start: "2026-11", end: "2026-11", slot: 2, scene_only: true}
+    scene: {field: "finance tech", form: "chart"}
     text: "A market conviction journal. It keeps dated notes on what I think the market is doing and why, with a timeline per ticker so I can see how a view held up."
     tags: ["SwiftUI", "Claude"]
     window:
@@ -190,6 +205,8 @@ grid:
       note: "iCloud sync is written but switched off until I have run its test procedure."
   - group: apps
     title: "Call Agent"
+    band: {start: "2026-11", end: "present", slot: 2, scene_only: true}
+    scene: {field: "ai", form: "xp-call-agent", stack: "mac", icon: "/assets/images/os/projects/call-agent-icon.webp"}
     text: "A Mac copilot for calls. It transcribes on the Mac, shows short cues from my interview playbook while I talk, and drafts the summary and thank-you note afterward."
     tags: ["macOS", "Python"]
     window:
@@ -206,6 +223,8 @@ grid:
         - {key: "Built", value: "November to December 2026"}
   - group: apps
     title: "Lintera"
+    band: {start: "2025-10", end: "2025-11", slot: 2, scene_only: true}
+    scene: {field: "ai", form: "xp-lintera"}
     text: "A Mac app that turns a vague request into a well-engineered prompt before it goes to an AI model."
     tags: ["macOS", "Prompting"]
     icon:
@@ -221,9 +240,11 @@ grid:
         - {key: "Platforms", value: "macOS"}
         - {key: "Stack", value: "SwiftUI, OpenAI API"}
         - {key: "Status", value: "Local project"}
-        - {key: "Built", value: "October 2025 to November 2026"}
+        - {key: "Built", value: "October to November 2025"}
   - group: apps
     title: "Statisty"
+    band: {start: "2026-11", end: "present", slot: 2, scene_only: true}
+    scene: {field: "tech", form: "gauge", stack: "mac"}
     text: "A menu bar system monitor for Apple Silicon Macs. It shows CPU, GPU, memory, power and fan readings, and a Power Flow diagram of where the watts go."
     tags: ["macOS", "Menu Bar"]
     icon:
@@ -272,6 +293,8 @@ grid:
     status: "Live"
     status_color: "green"
     title: "This Website"
+    band: {start: "2025-04", end: "present", slot: 2, scene_only: true}
+    scene: {field: "tech", form: "globe"}
     text: "Designed and built by hand, with no template. It runs on Jekyll and GitHub Pages, so each Journal entry is one file and every page shares the same nav and design system."
     tags: ["Jekyll", "Design System"]
     date: "Ongoing"
@@ -294,6 +317,7 @@ grid:
     tags: ["Physics", "Team Lead"]
     date: "Jan–Apr 2024"
     band: {start: "2024-01", end: "2024-04", slot: 2, lanes: ["other"]}
+    scene: {field: "tech", form: "cern", lead: true}
     delay: 2
     window:
       summary: "A student proposal to CERN's Beamline for Schools competition that I led."
@@ -310,6 +334,7 @@ grid:
     tags: ["Python", "Raspberry Pi"]
     date: "Jun 2022"
     band: {start: "2022-06", end: "2022-06", slot: 0}
+    scene: {field: "tech", form: "dynamo"}
     delay: 3
     window:
       summary: "An affordable bike-mounted power generator, built in a summer bioengineering course."
@@ -325,6 +350,8 @@ ai:
   intro: "This started as a way to give Claude and ChatGPT the context to actually help me, and it grew into the biggest thing I have built."
   parts:
     - title: "Second brain"
+      band: {start: "2026-05", end: "present", slot: 2, scene_only: true, lanes: ["tech"]}
+      scene: {field: "ai", form: "brain"}
       text: "Notes, people, projects and decisions kept as files that Claude and ChatGPT both read, so either one starts with the context it needs."
       window:
         summary: "Notes, people, projects and decisions kept as plain files that Claude and ChatGPT both read."
@@ -333,6 +360,8 @@ ai:
         facts:
           - {key: "Format", value: "Plain files"}
     - title: "Macy"
+      band: {start: "2026-11", end: "present", slot: 2, scene_only: true, lanes: ["tech"]}
+      scene: {field: "ai", form: "xp-macy", stack: "mac", icon: "/assets/images/os/projects/macy-icon.webp"}
       text: "A local MCP server. One menu bar app gives every Claude surface typed, permission-aware access to my Mac and to my other apps."
       window:
         summary: "A local MCP server that gives every Claude surface typed, permission-aware access to my Mac."
@@ -345,6 +374,8 @@ ai:
           - {key: "Stack", value: "Swift, SwiftUI, MCP"}
         note: "The tool count and idle figures are from the Macy README (installed build, screen locked, 90 seconds)."
     - title: "Notchy"
+      band: {start: "2026-11", end: "present", slot: 2, scene_only: true, lanes: ["tech"]}
+      scene: {field: "tech ai", form: "xp-notchy", stack: "mac", icon: "/assets/images/os/projects/notchy-icon.webp"}
       text: "Notchy shows the one thing that needs me now in the Mac's notch, and nothing otherwise."
       window:
         summary: "The MacBook notch as one place for whatever needs me right now, and nothing otherwise."
@@ -383,6 +414,8 @@ ai:
           - {key: "Stack", value: "Swift"}
         note: "Measured on 2026-11-26 on a 14-inch M1 Pro, from the Notchy README."
     - title: "Tracky"
+      band: {start: "2026-11", end: "present", slot: 2, scene_only: true, lanes: ["tech"]}
+      scene: {field: "ai", form: "xp-tracky", stack: "mac", icon: "/assets/images/os/projects/tracky-icon.webp"}
       text: "Tracky records what I work on and writes a short daily review."
       window:
         summary: "A menu bar app that records what I work on without me entering anything, and writes a short daily review."

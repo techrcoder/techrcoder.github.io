@@ -1,0 +1,135 @@
+{%- comment -%}
+  The Experience landscape, the desktop 3D view of the track record (DESIGN.md, "Experience:
+  the landscape"). Inert until assets/js/xp-landscape.js clones it into .xl-slot.
+
+  For every entry with a `band` (roles, leadership, education, the dated projects), newest
+  start first:
+  - one object in the JSON block: the scene's numbers (dates from `band`, looks from `scene`);
+  - one <article class="xl-entry">: the card shown when the entry is in focus, rendered here
+    from the page's own data. The script adds the field swatch, the span line and, for an
+    entry with phases, the phase label.
+  The only words not from the data are the short labels: Timeline, the lane and field names,
+  Lead, Starts, Ends, Since, Present, Expected, Details, Projects, the hints and the two skip
+  controls. Dates on the card are the entry's own date line.
+{%- endcomment -%}
+{%- assign xl_keys = "" | split: "" -%}
+{%- for xl_x in site.data.experience.roles -%}{%- if xl_x.band -%}{%- capture xl_k -%}{{ xl_x.band.start }}|roles|{{ forloop.index0 }}{%- endcapture -%}{%- assign xl_keys = xl_keys | push: xl_k -%}{%- endif -%}{%- endfor -%}
+{%- for xl_x in site.data.experience.leadership -%}{%- if xl_x.band -%}{%- capture xl_k -%}{{ xl_x.band.start }}|leadership|{{ forloop.index0 }}{%- endcapture -%}{%- assign xl_keys = xl_keys | push: xl_k -%}{%- endif -%}{%- endfor -%}
+{%- for xl_x in site.data.experience.education -%}{%- if xl_x.band -%}{%- capture xl_k -%}{{ xl_x.band.start }}|education|{{ forloop.index0 }}{%- endcapture -%}{%- assign xl_keys = xl_keys | push: xl_k -%}{%- endif -%}{%- endfor -%}
+{%- for xl_x in site.data.projects.grid -%}{%- if xl_x.band -%}{%- capture xl_k -%}{{ xl_x.band.start }}|grid|{{ forloop.index0 }}{%- endcapture -%}{%- assign xl_keys = xl_keys | push: xl_k -%}{%- endif -%}{%- endfor -%}
+{%- if site.data.projects.featured.band -%}{%- capture xl_k -%}{{ site.data.projects.featured.band.start }}|featured|0{%- endcapture -%}{%- assign xl_keys = xl_keys | push: xl_k -%}{%- endif -%}
+{%- for xl_x in site.data.projects.ai.parts -%}{%- if xl_x.band -%}{%- capture xl_k -%}{{ xl_x.band.start }}|ai|{{ forloop.index0 }}{%- endcapture -%}{%- assign xl_keys = xl_keys | push: xl_k -%}{%- endif -%}{%- endfor -%}
+{%- assign xl_keys = xl_keys | sort | reverse -%}
+<template id="xl-template">
+  <section class="xl" aria-label="Timeline" data-origin="{{ site.data.experience.band.origin }}" data-now="{{ site.time | date: '%Y-%m' }}" data-stacks='{{ site.data.projects.stacks | jsonify }}'>
+    <div class="xl-pin" tabindex="0" role="group" aria-roledescription="timeline" aria-label="Timeline. Scroll or use the arrow keys to move through time.">
+      <canvas class="xl-canvas" aria-hidden="true"></canvas>
+      <div class="xl-fade xl-fade--left" aria-hidden="true"></div>
+      <div class="xl-fade xl-fade--right" aria-hidden="true"></div>
+      <div class="xl-fade xl-fade--bottom" aria-hidden="true"></div>
+
+      <div class="xl-skips">
+        <button type="button" class="xl-skip mono-label xl-as-list">Show as a list</button>
+        <a class="xl-skip mono-label" href="#skills">Skip timeline</a>
+      </div>
+      <header class="xl-hud">
+        <p class="mono-label"><span class="xl-index">01</span> / Timeline</p>
+        <p class="xl-month" aria-hidden="true"></p>
+        <ul class="xl-events mono-label" aria-hidden="true"></ul>
+        <p class="xl-hint mono-label">
+          <span>Scroll through time · Click a block · Drag to look around</span>
+          <button type="button" class="xl-reset" hidden>Reset view</button>
+        </p>
+      </header>
+
+      <p class="xl-key mono-label" aria-hidden="true">
+        <span><i style="--k: var(--xl-fin)"></i>Finance</span>
+        <span><i style="--k: var(--xl-tech)"></i>Tech</span>
+        <span><i style="--k: var(--xl-ai)"></i>AI</span>
+        <span><i style="--k: var(--xl-school)"></i>School · Personal</span>
+      </p>
+
+      <div class="xl-card">
+        <div class="xl-model" aria-hidden="true"><canvas class="xl-hero-canvas"></canvas><span class="xl-model-hint mono-label">Drag to turn</span></div>
+        <div class="xl-card-body"></div>
+      </div>
+
+      <div class="xl-years mono-label" aria-hidden="true">
+        <div class="xl-axis"></div>
+        <div class="xl-axis-proj"></div>
+        <div class="xl-ticks"></div>
+        <div class="xl-selbar"></div>
+        <div class="xl-mark"></div>
+      </div>
+      <p class="xp-sr xl-live" aria-live="polite"></p>
+    </div>
+  </section>
+  <script type="application/json" class="xl-data">[
+{%- for xl_key in xl_keys -%}
+  {%- assign xl_kp = xl_key | split: "|" -%}
+  {%- assign xl_src = xl_kp[1] -%}
+  {%- assign xl_i = xl_kp[2] | plus: 0 -%}
+  {%- assign xl_kind = xl_src -%}
+  {%- if xl_src == "featured" -%}{%- assign xl_e = site.data.projects.featured -%}{%- assign xl_kind = "project" -%}
+  {%- elsif xl_src == "grid" -%}{%- assign xl_e = site.data.projects.grid[xl_i] -%}{%- assign xl_kind = "project" -%}
+  {%- elsif xl_src == "ai" -%}{%- assign xl_e = site.data.projects.ai.parts[xl_i] -%}{%- assign xl_kind = "project" -%}
+  {%- else -%}{%- assign xl_e = site.data.experience[xl_src][xl_i] -%}{%- endif -%}
+  {%- assign xl_b = xl_e.band -%}
+  {%- assign xl_ref = xl_e.id | default: xl_b.id -%}{%- unless xl_ref -%}{%- assign xl_ref = xl_e.title | slugify -%}{%- endunless -%}
+  {%- capture xl_plate -%}{%- if xl_b.label -%}{{ xl_b.label }}{%- else -%}{{ xl_e.title }}{%- endif -%}{%- endcapture -%}
+  {%- unless forloop.first -%},{%- endunless %}
+  {"ref": {{ xl_ref | jsonify }}, "kind": {{ xl_kind | jsonify }}, "start": {{ xl_b.start | jsonify }}, "end": {{ xl_b.end | jsonify }}, "softStart": {{ xl_b.soft_start | default: 0 }}, "softEnd": {{ xl_b.soft_end | default: 0 }}, "plate": {{ xl_plate | strip_html | strip | replace: "&amp;", "&" | jsonify }}, "field": {{ xl_e.scene.field | default: "personal" | jsonify }}, "form": {{ xl_e.scene.form | default: "" | jsonify }}, "lead": {% if xl_e.scene.lead %}true{% else %}false{% endif %}, "when": {% if xl_kind == "roles" %}{{ xl_e.year | append: " · " | append: xl_e.range | jsonify }}{% else %}{% assign xl_built = "" %}{% for xl_f in xl_e.window.facts %}{% if xl_f.key == "Built" %}{% assign xl_built = xl_f.value %}{% endif %}{% endfor %}{{ xl_e.date | default: xl_built | jsonify }}{% endif %}, "current": {% if xl_e.status == "Current" %}true{% else %}false{% endif %}, "name": {{ xl_e.title | strip_html | replace: "&amp;", "&" | jsonify }}, "stack": {{ xl_e.scene.stack | default: "" | jsonify }}, "icon": {% if xl_e.icon %}{{ xl_e.icon.src | jsonify }}{% else %}{{ xl_e.scene.icon | default: "" | jsonify }}{% endif %}{% if xl_e.scene.phases %}, "phases": {{ xl_e.scene.phases | jsonify }}{% endif %}}
+{%- endfor %}
+  ]</script>
+  <div class="xl-entries">
+{%- for xl_key in xl_keys -%}
+  {%- assign xl_kp = xl_key | split: "|" -%}
+  {%- assign xl_src = xl_kp[1] -%}
+  {%- assign xl_i = xl_kp[2] | plus: 0 -%}
+  {%- assign xl_kind = xl_src -%}
+  {%- if xl_src == "featured" -%}{%- assign xl_e = site.data.projects.featured -%}{%- assign xl_kind = "project" -%}
+  {%- elsif xl_src == "grid" -%}{%- assign xl_e = site.data.projects.grid[xl_i] -%}{%- assign xl_kind = "project" -%}
+  {%- elsif xl_src == "ai" -%}{%- assign xl_e = site.data.projects.ai.parts[xl_i] -%}{%- assign xl_kind = "project" -%}
+  {%- else -%}{%- assign xl_e = site.data.experience[xl_src][xl_i] -%}{%- endif -%}
+  {%- assign xl_b = xl_e.band -%}
+  {%- assign xl_ref = xl_e.id | default: xl_b.id -%}{%- unless xl_ref -%}{%- assign xl_ref = xl_e.title | slugify -%}{%- endunless -%}
+  {%- capture xl_lane -%}{%- if xl_kind == "roles" -%}Work{%- elsif xl_kind == "leadership" -%}Clubs · Leadership{%- elsif xl_kind == "education" -%}Education{%- else -%}Projects{%- endif -%}{%- endcapture -%}
+  {%- assign xl_href = "" -%}
+  {%- assign xl_link = "Details" -%}
+  {%- if xl_e.url -%}{%- assign xl_href = xl_e.url -%}{%- elsif xl_kind == "project" -%}{%- assign xl_link = "Projects" -%}{%- if xl_e.group == "side" -%}{%- assign xl_href = "/projects.html#side-projects" -%}{%- elsif xl_src == "ai" -%}{%- assign xl_href = "/projects.html#ai-automation" -%}{%- else -%}{%- assign xl_href = "/projects.html#apps" -%}{%- endif -%}{%- endif -%}
+  {%- capture xl_name -%}{{ xl_e.title }}{%- endcapture -%}
+  {%- capture xl_sub -%}{%- if xl_kind == "leadership" -%}{{ xl_e.org }}{%- elsif xl_kind == "education" -%}{{ xl_e.degree }}{%- elsif xl_kind == "project" -%}{{ xl_e.stack }}{%- endif -%}{%- endcapture -%}
+    <article class="xl-entry" data-ref="{{ xl_ref }}" aria-labelledby="xl-t-{{ xl_ref }}">
+      <p class="xl-meta mono-label"><span class="xl-field"></span><span>{{ xl_lane }}</span>{% if xl_e.loc %}<span>{{ xl_e.loc }}</span>{% endif %}</p>
+      <h3 class="xl-title" id="xl-t-{{ xl_ref }}">{{ xl_name }}</h3>
+      {%- if xl_kind == "roles" %}
+      <p class="xl-org">{% if xl_e.logo %}<img src="{{ xl_e.logo }}" alt="" width="30" height="30" loading="lazy" decoding="async" />{% else %}<span class="xp-row-mark" aria-hidden="true">{{ xl_e.mark }}</span>{% endif %}<span>{{ xl_e.org }}</span></p>
+      {%- elsif xl_sub != "" %}
+      <p class="xl-sub">{{ xl_sub }}</p>
+      {%- endif %}
+      {%- assign xl_status = xl_e.status -%}{%- if xl_status == "Current" -%}{%- assign xl_status = nil -%}{%- endif -%}
+      {%- if xl_status or xl_e.scene.lead %}
+      <p class="xl-status">{% if xl_status %}<span class="xp-status xp-status--{{ xl_status | slugify }}">{{ xl_status }}</span>{% endif %}{% if xl_e.scene.lead %}<span class="xl-lead mono-label"><i aria-hidden="true"></i>Lead</span>{% endif %}</p>
+      {%- endif %}
+      <div class="xl-span" aria-hidden="true"></div>
+      {%- if xl_e.print %}
+      <p class="xl-print"><b>{{ xl_e.print.value }}</b><span class="mono-label">{{ xl_e.print.key }}</span></p>
+      {%- endif %}
+      {%- if xl_e.stats %}
+      <div class="stat-row xl-stats">
+        {%- for s in xl_e.stats %}
+        <div class="stat"><span class="stat-value">{{ s.value }}</span><span class="stat-key">{{ s.key }}</span></div>
+        {%- endfor %}
+      </div>
+      {%- endif %}
+      {%- capture xl_desc -%}{%- if xl_kind == "roles" -%}{{ xl_e.desc }}{%- elsif xl_kind == "education" -%}{{ xl_e.blurb }}{%- else -%}{{ xl_e.text }}{%- endif -%}{%- endcapture -%}
+      {%- if xl_desc != "" %}
+      <p class="xl-desc">{{ xl_desc }}</p>
+      {%- endif %}
+      {%- if xl_href != "" %}
+      <a class="xl-link mono-label" href="{{ xl_href }}">{{ xl_link }} <span aria-hidden="true">↗</span></a>
+      {%- endif %}
+    </article>
+{%- endfor %}
+  </div>
+</template>

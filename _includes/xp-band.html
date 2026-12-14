@@ -34,7 +34,7 @@
 {%- for xb_x in site.data.experience.roles -%}{%- if xb_x.band -%}{%- capture xb_key -%}{{ xb_x.band.start }}|roles|{{ forloop.index0 }}{%- endcapture -%}{%- assign xb_keys = xb_keys | push: xb_key -%}{%- endif -%}{%- endfor -%}
 {%- for xb_x in site.data.experience.leadership -%}{%- if xb_x.band -%}{%- capture xb_key -%}{{ xb_x.band.start }}|leadership|{{ forloop.index0 }}{%- endcapture -%}{%- assign xb_keys = xb_keys | push: xb_key -%}{%- endif -%}{%- endfor -%}
 {%- for xb_x in site.data.experience.education -%}{%- if xb_x.band -%}{%- capture xb_key -%}{{ xb_x.band.start }}|education|{{ forloop.index0 }}{%- endcapture -%}{%- assign xb_keys = xb_keys | push: xb_key -%}{%- endif -%}{%- endfor -%}
-{%- for xb_x in site.data.projects.grid -%}{%- if xb_x.band -%}{%- capture xb_key -%}{{ xb_x.band.start }}|grid|{{ forloop.index0 }}{%- endcapture -%}{%- assign xb_keys = xb_keys | push: xb_key -%}{%- endif -%}{%- endfor -%}
+{%- for xb_x in site.data.projects.grid -%}{%- if xb_x.band and xb_x.band.scene_only != true -%}{%- capture xb_key -%}{{ xb_x.band.start }}|grid|{{ forloop.index0 }}{%- endcapture -%}{%- assign xb_keys = xb_keys | push: xb_key -%}{%- endif -%}{%- endfor -%}
 {%- if site.data.projects.featured.band -%}{%- capture xb_key -%}{{ site.data.projects.featured.band.start }}|featured|0{%- endcapture -%}{%- assign xb_keys = xb_keys | push: xb_key -%}{%- endif -%}
 {%- assign xb_keys = xb_keys | sort -%}
 

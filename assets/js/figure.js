@@ -80,7 +80,7 @@
                                           fit, x / y are fractions of the canvas from its middle
        setInteractive(bool), isInteractive()
        setPoints(n | "auto"), getPoints()
-       start(), stop(), isRunning(), isReduced(), measure(), destroy()
+       start(), stop(), isRunning(), isReduced(), measure(), retheme(), destroy()
        canvas
 
    events on the canvas (they bubble):
@@ -2785,6 +2785,8 @@
       isRunning: running,
       isReduced: function () { return reduced; },
       measure: measure,
+      // Re-read the colors, after the canvas's own color tokens changed (e.g. --gold set on it).
+      retheme: function () { readTheme(); },
       // true once, after a pointer press that turned into a drag (so a click is not a click)
       tookDrag: function () { var m = ptr.moved; ptr.moved = false; return m; },
       destroy: function () {

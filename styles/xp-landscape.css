@@ -1,0 +1,389 @@
+/* ============================================================
+   EXPERIENCE: THE LANDSCAPE (desktop)
+   DESIGN.md, "Experience: the landscape". Script: assets/js/xp-landscape.js.
+   Markup: <template id="xl-template"> in _includes/xp-landscape.html,
+   cloned into .xl-slot.
+
+   html.xl-pre   set by the inline script before first paint when the
+                 window qualifies: the slot holds a screen of room and the
+                 parts the stage replaces are hidden, so nothing jumps.
+   html.xl-on    the stage is live.
+   Everything else (phones, narrow or short windows, reduced motion,
+   forced colors, no JavaScript, print, "List view") is the page without
+   this sheet doing anything: the band and the list.
+
+   The stage is full bleed: a sticky pin under the nav over a tall scroll
+   track (its height is set by the script). Type floats over the scene on
+   soft fades, with no panels: the month top left, the key top right, the
+   card on the right, the year line along the bottom.
+   ============================================================ */
+
+@media screen {
+  html.xl-pre .xl-slot {
+    min-height: calc(100vh - 58px);
+  }
+
+  html.xl-pre .xp-band,
+  html.xl-pre .skip-link[href="#roles"],
+  html.xl-pre #roles,
+  html.xl-pre .xp-section--leadership,
+  html.xl-pre #education,
+  html.xl-on .xp-band,
+  html.xl-on .skip-link[href="#roles"],
+  html.xl-on #roles,
+  html.xl-on .xp-section--leadership,
+  html.xl-on #education {
+    display: none !important;
+  }
+}
+
+html:not(.xl-on) .xl {
+  display: none;
+}
+
+@media print {
+  .xl-slot,
+  .xl {
+    display: none !important;
+  }
+}
+
+/* The list toggle in the page head: shown only where the stage can run. */
+.xl-toggle {
+  background: transparent;
+  cursor: pointer;
+}
+
+.xl-toggle[hidden] {
+  display: none;
+}
+
+.xl-toggle[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink-0);
+}
+
+.xl-toggle[aria-pressed="true"]:hover {
+  background: var(--button-primary-hover);
+  border-color: var(--button-primary-hover);
+  color: var(--ink-0);
+}
+
+/* ------------------------------------------------------------
+   STAGE
+   ------------------------------------------------------------ */
+.xl {
+  --xl-edge: clamp(24px, 4vw, 64px);
+  position: relative;
+  margin-bottom: var(--space-6, 3rem);
+}
+
+.xl-pin {
+  position: sticky;
+  top: var(--xl-top, 58px);
+  height: var(--xl-h, 800px);
+  overflow: hidden;
+  outline: none;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.xl-pin:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.xl-pin.is-dragging { cursor: grabbing; }
+.xl-pin.is-hover { cursor: pointer; }
+
+.xl-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* The card's model: the site's figure (assets/js/figure.js) on a canvas a little larger than
+   its slot, so a turning model is never clipped. */
+.xl-hero-canvas {
+  position: absolute;
+  left: -28px;
+  top: -28px;
+  width: calc(100% + 56px);
+  height: calc(100% + 56px);
+  display: block;
+  cursor: grab;
+  touch-action: none;
+}
+
+.xl-hero-canvas.is-dragging { cursor: grabbing; }
+
+/* Soft fades so floating type stays legible. */
+.xl-fade { position: absolute; pointer-events: none; }
+
+.xl-fade--left {
+  left: 0;
+  top: 0;
+  width: 46%;
+  height: 42%;
+  background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--ink-0) 82%, transparent) 0%, color-mix(in srgb, var(--ink-0) 50%, transparent) 45%, transparent 72%);
+}
+
+.xl-fade--right {
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 44%;
+  background: linear-gradient(to right, transparent 0%, color-mix(in srgb, var(--ink-0) 85%, transparent) 22%, var(--ink-0) 34%);
+}
+
+.xl-fade--bottom {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ink-0) 90%, transparent) 70%);
+}
+
+/* ---------- top left: the month ---------- */
+.xl-hud {
+  position: absolute;
+  left: var(--xl-edge);
+  top: 26px;
+  pointer-events: none;
+}
+
+/* Skip controls: hidden until focused. */
+.xl-skips { position: absolute; left: var(--xl-edge); top: 6px; z-index: 8; display: flex; gap: 12px; }
+.xl-skip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.xl-skip:focus-visible { position: static; width: auto; height: auto; clip: auto; padding: 6px 10px; background: var(--paper); color: var(--ink-0); border: 0; text-decoration: none; cursor: pointer; }
+
+.xl-hud > .mono-label { margin: 0; }
+.xl-index { color: var(--accent); }
+
+.xl-month {
+  margin: 6px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  font-size: clamp(3.6rem, 6.6vw, 6.2rem);
+  line-height: 0.92;
+  color: var(--paper);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.xl-events {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  max-width: 520px;
+}
+
+.xl-events li { white-space: nowrap; }
+.xl-events b { font-weight: 500; color: var(--paper); }
+
+/* ---------- top right: the key ---------- */
+.xl-key {
+  position: absolute;
+  right: var(--xl-edge);
+  top: 30px;
+  margin: 0;
+  display: flex;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.xl-key span { display: inline-flex; align-items: center; gap: 7px; }
+.xl-key i { display: inline-block; width: 14px; height: 8px; background: var(--k); }
+
+/* ---------- right: the entry in focus ---------- */
+.xl-card {
+  position: absolute;
+  right: var(--xl-edge);
+  top: 70px;
+  width: min(390px, 30vw);
+  color: var(--paper);
+}
+
+.xl-card-body { transition: opacity 150ms var(--ease); }
+.xl-card-body.is-swapping { opacity: 0; }
+
+.xl-model {
+  position: relative;
+  height: clamp(140px, 22vh, 220px);
+  margin: 0 0 6px;
+}
+.xl-model.is-empty { height: 0; margin: 0; }
+.xl-model.is-empty .xl-model-hint { display: none; }
+.xl-model-hint { position: absolute; right: 0; bottom: 0; margin: 0; opacity: 0; transition: opacity var(--dur-fast) var(--ease); }
+.xl-model:hover .xl-model-hint { opacity: 0.8; }
+
+.xl-entry .xl-meta { margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 4px 0; }
+.xl-entry .xl-meta > span + span::before { content: "·"; margin: 0 10px; color: var(--paper-faint); }
+.xl-field { color: var(--paper); display: inline-flex; align-items: center; gap: 7px; }
+.xl-field i { width: 10px; height: 10px; background: var(--k); display: inline-block; }
+.xl-field i.two { box-shadow: inset 0 -3px 0 var(--k2); }
+
+.xl-entry h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 1.7rem;
+  line-height: 1.06;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.xl-org { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; font-size: 1rem; color: var(--paper); font-weight: 500; }
+.xl-org img { width: 30px; height: 30px; object-fit: contain; background: var(--logo-tile); padding: 3px; border: 1px solid var(--hairline); }
+.xl-org .xp-row-mark { flex: none; inline-size: 2.1rem; block-size: 1.9rem; font-size: 0.66rem; }
+.xl-sub { margin: 10px 0 0; color: var(--paper-dim); font-size: 0.98rem; line-height: 1.4; }
+.xl-rank { display: inline-block; width: 3px; height: 0.8em; margin-right: 10px; background: var(--k, var(--paper)); vertical-align: baseline; }
+.xl-status { margin: 14px 0 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.xl-lead { display: inline-flex; align-items: center; gap: 8px; color: var(--paper); }
+.xl-lead i { width: 7px; height: 7px; background: var(--paper); transform: rotate(45deg); display: inline-block; }
+
+.xl-span { margin: 18px 0 0; }
+.xl-span-line { position: relative; height: 14px; }
+.xl-span-line::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 1px; background: var(--hairline-strong); }
+.xl-span-bar { position: absolute; top: 3px; height: 9px; background: var(--k); }
+.xl-span-bar.two { box-shadow: inset 0 -3px 0 var(--k2); }
+.xl-span-bar.open::after { content: ""; position: absolute; right: -12px; top: 0; width: 8px; height: 9px; border-right: 2px solid var(--k); border-left: 2px solid var(--k); opacity: 0.5; }
+.xl-span-bar.proj { background: transparent; border: 1px dashed var(--k); }
+.xl-span-rank { position: absolute; top: -1px; width: 3px; height: 16px; margin-left: -1px; background: var(--paper); }
+.xl-span-ends { display: flex; justify-content: space-between; gap: 12px; margin: 6px 0 0; }
+
+.xl-print { margin: 18px 0 0; display: flex; align-items: baseline; gap: 10px; }
+.xl-print b { font-family: var(--font-display); font-weight: 700; font-size: 2.3rem; letter-spacing: -0.03em; line-height: 1; color: var(--k-ink, var(--paper)); }
+.xl-entry .stat-row { margin-top: 16px; }
+.xl-entry .stat { padding: 10px 12px 10px 0; }
+.xl-desc { margin: 16px 0 0; color: var(--paper-dim); font-size: 0.95rem; line-height: 1.6; }
+.xl-link { display: inline-block; margin-top: 16px; color: var(--paper); text-decoration: none; border-bottom: 1px solid var(--hairline-strong); padding-bottom: 2px; }
+.xl-link:hover, .xl-link:focus-visible { color: var(--accent); border-color: var(--accent); }
+
+/* When the card would run into the year line: the stats go and the text tightens; the link stays. */
+.xl-card.is-tight .xl-stats { display: none; }
+.xl-card.is-tight .xl-desc { font-size: 0.88rem; line-height: 1.5; margin-top: 12px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.xl-card.is-tight .xl-print,
+.xl-card.is-tight .xl-span { margin-top: 12px; }
+
+/* ---------- bottom: hint, reset, the year line ---------- */
+.xl-hint {
+  margin: 12px 0 0;
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+}
+
+.xl-hint > span { transition: opacity var(--dur-med) var(--ease); }
+.xl-reset { pointer-events: auto; }
+
+.xl-hint.is-quiet > span { display: none; }
+
+.xl-reset {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: var(--paper-dim);
+  letter-spacing: inherit;
+  text-transform: inherit;
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.xl-reset:hover, .xl-reset:focus-visible { color: var(--accent); border-color: var(--accent); }
+.xl-reset[hidden] { display: none; }
+
+.xl-years {
+  position: absolute;
+  left: var(--xl-edge);
+  right: var(--xl-edge);
+  bottom: 18px;
+  height: 40px;
+  margin: 0;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.xl-axis { position: absolute; left: 0; right: 0; top: 12px; height: 1px; background: var(--hairline-strong); }
+.xl-axis-proj { position: absolute; top: 12px; height: 0; border-top: 1px dashed var(--hairline-strong); }
+.xl-tick { position: absolute; top: 6px; width: 1px; height: 6px; background: var(--paper-faint); }
+.xl-tick.is-on { background: var(--paper); height: 12px; top: 0; }
+.xl-yr { position: absolute; top: 19px; }
+.xl-yr::before { content: ""; position: absolute; left: 0; top: -9px; width: 1px; height: 7px; background: var(--hairline-strong); }
+.xl-selbar { position: absolute; top: 9px; height: 7px; background: var(--k, var(--paper)); }
+.xl-selbar.two { box-shadow: inset 0 -3px 0 var(--k2); }
+.xl-mark { position: absolute; top: -4px; width: 0; height: 20px; will-change: transform; }
+.xl-mark::before { content: ""; position: absolute; left: -1px; top: 0; width: 2px; height: 20px; background: var(--red); }
+.xl-mark::after { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; background: var(--red); }
+
+/* The card content lives in the template; only the one in focus is copied into the card. */
+.xl-entries { display: none; }
+
+/* ---------- a stack's card: one row per app, the open one expanded ---------- */
+.xl-apps {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline-strong);
+  max-height: min(46vh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.xl-app { border-bottom: 1px solid var(--hairline); }
+
+.xl-app-head {
+  display: grid;
+  grid-template-columns: 34px 1fr auto 10px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 0;
+  background: none;
+  border: 0;
+  color: var(--paper);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.xl-app-icon { width: 34px; height: 34px; display: block; object-fit: contain; }
+.xl-app-icon--mark { display: grid; place-items: center; background: var(--k); color: var(--ink-0); font-family: var(--font-mono); font-size: 0.7rem; }
+.xl-app-name { font-family: var(--font-display); font-weight: 600; font-size: 1.02rem; letter-spacing: -0.01em; }
+.xl-app-when { color: var(--paper-dim); white-space: nowrap; }
+.xl-app-chev { width: 7px; height: 7px; border-right: 1.5px solid var(--paper-dim); border-bottom: 1.5px solid var(--paper-dim); transform: rotate(45deg) translateY(-2px); transition: transform var(--dur-fast) var(--ease); }
+.xl-app.is-open .xl-app-chev { transform: rotate(225deg) translate(-1px, -1px); }
+.xl-app.is-open .xl-app-name { color: var(--paper); }
+.xl-app:not(.is-open) .xl-app-head:hover .xl-app-name { text-decoration: underline; text-underline-offset: 3px; }
+.xl-app-head:focus-visible { outline: 2px solid var(--paper); outline-offset: 2px; }
+
+.xl-app-body { padding: 0 0 14px 46px; }
+.xl-app-body .xl-status { margin-top: 0; }
+.xl-app-body .xl-desc { margin-top: 8px; font-size: 0.9rem; line-height: 1.55; }
+.xl-app-body .xl-sub { margin: 0 0 6px; }
+.xl-card.is-tight .xl-app-body .xl-desc { -webkit-line-clamp: 6; }
+
+/* A stack's card: the model small, beside the header, so the list starts higher. */
+.xl-card.is-stack .xl-model {
+  position: absolute;
+  right: 0;
+  top: -6px;
+  width: 112px;
+  height: 84px;
+  margin: 0;
+  z-index: 1;
+}
+.xl-card.is-stack .xl-model-hint { display: none; }
+.xl-card.is-stack .xl-stack > .xl-meta,
+.xl-card.is-stack .xl-stack > .xl-title { padding-right: 124px; }
+.xl-card.is-stack .xl-stack > .xl-meta { margin-top: 4px; }

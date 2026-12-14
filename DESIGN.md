@@ -96,10 +96,11 @@ page: large, beside the content, arriving and leaving with the scroll, absent ev
 **Never**: a figure on Experience, on Projects, detail views or articles, as a floating panel,
 chip or popover, or following the reader on every page.
 
-Experience has no figure. On a desktop window it has its own 3D timeline (`assets/js/xp-3d.js`,
-see "Experience: the 3D timeline" below); everywhere else the timeline band, a 2D chart with
-its own script (`assets/js/band.js`). Neither uses `figure.js`, `scenes:`, `data-figure` or
-`data-form`.
+Experience has no figure. On a desktop window it has its own 3D landscape
+(`assets/js/xp-landscape.js`, see "Experience: the landscape" below), which loads `figure.js`
+only to build its small dot models with `Figure.build` (no `scenes:`, `data-figure` or
+`data-form`); everywhere else the timeline band, a 2D chart with its own script
+(`assets/js/band.js`).
 
 **Rules for every scene**
 
@@ -190,63 +191,101 @@ root, or passed as `stops`) drive it by scroll. The include takes another list o
 `clocks: false` and a fixed `view: { lat, lon }`; a place can hide or move its label. Details
 at the top of `assets/js/globe.js`.
 
-## Experience: the 3D timeline (`assets/js/xp-3d.js`, `styles/xp-3d.css`)
+## Experience: the landscape (`assets/js/xp-landscape.js`, `styles/xp-landscape.css`)
 
-The desktop view of the track record: the roles section becomes a road through time that the
-page's scroll drives, newest first. It replaces the band and the list only where there is room
-for it; the band and the list (next section) are the compact view and the page's content for
-everyone else.
+The desktop view of the track record: one full-bleed 3D landscape of every dated entry that the
+page's scroll moves through, Present first, back to the oldest entry. It replaces the band and
+the list only where there is room for it; the band and the list (next section) are the compact
+view and the page's content for everyone else.
 
 - **When.** Window 1100 x 680 and up, a fine pointer, motion allowed (no
-  `prefers-reduced-motion`, no `html[data-reduce-motion]`), no forced colors, every card fits
-  the stage, and the reader has not chosen "List view" this session. Phones, tablets, narrower
-  or shorter windows, reduced motion, no JavaScript and print get exactly the band and the
-  list. The script keeps checking as the window or the settings change, and puts the reader on
-  the same entry when the view switches.
-- **Markup.** `<template id="x3-template">` at the end of `experience.html` holds the stage and
-  one `<article>` card per entry with `band` (roles, leadership, education and the dated
-  projects), newest start first, each with an `h3`. Dates, lanes and slots come from the band's
-  machine fields through `xp-band-calc.html`; every string is the page's own. The script clones
-  it into `.x3-slot` and sets `html.x3-on`, which hides the band, the roles, Leadership and
-  Education (they stay in the page) and renumbers Skills to 02 (`data-x3-index`). An inline
-  script sets `html.x3-pre` before first paint so the slot holds its room and nothing jumps;
-  it gives the page back by itself if `xp-3d.js` never runs.
-- **The road.** One canvas (pixel ratio capped at 2): a road receding to a vanishing point
-  high in the stage, drawn in the band's dot style. Three lanes, left to right: Finance (red,
-  round dots), Tech (ink, square dots, two tracks), Leadership · Education (grey, four thin
-  tracks). Every entry is a run of dots on its lane from its start to its end, soft months at a
-  third of the ink, a finance role's Tech echo as hollow squares, a run to the present with
-  three ticks at "now". Depth is time, but stops are evenly spaced: each card stands one
-  `GAP` behind the last, and months are spread between the cards' start months. A line crosses
-  the road at every January, with the year beyond it in the display face on the left edge
-  (2026 nearest at the start); month ticks run along both edges, and a faint field of dots on
-  the ground on both sides gives the space its depth. Everything fades with distance.
-- **Cards.** Real HTML, placed with `translate3d` + `scale` from the same projection, hinged on
-  the edge nearest the road, on alternating sides (even stops left), tops at one height, with a
-  stake down to the road and a tie across to the card's lane at its date. Farther cards are
-  smaller, turned slightly toward the camera (`rotateY`, at most 9 degrees) and veiled in the
-  page colour; they stay opaque so they hide what is behind them. The card in focus shows
-  everything (date, location, title, status chip, org with its logo, the print figure,
-  description or stats, tags, the link to its detail view); the others show date, title and
-  org. At rest the focused card is at scale 1 on whole pixels with no tilt, so its text is
-  never resampled. Hover lifts a far card a little; a click takes the camera to it.
-- **Camera and paging.** The page scrolls a tall track under a sticky stage; the camera stands
-  where the scroll is, one stop per `PITCH` of the stage height. Paging copies the Home tour:
-  a nudge gives a little and eases back, a notch, swipe, arrow, Page Up/Down or Space moves one
-  stop, a flick two or three, glides take about 550ms, and the first and last stops catch a
-  gesture coming in and let the next one out. Tab and Shift+Tab go card to card and move the
-  camera; past either end they leave as usual. A `#hash` of an entry opens on its stop.
-- **Around it.** HUD: "01 / Timeline", the year in view, "02 / 18", and the lane key with the
-  focused lane lit. Along the bottom the band in small (three lanes, a tick per year, the
-  marker is the camera; a click jumps to the nearest entry). An `aria-live` line names the
-  entry in focus once the camera rests. Pointer parallax moves the distance up to 24px and
-  never the focus depth. "List view" in the page head (`aria-pressed`, sessionStorage
-  `xp-view`) switches to the band and the list and back.
-- **Cost.** One rAF loop that runs only while something changes; cards get transform and
-  opacity only; nothing is drawn while the stage is off screen. Colours and fonts come from the
-  tokens and are read again when the theme or mode changes, so every lab theme applies.
-- **Words.** Its only new string is "List view". "Timeline" and the lane names are the band's;
-  everything on the cards is existing data.
+  `prefers-reduced-motion`, no `html[data-reduce-motion]`), no forced colors, and the reader has
+  not chosen "List view" this session (`aria-pressed`, sessionStorage `xp-view`). Phones,
+  tablets, narrower or shorter windows, reduced motion, no JavaScript and print get exactly the
+  band and the list. The script keeps checking as the window or the settings change, and puts
+  the reader on the same entry when the view switches.
+- **Markup.** `<template id="xl-template">` (`_includes/xp-landscape.html`, at the end of
+  `experience.html`) holds the stage, a JSON block of each entry's numbers (dates from `band`,
+  looks from `scene`) and one `<article class="xl-entry">` card per entry with `band` (roles,
+  leadership, education, the dated projects), rendered from the page's own data. The script
+  clones the stage into `.xl-slot` and sets `html.xl-on`, which hides the band, the roles,
+  Leadership and Education (they stay in the page) and renumbers Skills to 02
+  (`data-xl-index`). An inline script sets `html.xl-pre` before first paint so the slot holds
+  its room and nothing jumps; it gives the page back by itself if the script never runs.
+- **The scene.** One canvas (pixel ratio capped at 2), drawn in perspective: time runs
+  diagonally, the past to the upper left, Present to the lower right. Four lanes across: Work,
+  Clubs · Leadership, Projects, Education (a hairline). Every entry is one matte block on its
+  lane, its footprint its true duration, its height its kind; overlapping entries in a lane get
+  side-by-side tracks. Colour comes from `scene.field`: finance cobalt, tech mint, AI rose,
+  school and personal saffron (`--xl-*` in `tokens.css`, a light and a dark set); an entry
+  in two fields wears the first with an edge of the second along its top. Red is only the
+  readhead. Approximate months (`soft_start`, `soft_end`) taper: the block slopes down and fades.
+  Months still ahead of the readhead are glass (a tint and its edges), for the coming year and
+  a half only. A phase inside an entry (`scene.phases`, the Eagle Scout rank) has its own label
+  and model, and `rank: true` raises the block from that month.
+- **Text in the fabric.** Each name is printed on the top of its block (on the front face when
+  the camera is low), so it turns and hides with the block; the entry in focus also shows its
+  dates there. A block too short for its name has it painted on the ground of its own track,
+  just past its end or before its start. Dates are never more precise than the entry's own date
+  line on the page: months where it names months, years otherwise, and "Present" for an open
+  end. Present is painted on the ground and the lane names ride just ahead of the readhead. One
+  floating tag only, for the block under the pointer, which also gets a thin outline.
+- **Focus.** The entry in focus (the one clicked, else the main entry under the readhead: Work
+  first, a leadership position before its lane) is in full colour, grows taller from the ground and is outlined; its
+  span is lit on its lane with its start and end printed there, and marked on the year line.
+  Everything else steps back to a muted tone. Hovering changes nothing but the outline and the
+  tag.
+- **The card's model.** The home page's own renderer: `Figure.mount` on the card's canvas, at
+  3200 points, with drag and throw to turn, the pointer moving the dots and each form's own
+  moving points. A new entry morphs the model with one turn, as the home page's figure changes
+  form; so does a phase (the fleur-de-lis becomes the Eagle Scout medal). `scene.form` is a form
+  from `figure.js` or `assets/js/forms/` (`usc-horse` from the home page; `sparkle`, `fleur`,
+  `eagle` and `cern` in `xp-forms.js`; `brain` in `brain.js`; and one form per redesigned
+  entry in `xp-models.js`, each with its own slug `xp-<entry>` so editing one changes only its
+  card: `xp-ecole` (the Eiffel Tower rising from a pop-up book), `xp-aritho`, `xp-tfa`,
+  `xp-altheros`, `xp-boi-2023`, `xp-boi-2025`, `xp-tvp`, `xp-tis`, `xp-maia`, `xp-notchy`,
+  `xp-texty`, `xp-tracky`, `xp-call-agent`, `xp-lintera`, `xp-macy`). Motion in a form is a
+  loop: travelling highlights and groups of moving points (a press lowering, a needle sweeping,
+  a card unfolding). Its accent is `--gold` set on the canvas to the entry's
+  field colour (`retheme()` re-reads it).
+- **Stacks.** Entries that share `scene.stack` (the Mac apps) stand in one track as one block of
+  slices, newest at the bottom, adding up to a Work block's height; hovering names a slice and a
+  click opens that app. Its card lists them with their icons, one expanded at a time, in a list
+  that scrolls within the space above the year line; the model sits small beside the header.
+- **The card.** Top right, no panel, on a soft fade: the model, the field, lane and place, the
+  title (a phase's label for an entry with phases), the org with its logo (roles) or the
+  subtitle, the status (not "Current") and a "Lead" mark, the span on the year line's scale
+  with the entry's own date line under it, the print figure or stats, the description and a
+  link (Details for a detail view, Projects for a project without one). When it would run into
+  the year line the stats go and the description is clamped; the link always stays.
+- **Scroll.** The stage is pinned for the whole journey. The page scroll is a track: a long
+  rest at Present, then a slope of `PXM_MONTH` px a month, with a rest of `PXM_REST` px at
+  every month the page states as a start or an end (and at a rank), where time holds still.
+  The month shown follows the scroll with a light damping (about 70ms, no speed cap) so it
+  never trails it; stopping near a rest eases onto it. The readhead stands for the whole month
+  it is in. Past either end the page scrolls on.
+- **Input.** Click a block: travel to its last month (Present if it is ongoing), and its lane
+  comes toward the middle and stays there until the next click or "Reset view". Drag to look
+  around; Alt- or Ctrl-wheel (and pinch) to dolly; double-click or "Reset view" to return.
+  Shift-drag or the year line scrubs time; a click on the year line goes to the nearest stop.
+  With the stage focused: arrows by month, Page Up and Page Down by stop, Home and End, Enter
+  to step through the entries at the readhead. "Show as a list" and "Skip timeline" appear on
+  focus. A `#hash` of an entry opens on it, without the entrance.
+- **Calm.** Nothing moves unless the reader moves it: hover only outlines, the camera never
+  leans, cranes or pans by itself, the card's model holds its angle, the hint goes once the
+  reader has started. An `aria-live` line names the month and the entry in focus once the
+  readhead rests.
+- **Cost.** One rAF loop that runs only while something moves and the stage is on screen;
+  nothing runs while the stage is off. Colours and fonts come from the tokens and are read again
+  when the theme or mode changes.
+- **Words.** New strings: "List view", "Timeline", the lane and field names, "Lead", "Starts",
+  "Ends", "Since", "Expected", "Present", "Details", "Projects", "Drag to turn", "Reset view",
+  "Show as a list", "Skip timeline" and the hint. Everything on the cards and blocks is existing
+  data; a phase `label` is the only new data shown, so it must come from Rohan or existing copy.
+- **Data.** `scene` on each dated entry (fields at the top of `_data/experience.yml`); projects
+  and the AI & automation parts take `band` and `scene` too (`_data/projects.yml`), with
+  `band.scene_only: true` for those kept off the 2D band. Field colours are `--xl-*` in
+  `styles/tokens.css`: a fill and an ink per field, the ink darker in light mode for text.
 
 ## Experience timeline band (`_includes/xp-band.html`, `styles/band.css`, `assets/js/band.js`)
 
@@ -314,7 +353,7 @@ broken up. A bar that runs to the present has no end cap and three ticks in the 
 - **Page head.** From 1000px the lead sits beside the title (rules at the end of `band.css`),
   so the band and the first role both start on the first screen of a laptop.
 - **Loading.** Front matter on `experience.html` only: `styles` lists `band.css` and
-  `xp-3d.css`, `scripts` lists `band.js` and `xp-3d.js`. Tokens only; colours are re-read when the
+  `xp-landscape.css`, `scripts` lists `band.js`, `figure.js` and `xp-landscape.js`. Tokens only; colours are re-read when the
   theme or mode changes.
 - **Words.** The band adds no copy. Its only strings are existing data, the `label` values and
   "Finance", "Tech", "Leadership · Education", "Timeline", "Skip timeline", "Also Tech.".
@@ -352,7 +391,7 @@ One CSS file per page area, imported by `style.css`:
 `hero.css` `now.css` `links.css` (home) · `experience.css` · `projects.css` · `photography.css` ·
 `feed.css` (journal) · `detail-views.css` (dossier template shared by detail views + journal articles).
 Loaded by one page through front matter `styles` instead: the scene sheets, `band.css` (the
-Experience timeline band) and `xp-3d.css` (the Experience 3D timeline).
+Experience timeline band) and `xp-landscape.css` (the Experience landscape).
 
 The **homepage** uses a solid canvas and a slightly rotated portrait card. Its Journal section
 links to existing entries using the same dates and titles as the Journal index.

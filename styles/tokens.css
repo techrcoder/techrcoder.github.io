@@ -128,6 +128,22 @@
   --dur-med: 320ms;
   --dur-slow: 700ms;
   --dur-reveal: 400ms;         /* scroll reveal only */
+
+  /* ---- Experience landscape fields (Cobalt · Mint) ----
+     A fill and an ink per field; the ink is the fill, darkened in light mode for text. */
+  --xl-fin: #4dabf7;     --xl-fin-ink: #4dabf7;
+  --xl-tech: #63e6be;    --xl-tech-ink: #63e6be;
+  --xl-ai: #f783ac;      --xl-ai-ink: #f783ac;
+  --xl-school: #ffd43b;  --xl-school-ink: #ffd43b;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --xl-fin: #1971c2;     --xl-fin-ink: #1864ab;
+    --xl-tech: #0ca678;    --xl-tech-ink: #087f5b;
+    --xl-ai: #d6336c;      --xl-ai-ink: #c2255c;
+    --xl-school: #e8a200;  --xl-school-ink: #9a6700;
+  }
 }
 
 @media (prefers-color-scheme: light) {
