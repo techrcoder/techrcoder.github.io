@@ -393,7 +393,7 @@ One CSS file per page area, imported by `style.css`:
 Loaded by one page through front matter `styles` instead: the scene sheets, `band.css` (the
 Experience timeline band), `xp-landscape.css` (the Experience landscape) and the `os-*.css` sheets
 (RohanOS on Projects). `os-music.css` is the one RohanOS app that stays dark in both color schemes. The RohanOS dock rests at 36px icons, swells near the pointer, and tucks to a pill at the bottom edge
-while a window covers it.
+while any window is open; resting the pointer low on the desktop brings it back.
 
 The **homepage** uses a solid canvas and a slightly rotated portrait card. Its Journal section
 links to existing entries using the same dates and titles as the Journal index.

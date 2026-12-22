@@ -2179,10 +2179,13 @@
     });
   }
 
-  /* The dock rests small, swells under the pointer, and tucks away while a window covers its spot.
-     A pill stays at the bottom edge; the pointer, a tap or keyboard focus there brings it back. */
+  /* The dock rests small, swells under the pointer, and tucks away while any window is open. A pill
+     stays at the bottom edge. The dock comes back when the pointer stays a moment in the lower part of
+     the desktop, on a tap there, or on keyboard focus. On a bare desktop it stays out. */
 
   var DOCK_REACH = 96, DOCK_GROW = 0.55;       // how far the swell spreads (px) and how big it gets
+  var DOCK_NEAR = 96, DOCK_NEAR_COVERED = 22;  // how far up the pointer calls it (px); less when a window is in the way
+  var DOCK_WAIT = 220, DOCK_WAIT_COVERED = 320, DOCK_LEAVE = 600, DOCK_PEEK = 2600;   // ms
 
   function swellDock(x) {
     var items = S.dock.querySelectorAll(".os-dock-item"), reach = DOCK_REACH * screenZoom();
@@ -2204,16 +2207,27 @@
 
   function tuckDock() {
     if (!S.dock || !desktopSize()) return;
-    var tuck = !S.dockHeld && !S.dock.querySelector(":focus-visible") && dockCovered();
+    var busy = dockCovered() || (!S.dockPeek && S.wins.some(function (w) { return !w.minimized; }));
+    var tuck = busy && !S.dockHeld && !S.dock.querySelector(":focus-visible");
     S.dock.classList.toggle("is-tucked", tuck);
     S.dockPill.classList.toggle("is-shown", tuck);
   }
 
-  function holdDock(on) {
+  // The wait runs from when the pointer arrives (or leaves); passing through does not call the dock.
+  function holdDock(on, wait) {
+    if (S.dockTimer && S.dockWant === on) return;
     clearTimeout(S.dockTimer);
     S.dockTimer = 0;
-    if (S.dockHeld === on) return;
-    S.dockTimer = setTimeout(function () { S.dockTimer = 0; S.dockHeld = on; tuckDock(); }, on ? 90 : 450);
+    if (!!S.dockHeld === on) return;
+    S.dockWant = on;
+    S.dockTimer = setTimeout(function () { S.dockTimer = 0; S.dockHeld = on; tuckDock(); }, wait);
+  }
+
+  // Show the dock for a moment, so a visitor knows it is there.
+  function peekDock() {
+    clearTimeout(S.dockPeek);
+    S.dockPeek = setTimeout(function () { S.dockPeek = 0; tuckDock(); }, DOCK_PEEK);
+    tuckDock();
   }
 
   function wireDock() {
@@ -2228,17 +2242,18 @@
       var icon = !reduced() && e.target.closest(".os-dock-item") && e.target.closest(".os-dock-item").querySelector(".os-dock-icon");
       if (icon && icon.animate) icon.animate([{ transform: "none" }, { transform: "translateY(-32%)", easing: "ease-in" }, { transform: "none" }, { transform: "translateY(-10%)", easing: "ease-in" }, { transform: "none" }], { duration: 560, easing: "ease-out" });
     });
-    // At the bottom edge the pointer calls the dock back; it stays while the pointer is over it.
     function near(e) {
-      if (e.buttons && e.type === "pointermove") return;          // dragging a window
+      if (e.buttons && e.type === "pointermove") { if (!S.dockHeld) holdDock(false); return; }   // dragging a window
       var r = S.desktop.getBoundingClientRect(), z = screenZoom(), half = S.dock.offsetWidth / 2 + 24;
       var up = (r.bottom - e.clientY) / z, off = Math.abs(e.clientX - r.left - r.width / 2) / z;
-      var shown = !S.dock.classList.contains("is-tucked");
-      holdDock(off < half && up < (shown ? S.dock.offsetHeight + 24 : 12));
+      var covered = dockCovered(), shown = !S.dock.classList.contains("is-tucked");
+      var reach = shown ? S.dock.offsetHeight + 36 : covered ? DOCK_NEAR_COVERED : DOCK_NEAR;
+      var on = off < half + (shown ? 0 : 60) && up < reach;
+      holdDock(on, !on ? DOCK_LEAVE : covered ? DOCK_WAIT_COVERED : DOCK_WAIT);
     }
     S.desktop.addEventListener("pointermove", near);
     S.desktop.addEventListener("pointerdown", near);
-    S.desktop.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") holdDock(false); });
+    S.desktop.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") holdDock(false, DOCK_LEAVE); });
     S.dock.addEventListener("focusin", tuckDock);
     S.dock.addEventListener("focusout", function () { setTimeout(tuckDock, 0); });
     // Windows move, resize, open, close and minimize in many places; watching them covers all of it.
@@ -2254,6 +2269,7 @@
       var running = S.wins.some(function (w) { return w.app === name; });
       item.classList.toggle("is-running", running);
     });
+    tuckDock();
   }
 
   /* ───────────── global events ───────────── */
@@ -2304,6 +2320,7 @@
         if (icon) icon.focus({ preventScroll: true });
       }
       if (!S.noticeSeen) showNotice();
+      peekDock();
     } else {
       hideNotice();
       if (S.expandBtns[0]) S.expandBtns[0].focus({ preventScroll: true });
@@ -2324,20 +2341,21 @@
     }
   }
 
-  // A notification, top right like the Mac's, telling how to leave full view. It stays until the
-  // visitor dismisses it (then it does not come back this visit) and never takes focus.
+  // A glass notification that slides in from the right edge, like the Mac's, telling how to leave full
+  // view. It stays until dismissed (then it does not come back this visit) and never takes focus.
   function showNotice() {
     hideNotice();
     var n = h("div", "os-notice", null, { role: "group", "aria-label": "Notification" });
+    var head = h("div", "os-notice-head");
     var icon = h("span", "os-notice-icon", null, { "aria-hidden": "true" });
     icon.innerHTML = ICON_FINDER;
-    var text = h("div", "os-notice-text");
-    text.appendChild(h("p", "os-notice-title", "Full view"));
-    text.appendChild(h("p", "os-notice-body", "Esc closes the front window, then exits full view."));
-    var actions = h("div", "os-notice-actions");
-    var exit = h("button", "os-notice-btn", "Exit", { type: "button" });
+    head.appendChild(icon);
+    head.appendChild(h("span", "os-notice-app", "Full view"));
+    head.appendChild(h("span", "os-notice-when", "now", { "aria-hidden": "true" }));
+    n.appendChild(head);
+    n.appendChild(h("p", "os-notice-title", "Press Esc to leave"));
+    n.appendChild(h("p", "os-notice-body", "The front window closes first, then full view."));
     var ok = h("button", "os-notice-btn", "Dismiss", { type: "button" });
-    exit.addEventListener("click", function () { setExpanded(false); });
     ok.addEventListener("click", function () {
       S.noticeSeen = true;
       var t = S.active || (S.finder && S.finder.rec.alive ? S.finder.rec : null);
@@ -2346,10 +2364,9 @@
         var icon = S.desktop.querySelector(".os-desktop-icon");
         if (icon) icon.focus({ preventScroll: true });
       }
-      hideNotice();
+      hideNotice(true);
     });
-    actions.appendChild(exit); actions.appendChild(ok);
-    n.appendChild(icon); n.appendChild(text); n.appendChild(actions);
+    n.appendChild(ok);
     S.screen.appendChild(n);
     S.notice = n;
     clearTimeout(S.srTimer);
@@ -2358,11 +2375,17 @@
     }, 100);
   }
 
-  function hideNotice() {
+  function hideNotice(slide) {
     clearTimeout(S.srTimer);
     if (S.sr) S.sr.textContent = "";
-    if (S.notice && S.notice.parentNode) S.notice.parentNode.removeChild(S.notice);
+    var n = S.notice;
     S.notice = null;
+    if (!n) return;
+    function gone() { if (n.parentNode) n.parentNode.removeChild(n); }
+    if (!slide || reduced()) { gone(); return; }
+    n.inert = true;
+    n.classList.add("is-leaving");           // slides back out to the right
+    setTimeout(gone, 320);
   }
 
   // Focus arriving in a window (Tab, or focus returned after a close) makes it the active one.
@@ -2409,6 +2432,7 @@
       b.addEventListener("click", function () { setExpanded(false); });
     });
     S.live = true;
+    peekDock();
     var route = parseHash(location.hash) || { kind: "folder", id: S.root.id };   // an unknown hash shows the root
     S.navN = navIndex(history.state);
     if (!history.state || typeof history.state.osn !== "number") history.replaceState({ osn: S.navN }, "", currentUrl());
