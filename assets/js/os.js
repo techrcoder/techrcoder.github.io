@@ -670,8 +670,8 @@
   // For code that must place something even if the desktop is hidden right now.
   function sizeOrDefault() { return desktopSize() || { w: 1000, h: 600 }; }
 
-  // Bottom edge a zoomed window may reach: just above the dock.
-  function zoomBottom() {
+  // Lowest edge for a window the OS sizes itself: just above the dock. Zoomed windows go past it.
+  function dockLine() {
     var size = sizeOrDefault();
     var top = S.dock ? S.dock.offsetTop : 0;
     return top > size.h / 2 ? top - 8 : size.h;
@@ -732,12 +732,13 @@
     el.style.width = dim.w + "px";
     el.style.height = dim.h + "px";
     S.desktop.appendChild(el);
+    if (S.dockObs) S.dockObs.observe(el, { attributes: true, attributeFilter: ["style"] });
     var pos = startPosition(spec, size, true, dim);
     place(rec, pos.x, pos.y);
     rec.cascadeDx = el.offsetLeft - Math.round((size.w - el.offsetWidth) / 2);
     rec.startY = el.offsetTop;
     // Keep a new window's bottom edge above the dock.
-    var room = zoomBottom() - el.offsetTop - 8;
+    var room = dockLine() - el.offsetTop - 8;
     if (el.offsetHeight > room) el.style.height = room + "px";
 
     bar.addEventListener("pointerdown", function (e) { startDrag(rec, bar, e); });
@@ -817,7 +818,7 @@
     if (S.quiet) return;
     var body = rec.body, target = body.querySelector(".is-selected");
     if (target && !target.matches("button")) target = target.querySelector(".os-row-toggle");
-    if (!target) target = body.querySelector("[aria-current='page']");
+    if (!target) target = Array.prototype.filter.call(body.querySelectorAll("[aria-current='page']"), function (n) { return n.offsetParent; })[0];
     if (!target && rec.app !== "project") {
       var list = body.querySelectorAll("button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
       for (var i = 0; i < list.length; i++) if (list[i].offsetParent && !list[i].disabled) { target = list[i]; break; }
@@ -907,7 +908,7 @@
     var el = rec.el;
     el.style.left = "0px"; el.style.top = "0px";
     el.style.width = sizeOrDefault().w + "px";
-    el.style.height = zoomBottom() + "px";
+    el.style.height = sizeOrDefault().h + "px";   // the dock tucks away under it
   }
 
   /* drag and resize: Pointer Events with capture, so the pointer can leave the handle */
@@ -991,6 +992,7 @@
       fitWindow(rec);
       if (rec.app === "project") refitProject(rec);
     });
+    tuckDock();
   }
 
   // The context an app or a demo gets (the phone view builds the same shape with host "phone").
@@ -1244,7 +1246,7 @@
     var root = rec.body.firstChild, bar = rec.el.firstChild;
     if (!root || !bar) return;
     var size = sizeOrDefault(), full = projectSize(size).h;
-    var room = zoomBottom() - rec.el.offsetTop - 8;
+    var room = dockLine() - rec.el.offsetTop - 8;
     var need = Math.ceil(bar.offsetHeight + root.offsetHeight + 2);
     var hgt = Math.max(Math.min(MIN_H, size.h), Math.min(need, full, room));
     if (Math.abs(rec.el.offsetHeight - hgt) > 1) rec.el.style.height = hgt + "px";
@@ -1260,7 +1262,7 @@
     var x = rec.userMoved ? rec.el.offsetLeft : Math.round((size.w - dim.w) / 2) + (rec.cascadeDx || 0);
     rec.el.style.left = clamp(x, 0, Math.max(0, size.w - dim.w)) + "px";
     if (!rec.userMoved && rec.startY != null) rec.el.style.top = clamp(rec.startY, 0, Math.max(0, size.h - MIN_H)) + "px";
-    rec.el.style.height = Math.min(dim.h, Math.max(MIN_H, zoomBottom() - rec.el.offsetTop - 8)) + "px";
+    rec.el.style.height = Math.min(dim.h, Math.max(MIN_H, dockLine() - rec.el.offsetTop - 8)) + "px";
     fitProjectHeight(rec);
   }
 
@@ -2177,6 +2179,73 @@
     });
   }
 
+  /* The dock rests small, swells under the pointer, and tucks away while a window covers its spot.
+     A pill stays at the bottom edge; the pointer, a tap or keyboard focus there brings it back. */
+
+  var DOCK_REACH = 96, DOCK_GROW = 0.55;       // how far the swell spreads (px) and how big it gets
+
+  function swellDock(x) {
+    var items = S.dock.querySelectorAll(".os-dock-item"), reach = DOCK_REACH * screenZoom();
+    var mid = Array.prototype.map.call(items, function (n) { var r = n.getBoundingClientRect(); return r.left + r.width / 2; });
+    Array.prototype.forEach.call(items, function (n, i) {
+      var near = x == null ? 0 : Math.max(0, 1 - Math.abs(x - mid[i]) / reach);
+      if (near) n.style.setProperty("--s", (1 + DOCK_GROW * Math.sin(near * Math.PI / 2) * near).toFixed(3));
+      else n.style.removeProperty("--s");
+    });
+  }
+
+  function dockCovered() {
+    var d = S.dock, l = d.offsetLeft - d.offsetWidth / 2, r = l + d.offsetWidth, t = d.offsetTop;
+    return S.wins.some(function (w) {
+      var e = w.el;
+      return !w.minimized && e.offsetTop + e.offsetHeight > t && e.offsetLeft < r && e.offsetLeft + e.offsetWidth > l;
+    });
+  }
+
+  function tuckDock() {
+    if (!S.dock || !desktopSize()) return;
+    var tuck = !S.dockHeld && !S.dock.querySelector(":focus-visible") && dockCovered();
+    S.dock.classList.toggle("is-tucked", tuck);
+    S.dockPill.classList.toggle("is-shown", tuck);
+  }
+
+  function holdDock(on) {
+    clearTimeout(S.dockTimer);
+    S.dockTimer = 0;
+    if (S.dockHeld === on) return;
+    S.dockTimer = setTimeout(function () { S.dockTimer = 0; S.dockHeld = on; tuckDock(); }, on ? 90 : 450);
+  }
+
+  function wireDock() {
+    var frame = 0, x = null;
+    function swell(at) {
+      x = at;
+      if (!frame) frame = requestAnimationFrame(function () { frame = 0; swellDock(x); });
+    }
+    S.dock.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" && !reduced()) swell(e.clientX); });
+    S.dock.addEventListener("pointerleave", function () { swell(null); });
+    S.dock.addEventListener("click", function (e) {
+      var icon = !reduced() && e.target.closest(".os-dock-item") && e.target.closest(".os-dock-item").querySelector(".os-dock-icon");
+      if (icon && icon.animate) icon.animate([{ transform: "none" }, { transform: "translateY(-32%)", easing: "ease-in" }, { transform: "none" }, { transform: "translateY(-10%)", easing: "ease-in" }, { transform: "none" }], { duration: 560, easing: "ease-out" });
+    });
+    // At the bottom edge the pointer calls the dock back; it stays while the pointer is over it.
+    function near(e) {
+      if (e.buttons && e.type === "pointermove") return;          // dragging a window
+      var r = S.desktop.getBoundingClientRect(), z = screenZoom(), half = S.dock.offsetWidth / 2 + 24;
+      var up = (r.bottom - e.clientY) / z, off = Math.abs(e.clientX - r.left - r.width / 2) / z;
+      var shown = !S.dock.classList.contains("is-tucked");
+      holdDock(off < half && up < (shown ? S.dock.offsetHeight + 24 : 12));
+    }
+    S.desktop.addEventListener("pointermove", near);
+    S.desktop.addEventListener("pointerdown", near);
+    S.desktop.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") holdDock(false); });
+    S.dock.addEventListener("focusin", tuckDock);
+    S.dock.addEventListener("focusout", function () { setTimeout(tuckDock, 0); });
+    // Windows move, resize, open, close and minimize in many places; watching them covers all of it.
+    S.dockObs = new MutationObserver(tuckDock);
+    S.dockObs.observe(S.desktop, { childList: true });
+  }
+
   function updateDock() {
     if (!S.dock) return;
     syncWindowItems();
@@ -2320,6 +2389,9 @@
     S.desktop.appendChild(buildDesktopIcons());
     S.dock = h("div", "os-dock");
     S.desktop.appendChild(S.dock);
+    S.dockPill = h("div", "os-dock-pill", null, { "aria-hidden": "true" });
+    S.desktop.appendChild(S.dockPill);
+    wireDock();
     screen.appendChild(S.desktop);
     S.sr = h("div", "os-sr-status", null, { role: "status" });
     screen.appendChild(S.sr);

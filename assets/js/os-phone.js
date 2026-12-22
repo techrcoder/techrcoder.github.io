@@ -130,7 +130,7 @@
       home.appendChild(sec);
     });
 
-    // Archive: nested Finder locations (the Second brain, under its short name) and Jarvis.
+    // Archive: nested Finder locations (the Second brain, under its short name), Jarvis and Music.
     var locs = OS.locations ? OS.locations().filter(function (l) { return typeof l.phone === "function"; }) : [];
     var arch = [];
     locs.forEach(function (l) {
@@ -140,6 +140,11 @@
       var ji = h("span", "osp-icon");
       ji.appendChild(img(window.OSJarvis.iconSrc, "", 256, 256));
       arch.push([window.OSJarvis.title || "Jarvis", ji, { kind: "app", name: "jarvis" }]);
+    }
+    if (musicReady()) {
+      var mi = h("span", "osp-icon");
+      mi.innerHTML = window.OSMusic.icon;            // constant SVG from os-music.js
+      arch.push([window.OSMusic.title, mi, { kind: "app", name: "music" }]);
     }
     if (arch.length) {
       var sec = h("section", "osp-sec", null, { "aria-label": "Archive" });
@@ -240,6 +245,7 @@
         var path = t.path || "";
         if (t.name === "contact") return { kind: "app", name: "contact" };
         if (t.name === "jarvis") return jarvisReady() ? { kind: "app", name: "jarvis", path: path } : null;
+        if (t.name === "music") return musicReady() ? { kind: "app", name: "music", path: path } : null;
         if (t.name === "photos") return path ? toSheet({ kind: "album", id: path }) : { kind: "app", name: "photos" };
         if (t.name === "terminal") return /^run\//.test(path) ? toSheet({ kind: "demo", name: path.slice(4) }) : { kind: "demos" };
         if (t.name === "browser") return path ? { kind: "page", id: path } : null;
@@ -387,7 +393,8 @@
       case "demos": return fillDemos(sheet);
       case "demo": return fillDemo(sheet, t.name);
       case "page": return fillPage(sheet, t.id);
-      case "app": return t.name === "contact" ? fillContact(sheet) : t.name === "jarvis" ? fillJarvis(sheet, t) : fillPhotos(sheet);
+      case "app": return t.name === "contact" ? fillContact(sheet) : t.name === "jarvis" ? fillMounted(sheet, t, window.OSJarvis) :
+        t.name === "music" ? fillMounted(sheet, t, window.OSMusic) : fillPhotos(sheet);
       case "loc": return fillLoc(sheet, t);
     }
   }
@@ -405,17 +412,18 @@
     });
   }
 
-  // Jarvis (os-jarvis.js): the desktop app's mount, run in a sheet with the phone ctx.
+  // Jarvis (os-jarvis.js) and Music (os-music.js): the desktop app's mount, run in a sheet with the phone ctx.
   function jarvisReady() { return !!(window.OSJarvis && typeof window.OSJarvis.mount === "function"); }
-  function fillJarvis(sheet, t) {
-    setTitle(sheet, window.OSJarvis.title || "Jarvis");
+  function musicReady() { return !!(window.OSMusic && typeof window.OSMusic.mount === "function"); }
+  function fillMounted(sheet, t, app) {
+    setTitle(sheet, app.title);
     sheet.body.classList.add("osp-sheet-body--flush");
     try {
-      var c = window.OSJarvis.mount(sheet.body, makeCtx(sheet, null), { path: t.path || "" });
+      var c = app.mount(sheet.body, makeCtx(sheet, null), { path: t.path || "" });
       if (typeof c === "function") sheet.cleanups.push(c);
     } catch (err) {
-      console.error("[os-phone] Jarvis failed:", err);
-      sheet.body.appendChild(note("Jarvis could not start."));
+      console.error("[os-phone] " + app.title + " failed:", err);
+      sheet.body.appendChild(note(app.title + " could not start."));
     }
   }
 
