@@ -17,7 +17,7 @@
   if (!OS || typeof OS.register !== "function" || !OS.util) return;
   var U = OS.util, h = U.h, clear = U.clear;
 
-  var VER = "20261221g";
+  var VER = "20261221h";
   var DATA_URL = "/assets/os/music/library.json?v=" + VER;
   var SPOTIFY = "https://open.spotify.com/";
   var ART = "https://i.scdn.co/image/ab67616d0000";   // + "4851" (64px) or "1e02" (300px) + the album's hash
@@ -146,7 +146,7 @@
       return lib.bySlug[p.slug] = p;
     }
     lib.playlists = data.playlists.map(list);
-    lib.liked = data.liked ? list({ slug: "liked", id: "", name: "Liked Songs", liked: true, desc: "", count: data.liked.count, color: "#4b2fb8", tracks: data.liked.tracks }) : null;
+    lib.liked = data.liked ? list({ slug: "liked", id: "", name: "Liked Songs", liked: true, desc: "", count: data.liked.count, ms: data.liked.ms, taken: data.liked.taken, color: "#4b2fb8", tracks: data.liked.tracks }) : null;
 
     // Folders as they are in Spotify: a node is a playlist or {type: "folder", items: [node]}.
     lib.tree = (function walk(nodes) {
@@ -225,7 +225,7 @@
     return h("img", "osm-cover" + (cls ? " " + cls : ""), null, { src: src, alt: "", width: 300, height: 300, loading: "lazy", decoding: "async", draggable: "false", referrerpolicy: "no-referrer" });
   }
 
-  // The square for anything with one: a playlist, Liked Songs, an album or a folder (its first four covers, or its first).
+  // The square for anything with one: a playlist, Liked Songs, an album or a folder (always the plain icon).
   function art(o, big) {
     if (o.liked || (o.type === "album" && !o.art) || (o.type === "playlist" && !o.cover)) {
       var box = h("span", "osm-cover osm-cover--glyph" + (o.liked ? " osm-cover--liked" : ""), null, { "aria-hidden": "true" });
@@ -234,11 +234,8 @@
     }
     if (o.type === "album") return cover(o.art.charAt(0) === "/" ? "https://i.scdn.co/image" + o.art : ART + (big ? "1e02" : "4851") + o.art);
     if (o.type !== "folder") return cover(o.cover);
-    var four = flat(o.items).filter(function (p) { return p.cover; }).slice(0, 4);
-    var m = h("span", "osm-cover osm-cover--glyph" + (big && four.length === 4 ? " osm-cover--four" : ""), null, { "aria-hidden": "true" });
-    if (big && four.length === 4) four.forEach(function (p) { m.appendChild(cover(p.cover)); });
-    else if (big && four.length) return cover(four[0].cover);
-    else m.appendChild(glyph("folder"));
+    var m = h("span", "osm-cover osm-cover--glyph", null, { "aria-hidden": "true" });
+    m.appendChild(glyph("folder"));
     return m;
   }
   function songArt(s) { return s.album && s.album.art ? art(s.album) : s.lists[0] ? art(s.lists[0]) : art({ type: "album" }); }
@@ -472,7 +469,7 @@
 
     // A list of songs. Clicking a row picks the song; the arrow opens it in Spotify.
     function songList(songs, from) {
-      var ol = h("ol", "osm-songs", null, { "aria-label": from });
+      var ol = h("ol", "osm-songs" + (songs.length > 999 ? " osm-songs--long" : ""), null, { "aria-label": from });
       view.rows = [];
       view.growTo = grow(ol, songs, function (s, i) {
         var li = h("li", "osm-song");

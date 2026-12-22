@@ -16,7 +16,11 @@
    fails to load, nothing is written.
 
    "Made for Me" is a snapshot: Spotify changes those mixes daily, so they are read once into
-   scripts/made-for-me.json and reused. Delete that file to take a new snapshot. */
+   scripts/made-for-me.json and reused. Delete that file to take a new snapshot.
+
+   Liked Songs is private in Spotify, so this script cannot read it. scripts/liked-songs.json holds
+   the song ids, newest first, read once from Rohan's own signed-in Spotify (null: a removed song).
+   Details of new ids are looked up on the public song pages and kept there. */
 
 import { mkdir, mkdtemp, copyFile, readFile, writeFile, rm, readdir } from "node:fs/promises";
 import { rmSync } from "node:fs";
@@ -85,14 +89,14 @@ const LIBRARY = [
     { slug: "daily-mix-1", id: "37i9dQZF1E39grkYVpMZ5A", by: "Spotify" },
     { slug: "daily-mix-2", id: "37i9dQZF1E39dySGSgCuLl", by: "Spotify" },
     { slug: "daily-mix-6", id: "37i9dQZF1E38kcQJK5lG2Y", by: "Spotify" }
-  ] },
-  { slug: "liked-songs-2", id: "6HggKszkAqZVSsQCsngkkZ" }
+  ] }
 ];
 const PLAYLISTS = LIBRARY.flatMap((n) => n.folder ? n.items.map((p) => ({ ...p, snapshot: n.snapshot })) : [n]);
 const SNAPSHOT = "scripts/made-for-me.json";
+const LIKED = "scripts/liked-songs.json";
 
 // This is a public, professional site: songs whose titles match are left out of the lists.
-const HIDE_TITLE = /f[u*]c?k|sh[i*]t|b[i*]tch|n[i1*]{1,2}[g*]{1,2}[ae]|n[i1]gg|pussy|\bdick\b|stripper|striptease|percocet|\bhoes?\b|\bsex\b|cocaine|foufoune|putana|\bput[ae]\b|elle est bonne sa m|sientate en ese deo/i;
+const HIDE_TITLE = /f[u*]c?k|sh[i*]t|b[i*]tch|n[i1*]{1,2}[g*]{1,2}[ae]|n[i1]gg|pussy|\bdick\b|porn|stripper|striptease|percocet|\bhoes?\b|\bsex\b|cocaine|foufoune|putana|\bput[ae]\b|elle est bonne sa m|sientate en ese deo/i;
 
 const TOP_ARTISTS = 12;
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -117,6 +121,11 @@ async function get(url, type = "text") {
   for (let tries = 1; ; tries++) {
     try {
       const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
+      if (r.status === 429 && tries < 5) {   // too many requests: wait at least a minute
+        await r.body?.cancel();
+        await sleep(Math.max(Number(r.headers.get("retry-after")) || 0, 60) * 1000);
+        continue;
+      }
       if (!r.ok) throw new Error(`${r.status} for ${url}`);
       return type === "text" ? await r.text() : Buffer.from(await r.arrayBuffer());
     } catch (err) {
@@ -126,11 +135,11 @@ async function get(url, type = "text") {
   }
 }
 
-// Run fn over items, a few at a time, last first: Liked Songs is last and takes longest.
+// Run fn over items, a few at a time.
 async function pool(items, fn, size = 8) {
   const out = [], left = items.map((item, i) => [item, i]);
   await Promise.all(Array.from({ length: size }, async () => {
-    for (let next; (next = left.pop());) out[next[1]] = await fn(next[0]);
+    for (let next; (next = left.shift());) out[next[1]] = await fn(next[0]);
   }));
   return out;
 }
@@ -279,6 +288,24 @@ async function read(p) {
   return raw;
 }
 
+// Liked Songs: details for any id not looked up before.
+const liked = JSON.parse(await readFile(LIKED, "utf8"));
+const unknown = [...new Set(liked.ids)].filter((id) => id && !(id in liked.songs));
+const saveLiked = () => writeFile(LIKED, JSON.stringify(liked) + "\n");
+await pool(unknown, async (id) => {          // slowly, or Spotify refuses: about three songs a second
+  const page = await get(`${SPOTIFY}/track/${id}`);
+  const title = meta(page, "og:title"), ms = Number(meta(page, "music:duration")) * 1000;
+  const about = meta(page, "og:description").split(" · ");     // artists · album · Song · year
+  const albumId = meta(page, "music:album").split("/").pop(), albumName = about.slice(1, -2).join(" · ");
+  const art = meta(page, "og:image").replace(/^https:\/\/i\.scdn\.co\/image\/(ab67616d0000[0-9a-f]{4})?/, (m, usual) => usual ? "" : "/");
+  const ids = [...page.matchAll(/<meta (?:property|name)="music:musician" content="[^"]*\/artist\/(\w+)"/g)].map((m) => m[1]);
+  let people = about[0].split(", ").map((name, i) => [name, ids[i]]);
+  if (title && people.length !== ids.length)                   // a comma inside a name: ask the embed page
+    people = entityOf(await get(`${SPOTIFY}/embed/track/${id}`), `song ${id}`).artists.map((a) => [a.name, idOf(a.uri)]);
+  liked.songs[id] = title ? [id, title, people, ms, albumId && albumName ? [albumId, albumName, art] : null] : null;   // null: removed
+  await sleep(300);
+}, 2).finally(saveLiked);                    // kept even if a later step fails
+
 chrome = await openChrome();
 const playlists = await pool(PLAYLISTS, async (p) => {
   const raw = await read(p), shown = raw.songs.filter((t) => !HIDE_TITLE.test(t[1])), hidden = raw.songs.length - shown.length, gone = raw.count - raw.songs.length;
@@ -291,10 +318,17 @@ const playlists = await pool(PLAYLISTS, async (p) => {
   };
 }, 6).finally(() => chrome.close());
 
+const likedAll = liked.ids.map((id) => id && liked.songs[id]).filter(Boolean);
+const likedList = {
+  count: liked.ids.length, taken: liked.taken, ms: likedAll.reduce((n, t) => n + t[3], 0),
+  tracks: likedAll.filter((t) => !HIDE_TITLE.test(t[1]))
+};
+console.log(`Liked Songs: ${likedList.count} songs, ${likedList.tracks.length} listed, ${likedAll.length - likedList.tracks.length} hidden by title, ${likedList.count - likedAll.length} no longer on Spotify, ${unknown.length} looked up`);
+
 // Each song once, by title and artists: Spotify often has the same recording under several ids.
 const songs = [], artists = [], albums = [], at = new Map(), who = new Map(), record = new Map(), named = new Map();
 const fold = (t) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2018\u2019\u02bc]/g, "'").toLowerCase();
-for (const p of playlists) {
+for (const p of [...playlists, likedList]) {
   p.tracks = [...new Set(p.tracks.map(([id, title, people, ms, album]) => {
     const key = fold([title, ...people.map((a) => a[0])].join("\n"));
     if (!at.has(key)) {
@@ -341,7 +375,7 @@ for (const f of keep) await copyFile(path.join(STAGE, f), path.join(OUT_IMG, f))
 const out = {
   updated: today, profile: PROFILE,
   artists: artists.map((a) => [a.name, a.id, a.image]), albums: albums.map((a) => [a.name, main(a).id, main(a).art]), songs, playlists,
-  liked: null, tree: LIBRARY.map((n) => n.folder ? { folder: n.folder, items: n.items.map((p) => p.slug) } : n.slug)
+  liked: likedList, tree: LIBRARY.map((n) => n.folder ? { folder: n.folder, items: n.items.map((p) => p.slug) } : n.slug)
 };
 await writeFile(OUT_JSON, JSON.stringify(out) + "\n");
 if (snapshotGrew) await writeFile(SNAPSHOT, JSON.stringify(snapshot) + "\n");
