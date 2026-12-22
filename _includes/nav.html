@@ -8,14 +8,17 @@
 <!-- ═══════════════ NAV ═══════════════ -->
 <header class="site-nav">
   <div class="nav-inner container-wide">
-    <a href="/index.html" class="logo">R<span>.</span>P<span>.</span></a>
+    <a href="/index.html" class="logo" aria-label="Rohan Patel home">R<span>.</span>P<span>.</span></a>
     <nav aria-label="Primary">
       <ul>
         <li><a href="/index.html"{% if page.nav == "home" %} class="active" aria-current="{{ nav_current }}"{% endif %}>Home</a></li>
         <li><a href="/experience.html"{% if page.nav == "experience" %} class="active" aria-current="{{ nav_current }}"{% endif %}>Experience</a></li>
         <li><a href="/projects.html"{% if page.nav == "projects" %} class="active" aria-current="{{ nav_current }}"{% endif %}>Projects</a></li>
-        <li><a href="/photography.html"{% if page.nav == "photography" %} class="active" aria-current="{{ nav_current }}"{% endif %}>Photography</a></li>
-        <li><a href="/journal.html"{% if page.nav == "journal" %} class="active" aria-current="{{ nav_current }}"{% endif %}>Journal</a></li>
+        <li hidden class="phone-more"><button type="button" aria-expanded="false" aria-controls="nav-photos nav-notes nav-contact">More <span aria-hidden="true">+</span></button></li>
+        <li id="nav-photos"><a href="/photography.html"{% if page.nav == "photography" %} class="active" aria-current="{{ nav_current }}"{% endif %}>Photography</a></li>
+        <li id="nav-notes"><a href="/journal.html"{% if page.nav == "journal" %} class="active" aria-current="{{ nav_current }}"{% endif %}>Journal</a></li>
+        {% assign email = site.data.contact | where: "key", "email" | first %}
+        <li hidden id="nav-contact"><a href="{{ email.url }}">Email ↗</a></li>
       </ul>
     </nav>
   </div>

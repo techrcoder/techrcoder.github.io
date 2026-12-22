@@ -34,6 +34,7 @@ featured:
     alt: "Assisty app icon"
   window:
     subtitle: "Productivity app for iPhone, iPad and Mac"
+    phone: "A daily planner that suggests what to do next."
     tour: assisty
     summary: "An iPhone, iPad and Mac productivity app that learned from how people planned their days to suggest what to do next."
     figures:
@@ -89,6 +90,7 @@ grid:
     scene: {field: "tech", form: "books"}
     window:
       subtitle: "iPhone app on the App Store"
+      phone: "Track your reading. Shipped in eight days."
       tour: read-rack
       summary: "A reading tracker for iPhone that I vibe-coded with ChatGPT and Cursor and took to the App Store."
       gallery:
@@ -138,6 +140,7 @@ grid:
       alt: "Texty+ app icon"
     window:
       subtitle: "Create ML dataset studio for iOS and macOS"
+      phone: "Label text and train a classifier on your Mac."
       summary: "A dataset studio for Apple's Create ML: label text, split it and train a preview classifier on the Mac."
       what: "You build a labeled text dataset in classes, split it for training and testing, and train a preview text classifier on the device."
       how: "Native SwiftUI on Core Data and CloudKit, shared across iOS and macOS. Training uses Apple's Create ML text classifier."
@@ -162,6 +165,7 @@ grid:
       alt: "Aritho app icon"
     window:
       subtitle: "Mental math trainer for iPhone, iPad and Mac"
+      phone: "Timed mental math drills for banking interviews."
       summary: "A mental math trainer for banking recruiting, built around timed daily reps."
       gallery:
         - src: "/assets/images/os/projects/aritho-1.webp"
@@ -212,6 +216,7 @@ grid:
       alt: "Convicty app icon"
     window:
       subtitle: "Market conviction journal for iPhone, iPad and Mac"
+      phone: "See how your view of a stock changed over time."
       summary: "A journal for what I think the market is doing and why, reviewed over time."
       what: "You capture dated notes with an optional stance, a conviction from 1 to 5, a time horizon and tickers. A timeline shows everything I thought about one ticker, in order. It is a conviction diary and deliberately not a position or trade log."
       how: "SwiftUI, SwiftData and CloudKit on iPhone, iPad and Mac. One tap exports a JSON backup. Claude summaries run only when I ask, with a preview of exactly what is sent, and the API key sits in the Keychain."
@@ -237,6 +242,7 @@ grid:
       alt: "Call Agent app icon"
     window:
       subtitle: "Call copilot for macOS"
+      phone: "Live interview cues and follow-up drafts."
       tour: call-agent
       summary: "A Mac copilot for calls that transcribes on the Mac and shows short cues while I talk."
       gallery:
@@ -306,6 +312,7 @@ grid:
       alt: "Statisty app icon"
     window:
       subtitle: "Menu bar app for macOS"
+      phone: "Monitor CPU, memory and power on a Mac."
       tour: statisty
       summary: "A lightweight menu bar system monitor for Apple Silicon Macs."
       gallery:
@@ -519,6 +526,7 @@ ai:
         alt: "Notchy app icon"
       window:
         subtitle: "Notch app for macOS"
+        phone: "See what needs attention in the MacBook notch."
         tour: notchy
         summary: "The MacBook notch as one place for whatever needs me right now, and nothing otherwise."
         figures:
@@ -598,6 +606,7 @@ ai:
         alt: "Eldridge icon: model sheets with a magnifier"
       window:
         subtitle: "Investment & AI Team (Part-Time), Eldridge Acre Partners"
+        phone: "Deal sourcing and search across 3,000+ financial models."
         summary: "Agentic deal sourcing and pipeline tools for a $1B+ AUM real estate investment and lending firm."
         figures:
           - {value: "3,000+", key: "historical models mapped"}
@@ -627,6 +636,7 @@ ai:
         alt: "Capstone icon: risk bars under a limit line with a check"
       window:
         subtitle: "Summer Analyst, Capstone Investment Advisors"
+        phone: "Python checks for eight risk metrics."
         summary: "Risk monitoring, reconciliation and reporting tools at a multi-strategy hedge fund in New York."
         figures:
           - {value: "8", key: "risk metrics checked in Python"}

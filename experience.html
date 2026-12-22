@@ -32,7 +32,21 @@ scripts: ["/assets/js/band.js?v=20261211e", "/assets/js/figure.js?v=20261213v", 
       axis, in three lanes. Static links without JavaScript; assets/js/band.js links it both
       ways with the rows and cards below (data-ref on a bar joins data-band on a row).
     {% endcomment %}
-    <div class="container-wide">{% include xp-band.html %}</div>
+    <div class="container-wide">
+      <nav hidden class="phone-sections" aria-label="Experience sections">
+        <a href="#roles">Work</a>
+        <a href="#leadership">Leadership</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <button type="button" aria-expanded="false" aria-controls="timeline" aria-label="Timeline" title="Timeline">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 3v18M6 6h10M11 12h10M6 18h7"/>
+          </svg>
+          <span>Timeline</span>
+        </button>
+      </nav>
+      <div id="timeline">{% include xp-band.html %}</div>
+    </div>
 
     <!-- ═══════════════ 3D LANDSCAPE (desktop) ═══════════════ -->
     {% comment %}
@@ -76,7 +90,13 @@ scripts: ["/assets/js/band.js?v=20261211e", "/assets/js/figure.js?v=20261213v", 
                 {% if r.logo %}<span class="xp-row-mark xp-row-mark--logo" aria-hidden="true"><img src="{{ r.logo }}" alt="" width="32" height="32" loading="lazy" decoding="async" /></span>{% else %}<span class="xp-row-mark" aria-hidden="true">{{ r.mark }}</span>{% endif %}
                 <span>{{ r.org }}</span>
               </p>
-              <p class="xp-row-desc">
+              {% if r.result %}
+              <p hidden class="phone-result">{{ r.result }}</p>
+              {% unless r.url %}
+              <button hidden type="button" class="phone-expand" aria-expanded="false" aria-controls="desc-{{ xp_ref }}" aria-label="More about {{ r.org | strip_html | escape_once }}">+</button>
+              {% endunless %}
+              {% endif %}
+              <p class="xp-row-desc" id="desc-{{ xp_ref }}">
                 {{ r.desc }}
               </p>
               <div class="xp-row-tags">
@@ -99,7 +119,7 @@ scripts: ["/assets/js/band.js?v=20261211e", "/assets/js/figure.js?v=20261213v", 
     </section>
 
     <!-- ═══════════════ CAMPUS LEADERSHIP ═══════════════ -->
-    <section class="xp-section xp-section--leadership">
+    <section class="xp-section xp-section--leadership" id="leadership">
       <div class="container-wide">
         <header class="section-head reveal">
           <span class="section-index">02</span>

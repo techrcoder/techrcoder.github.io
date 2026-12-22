@@ -28,5 +28,7 @@
 {% endif %}{% if page.scenes contains "globe" %}<link rel="stylesheet" type="text/css" href="/styles/globe.css?v={{ site.style_version }}" />
 {% endif %}{% for sheet in page.styles %}<link rel="stylesheet" type="text/css" href="{{ sheet }}" />
 {% endfor %}
+<link rel="stylesheet" href="/styles/phone.css?v=20261221m" media="screen and (max-width: 740px)" />
 {% include scripts.html %}
+<script defer src="/assets/js/phone.js?v=20261221m"></script>
 {% if page.jsonld == "person" %}{% include jsonld-person.html %}{% endif %}

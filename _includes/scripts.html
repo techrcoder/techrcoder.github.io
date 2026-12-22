@@ -6,11 +6,44 @@
     scenes: ["figure", "globe"]   also assets/js/globe.js (window.Globe) + styles/globe.css
   Both load before the page's own `scripts`, so a scene script can use them right away.
 {% endcomment %}
+{% assign large_scene = false %}
+{% if page.name == "experience.html" or page.name == "journal.html" or page.name == "photography.html" %}
+  {% assign large_scene = true %}
+  {% for script in page.scripts %}
+    {% if script contains "gallery-viewer" %}<script defer src="{{ script }}?v=20261221m"></script>
+    {% elsif script contains "photo-rolls" or script contains "band.js" %}<script defer src="{{ script }}"></script>{% endif %}
+  {% endfor %}
+  <template id="wide-scene">
+{% endif %}
 {% if page.scenes contains "figure" %}<script defer src="/assets/js/figure.js?v={{ site.style_version }}"></script>
 <script defer src="/assets/js/forms/eap-site.js?v={{ site.style_version }}"></script>
 <script defer src="/assets/js/forms/usc-horse.js?v={{ site.style_version }}"></script>
 <script defer src="/assets/js/forms/pct-west.js?v={{ site.style_version }}"></script>
 {% endif %}{% if page.scenes contains "globe" %}<script defer src="/assets/js/globe.js?v={{ site.style_version }}"></script>
 {% endif %}
-{% for script in page.scripts %}<script defer src="{{ script }}"></script>
+{% for script in page.scripts %}
+  {% if large_scene %}
+    {% if script contains "gallery-viewer" or script contains "photo-rolls" or script contains "band.js" %}{% continue %}{% endif %}
+  {% endif %}
+  <script defer src="{{ script }}{% if script contains 'os-phone.js' %}&amp;phone=20261221m{% endif %}"></script>
 {% endfor %}
+{% if large_scene %}
+  </template>
+  <script type="module">
+    // Classic scripts keep dependency order. Start once, including after a phone-to-desktop resize.
+    const wide = matchMedia("(min-width: 741px)");
+    function loadScene() {
+      if (!wide.matches) return;
+      wide.removeEventListener("change", loadScene);
+      const list = document.getElementById("wide-scene").content.querySelectorAll("script");
+      for (const source of list) {
+        const script = document.createElement("script");
+        script.async = false;
+        script.src = source.getAttribute("src");
+        document.head.append(script);
+      }
+    }
+    wide.addEventListener("change", loadScene);
+    loadScene();
+  </script>
+{% endif %}

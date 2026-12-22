@@ -282,7 +282,8 @@
     var el = h("div", "osp-sheet", null, { role: "dialog", "aria-modal": "true", "aria-labelledby": id, tabindex: "-1", "data-kind": t.kind });
     if (U.reduced()) el.classList.add("osp-still");
     var head = h("header", "osp-sheet-head");
-    var backLabel = below ? below.title : "Home";
+    var indexed = P.directoryBtn && matchMedia("(max-width: 740px)").matches && !docEl.classList.contains("phone-launcher");
+    var backLabel = below ? below.title : indexed ? "Projects" : "Home";
     var back = btn("osp-back", null, "Back to " + backLabel);
     back.appendChild(svg("osp-back-ico", "back"));
     back.appendChild(h("span", "osp-back-text", backLabel));
@@ -984,8 +985,127 @@
 
   /* ───────────── activation ───────────── */
 
+  // The compact directory is another way to open the same sheets as the launcher.
+  function buildDirectory() {
+    var directory = h("section", "phone-directory", null, { hidden: "", "aria-label": "Projects" });
+    var header = h("header", "phone-directory-head");
+    header.appendChild(h("p", "mono-label", "03 / The Lab"));
+    header.appendChild(h("h1", null, "Projects"));
+    var launcher = btn("phone-launch", "RohanOS", "Open RohanOS home screen");
+    // Keep the launcher one history step above the filtered directory. The
+    // existing sheet stack manages the steps above the launcher as usual.
+    function showLauncher(open) {
+      docEl.classList.toggle("phone-launcher", open);
+      setView("home");
+      (open ? P.directoryBtn : launcher).focus({ preventScroll: true });
+    }
+    launcher.addEventListener("click", function () {
+      history.pushState({ osp: 0, ospLauncher: true }, "", location.href);
+      showLauncher(true);
+    });
+    header.appendChild(launcher);
+    directory.appendChild(header);
+    var filters = h("div", "phone-filters", null, { role: "group", "aria-label": "Project category" });
+    var results = h("div", "phone-results");
+    var groups = OS.folders().filter(function (f) { return f.type !== "documents" && f.items.length; });
+    var featured = groups.find(function (f) { return f.id === "apps"; })?.items[0];
+    var categories = {};
+
+    function select(id) {
+      if (!categories[id]) id = "all";
+      Object.keys(categories).forEach(function (key) {
+        categories[key].setAttribute("aria-pressed", String(key === id));
+      });
+      Array.from(results.children).forEach(function (row) {
+        row.hidden = id !== "all" && row.dataset.group !== id;
+      });
+    }
+    function filter(id, label) {
+      var b = btn("phone-filter", label);
+      b.addEventListener("click", function () {
+        select(id);
+        var hash = id === "all" ? "" : OS.hashFor({ kind: "folder", id: id });
+        history.replaceState(history.state, "", baseUrl() + hash);
+      });
+      categories[id] = b;
+      filters.appendChild(b);
+    }
+    filter("all", "All");
+    groups.forEach(function (group) {
+      filter(group.id, group.id === "other" ? "Side projects" : folderLabel(group.name));
+      group.items.forEach(function (entry) {
+        var item = entry.item, info = item.window || {};
+        var lead = entry === featured && info.gallery && info.gallery.length;
+        var block = h("div", lead ? "phone-lead" : "phone-item", null, { "data-group": group.id });
+        var row = btn("phone-project", null);
+        row.appendChild(projectIcon(entry, "phone-icon"));
+        var copy = h("span", "phone-copy");
+        copy.appendChild(h("strong", null, itemTitle(item)));
+        copy.appendChild(h("span", null, plain(info.phone || info.subtitle || item.text)));
+        row.appendChild(copy);
+        row.appendChild(svg("phone-next", "chev"));
+        row.addEventListener("click", function () {
+          openSheet({ kind: "project", folder: entry.folderId, slug: entry.slug }, row);
+        });
+        block.appendChild(row);
+        if (lead) {
+          var art = h("div", "phone-art", null, { "aria-hidden": "true" });
+          info.gallery.slice(0, 2).forEach(function (screen) {
+            art.appendChild(img(screen.src, "", screen.width, screen.height));
+          });
+          row.appendChild(art);
+          var foot = h("div", "phone-actions");
+          if (info.figures && info.figures.length) {
+            var figure = info.figures[0];
+            foot.appendChild(h("span", null, figure.value + " " + figure.key));
+          }
+          var demo = OS.demoList().find(function (d) { return d.project === entry.key; });
+          if (demo) {
+            var tryIt = btn("phone-demo", "Try demo →", "Try the " + itemTitle(item) + " demo");
+            tryIt.addEventListener("click", function () { openSheet({ kind: "demo", name: demo.name }, tryIt); });
+            foot.appendChild(tryIt);
+          }
+          block.appendChild(foot);
+        }
+        results.appendChild(block);
+      });
+    });
+    directory.append(filters, results);
+    P.directoryBtn = btn("phone-return", "← Projects");
+    P.directoryBtn.hidden = true;
+    P.directoryBtn.addEventListener("click", function () {
+      if (history.state && history.state.ospLauncher) history.back();
+      else showLauncher(false);
+    });
+    root.prepend(P.directoryBtn, directory);
+    function restoreLauncher() {
+      var state = history.state;
+      if (!P.active || (state && state.osp > 0)) return;
+      var open = !!(state && state.ospLauncher);
+      if (open !== docEl.classList.contains("phone-launcher")) showLauncher(open);
+    }
+    window.addEventListener("popstate", restoreLauncher);
+    restoreLauncher();
+    function followFolder() {
+      var route = OS.parse(location.hash);
+      if (route && route.kind === "folder" && route.id !== "documents") select(route.id);
+    }
+    select("all");
+    followFolder();
+    window.addEventListener("hashchange", followFolder);
+  }
+
+
   function build() {
     root.appendChild(buildHome());
+    var compact = matchMedia("(max-width: 740px)");
+    function offerDirectory() {
+      if (!compact.matches || P.directoryBtn) return;
+      buildDirectory();
+      compact.removeEventListener("change", offerDirectory);
+    }
+    compact.addEventListener("change", offerDirectory);
+    offerDirectory();
     if (list) {
       var bar = h("div", "osp-listbar container-wide");
       P.homeBtn = btn("osp-switch", "Home screen", "Show the projects as a home screen");

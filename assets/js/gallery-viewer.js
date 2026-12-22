@@ -2,7 +2,10 @@
   const dialog = document.getElementById("photo-viewer");
   if (typeof dialog?.showModal !== "function") return;
 
-  const photos = Array.from(document.querySelectorAll("a.jigsaw-photo[data-paris-photo][href]"));
+  const paris = Array.from(document.querySelectorAll("a.jigsaw-photo[data-paris-photo][href]"));
+  const title = dialog.querySelector("#photo-viewer-title");
+  const parisTitle = title.textContent;
+  let photos = paris;
   if (!photos.length) return;
 
   const stage = dialog.querySelector(".photo-viewer-stage");
@@ -14,7 +17,32 @@
   let opener;
   let touchStart;
 
-  previous.hidden = next.hidden = photos.length < 2;
+  // The existing Paris links work at every size. Other rolls gain the viewer on phones.
+  const narrow = matchMedia("(max-width: 740px)");
+  const albums = new Map();
+  function syncRolls() {
+    if (!narrow.matches) {
+      if (dialog.open && photos !== paris) dialog.close();
+      document.querySelectorAll("[data-phone-photo]").forEach(link => link.replaceWith(link.firstElementChild));
+      for (const [key, album] of albums) {
+        if (album.group !== paris) albums.delete(key);
+      }
+      return;
+    }
+    for (const roll of document.querySelectorAll(".photo-roll")) {
+      if (roll.querySelector("a.jigsaw-photo")) continue;
+      const frames = Array.from(roll.querySelectorAll(".jigsaw-item > img"), image => {
+        const link = document.createElement("a");
+        link.className = "jigsaw-photo";
+        link.dataset.phonePhoto = "";
+        link.href = image.src;
+        image.replaceWith(link);
+        link.append(image);
+        return link;
+      });
+      bind(frames, roll.querySelector("h2").textContent);
+    }
+  }
 
   function showPhoto(index) {
     currentIndex = index;
@@ -30,7 +58,10 @@
     status.textContent = caption ? `${position} · ${caption}` : position;
   }
 
-  function openPhoto(index) {
+  function openPhoto(index, group = paris, label = parisTitle) {
+    photos = group;
+    title.textContent = label;
+    previous.hidden = next.hidden = photos.length < 2;
     if (!dialog.open) {
       opener = photos[index];
       dialog.showModal();
@@ -43,21 +74,36 @@
     showPhoto((currentIndex + direction + photos.length) % photos.length);
   }
 
-  photos.forEach((photo, index) => {
-    photo.setAttribute("aria-haspopup", "dialog");
-    photo.addEventListener("click", (event) => {
-      if (event.defaultPrevented || event.button !== 0 ||
-          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  function bind(group, label) {
+    if (!group.length) return;
+    const album = group[0].closest(".photo-roll").getAttribute("aria-labelledby");
+    albums.set(album, { group, label });
+    group.forEach((photo, index) => {
+      photo.setAttribute("aria-haspopup", "dialog");
+      photo.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 ||
+            event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
-      openPhoto(index);
-      event.preventDefault();
+        // A swipe changes the frame, but Back always closes the viewer in one step.
+        if (narrow.matches && !dialog.open) {
+          history.pushState({ ...history.state, phonePhoto: { album, index } }, "");
+        }
+        openPhoto(index, group, label);
+        event.preventDefault();
+      });
     });
-  });
+  }
+  bind(paris, parisTitle);
+  syncRolls();
+  narrow.addEventListener("change", syncRolls);
 
   dialog.querySelector(".photo-viewer-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
     touchStart = null;
-    if (!dialog.open) opener.focus();
+    if (!dialog.open && history.state?.phonePhoto) history.back();
+    if (dialog.open || !opener?.isConnected) return;
+    const fallback = opener.closest(".photo-roll")?.querySelector(".roll-toggle");
+    (opener.getClientRects().length ? opener : fallback)?.focus({ preventScroll: true });
   });
   previous.addEventListener("click", () => stepPhoto(-1));
   next.addEventListener("click", () => stepPhoto(1));
@@ -95,10 +141,23 @@
   });
 
   function openHashPhoto() {
-    const index = photos.findIndex((photo) => photo.id && window.location.hash === `#${photo.id}`);
+    const index = paris.findIndex((photo) => photo.id && window.location.hash === `#${photo.id}`);
     if (index !== -1) openPhoto(index);
   }
 
+  function restoreViewer() {
+    const frame = history.state?.phonePhoto;
+    if (!frame) {
+      if (dialog.open && narrow.matches) dialog.close();
+      return;
+    }
+    if (!narrow.matches) return;
+    const album = albums.get(frame.album);
+    if (album?.group[frame.index]) openPhoto(frame.index, album.group, album.label);
+  }
+
+  window.addEventListener("popstate", restoreViewer);
   window.addEventListener("hashchange", openHashPhoto);
-  openHashPhoto();
+  if (history.state?.phonePhoto) restoreViewer();
+  else openHashPhoto();
 })();
