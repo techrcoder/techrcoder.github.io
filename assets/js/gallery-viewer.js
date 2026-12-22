@@ -100,11 +100,21 @@
   dialog.querySelector(".photo-viewer-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
     touchStart = null;
-    if (!dialog.open && history.state?.phonePhoto) history.back();
+    if (!dialog.open && history.state?.phonePhoto) {
+      // With a collection in the URL (#provence), going back also moves focus to that section.
+      window.addEventListener("popstate", () => setTimeout(() => {
+        const active = document.activeElement;
+        if (active === document.body || (active.id && window.location.hash === `#${active.id}`)) returnFocus();
+      }), { once: true });
+      history.back();
+    }
+    returnFocus();
+  });
+  function returnFocus() {
     if (dialog.open || !opener?.isConnected) return;
     const fallback = opener.closest(".photo-roll")?.querySelector(".roll-toggle");
     (opener.getClientRects().length ? opener : fallback)?.focus({ preventScroll: true });
-  });
+  }
   previous.addEventListener("click", () => stepPhoto(-1));
   next.addEventListener("click", () => stepPhoto(1));
 

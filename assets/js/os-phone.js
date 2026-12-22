@@ -357,11 +357,31 @@
     else docEl.classList.remove("osp-lock");
     if (silent) return;
     var back = s.opener && s.opener.isConnected && s.opener.offsetParent !== null ? s.opener : under ? under.el : null;
+    // A jump of several history steps can land where the opener is hidden (launcher or directory).
+    if (!back && s.opener && s.opener !== document.body && P.directoryBtn) {
+      back = docEl.classList.contains("phone-launcher") ? P.directoryBtn : root.querySelector(".phone-launch");
+    }
     if (back) back.focus({ preventScroll: true });
+  }
+
+  // Going back to a filter URL such as #apps also names a section of the hidden fallback list, so
+  // the browser drops focus after popstate. Give it back to the control that opened the sheet.
+  // onPop sets P.refocus and clears it on every history step, so it never acts on a later one.
+  function keepFocus() {
+    var back = P.refocus;
+    P.refocus = null;
+    if (back && back.isConnected && !P.stack.length && document.activeElement === document.body) back.focus({ preventScroll: true });
   }
 
   function onPop(e) {
     if (!P.active) return;
+    var had = P.stack.length;
+    P.refocus = null;
+    followHistory(e);
+    if (had && !P.stack.length) P.refocus = document.activeElement;
+  }
+
+  function followHistory(e) {
     var st = e.state, d = st && typeof st.osp === "number" ? st.osp : null;
     if (d === null) {                    // an entry the phone did not write: a typed hash, an anchor, the desktop's
       var t = toSheet(OS.parse(location.hash));
@@ -1061,7 +1081,7 @@
           }
           var demo = OS.demoList().find(function (d) { return d.project === entry.key; });
           if (demo) {
-            var tryIt = btn("phone-demo", "Try demo →", "Try the " + itemTitle(item) + " demo");
+            var tryIt = btn("phone-demo", "Try demo →", "Try demo: " + itemTitle(item));
             tryIt.addEventListener("click", function () { openSheet({ kind: "demo", name: demo.name }, tryIt); });
             foot.appendChild(tryIt);
           }
@@ -1124,6 +1144,7 @@
     docEl.classList.add("os-phone");
     setView(P.view);
     window.addEventListener("popstate", onPop);
+    window.addEventListener("hashchange", keepFocus);
     document.addEventListener("focusin", onFocusIn);
     var st = history.state;
     if (!st || typeof st.osp !== "number") history.replaceState(Object.assign({}, st, { osp: 0 }), "", location.href);
@@ -1147,6 +1168,7 @@
     root.hidden = true;
     docEl.classList.remove("os-phone", "osp-list", "osp-lock");
     window.removeEventListener("popstate", onPop);
+    window.removeEventListener("hashchange", keepFocus);
     document.removeEventListener("focusin", onFocusIn);
   }
 

@@ -10,7 +10,7 @@
 {% if page.name == "experience.html" or page.name == "journal.html" or page.name == "photography.html" %}
   {% assign large_scene = true %}
   {% for script in page.scripts %}
-    {% if script contains "gallery-viewer" %}<script defer src="{{ script }}?v=20261221m"></script>
+    {% if script contains "gallery-viewer" %}<script defer src="{{ script }}?v=20261222b"></script>
     {% elsif script contains "photo-rolls" or script contains "band.js" %}<script defer src="{{ script }}"></script>{% endif %}
   {% endfor %}
   <template id="wide-scene">
@@ -25,7 +25,7 @@
   {% if large_scene %}
     {% if script contains "gallery-viewer" or script contains "photo-rolls" or script contains "band.js" %}{% continue %}{% endif %}
   {% endif %}
-  <script defer src="{{ script }}{% if script contains 'os-phone.js' %}&amp;phone=20261221m{% endif %}"></script>
+  <script defer src="{{ script }}{% if script contains 'os-phone.js' %}&amp;phone=20261222b{% endif %}"></script>
 {% endfor %}
 {% if large_scene %}
   </template>
