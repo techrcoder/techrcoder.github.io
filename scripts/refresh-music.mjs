@@ -20,7 +20,9 @@
 
    Liked Songs is private in Spotify, so this script cannot read it. scripts/liked-songs.json holds
    the song ids, newest first, read once from Rohan's own signed-in Spotify (null: a removed song).
-   Details of new ids are looked up on the public song pages and kept there. */
+   Details of new ids are looked up on the public song pages and kept there. This repo is public, so
+   songs whose titles match HIDE_TITLE are dropped from that file and only counted, in "hidden". To
+   load a new list, replace "ids" and "taken" and set "hidden" back to {"count":0,"ms":0}. */
 
 import { mkdir, mkdtemp, copyFile, readFile, writeFile, rm, readdir } from "node:fs/promises";
 import { rmSync } from "node:fs";
@@ -291,7 +293,18 @@ async function read(p) {
 // Liked Songs: details for any id not looked up before.
 const liked = JSON.parse(await readFile(LIKED, "utf8"));
 const unknown = [...new Set(liked.ids)].filter((id) => id && !(id in liked.songs));
-const saveLiked = () => writeFile(LIKED, JSON.stringify(liked) + "\n");
+const saveLiked = () => {
+  for (const [id, t] of Object.entries(liked.songs)) {
+    if (t && HIDE_TITLE.test(t[1])) {
+      const n = liked.ids.filter((i) => i === id).length;
+      liked.hidden.count += n;
+      liked.hidden.ms += n * t[3];
+      liked.ids = liked.ids.filter((i) => i !== id);
+      delete liked.songs[id];
+    } else if (t && t[4] && HIDE_TITLE.test(t[4][1])) t[4] = null;   // the song stays, without its album
+  }
+  return writeFile(LIKED, JSON.stringify(liked) + "\n");
+};
 await pool(unknown, async (id) => {          // slowly, or Spotify refuses: about three songs a second
   const page = await get(`${SPOTIFY}/track/${id}`);
   const title = meta(page, "og:title"), ms = Number(meta(page, "music:duration")) * 1000;
@@ -320,10 +333,10 @@ const playlists = await pool(PLAYLISTS, async (p) => {
 
 const likedAll = liked.ids.map((id) => id && liked.songs[id]).filter(Boolean);
 const likedList = {
-  count: liked.ids.length, taken: liked.taken, ms: likedAll.reduce((n, t) => n + t[3], 0),
-  tracks: likedAll.filter((t) => !HIDE_TITLE.test(t[1]))
+  count: liked.ids.length + liked.hidden.count, taken: liked.taken, ms: likedAll.reduce((n, t) => n + t[3], liked.hidden.ms),
+  tracks: likedAll
 };
-console.log(`Liked Songs: ${likedList.count} songs, ${likedList.tracks.length} listed, ${likedAll.length - likedList.tracks.length} hidden by title, ${likedList.count - likedAll.length} no longer on Spotify, ${unknown.length} looked up`);
+console.log(`Liked Songs: ${likedList.count} songs, ${likedList.tracks.length} listed, ${liked.hidden.count} hidden by title, ${liked.ids.length - likedAll.length} no longer on Spotify, ${unknown.length} looked up`);
 
 // Each song once, by title and artists: Spotify often has the same recording under several ids.
 const songs = [], artists = [], albums = [], at = new Map(), who = new Map(), record = new Map(), named = new Map();
