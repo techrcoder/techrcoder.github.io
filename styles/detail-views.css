@@ -352,3 +352,14 @@ a.tag-link:hover {
     margin: 0 0.45rem 0.45rem 0;
   }
 }
+
+/* Launch video on a project page */
+.detail-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin-block: var(--space-5);
+  border-radius: var(--radius-md, 10px);
+  background: #000;
+}

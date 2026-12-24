@@ -266,7 +266,7 @@
     docEl.classList.add("osp-lock");
     document.body.appendChild(sheet.el);
     fill(sheet);
-    if (below) below.el.classList.add("osp-under");
+    if (below) { below.el.classList.add("osp-under"); if (U.pauseVideos) U.pauseVideos(below.el); }
     if (!o.history) {
       var url = urlFor(t);
       if (o.push === false) history.replaceState(Object.assign({}, history.state, { osp: P.stack.length }), "", url || baseUrl());
@@ -611,6 +611,8 @@
       });
       box.appendChild(stats);
     }
+    var video = U.buildVideo && U.buildVideo(w.video, item);
+    if (video) box.appendChild(video);
     if (w.gallery && w.gallery.length) box.appendChild(gallery(w.gallery, item));
     [["What it does", w.what], ["Why I built it", w.why], ["How it works", w.how]].forEach(function (s) {
       if (!s[1] || (Array.isArray(s[1]) && !s[1].length)) return;

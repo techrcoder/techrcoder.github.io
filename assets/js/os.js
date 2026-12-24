@@ -40,6 +40,7 @@
   var appOrder = [];                 // registration order (dock order, after def.order)
   var demos = {};                    // registered demos by name
   var pages = {}, pageOrder = [];    // Browser pages by id, in registration order
+  var demoAliases = {};                    // old demo id -> new one
   var manifest = {}, manifestOrder = [];   // lazy demos from _data/os_demos.yml (#os-data "demos")
   var loading = {};                  // demo name -> callbacks waiting for its script
   var spotlight = null;              // the registered Spotlight overlay
@@ -207,7 +208,8 @@
     projectActions: function (entry) { return projectActions(entry); },
     media: MEDIA,
     util: { h: h, clear: clear, slugify: slugify, plain: plain, reduced: reduced,
-      iconOf: iconOf, monogram: monogram, tileHue: tileHue, galleryRatio: galleryRatio }
+      iconOf: iconOf, monogram: monogram, tileHue: tileHue, galleryRatio: galleryRatio,
+      buildVideo: buildVideo, pauseVideos: pauseVideos }
   };
   window.OS = OS;
 
@@ -246,6 +248,7 @@
       if (!m || !m.name || manifest[m.name]) return;
       manifest[m.name] = m;
       manifestOrder.push(m.name);
+      (m.aliases || []).forEach(function (a) { demoAliases[a] = m.name; });
     });
   }
 
@@ -253,6 +256,8 @@
     var folder = S.byId[folderId];
     if (!folder) return null;
     for (var i = 0; i < folder.items.length; i++) if (folder.items[i].slug === slug) return folder.items[i];
+    // an old name of a renamed project (item.aliases)
+    for (i = 0; i < folder.items.length; i++) if ((folder.items[i].item.aliases || []).indexOf(slug) >= 0) return folder.items[i];
     return null;
   }
 
@@ -272,6 +277,7 @@
   // What is known about a demo: the manifest entry, overlaid by what its file registered.
   function demoInfo(name) {
     ensureData();
+    name = demoAliases[name] || name;
     var m = manifest[name], d = demos[name];
     if (!m && (!d || d.kind === "inline")) return null;
     var info = Object.assign({ name: name }, m || {});
@@ -363,7 +369,7 @@
         add({
           id: (doc ? "doc:" : "project:") + entry.key, kind: doc ? "doc" : "project", title: plain(it.title),
           subtitle: doc ? (it.kind_label || "Document") : folder.name,
-          keywords: plain(words([entry.slug, it.eyebrow, it.status, it.stack, it.tags, it.date, it.description, it.text])),
+          keywords: plain(words([entry.slug, it.aliases, it.eyebrow, it.status, it.stack, it.tags, it.date, it.description, it.text])),
           icon: doc ? (it.icon && it.icon.src ? { src: it.icon.src } : null) : (iconOf(it) ? { src: iconOf(it).src } : null),
           target: doc ? { kind: "doc", folder: folder.id, slug: entry.slug } : { kind: "project", folder: folder.id, slug: entry.slug }
         });
@@ -490,7 +496,7 @@
       if (!entry) return { kind: "folder", id: id, alias: alias };
       return { kind: S.byId[id].type === "documents" ? "doc" : "project", folder: id, slug: entry.slug, alias: alias };
     }
-    if (first === "demo") return parts[1] && demoInfo(parts[1]) ? { kind: "demo", name: parts[1] } : null;
+    if (first === "demo") return parts[1] && demoInfo(parts[1]) ? { kind: "demo", name: demoInfo(parts[1]).name } : null;
     if (first !== "finder" && apps[first]) return { kind: "app", name: first, path: parts.slice(1).join("/") };
     return null;
   }
@@ -866,6 +872,7 @@
 
   function minimizeWindow(rec) {
     rec.minimized = true;
+    pauseVideos(rec.el);
     rec.el.classList.add("is-minimized");
     rec.el.style.display = "none";
     rec.el.setAttribute("aria-hidden", "true");
@@ -1284,7 +1291,28 @@
     return fig;
   }
 
-  // Layout (App Store / Get Info): header, action row, summary and figures, the screenshot strip
+  // window.video -> the launch video with the browser's own controls (shared with the phone view).
+  // Nothing but the poster loads until play. If the file fails, a link to it takes the player's place.
+  function buildVideo(v, item) {
+    if (!v || !v.src) return null;
+    var fig = h("figure", "os-video");
+    var el = h("video", null, null, { controls: "", playsinline: "", preload: "none", src: v.src,
+      width: v.width || 1600, height: v.height || 900,
+      "aria-label": plain(item.title) + " launch video" + (v.length ? ", " + v.length : "") });
+    if (v.poster) el.setAttribute("poster", v.poster);
+    el.addEventListener("error", function () {
+      if (el.parentNode) fig.replaceChild(h("a", "os-video-fallback", "Open the video ↗", { href: v.src, target: "_blank", rel: "noopener" }), el);
+    });
+    fig.appendChild(el);
+    if (v.caption) fig.appendChild(h("figcaption", null, v.caption));
+    return fig;
+  }
+
+  function pauseVideos(root) {
+    Array.prototype.forEach.call(root.querySelectorAll("video"), function (el) { el.pause(); });
+  }
+
+  // Layout (App Store / Get Info): header, action row, summary and figures, the video, the screenshot strip
   // across the full width, then the sections beside a narrow sidebar (facts, links, note) once the
   // window is 640px or wider (container query in os.css; one column below that).
   function buildProject(entry, rec) {
@@ -1301,6 +1329,8 @@
 
     if (w && w.summary) root.appendChild(h("p", "os-project-lede", w.summary));
     if (w && w.figures && w.figures.length) root.appendChild(figuresRow(w.figures));
+    var video = w && buildVideo(w.video, item);
+    if (video) root.appendChild(video);
     if (w && w.gallery && w.gallery.length) root.appendChild(buildGallery(w.gallery, item, rec));
 
     if (w) sectionsInto(main, w);

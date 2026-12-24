@@ -30,6 +30,10 @@ layout: default
 
   <div class="detail-body">
     {{ content }}
+    {% if page.video %}
+    <video class="detail-video" controls playsinline preload="none" width="{{ page.video.width }}" height="{{ page.video.height }}"
+      poster="{{ page.video.poster }}" src="{{ page.video.src }}" aria-label="{{ page.video.label }}"></video>
+    {% endif %}
     {% if page.body_image %}
     <img loading="lazy" decoding="async" width="{{ page.body_image.width }}" height="{{ page.body_image.height }}"
       src="{{ page.body_image.src }}"

@@ -19,6 +19,7 @@ pages:
       - {b: "Only looks when it needs to", text: "The first version sorted messages with fixed rules and searched my notes when I said hi. Now the model makes that call."}
       - {b: "The harness", text: "The code around the model runs each tool, limits how many steps it gets and checks the answer."}
       - {b: "Drafts", text: "It reads a file about how I write, then drafts a message for me to copy. It can't send anything."}
+      - {b: "The playground", text: "One folder where it can sort, rename and edit files. Nothing else on the Mac can change, and each job can be undone."}
     shots:
       - {src: /assets/os/web/asky/chat.webp, width: 640, frame: wide, cap: "An answer and a draft", alt: "Asky window: the class date with the line from the note under it, then a drafted text in a box"}
       - {src: /assets/os/web/asky/hello.webp, width: 640, frame: wide, cap: "No search for a hello", alt: "A greeting answered directly, with a Look in my notes button"}

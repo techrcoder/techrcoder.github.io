@@ -6,6 +6,7 @@
 #   project   "<folder>/<slug>" of its project window, which gets a "Try it" button
 #   src, css  the demo's files (script demos have no css); ?v= strings are bumped by the reviewer only
 #   width, height   the window's starting size (app demos)
+#   aliases   old ids that still open it (#demo/<old>)
 #   summary   one plain line on what the mock shows (Spotlight subtitle, Terminal `run`)
 # Rules for every demo: made-up sample data only, nothing saved, no network, no real people.
 - name: assisty
@@ -26,11 +27,12 @@
   width: 420
   height: 820
   summary: "A sample reading list with progress and a reading timer."
-- name: texty
-  title: "Texty+"
+- name: handlabel
+  title: "Handlabel"
+  aliases: ["texty"]
   kind: app
-  project: "apps/texty"
-  src: "/assets/js/demos/texty.js?v=20261213a"
+  project: "apps/handlabel"
+  src: "/assets/js/demos/texty.js?v=20261224a"
   css: "/styles/demos/texty.css?v=20261213a"
   width: 820
   height: 540
@@ -93,7 +95,7 @@
   title: "Macy"
   kind: script
   project: "ai-automation/macy"
-  src: "/assets/js/demos/macy.js?v=20261213a"
+  src: "/assets/js/demos/macy.js?v=20261224a"
   summary: "A replayed MCP session: list the tools, call one, approve a side effect."
 - name: call-agent
   title: "Call Agent"

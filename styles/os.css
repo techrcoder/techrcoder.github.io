@@ -1106,6 +1106,20 @@ html.os-on .os-project-detail a { color: var(--os-blue); text-decoration: none; 
 html.os-on .os-project-detail a:hover { text-decoration: underline; }
 html.os-on .os-project-detail img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
 
+/* Launch video: its box is sized before anything loads */
+html.os-on .os-video { margin: 0 0 18px; }
+html.os-on .os-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #000;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+html.os-on .os-video figcaption { margin-top: 7px; font-size: 12px; line-height: 1.4; color: var(--os-text-dim); }
+html.os-on .os-video-fallback { color: var(--os-blue); }
+
 /* Screenshot strip: bleeds to the window edges, snaps, fades on the side that has more.
    Boxes are sized from each image's width/height (--ar) so nothing collapses before it loads. */
 html.os-on .os-gallery-wrap { position: relative; margin: 0 calc(-1 * var(--pad)) 4px; }

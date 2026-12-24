@@ -14,6 +14,10 @@
             <div class="project-card-tags">
               {% include tags.html tags=p.tags %}
             </div>
+            {% unless p.url %}{% if p.window.video or p.window.actions %}<div class="project-card-links">
+              {% for a in p.window.actions %}{% assign scheme = a.target | slice: 0, 8 %}{% if scheme == "https://" %}<a href="{{ a.target }}" target="_blank" rel="noopener" class="tag tag-link">{{ a.label }} ↗</a>
+              {% endif %}{% endfor %}{% if p.window.video %}<a href="{{ p.window.video.src }}" class="tag tag-link">Watch the video ({{ p.window.video.length }})</a>{% endif %}
+            </div>{% endif %}{% endunless %}
             {% if p.date or p.url or p.source %}<div class="project-card-footer">
               <span class="project-card-date">{{ p.date }}</span>
               {% if p.url %}<span class="card-arrow">↗</span>{% endif %}

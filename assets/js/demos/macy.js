@@ -84,7 +84,7 @@
       }
 
       function listTools() {
-        var head = [{ text: "-> tools/list", tone: "dim" }, { text: "<- 26 built-in tools, a few shown:", tone: "dim" }];
+        var head = [{ text: "-> tools/list", tone: "dim" }, { text: "<- 29 built-in tools, a few shown:", tone: "dim" }];
         block(head.concat(table(toolRows(phone), cols, phone)), function () { pause(500, readCall); });
       }
 

@@ -306,6 +306,11 @@ html.os-phone .osp-listbar .osp-switch { background: rgba(127, 127, 127, 0.16); 
 .osp-stat dt { color: var(--osp-dim); font-size: 13px; }
 .osp-facts { display: grid; grid-template-columns: max-content 1fr; gap: 8px 16px; padding: 14px; border-radius: 14px; background: var(--osp-card); font-size: 15px; }
 .osp-facts dt { color: var(--osp-dim); }
+/* Launch video (built by os.js buildVideo) */
+.osp-project .os-video { margin: 0; }
+.osp-project .os-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
+.osp-project .os-video figcaption { margin-top: 6px; color: var(--osp-dim); font-size: 13px; line-height: 1.35; }
+.osp-project .os-video-fallback { color: var(--osp-blue); font-size: 16px; }
 /* Screenshots: bleed to the sheet edges, boxes sized from width/height (--ar) before load */
 .osp-gallery {
   display: flex; align-items: flex-start; gap: 12px;

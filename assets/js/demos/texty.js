@@ -1,7 +1,7 @@
 /* demos/texty.js — owner: lane L8 demos-mac (RohanOS one-pass build). Kind: app.
    Listed in _data/os_demos.yml; loaded on first open. Contract: .claude/plans/rohanos-build.md (3.1).
 
-   A mock of Texty+ (Texty.ML), the dataset studio for Apple's Create ML: pick a starter template,
+   A mock of Handlabel (Texty+ until version 3), the dataset studio for Apple's Create ML: pick a starter template,
    label examples, split train/test, train a preview text classifier, try it, preview the export.
    The four templates and their labels follow the app's TemplateCatalog; every example sentence is
    invented for this demo. "Train" runs a real, tiny multinomial naive Bayes in the page (the app
@@ -260,9 +260,9 @@
 
   /* ───────────── the demo ───────────── */
 
-  OS.registerDemo("texty", {
+  OS.registerDemo("handlabel", {
     kind: "app",
-    title: "Texty+",
+    title: "Handlabel",
     mount: function (host, ctx) {
       var h = OS.util.h, clear = OS.util.clear;
       var reduced = !!(ctx && ctx.reduced) || OS.util.reduced();
