@@ -613,6 +613,57 @@ ai:
         facts:
           - {key: "Platforms", value: "macOS"}
           - {key: "Stack", value: "Swift, SwiftUI"}
+    - title: "Asky"
+      text: "Asky answers from my notes, with a model on my laptop."
+      status: "Personal project"
+      status_color: "gold"
+      date: "Since Dec 2026"
+      tags: ["macOS", "Local AI"]
+      icon:
+        src: "/assets/images/os/projects/asky-icon.webp"
+        width: 256
+        height: 256
+        alt: "Asky app icon"
+      window:
+        subtitle: "Private notes assistant for macOS"
+        phone: "Ask my notes with a model that runs on the laptop."
+        tour: asky
+        actions:
+          - {label: "Read the post", target: "/journal-articles/dec-22-running-ai-on-my-own-mac.html"}
+        summary: "A Mac app that answers questions and drafts messages from my notes, with Qwen, a small open model from Alibaba, running on the laptop."
+        figures:
+          - {value: "21 of 30", key: "test questions about my notes right"}
+          - {value: "14 s", key: "typical answer"}
+          - {value: "3 GB", key: "model on disk"}
+        gallery:
+          - src: "/assets/os/web/asky/chat.webp"
+            width: 1500
+            height: 1232
+            alt: "Asky window: the date of a pottery class with the line from the note under it, then a drafted text message"
+            frame: mac
+            caption: "An answer with its source, and a draft."
+          - src: "/assets/os/web/asky/check.webp"
+            width: 1360
+            height: 428
+            alt: "Asky warns that the number 35 is not in the notes and shows the line that says 25 dollars a night"
+            frame: panel
+            caption: "A wrong number gets flagged."
+          - src: "/assets/os/web/asky/steps.webp"
+            width: 1360
+            height: 469
+            alt: "Two lists of steps: a notes search with the file it read, reading how I write, and a calendar check"
+            frame: panel
+            caption: "Every file it read, one click away."
+        what:
+          - "The model decides whether a question needs my notes, calendar or reminders. A greeting gets a reply without a search."
+          - "Each answer lists what was read, shows the closest line from the note, and warns about names or numbers that aren't in it."
+          - "Asky only reads. It can't send or change anything."
+        how: "Swift and SwiftUI, with Qwen3.5 4B running through Apple's MLX. It started when I went back to two chatbots I trained in May 2023: on the same 180 questions, my original bot got 0 and Qwen got 152. The code around the model runs the tools, limits its steps and checks its answers."
+        facts:
+          - {key: "Platforms", value: "macOS"}
+          - {key: "Stack", value: "Swift, SwiftUI, MLX"}
+          - {key: "Model", value: "Qwen3.5 4B"}
+        note: "Measured on December 22, 2026 on an M1 Pro with 16 GB, with Qwen thinking before it answers. The post has the earlier score without thinking, 16 of 30. Screens use made-up notes."
     - title: "Eldridge"
       text: "At Eldridge Acre Partners I build agentic deal sourcing and pipeline tools, and I mapped more than 3,000 historical models for AI-assisted search."
       url: "/experience.html"

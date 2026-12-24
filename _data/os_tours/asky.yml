@@ -1,0 +1,65 @@
+# Asky interface tour. Rendered by _layouts/os-tour.html at /assets/os/web/asky/tour.html.
+# Copy from Asky README.md and CLAUDE.md, Local AI README.md and the Asky entry in _data/projects.yml.
+# Images: the app's own off-screen renders (dark, code of 2026-12-23), cropped. All notes are made up.
+id: asky
+project: ai-automation/asky
+title: Asky
+subtitle: Interface tour
+blurb: "A private Mac app that answers questions and drafts messages from my notes, with a small open model running on the laptop. Every screen here was drawn by the app itself, off-screen, with made-up notes."
+icon: /assets/os/web/asky/icon.webp
+thumb: /assets/os/web/asky/thumb-tour.webp
+theme: {bg: "#0b0d14", accent: "#5b6cf0", accent2: "#3aa0ff"}
+hero: {src: /assets/os/web/asky/chat.webp, width: 640, frame: wide, alt: "Asky window: a question about a pottery class answered from a note, and a drafted text message"}
+pages:
+  - num: "01"
+    kicker: "Asking"
+    title: "The model decides"
+    lead: "Asky gives the model a message and a short list of tools. The model answers straight away or asks to look something up."
+    notes:
+      - {b: "Only looks when it needs to", text: "The first version sorted messages with fixed rules and searched my notes when I said hi. Now the model makes that call."}
+      - {b: "The harness", text: "The code around the model runs each tool, limits how many steps it gets and checks the answer."}
+      - {b: "Drafts", text: "It reads a file about how I write, then drafts a message for me to copy. It can't send anything."}
+    shots:
+      - {src: /assets/os/web/asky/chat.webp, width: 640, frame: wide, cap: "An answer and a draft", alt: "Asky window: the class date with the line from the note under it, then a drafted text in a box"}
+      - {src: /assets/os/web/asky/hello.webp, width: 640, frame: wide, cap: "No search for a hello", alt: "A greeting answered directly, with a Look in my notes button"}
+  - num: "02"
+    kicker: "Steps"
+    title: "What it read"
+    lead: "Every lookup is listed above the answer. One click shows the files behind it."
+    notes:
+      - {b: "Notes", text: "A word index of the markdown files in the folders I choose."}
+      - {b: "Calendar and reminders", text: "Read from macOS once I allow it."}
+      - {b: "Email", text: "One account, read-only, and off until I pick it in Settings."}
+      - {b: "Open the file", text: "Clicking a note opens it in its usual app."}
+    shots:
+      - {src: /assets/os/web/asky/steps.webp, width: 800, frame: wide, cap: "Two answers with their steps open", alt: "Step lists: a notes search with the Pottery note, reading how I write, and a calendar check for the week"}
+  - num: "03"
+    kicker: "Checks"
+    title: "When it gets one wrong"
+    lead: "A small model makes mistakes, so code compares the answer with what was read."
+    notes:
+      - {b: "The closest line", text: "The line in the note that best supports the answer sits right under it."}
+      - {b: "Names and numbers", text: "Anything in the answer that appears nowhere in the notes gets a warning."}
+      - {b: "No false claims", text: "If a reply says it sent or booked something, Asky sends it back once, then warns me."}
+    shots:
+      - {src: /assets/os/web/asky/check.webp, width: 800, frame: wide, cap: "The note says 25, the answer said 35", alt: "Answer giving the campsite as 35 dollars, a warning that 35 is not in the notes, and the note's line saying 25 dollars"}
+  - num: "04"
+    kicker: "On the laptop"
+    title: "Local by default"
+    lead: "Qwen3.5 4B is an open model from Alibaba. It runs on my M1 Pro and works offline."
+    notes:
+      - {b: "Thinking", text: "Qwen can think before each step. More answers are right, and they take about twice as long."}
+      - {b: "Memory", text: "Qwen needs about 3.5 GB. When the Mac runs short, Asky says so and doesn't start it."}
+      - {b: "Cloud models", text: "Claude and OpenAI models are optional. They can't read my notes unless I turn that on, and they have a monthly limit."}
+    shots:
+      - {src: /assets/os/web/asky/settings.webp, width: 520, frame: wide, cap: "Settings", alt: "Settings: 248 notes, Qwen3.5 4B on this Mac, the thinking switch on, and empty fields for Claude and OpenAI keys"}
+      - {src: /assets/os/web/asky/memory.webp, width: 640, frame: wide, cap: "Short on memory", alt: "Warning that the Mac is very short on memory, so the model wasn't started, with a Try Again button"}
+  - num: "05"
+    kicker: "The tests"
+    title: "From my 2023 chatbot to Qwen"
+    lead: "Asky came out of going back to two chatbots I trained in May 2023. I tested them next to the small models that run on my Mac today."
+    notes:
+      - {b: "180 general questions", text: "My original bot got 0 and the version I retrained got 2. Qwen3.5 4B and Apple's built-in model each got 152."}
+      - {b: "30 questions about my notes", text: "Qwen3.5 4B got 16 right without thinking and 21 with it. A typical answer went from 7 to 14 seconds."}
+      - {b: "A larger model", text: "Without thinking, the 9B version got 18 and took about 17 seconds. Asky uses the 4B."}
+      - {b: "File jobs", text: "On 12 jobs it hadn't seen, Qwen finished 8 with a harness built to help it. Two Claude models finished all 12 with a simpler one."}

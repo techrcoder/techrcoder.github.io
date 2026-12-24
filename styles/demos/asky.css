@@ -1,0 +1,35 @@
+/* demos/asky.css. Styles for .osd-asky only (shared primitives: styles/os-demos.css).
+   Loaded with demos/asky.js on first open. */
+
+.osd-asky .aky-log { display: flex; flex-direction: column; gap: 22px; padding: 18px; }
+.osd-asky .aky-empty { margin: auto; text-align: center; }
+.osd-asky .aky-empty-title { margin-bottom: 4px; font: 700 17px/1.3 var(--osd-font); }
+
+.osd-asky .aky-turn { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
+.osd-asky .aky-q { align-self: flex-end; max-width: 85%; padding: 8px 13px; border-radius: 16px; background: var(--osd-select); }
+.osd-asky .aky-wait { color: var(--osd-dim); }
+.osd-asky .aky-a { font-size: 14px; line-height: 1.5; }
+.osd-asky .aky-draft { padding: 12px 14px; border: 1px solid var(--osd-line); border-radius: 12px; background: var(--osd-surface); }
+.osd-asky .aky-warn { color: var(--osd-warn); font-weight: 500; }
+
+.osd-asky .aky-quote { display: flex; flex-direction: column; gap: 2px; padding: 2px 0 2px 11px; border: 0; border-left: 3px solid var(--osd-accent); background: none; color: var(--osd-dim); text-align: left; }
+.osd-asky .aky-quote-from { font-size: 11px; font-weight: 600; }
+.osd-asky .aky-quote:hover { color: var(--osd-text); }
+
+.osd-asky .aky-toggle { padding: 2px 0; border: 0; background: none; color: var(--osd-dim); text-align: left; }
+.osd-asky .aky-toggle::after { content: "\203A"; display: inline-block; margin-left: 6px; }
+.osd-asky .aky-toggle[aria-expanded="true"]::after { transform: rotate(90deg); }
+.osd-asky .aky-files { display: grid; gap: 8px; margin-top: 6px; padding: 10px 12px; border-radius: 10px; background: var(--osd-surface); }
+.osd-asky .aky-files[hidden] { display: none; }
+.osd-asky .aky-file { display: block; padding: 2px 0; border: 0; background: none; font-weight: 600; text-align: left; }
+.osd-asky .aky-file:hover { color: var(--osd-accent); }
+
+.osd-asky .aky-note { flex: none; padding: 12px 18px; border-bottom: 1px solid var(--osd-line); background: var(--osd-surface); }
+.osd-asky .aky-note[hidden] { display: none; }
+.osd-asky .aky-note-title { margin-bottom: 4px; font-weight: 600; }
+.osd-asky .aky-note-line { color: var(--osd-dim); }
+
+.osd-asky .aky-asks { flex: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--osd-line); }
+.osd-asky .aky-asks.is-busy { opacity: 0.5; }
+.osd-asky .aky-ask { min-height: 32px; padding: 6px 13px; border: 0; border-radius: 16px; background: var(--osd-surface); text-align: left; }
+.osd-asky .aky-ask:hover { background: var(--osd-hover); }

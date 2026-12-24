@@ -80,6 +80,15 @@
   width: 480
   height: 700
   summary: "A sample day grouped into project blocks, with a short daily review."
+- name: asky
+  title: "Asky"
+  kind: app
+  project: "ai-automation/asky"
+  src: "/assets/js/demos/asky.js?v=20261223a"
+  css: "/styles/demos/asky.css?v=20261223a"
+  width: 820
+  height: 560
+  summary: "Ask a few made-up notes a question, see what was read, and catch a wrong number."
 - name: macy
   title: "Macy"
   kind: script
