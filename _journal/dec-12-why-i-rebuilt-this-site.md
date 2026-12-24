@@ -2,7 +2,7 @@
 title: "Why I rebuilt this site"
 description: "I rebuilt my site around my photography, the Pacific Crest Trail, and the apps I build."
 og_image: "/assets/images/journal/rebuild-hero-pair-960.webp"
-lastmod: "2026-12-13"
+lastmod: "2026-12-23"
 sort_date: "2026-12-12"
 datetime: "2026-12-12"
 card_date: "2026.12.12"
@@ -40,7 +40,7 @@ The Claude agents wrote most of the code and kept suggesting I scale back the 3D
   <figcaption>The April 2026 phone layout beside the current one.</figcaption>
 </figure>
 
-On my phone in April, the menu ran off the edge of the screen halfway through “Journal.” I gave phones their own layout this time. The menu wraps onto two lines, and you can read the same content with the 3D scenes switched off.
+On my phone in April, the menu ran off the edge of the screen halfway through “Journal.” I gave phones their own layout this time. The menu fits on one line, with the rest under a More button, and you can read the same content with the 3D scenes switched off.
 
 <figure>
   <img src="/assets/images/os/old-sites/2025-05-projects.webp" width="1200" height="750" loading="lazy" alt="The May 2025 projects page with a row of project cards">
