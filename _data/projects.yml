@@ -126,12 +126,12 @@ grid:
         - {key: "Built", value: "May 2025"}
   - group: apps
     title: "Texty+"
-    band: {start: "2022-08", end: "2026-07", slot: 2, scene_only: true}
+    band: {start: "2022-08", end: "2026-12", slot: 2, scene_only: true}
     scene: {field: "tech ai", form: "xp-texty"}
-    text: "A dataset studio for Apple's Create ML. You label text, split it and train a preview text classifier right on the Mac. It is on the App Store, with a 3.0 rebuild underway."
-    status: "On the App Store"
-    status_color: "green"
-    date: "Aug 2022–Jul 2026"
+    text: "A Mac and iPhone app for writing and sorting the text a small model learns from. The 3.0 rebuild, now named Texty.ML, is built and getting ready for the App Store."
+    status: "3.0 in progress"
+    status_color: "gold"
+    date: "Aug 2022–Dec 2026"
     tags: ["iOS", "macOS", "Create ML"]
     icon:
       src: "/assets/images/os/projects/texty-icon.webp"
@@ -139,10 +139,31 @@ grid:
       height: 256
       alt: "Texty+ app icon"
     window:
-      subtitle: "Create ML dataset studio for iOS and macOS"
-      phone: "Label text and train a classifier on your Mac."
-      summary: "A dataset studio for Apple's Create ML: label text, split it and train a preview classifier on the Mac."
-      what: "You build a labeled text dataset in classes, split it for training and testing, and train a preview text classifier on the device."
+      subtitle: "Training data editor for iOS and macOS"
+      phone: "Write and sort the text a model learns from."
+      summary: "An editor for training data: write examples, sort a pile with one key each, and train a classifier on the Mac."
+      gallery:
+        - src: "/assets/images/os/projects/texty-1.webp"
+          width: 1440
+          height: 900
+          alt: "Texty.ML on a Mac with a list of support tickets beside a large editor holding a half-written example"
+          caption: "Writing: Command-Return adds an example and starts the next."
+        - src: "/assets/images/os/projects/texty-2.webp"
+          width: 1440
+          height: 900
+          alt: "Texty.ML sorting unlabeled messages, with finished ones dimmed and four numbered labels under the text"
+          caption: "Sorting: a number key sets the label and moves on."
+        - src: "/assets/images/os/projects/texty-3.webp"
+          width: 1440
+          height: 900
+          alt: "Texty.ML overview with bars for each label and a list of texts worth a look"
+          caption: "Overview: what is left, and the same text under two labels."
+        - src: "/assets/images/os/projects/texty-4.webp"
+          width: 1440
+          height: 900
+          alt: "Texty.ML training results with 96.8 percent accuracy, a confusion matrix and one misclassified text"
+          caption: "Training: 30 of 31 made-up texts right. It took a birthday wish for spam."
+      what: "You write or import short texts, give each one a label, and see which labels need more. Then you train a text classifier on the Mac and look at what it got wrong, or export the data for other tools."
       how: "Native SwiftUI on Core Data and CloudKit, shared across iOS and macOS. Training uses Apple's Create ML text classifier."
       facts:
         - {key: "Platforms", value: "iOS, macOS"}
